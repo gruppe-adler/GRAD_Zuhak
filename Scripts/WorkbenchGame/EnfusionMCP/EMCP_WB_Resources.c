@@ -76,7 +76,8 @@ class EMCP_WB_Resources : NetApiHandler
 		}
 		else if (req.action == "rebuild")
 		{
-			resMgr.RebuildResourceFile(req.path, "", false);
+			// an empty configuration name fails with "Cannot find metafile configuration"
+			resMgr.RebuildResourceFile(req.path, "PC", false);
 			resp.status = "ok";
 			resp.message = "Rebuild initiated for: " + req.path;
 		}
