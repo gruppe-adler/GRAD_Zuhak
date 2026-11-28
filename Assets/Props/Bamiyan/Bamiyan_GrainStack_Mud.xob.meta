@@ -3,22 +3,22 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-     MaterialAssignClass "{22CB74A88BEB6223}" {
-      SourceMaterial "Hay_01"
-      AssignedMaterial "{F988EF58EE942BCD}Assets/_SharedData/Foliage/Hay_01.emat"
-     }
-     MaterialAssignClass "{B1569146880486C2}" {
-      SourceMaterial "Hay_01_Alpha"
-      AssignedMaterial "{3B82B590E85D2F2B}Assets/_SharedData/Foliage/Hay_01_Alpha.emat"
-     }
-     MaterialAssignClass "{C04C57431F445153}" {
-      SourceMaterial "Hay_02_Alpha"
-      AssignedMaterial "{036337C3B8894479}Assets/_SharedData/Foliage/Hay_02_Alpha.emat"
-     }
-     MaterialAssignClass "{7BA4FE551749E8E4}" {
-      SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
-      AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
-     }
+    MaterialAssignClass "{22CB74A88BEB6223}" {
+     SourceMaterial "Hay_01"
+     AssignedMaterial "{F988EF58EE942BCD}Assets/_SharedData/Foliage/Hay_01.emat"
+    }
+    MaterialAssignClass "{B1569146880486C2}" {
+     SourceMaterial "Hay_01_Alpha"
+     AssignedMaterial "{3B82B590E85D2F2B}Assets/_SharedData/Foliage/Hay_01_Alpha.emat"
+    }
+    MaterialAssignClass "{C04C57431F445153}" {
+     SourceMaterial "Hay_02_Alpha"
+     AssignedMaterial "{036337C3B8894479}Assets/_SharedData/Foliage/Hay_02_Alpha.emat"
+    }
+    MaterialAssignClass "{7BA4FE551749E8E4}" {
+     SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
+     AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
+    }
    }
    MeshParams {
     MeshParam Bamiyan_GrainStack_Mud {

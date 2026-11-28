@@ -3,26 +3,26 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-     MaterialAssignClass "{38F0BE62A2A9B5E1}" {
-      SourceMaterial "Bamiyan_Hay_02"
-      AssignedMaterial "{5F2D9E41A8C3B712}Assets/Props/Bamiyan/Data/Bamiyan_Hay_02.emat"
-     }
-     MaterialAssignClass "{9C00434EE54B89A0}" {
-      SourceMaterial "Hay_01_green"
-      AssignedMaterial "{26FE58D747D2B727}Assets/_SharedData/Foliage/Hay_01_green.emat"
-     }
-     MaterialAssignClass "{391A8EFFF1DEBB9F}" {
-      SourceMaterial "Hay_02_Alpha_green"
-      AssignedMaterial "{FF9DA20F4EB4FB57}Assets/_SharedData/Foliage/Hay_02_Alpha_green.emat"
-     }
-     MaterialAssignClass "{69CF3C76FEEA1C03}" {
-      SourceMaterial "Hay_02_Alpha"
-      AssignedMaterial "{036337C3B8894479}Assets/_SharedData/Foliage/Hay_02_Alpha.emat"
-     }
-     MaterialAssignClass "{C698AC56C69B1D87}" {
-      SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
-      AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
-     }
+    MaterialAssignClass "{38F0BE62A2A9B5E1}" {
+     SourceMaterial "Bamiyan_Hay_02"
+     AssignedMaterial "{5F2D9E41A8C3B712}Assets/Props/Bamiyan/Data/Bamiyan_Hay_02.emat"
+    }
+    MaterialAssignClass "{9C00434EE54B89A0}" {
+     SourceMaterial "Hay_01_green"
+     AssignedMaterial "{26FE58D747D2B727}Assets/_SharedData/Foliage/Hay_01_green.emat"
+    }
+    MaterialAssignClass "{391A8EFFF1DEBB9F}" {
+     SourceMaterial "Hay_02_Alpha_green"
+     AssignedMaterial "{FF9DA20F4EB4FB57}Assets/_SharedData/Foliage/Hay_02_Alpha_green.emat"
+    }
+    MaterialAssignClass "{69CF3C76FEEA1C03}" {
+     SourceMaterial "Hay_02_Alpha"
+     AssignedMaterial "{036337C3B8894479}Assets/_SharedData/Foliage/Hay_02_Alpha.emat"
+    }
+    MaterialAssignClass "{C698AC56C69B1D87}" {
+     SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
+     AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
+    }
    }
    MeshParams {
     MeshParam Bamiyan_Haystack_02 {
