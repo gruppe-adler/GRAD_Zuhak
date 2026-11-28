@@ -1,3 +1,36 @@
+//! Lets the Nutty Putty trap hold a character in place. SetDisableMovementControls() alone did not
+//! stop the player, so the movement inputs are zeroed every frame before the controller reads them.
+modded class SCR_CharacterControllerComponent
+{
+	protected bool m_bSP_Pinned;
+
+	//------------------------------------------------------------------------------------------------
+	void SP_SetPinned(bool pinned)
+	{
+		m_bSP_Pinned = pinned;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnPrepareControls(IEntity owner, ActionManager am, float dt, bool player)
+	{
+		super.OnPrepareControls(owner, am, dt, player);
+
+		if (!m_bSP_Pinned || !player)
+			return;
+
+		am.SetActionValue("CharacterForward", 0);
+		am.SetActionValue("CharacterRight", 0);
+		am.SetActionValue("CharacterJump", 0);
+		am.SetActionValue("CharacterRoll", 0);
+		am.SetActionValue("CharacterStanceModifier", 0);
+		am.SetActionValue("CharacterStand", 0);
+		am.SetActionValue("CharacterCrouch", 0);
+		am.SetActionValue("CharacterProne", 0);
+		am.SetActionValue("CharacterStandCrouchToggle", 0);
+		am.SetActionValue("CharacterStandProneToggle", 0);
+	}
+}
+
 //! Easter-egg trap for TT_Cave_Grotto_NuttyPutty: pins the player in place, escalates breathing,
 //! fades the screen to black, shows the Nutty Putty diagram shortly before death, then kills.
 [ComponentEditorProps(category: "EoH/Tunnels", description: "Kills players entering the Nutty Putty false birth canal trap zone")]
@@ -32,7 +65,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	protected float m_fNextBreathMs = 0.0;
 	protected bool m_bBreathInNext = true;
 	protected bool m_bBreathEndPlayed = false;
-	protected CharacterControllerComponent m_LockedController;
+	protected SCR_CharacterControllerComponent m_LockedController;
 
 	protected Widget m_wOverlayRoot;
 	protected ImageWidget m_wBlackFade;
@@ -192,14 +225,13 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Re-applied every tick in case something else re-enables the controls
 	protected void LockMovement(IEntity charEnt)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(charEnt);
 		if (!character)
 			return;
 
-		CharacterControllerComponent controller = character.GetCharacterController();
+		SCR_CharacterControllerComponent controller = SCR_CharacterControllerComponent.Cast(character.GetCharacterController());
 		if (!controller)
 			return;
 
@@ -207,7 +239,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 			UnlockMovement();
 
 		m_LockedController = controller;
-		controller.SetDisableMovementControls(true);
+		controller.SP_SetPinned(true);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -216,7 +248,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 		if (!m_LockedController)
 			return;
 
-		m_LockedController.SetDisableMovementControls(false);
+		m_LockedController.SP_SetPinned(false);
 		m_LockedController = null;
 	}
 
