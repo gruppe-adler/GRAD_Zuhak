@@ -130204,6 +130204,255 @@ $grp SplineShapeEntity {
    }
   }
  }
+ {
+  coords 1478.482 -30.883 909.882
+  Points {
+   ShapePoint "{6AB71968A1BE8FA9}" {
+    Position -16.232 -6.616 21.699
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+   ShapePoint "{6AB71968A1BEB2FC}" {
+    Position 14.528 -5.095 27.361
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+   ShapePoint "{6AB71968DD4AB422}" {
+    Position -2.124 -7.351 43.644
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+   ShapePoint "{6AB71968DDF05CE6}" {
+    Position -31.789 -6.874 24.683
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+   ShapePoint "{6AB71968DDB56476}" {
+    Position -26.058 -6.697 21.718
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+   ShapePoint "{6AB71968DCD432C1}" {
+    Position -17.256 -6.578 19.659
+    Data {
+     ForestGeneratorPointData "{000000002C57B0BA}" {
+     }
+    }
+   }
+  }
+  LineColor 0 0 0 0
+  {
+   ForestGeneratorEntity : "{4BB2CC3CDCD04CC8}Prefabs/WEGenerators/Stones/SP_FG_RockDebris_new.et" {
+    Flags 0x100003 0x100000
+    coords 0 0 0
+    m_iSeed 833
+    m_aClusters {
+     ForestGeneratorCircleCluster Rocks {
+     }
+    }
+    {
+     $grp GenericEntity : "{3B0F5828FA8CF751}Prefabs/Rocks/Debris/Rock_DesertMonolith_C.et" {
+      {
+       coords -22.069 -7.002 25.379
+       angles 0.688 -148.441 1.576
+       scale 0.503
+      }
+      {
+       coords -15.023 -6.792 31.134
+       angles 0.827 123.534 -0.047
+       scale 0.906
+      }
+      {
+       coords -5.912 -7.185 35.722
+       angles -1.474 -90.893 -3.222
+       scale 0.753
+      }
+     }
+     $grp GenericEntity : "{46FD3BEE5779DCC7}Prefabs/Rocks/Debris/Rock_DesertMonolith_G.et" {
+      {
+       coords -5.948 -7.063 38.645
+       angles 4.112 -165.569 -4.833
+       scale 1.178
+      }
+      {
+       coords -20.353 -7.107 31.177
+       angles 1.684 -160.922 -3.887
+       scale 0.464
+      }
+      {
+       coords -5.404 -7.062 37.033
+       angles 3.606 89.256 3.543
+       scale 0.417
+      }
+     }
+     $grp GenericEntity : "{580707F3A7C9D04E}Prefabs/Rocks/Debris/Rock_RoseMesaStone.et" {
+      {
+       coords -19.76 -6.936 25.602
+       angles -3.164 -26.379 1.779
+       scale 0.613
+      }
+      {
+       coords -15.445 -6.676 25.527
+       angles -1.249 -114.217 4.442
+       scale 0.517
+      }
+      {
+       coords -1.702 -7.166 41.063
+       angles 0.706 74.391 -3.129
+       scale 0.176
+      }
+     }
+     $grp GenericEntity : "{633DB9E5BC686100}Prefabs/Rocks/Debris/Rock_RuststoneRelic.et" {
+      {
+       coords -17.814 -6.882 26.576
+       angles 4.128 131.225 3.618
+       scale 0.256
+      }
+      {
+       coords -4.722 -6.975 37.726
+       angles -1.374 28.84 -0.682
+       scale 0.249
+      }
+      {
+       coords -2.419 -7.372 42.902
+       angles 2.882 -83.905 3.686
+       scale 0.695
+      }
+     }
+     $grp GenericEntity : "{9A122E64C7577117}Prefabs/Rocks/Debris/Rock_DesertMonolith_B.et" {
+      {
+       coords -3.989 -6.882 36.332
+       angles -0.719 155.461 3.545
+       scale 0.721
+      }
+      {
+       coords -26.479 -7.125 25.611
+       angles 2.469 -113.229 0.812
+       scale 0.522
+      }
+      {
+       coords -11.51 -6.498 28.02
+       angles -0.13 -171.249 -0.249
+       scale 0.29
+      }
+      {
+       coords -13.631 -6.545 26.28
+       angles 4.602 -76.511 3.393
+       scale 0.747
+      }
+     }
+     $grp GenericEntity : "{9D8C1D9C0AF413DD}Prefabs/Rocks/Debris/Rock_DesertMonolith_D.et" {
+      {
+       coords -7.452 -7.314 36.362
+       angles 0.164 -7.965 -4.059
+       scale 0.966
+      }
+      {
+       coords -23.407 -6.975 23.715
+       angles 4.092 24.731 -3.234
+       scale 0.815
+      }
+      {
+       coords -15.825 -6.727 29.452
+       angles 0.313 54.944 -4.986
+       scale 0.152
+      }
+     }
+     GenericEntity : "{C5305FA9445BA752}Prefabs/Rocks/Debris/Rock_DesertMonolith_F.et" {
+      coords -28.712 -6.902 24.628
+      angles -4.828 96.441 -0.217
+      scale 0.85
+     }
+     $grp GenericEntity : "{D079B4A88C11B6BB}Prefabs/Rocks/Debris/Rock_RuststoneMonolith.et" {
+      {
+       coords -3.411 -7.059 39.228
+       angles -2.902 -0.165 -4.397
+       scale 0.644
+      }
+      {
+       coords -11.199 -6.399 26.316
+       angles 3.699 -171.689 -1.64
+       scale 0.331
+      }
+      {
+       coords -18.872 -6.998 31.465
+       angles 1.07 80.51 4.293
+       scale 0.817
+      }
+     }
+     $grp GenericEntity : "{D569A602D9F99312}Prefabs/Rocks/Debris/Rock_DesertMonolith_A.et" {
+      {
+       coords -9.482 -7.354 35.114
+       angles -0.031 -4.494 1.765
+       scale 0.515
+      }
+      {
+       coords -11.225 -7.406 35.501
+       angles -0.421 -27.555 4.838
+       scale 0.808
+      }
+      {
+       coords -4.225 -7.391 41.828
+       angles 1.299 85.245 -0.269
+       scale 0.585
+      }
+      {
+       coords -18.696 -6.962 28.149
+       angles -4.193 -155.934 0.953
+       scale 1.029
+      }
+      {
+       coords -25.568 -7.104 25.182
+       angles 2.631 -53.89 0.452
+       scale 0.361
+      }
+      {
+       coords -17.178 -6.827 28.349
+       angles -2.358 -87.289 0.702
+       scale 0.267
+      }
+      {
+       coords -13.826 -6.637 29.07
+       angles -2.602 102.352 1.156
+       scale 0.673
+      }
+      {
+       coords -4.389 -7.27 40.555
+       angles 0.849 -173.93 -4.322
+       scale 0.495
+      }
+      {
+       coords -2.905 -6.919 37.678
+       angles -2.124 -78.148 -0.762
+       scale 0.481
+      }
+     }
+     $grp GenericEntity : "{F152EF92A4E564FC}Prefabs/Rocks/Debris/Rock_DesertMonolith_E.et" {
+      {
+       coords -21.135 -6.979 25.557
+       angles 3.904 37.091 -0.696
+       scale 0.458
+      }
+      {
+       coords -10.368 -6.317 25.324
+       angles -4.361 -110.79 2.661
+       scale 0.875
+      }
+     }
+    }
+   }
+  }
+ }
 }
 Building : "{04A38F49C4636BA1}Prefabs/Tunnels/TT/TT_Room_Drip_C.et" {
  coords 2040.224 -41.896 1183.409

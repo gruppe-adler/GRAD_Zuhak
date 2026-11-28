@@ -3037,15 +3037,22 @@ $grp SplineShapeEntity {
     Position -18.512 -0.671 1.082
    }
    ShapePoint "{6A5D43ECDDDA51F8}" {
-    Position -62.642 -2.649 7.3
+    Position -62.596 -2.649 7.576
    }
    ShapePoint "{6A5D43ECDE708CFC}" {
-    Position -104.028 -5.011 15.432
+    Position -104.028 -5.011 15.672
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0 0 -0.124
+      OutTangent 0 0 0.124
+     }
+    }
    }
   }
   {
    RoadGeneratorEntity : "{8E83BBD5CEC42A11}Prefabs/WEGenerators/Roads/Dirt/RG_Road_Dirt_01.et" {
     coords 0 0 0
+    RoadClearance 4
     {
      RoadEntity {
       ID "523EAA80CAA6C6B5"
@@ -3060,10 +3067,16 @@ $grp SplineShapeEntity {
         Position -18.512 -0.671 1.082
        }
        ShapePoint "{6A5D43ECCAB7E37A}" {
-        Position -62.642 -2.649 7.3
+        Position -62.596 -2.649 7.576
        }
        ShapePoint "{6A5D43ECCAB7E327}" {
-        Position -104.028 -5.011 15.432
+        Position -104.028 -5.011 15.672
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent -0 0 -0.124
+          OutTangent 0 0 0.124
+         }
+        }
        }
       }
       IsClosedSpline 0

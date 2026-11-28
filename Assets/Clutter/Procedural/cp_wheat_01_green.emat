@@ -14,7 +14,6 @@ Grass {
  Plants 7
  Height 0.3
  HeightRandomOffset 0.34
- FarHide 0.85
  Edge 1.28
  Zenith 3
  ZenithRandomOffset 5
@@ -31,6 +30,7 @@ Grass {
   0.485 0.965 0 0.91
  }
  TexPlants 8
+ DistantLOD 2
  WindLightness 0.07
  WindLightnessOffset 0.5
  ObstacleFlatteningAffection 0.65
