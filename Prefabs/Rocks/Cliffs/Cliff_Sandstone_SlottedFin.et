@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6730BC2359A01BB9"
+ components {
+  MeshObject "{3F51BFD7D087C0D1}" {
+   Object "Prefabs/Rocks/Cliffs/Cliff_Sandstone_SlottedFin/Cliff_Sandstone_SlottedFin.xob"
+  }
+  RigidBody "{BADF6A93FF2A164E}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

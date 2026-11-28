@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F7180838D0C576E5"
+ components {
+  MeshObject "{6A566A71257CB753}" {
+   Object "Prefabs/Rocks/Cliffs/Cliff_Sandstone_SteppedCanyonWall/Cliff_Sandstone_SteppedCanyonWall.xob"
+  }
+  RigidBody "{995C2AF660D3759E}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

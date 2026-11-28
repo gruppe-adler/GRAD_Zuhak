@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F759B9FCCBAC47FF"
+ components {
+  MeshObject "{7EBBD4F21180E1F8}" {
+   Object "Prefabs/Rocks/Cliffs/Cliff_Sandstone_HoodooTowers/Cliff_Sandstone_HoodooTowers.xob"
+  }
+  RigidBody "{2AFAF9C1AFFFBC0D}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

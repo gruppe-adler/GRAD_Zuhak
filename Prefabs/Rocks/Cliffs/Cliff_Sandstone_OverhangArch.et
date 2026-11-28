@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "1F79A30894ABB092"
+ components {
+  MeshObject "{7AE69AB33983BC9E}" {
+   Object "Prefabs/Rocks/Cliffs/Cliff_Sandstone_OverhangArch/Cliff_Sandstone_OverhangArch.xob"
+  }
+  RigidBody "{F53487DAF08F6DA9}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

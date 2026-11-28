@@ -1,0 +1,33 @@
+MatPBRMulti {
+ Color 0.397 0.352 0.279 1
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ MaskMap "Prefabs/Rocks/Cliffs/Cliff_Sandstone_OverhangArch/Cliff_Sandstone_OverhangArch_MASK.edds"
+ Enabled_4 1
+ BCR_4 "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
+ NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ UVTransform_4 MatUVTransform "{BEDD8E1B8E980522}" {
+  TilingU 15.9
+  TilingV 15.9
+  Rotation 90
+ }
+ Enabled_3 1
+ BCR_3 "{CD36E21BA524C7F7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_ScreeCream_BCR.edds"
+ NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ UVTransform_3 MatUVTransform "{E780DA1A0808636A}" {
+  TilingU 19.7
+  TilingV 19.7
+ }
+ Enabled_2 1
+ BCR_2 "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ UVTransform_2 MatUVTransform "{05E2D7A26FB7C4D2}" {
+  TilingU 24.1
+  TilingV 24.1
+ }
+ BCR_1 "{2EE5E5D67EC32C05}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorousCream_BCR.edds"
+ NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ UVTransform_1 MatUVTransform "{03AF93A8BAF147A2}" {
+  TilingU 32.5
+  TilingV 32.5
+ }
+}
