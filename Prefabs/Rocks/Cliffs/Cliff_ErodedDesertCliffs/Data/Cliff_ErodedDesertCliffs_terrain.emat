@@ -1,13 +1,13 @@
 MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
- Color 0.791 0.703 0.703 1
- BCRMap "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
- NMOMap "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ Color 0.72 0.58 0.60 1
+ BCRMap "{456F9AC41EC2E1CA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds"
+ NMOMap "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
  GlobalMapsUVTransform MatUVTransform {
-  TilingU 27.2
-  TilingV 27.2
-  Rotation 90
+  TilingU 55.8
+  TilingV 55.8
  }
  ClutterThresholdAngle 20
+ UseOnTerrainHeightmapShadows 0
  MaterialBlendUseVertexColor R
- MaterialBlendUseTerrainDistance 1
+ MaterialBlendUseTerrainDistance 0
 }
