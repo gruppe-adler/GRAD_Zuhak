@@ -1,0 +1,67 @@
+MetaFileClass {
+ Name "{5503700732FA3565}Assets/Props/Bamiyan/Bamiyan_Haystack_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+     MaterialAssignClass "{52C7B1669001028B}" {
+      SourceMaterial "Hay_01"
+      AssignedMaterial "{F988EF58EE942BCD}Assets/_SharedData/Foliage/Hay_01.emat"
+     }
+     MaterialAssignClass "{14C308804B45E8D1}" {
+      SourceMaterial "Hay_01_Alpha"
+      AssignedMaterial "{3B82B590E85D2F2B}Assets/_SharedData/Foliage/Hay_01_Alpha.emat"
+     }
+     MaterialAssignClass "{B8107E20D5DF82BD}" {
+      SourceMaterial "Hay_02_Alpha"
+      AssignedMaterial "{036337C3B8894479}Assets/_SharedData/Foliage/Hay_02_Alpha.emat"
+     }
+     MaterialAssignClass "{2E2D08AC26983294}" {
+      SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
+      AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
+     }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Haystack_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bamiyan_Haystack_01 {
+     SurfaceProperties {
+      "{8DE3F38D55B5CAB4}Common/Materials/Game/grass_dry.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{E5426B83EC0EF7E1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{3E7BBDE2FD467B18}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{7EB3883091B19940}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{8124A80CEEC56839}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{D12DE11D0224D85F}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{69A4689F8EE4381E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{AA6083B92AA5FCD6}" {
+   }
+  }
+ }
+}

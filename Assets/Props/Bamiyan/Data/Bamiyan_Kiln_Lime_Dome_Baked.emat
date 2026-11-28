@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ MetalnessScale 1.0
+ RoughnessScale 1.0
+ BCRMap "{61609694D0F10851}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Kiln_Lime_Dome_BCR.edds"
+ NMOMap "{59B82D0609865ACF}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Kiln_Lime_Dome_NMO.edds"
+ CavityFromAO 1
+ DetailNormalPower 0.65
+ DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{6A70AFD387054519}" {
+  TilingU 10
+  TilingV 10
+ }
+}

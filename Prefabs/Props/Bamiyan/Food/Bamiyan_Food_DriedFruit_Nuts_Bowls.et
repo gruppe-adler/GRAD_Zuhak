@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "A5FDF52E421C4762"
+ components {
+  MeshObject "{60FE260718D81E01}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_DriedFruit_Nuts_Bowls.xob"
+  }
+  RigidBody "{90A8316076EDED86}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

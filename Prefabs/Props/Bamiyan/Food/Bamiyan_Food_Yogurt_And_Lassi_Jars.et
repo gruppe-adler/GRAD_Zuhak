@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "4BE4B9E5334B56A9"
+ components {
+  MeshObject "{F62C95347BF6A304}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Yogurt_And_Lassi_Jars.xob"
+  }
+  RigidBody "{C39D73206E1318D6}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

@@ -1,0 +1,19 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ MetalnessScale 1.0
+ RoughnessScale 1.0
+ NormalPower 1.35
+ BCRMap "{02B8D08DFF6B3F22}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Food_Kebab_Skewers_Grill_BCR.edds"
+ NMOMap "{3A606B1F261C6DBC}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Food_Kebab_Skewers_Grill_NMO.edds"
+ Emissive 1 0.30 0.05 1
+ EmissiveLV 6.5
+ EmissiveMap "{99982E3B24AC1A13}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Food_Kebab_Skewers_Grill_EM.edds"
+ ApplyAlbedoToEmissive 0
+ CavityFromAO 1
+ DetailNormalPower 0.35
+ DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{A6686DC17859344B}" {
+  TilingU 10
+  TilingV 10
+ }
+}

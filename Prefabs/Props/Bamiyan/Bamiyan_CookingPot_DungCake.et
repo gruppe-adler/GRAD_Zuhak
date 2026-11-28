@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "699CA439C0796106"
+ components {
+  MeshObject "{CF3A11A9E5765A10}" {
+   Object "{995D80685B9739D1}Assets/Props/Bamiyan/Bamiyan_CookingPot_DungCake.xob"
+  }
+  RigidBody "{327D44439F34A4AC}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F48171374AAF66E7"
+ components {
+  MeshObject "{C0FE1764EC80C44A}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Ashak_Bowl.xob"
+  }
+  RigidBody "{D5C656AFAFDE9DC6}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

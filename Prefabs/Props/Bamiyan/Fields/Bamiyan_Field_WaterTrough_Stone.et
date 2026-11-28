@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "64438D63037EA20B"
+ components {
+  MeshObject "{8EF7DA4C03470DA3}" {
+   Object "{9BE31C191978BB56}Assets/Props/Bamiyan/Bamiyan_Field_WaterTrough_Stone.xob"
+  }
+  RigidBody "{5579F14D9D824302}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

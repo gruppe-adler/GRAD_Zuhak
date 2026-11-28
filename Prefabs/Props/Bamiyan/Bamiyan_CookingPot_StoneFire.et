@@ -1,0 +1,57 @@
+GenericEntity {
+ ID "6F4D2BE7DA43DF43"
+ components {
+  MeshObject "{BC161C1BFEBEBE79}" {
+   Object "{86F8CEBBF5B9F366}Assets/Props/Bamiyan/Bamiyan_CookingPot_StoneFire.xob"
+  }
+  RigidBody "{2C9C2CADFB963E1A}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{203A49DD72BF3D0C}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Deg.et" {
+   ID "51D375848BE38AB3"
+   coords 0.0000 0.2520 0.0000
+  }
+  GenericEntity : "{FCDD298431A0645B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Spoon.et" {
+   ID "1F4B794C85371826"
+   coords 0.0850 0.4220 0.0150
+   angles 0.0 -14.0 -32.0
+  }
+  GenericEntity : "{81DF9ACCBF2F948B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kettle.et" {
+   ID "A5174DA7ECC4C763"
+   coords -0.5000 0.0000 -0.1800
+  }
+  GenericEntity : "{5A7363B2BE51D0FC}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Basin.et" {
+   ID "D6009E250C813E34"
+   coords -0.8700 0.0000 -0.3800
+  }
+  GenericEntity : "{86BB70A2ACD382B5}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_DungCake.et" {
+   ID "7F292082EB49F163"
+   coords -0.9000 0.0140 -0.4000
+   angles 2.5 24.0 2.0
+  }
+  GenericEntity : "{86BB70A2ACD382B5}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_DungCake.et" {
+   ID "8E9118681015C075"
+   coords -0.8300 0.0480 -0.3500
+   angles -4.0 72.0 -3.5
+  }
+  GenericEntity : "{86BB70A2ACD382B5}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_DungCake.et" {
+   ID "8BF3C812735F7A79"
+   coords -0.8900 0.0820 -0.3700
+   angles 3.5 125.0 -4.0
+  }
+  GenericEntity : "{86E0D915D8BCC7F7}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kindling.et" {
+   ID "AF9DFBF4CF700C1F"
+   coords 0.3400 0.0000 -0.3400
+  }
+  GenericEntity : "{86E0D915D8BCC7F7}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kindling.et" {
+   ID "35C6FC22BF4348B3"
+   coords 0.0400 0.0000 -0.4400
+   angles 0.0 55.0 0.0
+  }
+ }
+}

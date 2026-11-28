@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "22631766D2C0C804"
+ components {
+  MeshObject "{06A7142CB3D5DBE2}" {
+   Object "{5943114451C3B822}Assets/Props/Bamiyan/Bamiyan_Field_WovenBaskets.xob"
+  }
+  RigidBody "{2CC20E880405E133}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

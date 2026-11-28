@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "4E6331A4608A91DA"
+ components {
+  MeshObject "{94B024E63A07B8FF}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Kiln_Pottery_Beehive.xob"
+  }
+  RigidBody "{06A04DF234DF8F3F}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

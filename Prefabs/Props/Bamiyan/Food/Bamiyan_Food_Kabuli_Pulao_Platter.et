@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "7D73F3D0CA921C19"
+ components {
+  MeshObject "{E169D4B1E715C018}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Kabuli_Pulao_Platter.xob"
+  }
+  RigidBody "{A1447F0E2F3D3EC7}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

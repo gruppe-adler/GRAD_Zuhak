@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F2677A204FC4DB2C"
+ components {
+  MeshObject "{746F513E66FA4199}" {
+   Object "{5503700732FA3565}Assets/Props/Bamiyan/Bamiyan_Haystack_01.xob"
+  }
+  RigidBody "{2E35BD70778ABFD4}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

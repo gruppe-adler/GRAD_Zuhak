@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "2C270D6F4E664A72"
+ components {
+  MeshObject "{90E89E1517E517EC}" {
+   Object "{4CD7FF876404A913}Assets/Props/Bamiyan/Bamiyan_CookingPot_Basin.xob"
+  }
+  RigidBody "{5D00B0B23B2453A9}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

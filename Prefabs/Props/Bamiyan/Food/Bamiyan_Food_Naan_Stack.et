@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "DBB35B75ED253878"
+ components {
+  MeshObject "{1D8A0C0EC5757E0F}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Naan_Stack.xob"
+  }
+  RigidBody "{06FB0E4D56AAB23C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

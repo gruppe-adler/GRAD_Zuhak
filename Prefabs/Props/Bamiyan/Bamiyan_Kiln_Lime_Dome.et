@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "74D756CC2246C7F5"
+ components {
+  MeshObject "{C44C328961601404}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Kiln_Lime_Dome.xob"
+  }
+  RigidBody "{7265F061EAE40FAB}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

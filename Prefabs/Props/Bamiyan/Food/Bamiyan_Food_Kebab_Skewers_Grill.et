@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "280D53882499FD68"
+ components {
+  MeshObject "{BCA0BF4049FCBF1B}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Kebab_Skewers_Grill.xob"
+  }
+  RigidBody "{503939E16EF0A84E}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

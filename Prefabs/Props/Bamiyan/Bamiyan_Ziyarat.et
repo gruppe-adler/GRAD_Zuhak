@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "7A1F468D4346EFA2"
+ components {
+  MeshObject "{35E35E5E48A3E0A8}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Ziyarat.xob"
+  }
+  RigidBody "{8E54F8B36942A363}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

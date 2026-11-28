@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "FE601BA078E36FB4"
+ components {
+  MeshObject "{32F55853AE01F1B6}" {
+   Object "{790C18EABEBF1D1B}Assets/Props/Bamiyan/Bamiyan_GrainStack_Mud.xob"
+  }
+  RigidBody "{C300D80C9E5BCCFE}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

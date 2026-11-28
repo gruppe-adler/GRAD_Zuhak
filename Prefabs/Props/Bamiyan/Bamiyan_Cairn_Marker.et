@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "06D1EC8958EE6B10"
+ components {
+  MeshObject "{819C3755ED09109C}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Cairn_Marker.xob"
+  }
+  RigidBody "{56453D25A2A114E2}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

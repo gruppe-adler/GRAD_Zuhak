@@ -1,0 +1,13 @@
+MatPBRBasic {
+ Color 0.22 0.20 0.19 1
+ RoughnessScale 1.5
+ BCRMap "{0887DBB273C659B6}Assets/Props/Bamiyan/Textures/Bamiyan_AshGround_BCR.edds"
+ NMOMap "{305F6020AAB10B28}Assets/Props/Bamiyan/Textures/Bamiyan_AshGround_NMO.edds"
+ CavityFromAO 1
+ DetailNormalPower 0.65
+ DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{DB7D2936AD52F59C}" {
+  TilingU 10
+  TilingV 10
+ }
+}

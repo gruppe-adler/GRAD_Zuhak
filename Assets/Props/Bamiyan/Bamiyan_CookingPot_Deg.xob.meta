@@ -1,0 +1,55 @@
+MetaFileClass {
+ Name "{6C433E1B2AB5298D}Assets/Props/Bamiyan/Bamiyan_CookingPot_Deg.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6D7DEED8250523EF}" {
+     SourceMaterial "Bamiyan_CookingPot_StoneFire_Baked"
+     AssignedMaterial "{B9231B970431002A}Assets/Props/Bamiyan/Data/Bamiyan_CookingPot_StoneFire_Baked.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_CookingPot_Deg {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bamiyan_CookingPot_Deg {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{25996F2ECBCE3CA0}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{FBFB3887F770B0A3}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{511544DA94541AA5}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{FC96FEBA20DDF648}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{3B75EE61C72FBD0E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{757F8BC2BFDAA9BA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{B9122E356DC7B470}" {
+   }
+  }
+ }
+}

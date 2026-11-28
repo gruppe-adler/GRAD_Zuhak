@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "85DFE420D85B7601"
+ components {
+  MeshObject "{153B24675A345444}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Tea_And_Sweets_Tray.xob"
+  }
+  RigidBody "{396F7BF8CBA5EE65}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "45E1C1843DDA002B"
+ components {
+  MeshObject "{74EB4ACCC606104A}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Chaikhana_Canopy.xob"
+  }
+  RigidBody "{27AD418B9C8E016C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

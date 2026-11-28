@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "3452FD2B13BDAB2C"
+ components {
+  MeshObject "{7F5CB0839B240DFB}" {
+   Object "Assets/Props/Bamiyan/Bamiyan_Food_Mantu_Steamer.xob"
+  }
+  RigidBody "{7DBEC6C95B969DEA}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}
