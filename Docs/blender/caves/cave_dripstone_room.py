@@ -406,8 +406,40 @@ def build_room(P):
     print('shell after boolean: %d faces, volume %.1f (void %.1f)' % (len(piece.bm.faces), piece.bm.calc_volume(), V2.calc_volume()))
     bpy.data.meshes.remove(me)
     for a, b, out in stubs:
-        sweep(piece.bm, [(a, out), (b, out)], INNER, OUTER, closed=True, mat=0)
-        piece.socket(b, out)
+        if os.environ.get('W2_SHORT_STUB', '0') == '1' and (b - a).length > 0.6:
+            _fid = piece.bm.faces.layers.int.get('rem_stub') or piece.bm.faces.layers.int.new('rem_stub')
+            mid_rem = b - out * 0.18
+            mid_keep = b - out * 0.35
+            _ns1 = max(2, math.ceil((mid_rem - a).length / 0.25))
+            _f_rem = sweep(piece.bm, [(a + (mid_rem - a) * (i / _ns1), out) for i in range(_ns1 + 1)], INNER, OUTER, closed=True, mat=0)
+            for _f in _f_rem:
+                if _f.is_valid:
+                    _f[_fid] = -1
+            inner_flare = offset(INNER, 0.08)
+            _kpts = [(mid_keep, out), (b - out * 0.14, out), (b, out)]
+            _kprofs = [inner_flare, INNER, INNER]
+            _ra, _rb = [], []
+            for _pos, _pa in zip(_kpts, _kprofs):
+                _p, _tan = _pos
+                _right = _tan.cross(Z).normalized()
+                _ra.append([piece.bm.verts.new(v) for v in ring(_p, _right, _pa)])
+                _rb.append([piece.bm.verts.new(v) for v in ring(_p, _right, OUTER)])
+            _n = len(INNER)
+            for _i in range(len(_kpts) - 1):
+                for _rs in (_ra, _rb):
+                    for _k in range(_n):
+                        _k2 = (_k + 1) % _n
+                        _f = piece.bm.faces.new((_rs[_i][_k], _rs[_i][_k2], _rs[_i + 1][_k2], _rs[_i + 1][_k]))
+                        _f.material_index = 0
+            for _i in (0, len(_kpts) - 1):
+                for _k in range(_n):
+                    _k2 = (_k + 1) % _n
+                    _f = piece.bm.faces.new((_ra[_i][_k], _ra[_i][_k2], _rb[_i][_k2], _rb[_i][_k]))
+                    _f.material_index = 0
+            piece.socket(b, out)
+        else:
+            sweep(piece.bm, [(a, out), (b, out)], INNER, OUTER, closed=True, mat=0)
+            piece.socket(b, out)
     P['_open'] = opens
     P['_paths'] = [Vector((o['base'].x, o['base'].y, 0)) for o in opens]
     plan_pools(P, V2)

@@ -1,6 +1,5 @@
 Building {
  ID "FFD04E00D6AD38E9"
- UndergroundStructure 1
  components {
   MeshObject "{DAB9F325CAABF151}" {
    Object "{627CA0C3E76188ED}Assets/Tunnels/Cave/TT_Room_Drip_A.xob"
@@ -15,16 +14,17 @@ Building {
    m_bExposureControl 0
   }
  }
+ UndergroundStructure 1
  {
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "1BF2FAA9A8993D30"
-   coords 1.064 2.302 -0.380
+   coords 1.064 2.302 -0.38
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
    DiffuseColor 1 1 1 1
-   VisiblePercentBlack 90
    VisiblePercentWhite 55
+   VisiblePercentBlack 90
    {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "29C729D22255C8FE"
@@ -33,6 +33,11 @@ Building {
      }
     }
    }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "BF475CF04C4353AD"
+   coords 0 -0.075 0
+   scale 7.112
   }
  }
 }

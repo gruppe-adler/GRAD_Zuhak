@@ -1,0 +1,53 @@
+Building {
+ ID "0EC8F0FD4A295F40"
+ UndergroundStructure 1
+ components {
+  MeshObject "{7789D0257118CE84}" {
+   Object "{044E1FDF1A3B9E5B}Assets/Tunnels/Cave/TT_Bamiyan_Grotto_Travertine.xob"
+  }
+  RigidBody "{506F129D0412672F}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  SP_TunnelExposureComponent "{CEF854AFCFAC525A}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "CE807DC0ED7BD312"
+   coords -0.502 0.912 0.043
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "352905DD2221B016"
+     Box BoundingVolume "{1FAD18D2FE524677}" {
+      Size 10.33 6.53 25.23
+     }
+    }
+   }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "3B2486E358EDF0A7"
+   coords -0.5 -0.350 -2.0
+   scale 3.200
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "AE360DDC2260C8D1"
+   coords -0.5 -0.700 1.2
+   scale 3.000
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "F42F2F5659D7B9BF"
+   coords -0.5 -1.000 3.4
+   scale 2.400
+  }
+ }
+}

@@ -60,27 +60,29 @@ def squeeze_c():
 
 
 def crack():
-    """TT_Cave_Pass_Crack: a tall slot, walls leaning 0.3 m per metre, floor rising 6 degrees, a sideways pinch 2.7 m wide at the floor"""
-    cv = Cave2D('TT_Cave_Pass_Crack', 106, H0=7.0, use_arch=False, k_corner=0.7, k_floor=0.3, wall_noise=(0.12, 0.05), head_noise=(0.5, 0.2),
-                floor_noise=(0.05, 0.02), lean=(0.14, 0.0), wall_open_r=(1.5, 3.2), open_h=2.5, k_foot=0.5)
-    pts = [(0, -8.4, 1.6), (0, -6.0, 1.5), (0.6, -3.0, 1.4), (0.8, -0.8, 1.35), (-0.2, 2.0, 1.3), (-0.5, 5.0, 1.4), (0, 7.2, 1.5), (0, 8.4, 1.6)]
+    """TT_Cave_Pass_Crack: a tall asymmetric slot with a pointed fissure ceiling, leaning walls, gentle floor cross-tilt, and organic funnel openings"""
+    cv = Cave2D('TT_Cave_Pass_Crack', 106, H0=6.2, use_arch=False, k_corner=0.6, k_floor=0.35, wall_noise=(0.20, 0.08), head_noise=(0.50, 0.20),
+                floor_noise=(0.05, 0.02), lean=(0.20, 0.0), wall_open_r=(1.2, 3.0), open_h=2.65, k_foot=0.5,
+                roof_ridge=(2.0, 1.5, 0.35), floor_tilt=(0.14, 0.10), funnel=(2.8, 1.0))
+    pts = [(0, -8.4, 1.55), (0.1, -6.2, 1.65), (0.9, -3.2, 1.5), (1.1, -0.8, 1.35), (-0.4, 2.2, 1.4), (-0.7, 5.2, 1.65), (-0.1, 7.0, 1.6), (0, 8.4, 1.55)]
     p = cv.add_path(pts, smooth=0.9)
     L = p.L
-    rise = Profile([(0, 0.0), (2.4, 0.0), (L - 2.4, 1.5), (L, 1.5)], L, 1.2)
+    rise = Profile([(0, 0.0), (2.2, 0.0), (L - 2.2, 1.5), (L, 1.5)], L, 1.2)
     cv.add_floor(lambda x, y, c: rise(c['s']))
     add_openings(cv, [S_('S', 0.0, 0.0, 5.0, (0, -8.4)), S_('N', 0.0, 1.5, 5.0, (0, 8.4))])
     route(cv, 'main', path_pts(p), 'W', 1.2, 0.9)
-    prm = dict(BASE, label='Crack', seed=106, rx=2.4, ry=8.8, h=7.0, wall_amp=0.07, ribs=0.05, stalactites=6, hero=0, cracks=1, crack_len=(1.5, 2.5),
-               len_st=(0.2, 0.8), fill=60, grid=0.10, voxel=0.05, vox5=0.04, budget=110000, coll=14000, rho_scale=1.2, excl=0.3,
-               knob_amp=0.05, knob2_amp=0.03, col_span=7.0)
+    prm = dict(BASE, label='Crack', seed=106, rx=2.4, ry=8.8, h=7.0, wall_amp=0.11, ribs=0.07, stalactites=8, hero=0, cracks=2, crack_len=(1.5, 2.8),
+               len_st=(0.2, 0.9), fill=70, grid=0.10, voxel=0.05, vox5=0.04, budget=110000, coll=14000, rho_scale=1.2, excl=0.3,
+               knob_amp=0.06, knob2_amp=0.03, col_span=7.0)
     return cv, prm
 
 
 def flooded():
     """TT_Cave_Pass_Flooded (dry): a water-cut channel 0.55 m deep and 2 m wide between two 1.6 m ledges; ledge roof 1.85 m (crouch), channel walk"""
-    cv = Cave2D('TT_Cave_Pass_Flooded', 105, wa=0.6, pa=2.2, k_corner=0.6, k_floor=0.5, wall_noise=(0.30, 0.12), head_noise=(0.10, 0.05),
-                floor_noise=(0.03, 0.012), k_foot=1.0)
-    p = cv.add_path([(0, -8.4, 1.4), (0, -5.5, 1.4), (0.5, -2.0, 2.6), (-0.5, 2.0, 2.6), (0, 5.5, 1.4), (0, 8.4, 1.4)], smooth=1.0)
+    cv = Cave2D('TT_Cave_Pass_Flooded', 105, wa=0.6, pa=2.2, k_corner=0.6, k_floor=0.5, wall_noise=(0.30, 0.12), head_noise=(0.14, 0.06),
+                floor_noise=(0.03, 0.012), k_foot=1.0, wall_open_r=(1.2, 2.8),
+                roof_ridge=(1.0, 1.4, 0.30), funnel=(2.4, 0.6))
+    p = cv.add_path([(0, -8.4, 1.4), (0.2, -5.5, 1.5), (1.1, -2.0, 2.6), (-1.1, 2.0, 2.6), (-0.2, 5.5, 1.5), (0, 8.4, 1.4)], smooth=1.0)
     L = p.L
     cd = Profile([(0, 0.0), (3.2, 0.0), (6.6, 0.55), (L - 6.6, 0.55), (L - 3.2, 0.0), (L, 0.0)], L, 0.8)
 
@@ -154,8 +156,9 @@ def bubble():
 def cleft():
     """TT_Cave_Chamber_Cleft: a wall cleft you move through sideways: leaning walls, rubble floor rising 6 degrees, three openings (S, N, a high side hole)"""
     cv = Cave2D('TT_Cave_Chamber_Cleft', 87, H0=6.0, use_arch=False, k_corner=0.7, k_floor=0.3, wall_noise=(0.25, 0.10), head_noise=(0.45, 0.2),
-                floor_noise=(0.10, 0.04), lean=(0.12, 0.0), wall_open_r=(1.5, 3.2), open_h=2.5, k_foot=0.6)
-    p = cv.add_path([(0, -5.6, 1.6), (0, -3.6, 1.5), (0.3, -1.0, 1.35), (0.3, 1.8, 1.6), (0.2, 4.0, 1.5), (0.3, 5.6, 1.6)], smooth=0.9)
+                floor_noise=(0.07, 0.03), lean=(0.12, 0.0), wall_open_r=(1.5, 3.2), open_h=2.65, k_foot=0.6,
+                roof_ridge=(1.8, 1.2, 0.20), floor_tilt=(0.06, 0.05), funnel=(2.4, 0.8))
+    p = cv.add_path([(0, -5.6, 1.6), (0, -3.6, 1.55), (0.3, -1.0, 1.55), (0.3, 1.8, 1.65), (0.2, 4.0, 1.55), (0.3, 5.6, 1.6)], smooth=0.9)
     L = p.L
     rise = Profile([(0, 0.0), (2.0, 0.0), (L - 2.0, 1.2), (L, 1.2)], L, 1.2)
     cv.add_floor(lambda x, y, c: rise(c['s']))
@@ -172,8 +175,9 @@ def cleft():
 
 def jct_tri():
     """TT_Cave_Jct_Tri: an asymmetric three-way chamber over breakdown: the west half 1.2 m lower in four steps of 0.3 m, one roof drop"""
-    cv = Cave2D('TT_Cave_Jct_Tri', 111, H0=3.5, wa=1.8, pa=2.2, k_corner=1.0, k_floor=0.6, wall_noise=(0.45, 0.16), head_noise=(0.2, 0.08),
-                floor_noise=(0.05, 0.02), k_foot=0.9)
+    cv = Cave2D('TT_Cave_Jct_Tri', 111, H0=3.5, wa=1.8, pa=2.2, k_corner=1.0, k_floor=0.6, wall_noise=(0.45, 0.16), head_noise=(0.25, 0.10),
+                floor_noise=(0.05, 0.02), k_foot=0.9, wall_open_r=(1.2, 2.8),
+                roof_ridge=(1.4, 1.3, 0.25), floor_tilt=(0.10, 0.07), funnel=(2.4, 0.7))
     cv.add_ellipse(-0.4, 0.0, 6.0, 5.2)
     cv.add_floor(lambda x, y, c: -1.2 * terraces((-x - 0.2) / 4.2, 4))
     cv.add_zone(1.5, 2.4, 1.8, 1.5, 0.0, 2.35, fall=2.0)

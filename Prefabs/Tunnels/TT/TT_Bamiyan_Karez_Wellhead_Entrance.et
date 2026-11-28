@@ -1,0 +1,73 @@
+Building {
+ ID "10BC84D0A40AA2BF"
+ UndergroundStructure 1
+ components {
+  MeshObject "{78DB7813894C55EE}" {
+   Object "{329B6C1F317EB88C}Assets/Props/Bamiyan/TT_Bamiyan_Karez_Wellhead_Entrance.xob"
+  }
+  RigidBody "{B781B93206E97A63}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  LadderComponent "{E43D993D1410A09F}" {
+  }
+  SP_TunnelExposureComponent "{355BBC00291A8E4B}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "7718AB3586BB54F5"
+   coords 0 -1.5 0
+   LVReflectionBrightness -5
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -5
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "E360BC40437E7605"
+     Box BoundingVolume "{B80E9D5B77485BED}" {
+      Size 3.0 3.0 3.0
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "B019B1BB8B9B073F"
+   coords 0 -4.2 0
+   LVReflectionBrightness -11
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -11
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D33A59C4370D8FCE"
+     Box BoundingVolume "{AAD72BD06CB51659}" {
+      Size 3.0 3.0 3.0
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "2C94B7D0B5400E7C"
+   coords 0 -4.9 -2.2
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "DBE558311345D4AA"
+     Box BoundingVolume "{F2F86DD893AB43DB}" {
+      Size 3.2 2.8 5.2
+     }
+    }
+   }
+  }
+ }
+}

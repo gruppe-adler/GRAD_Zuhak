@@ -1,0 +1,38 @@
+Building {
+ ID "D7FC28CF0CE3980C"
+ UndergroundStructure 1
+ components {
+  MeshObject "{869D58F22413559C}" {
+   Object "{2D238260C8E6DF01}Assets/Tunnels/Cave/TT_Bamiyan_Pass_FaultSlot.xob"
+  }
+  RigidBody "{33ACEA11E272C180}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  SP_TunnelExposureComponent "{0A1BD1BA646E4120}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "A61668BD6E8DA658"
+   coords -0.165 2.699 -0.027
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "16DFCDFDCD1D19A2"
+     Box BoundingVolume "{7F6BB958B5546B3A}" {
+      Size 6.70 8.86 26.74
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+MetaFileClass {
+ Name "{D31C60BE2D2C02C0}Assets/Tunnels/Cave/TT_Cave_Ledge_Cascade.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{6AF559675DEB7562}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{277F13994467C100}Assets/Tunnels/Cave/Data/TT_Cave_Ledge_Cascade.emat"
+    }
+    MaterialAssignClass "{6AF559675DEB7545}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{277F13994467C100}Assets/Tunnels/Cave/Data/TT_Cave_Ledge_Cascade.emat"
+    }
+    MaterialAssignClass "{6AF559675DEB7549}" {
+     SourceMaterial "TT_CalciteGlow"
+     AssignedMaterial "{277F13994467C100}Assets/Tunnels/Cave/Data/TT_Cave_Ledge_Cascade.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Cave_Ledge_Cascade {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TT_Cave_Ledge_Cascade {
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6AF559670AC14CBA}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6AF559670AC14C3F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6AF559670AC14C18}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6AF559670AC14DF9}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6AF559670AC14DC5}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6AF559670AC14DA2}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{6AF559670AC14D87}" {
+   }
+  }
+ }
+}

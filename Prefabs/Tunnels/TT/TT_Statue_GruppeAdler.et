@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "A7E2B194C380D521"
+ components {
+  MeshObject "{A7E2B194C380D522}" {
+   Object "{02D84ED0E44524DA}Assets/Tunnels/Cave/TT_Statue_GruppeAdler.xob"
+  }
+  RigidBody "{A7E2B194C380D523}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

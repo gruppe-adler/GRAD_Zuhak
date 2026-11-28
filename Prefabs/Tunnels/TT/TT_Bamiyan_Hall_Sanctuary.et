@@ -1,0 +1,38 @@
+Building {
+ ID "FB53D31B5E8B5C47"
+ UndergroundStructure 1
+ components {
+  MeshObject "{C3361E3DC26522E4}" {
+   Object "{C03A01A6879530B9}Assets/Tunnels/Cave/TT_Bamiyan_Hall_Sanctuary.xob"
+  }
+  RigidBody "{656068C4E855B324}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  SP_TunnelExposureComponent "{1AEE559697201A31}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "DE1DAA32147894A1"
+   coords 0.120 1.241 0.000
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "C145A4A55EC4E870"
+     Box BoundingVolume "{5706EF0D76C8364A}" {
+      Size 12.91 6.04 25.78
+     }
+    }
+   }
+  }
+ }
+}

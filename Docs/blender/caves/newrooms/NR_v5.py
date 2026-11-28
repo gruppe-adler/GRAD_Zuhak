@@ -160,6 +160,7 @@ def split_for_remesh(me, sockets):
     bm.from_mesh(me)
     bm.faces.ensure_lookup_table()
     fid = bm.faces.layers.int.get('fid')
+    rem_stub_l = bm.faces.layers.int.get('rem_stub')
     comps = components(bm)
     biggest = max(comps, key=len)
     keep_faces = set()
@@ -178,7 +179,8 @@ def split_for_remesh(me, sockets):
             d = Vector((max(lo.x - pos.x, 0.0, pos.x - hi.x), max(lo.y - pos.y, 0.0, pos.y - hi.y), max(lo.z - pos.z, 0.0, pos.z - hi.z)))
             return d.length
         near_joint = any(gap(pos) < 0.3 for pos, out in sockets)
-        if not is_form and near_joint:
+        is_rem_stub = rem_stub_l is not None and any(f[rem_stub_l] == -1 for f in comp)
+        if not is_form and not is_rem_stub and near_joint:
             keep_faces.update(comp)
             why['joint'] += 1
         elif is_form and max(hi.x - lo.x, hi.y - lo.y) < KEEP_SMALL:

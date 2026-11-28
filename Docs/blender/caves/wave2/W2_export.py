@@ -490,6 +490,18 @@ def lod_mesh(level, ratio):
 if n0 > int(os.environ.get('CAVE_LOD_MIN', '120000')):
     for level, ratio in LOD_RATIOS:
         lods.append(lod_mesh(level, ratio))
+
+# Split smooth shading at sharp (>50 deg) edges so 90-degree stub end-caps never bleed dark-light bands onto entrance walls
+_bm_sh = bmesh.new()
+for _ob in [lod] + lods:
+    if _ob and _ob.type == 'MESH':
+        _bm_sh.clear()
+        _bm_sh.from_mesh(_ob.data)
+        for _e in _bm_sh.edges:
+            _e.smooth = not (len(_e.link_faces) == 2 and _e.calc_face_angle(0.0) > math.radians(50))
+        _bm_sh.to_mesh(_ob.data)
+_bm_sh.free()
+
 for o in [lod, utm] + lods + empties:
     if o:
         o.hide_set(False)

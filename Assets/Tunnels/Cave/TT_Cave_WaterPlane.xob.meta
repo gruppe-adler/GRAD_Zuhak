@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{32C0FAE5146E4D64}Assets/Tunnels/Cave/TT_Cave_WaterPlane.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6AF5597767628F49}" {
+     SourceMaterial "TT_WaterSurface"
+     AssignedMaterial "{225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat"
+    }
+    MaterialAssignClass "{6AF5597767628F39}" {
+     SourceMaterial "TT_WaterTint"
+     AssignedMaterial "{9A4B2E1F7C08D311}Assets/Tunnels/Cave/Data/TT_Cave_WaterTint.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Cave_WaterPlane {
+    }
+   }
+   Common TXOCommonClass "{6AF55977676B3892}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6AF55977676B39FB}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6AF55977676B39CE}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6AF55977676B39AB}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6AF55977676B398B}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6AF55977676B3952}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{6AF55977676B3938}" {
+   }
+  }
+ }
+}

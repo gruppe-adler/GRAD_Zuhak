@@ -1,0 +1,58 @@
+Building {
+ ID "C1913ACE3C108F3B"
+ UndergroundStructure 1
+ components {
+  MeshObject "{651C0DC7C737AB9E}" {
+   Object "{00D1AC6FEC61CBEE}Assets/Tunnels/Cave/TT_Bamiyan_Pass_Karez.xob"
+  }
+  RigidBody "{02280B6383516369}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  SP_TunnelExposureComponent "{FA9E8979C2C6530D}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "8E3827B0BA7CB6E2"
+   coords -0.028 2.534 -0.018
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "F11E3DBE0E6D258F"
+     Box BoundingVolume "{46B2645A28482B20}" {
+      Size 9.90 8.54 29.62
+     }
+    }
+   }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "8949BE8A72A6063D"
+   coords 0 -0.550 0
+   scale 2.800
+  }
+  GenericEntity : "{9A4B2E1F7C08D414}Prefabs/Tunnels/TT/TT_Cave_WaterPlane_Rect.et" {
+   ID "3FDC55F9E615E515"
+   coords -0.55 -0.350 -6.0
+   scale 1.000
+  }
+  GenericEntity : "{9A4B2E1F7C08D414}Prefabs/Tunnels/TT/TT_Cave_WaterPlane_Rect.et" {
+   ID "D5D0DB173DCC9680"
+   coords -0.55 -0.350 0.0
+   scale 1.000
+  }
+  GenericEntity : "{9A4B2E1F7C08D414}Prefabs/Tunnels/TT/TT_Cave_WaterPlane_Rect.et" {
+   ID "AB1973C4A46CCE80"
+   coords -0.55 -0.350 6.0
+   scale 1.000
+  }
+ }
+}

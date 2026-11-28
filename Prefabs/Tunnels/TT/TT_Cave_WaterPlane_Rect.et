@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "9A4B2E1F7C08D412"
+ components {
+  MeshObject "{9A4B2E1F7C08D413}" {
+   Object "Assets/Tunnels/Cave/TT_Cave_WaterPlane_Rect.xob"
+   Materials {
+    MaterialAssignClass "{6AF688CDAFD5BA28}" {
+     SourceMaterial "TT_WaterSurface"
+     AssignedMaterial "{225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat"
+    }
+    MaterialAssignClass "{6AF688CDAFD5BA00}" {
+     SourceMaterial "TT_WaterTint"
+     AssignedMaterial "{9A4B2E1F7C08D311}Assets/Tunnels/Cave/Data/TT_Cave_WaterTint.emat"
+    }
+   }
+  }
+ }
+}

@@ -141,7 +141,8 @@ class Cave2D:
         self.off = (seed * 13.7, seed * 7.3, seed * 3.9)
         self.p = dict(wall_t=0.9, floor_t=1.5, k_corner=0.9, k_floor=0.6, wa=0.9, pa=2.6, use_arch=True, H0=3.0,
                       wall_noise=(0.55, 0.20), wall_open_r=(1.5, 3.5), floor_noise=(0.04, 0.012), head_noise=(0.25, 0.10),
-                      lean=(0.0, 0.0), lean_ref=0.0, k_foot=0.8, open_h=2.7)
+                      lean=(0.0, 0.0), lean_ref=0.0, k_foot=0.8, open_h=2.7,
+                      roof_ridge=None, floor_tilt=None, funnel=None)
         self.p.update(kw)
         self.paths, self.ells, self.islands = [], [], []
         self.floor_terms = []            # callables (x, y, ctx) -> array, summed into the flat floor
@@ -222,6 +223,15 @@ class Cave2D:
         f = 0.0
         for t in self.floor_terms:
             f = f + t(x, y, c)
+        ft = self.p.get('floor_tilt')
+        if ft is not None and self.main is not None:
+            # Gentle walkable lateral tilt + macro undulation, fading to 0 at openings
+            lat, und = ft
+            o = self.off
+            # Signed lateral offset via gradient of path query or simple perlin cross-slope
+            lat_wave = perlin(x / 7.5 + o[0], y / 7.5 + o[1], 2.1)
+            und_wave = perlin(x / 4.2 + o[2], y / 4.2 + o[0], 4.7)
+            f = f + (lat * lat_wave + und * und_wave) * c['mk']
         for op in self.openings:                   # dead flat (= the socket's floor) where a piece joins on
             d = np.hypot(x - op['xy'][0], y - op['xy'][1])
             f = f + (op['dz'] - f) * (1.0 - sm01((d - 2.0) / 2.5))
@@ -246,8 +256,43 @@ class Cave2D:
             H0 = H0(x, y, c)
         ar = arch(W2 / p['wa'], p['pa']) if p['use_arch'] else 1.0
         H = H0 * ar
+        rr = p.get('roof_ridge')
+        if rr is not None:
+            # Pointed, asymmetric ceiling: tapers toward an off-center ridge instead of a flat ceiling
+            ridge_amp, ridge_sharp, asym_shift = rr
+            if self.main is not None:
+                hw = np.maximum(self.main.hw_at(c['s']), 0.6)
+                # Normalized lateral position with wavy off-center shift
+                shift = asym_shift * (0.6 + 0.6 * perlin(x / 5.5 + o[1], y / 5.5 + o[0], 1.3))
+                # Use signed side from path normal approximated by finite diff or perlin-modulated W2
+                dx_n = self.main.query(x + 0.05, y)[0] - c['d']
+                dy_n = self.main.query(x, y + 0.05)[0] - c['d']
+                side_sign = np.where(np.abs(dx_n) >= np.abs(dy_n), np.sign(dx_n + 1e-6), np.sign(dy_n + 1e-6))
+                # Actually c['d'] increases both sides; use x-offset relative to spine for N-S paths or general W2
+                spine_xy = self.main.xy_at(c['s'])
+                # Tangential cross-product gives exact signed side (-1 left, +1 right)
+                p2 = self.main.xy_at(np.minimum(c['s'] + 0.1, self.main.L))
+                tx, ty = p2[0] - spine_xy[0], p2[1] - spine_xy[1]
+                tlen = np.hypot(tx, ty) + 1e-9
+                signed_d = ((x - spine_xy[0]) * (-ty) + (y - spine_xy[1]) * tx) / tlen
+                u = np.clip(np.abs(signed_d - shift * hw) / np.maximum(hw, 0.8), 0.0, 1.0)
+                taper = np.power(1.0 - u, ridge_sharp)
+                if not p['use_arch']:
+                    # Replace flat ceiling with pointed asymmetric fissure ceiling (keeping min walkable height)
+                    H = H0 * (0.48 + 0.52 * taper) + ridge_amp * taper
+                else:
+                    H = H + ridge_amp * taper * c['mk']
         a1, a2 = p['head_noise']
-        H = H + (a1 * perlin(x / 4.5 + o[0], y / 4.5 + o[1], 5.5) + a2 * perlin(x / 1.8 + o[2], y / 1.8 + o[0], 6.5)) * c['mk'] * ar
+        H = H + (a1 * perlin(x / 4.5 + o[0], y / 4.5 + o[1], 5.5) + a2 * perlin(x / 1.8 + o[2], y / 1.8 + o[0], 6.5)) * c['mk'] * (ar if p['use_arch'] else 1.0)
+        fn = p.get('funnel')
+        if fn is not None:
+            # Organic funnel flare at openings: asymmetric ceiling ramp from open_h up into the cave
+            flare_len, flare_h = fn
+            for op in self.openings:
+                d = np.hypot(x - op['xy'][0], y - op['xy'][1])
+                fw = sm01((d - 1.2) / max(flare_len, 1.0)) * (1.0 - sm01((d - 1.2 - flare_len) / 1.8))
+                asym = 0.5 + 0.5 * perlin(x / 2.2 + o[0], y / 2.2 + o[1], 7.1)
+                H = H + flare_h * fw * asym
         for (px, py, amp, r) in self.pockets:
             H = H + amp * np.exp(-((x - px) ** 2 + (y - py) ** 2) / (r * r))
         if self.prof_head is not None:
@@ -336,7 +381,7 @@ class Cave2D:
         for op in self.openings:
             xs.append(op['xy'][0])
             ys.append(op['xy'][1])
-        m = 2.7
+        m = 3.4
         x0, x1, y0, y1 = min(xs) - m, max(xs) + m, min(ys) - m, max(ys) + m
         gx = np.arange(x0, x1, 0.4)
         gy = np.arange(y0, y1, 0.4)
@@ -350,8 +395,8 @@ class Cave2D:
         zmax = float(C[ok].max()) if ok.any() else 3.0
         for (x0_, ya, yb, z0, sl) in self.dug:
             zmin = min(zmin, z0 + min(sl * ya, sl * yb))
-            zmax = max(zmax, z0 + 2.1 + max(sl * ya, sl * yb))
-        return (x0, y0, zmin - 2.4), (x1, y1, zmax + 1.6)
+            zmax = max(zmax, z0 + 2.2 + max(sl * ya, sl * yb))
+        return (x0, y0, zmin - 2.8), (x1, y1, zmax + 2.8)
 
     def shell_sdf(self, S, h):
         """outer surface: the air sdf pushed out by the rind (walls thinner than the floor)"""

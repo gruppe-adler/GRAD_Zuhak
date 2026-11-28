@@ -1,6 +1,5 @@
 Building {
  ID "82E5818F97A9876C"
- UndergroundStructure 1
  components {
   MeshObject "{A60EBAE7727338EB}" {
    Object "{81C4472BA36B7AD6}Assets/Tunnels/Cave/TT_Cave_Room_SwimThrough.xob"
@@ -15,16 +14,21 @@ Building {
    m_bExposureControl 0
   }
  }
+ UndergroundStructure 1
  {
+  GenericEntity {
+   ID "26C9371F7800D3FE"
+   coords 0 -1 0
+  }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "9B43C481B31BD430"
-   coords 0.079 1.250 -0.012
+   coords 0.079 1.25 -0.012
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
    DiffuseColor 1 1 1 1
-   VisiblePercentBlack 90
    VisiblePercentWhite 55
+   VisiblePercentBlack 90
    {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "85D2A37EB79A311D"
@@ -34,10 +38,10 @@ Building {
     }
    }
   }
-  GenericEntity {
-   ID "26C9371F7800D3FE"
-   Name "WaterLevel"
-   coords 0 -1.000 0
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "C962C629A423AAEF"
+   coords 0 -1 0
+   scale 15.77
   }
  }
 }

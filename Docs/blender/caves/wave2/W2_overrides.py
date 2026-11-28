@@ -77,7 +77,7 @@ HDG = Grid2D(shape.head2d, _lo[0], _hi[0], _lo[1], _hi[1], 0.1)
 FLOORZ = FG.get
 FLOORV = FG.getv
 RHO = lambda x, y: min(1.2, max(0.0, 1.0 - WDG.get(x, y) / P['rho_scale']))
-EXCLUDE = lambda x, y: WDG.get(x, y) < P['excl']
+EXCLUDE = (lambda x, y: WDG.get(x, y) < P['excl'] or shape.exclude2d(x, y)) if hasattr(shape, 'exclude2d') else (lambda x, y: WDG.get(x, y) < P['excl'])
 
 
 def _dug_zone(c):
@@ -211,7 +211,56 @@ def build_room(P):
     m.operation = 'UNION'
     m.solver = 'EXACT'
     m.object = ob_collar
+    sky = getattr(sh, 'sky_shaft', None)
+    if sky is not None:
+        sx, sy, sr = sky['x'], sky['y'], sky['r']
+        z_top = sky['z_top']
+        br, bh, sd = sky['berm_r'], sky['berm_h'], sky['skirt_drop']
+        # Camouflage terrain berm + skirt around the upper shaft exit to cover terrain holes (thick 70cm+ rim, 96 segs)
+        bm_b = bmesh.new()
+        n_seg = 96
+        radii = [sr * 0.50, sr + 0.05, sr + 0.35, sr + 0.75, sr + 1.25, sr + 2.00, br]
+        z_top_ring = [z_top + bh * 0.85, z_top + bh * 0.96, z_top + bh, z_top + bh * 0.88, z_top + bh * 0.45, z_top - sd * 0.25, z_top - sd]
+        z_bot_ring = [z_top - 1.30, z_top - 1.30, z_top - 1.30, z_top - 1.30, z_top - 1.30, z_top - sd - 0.50, z_top - sd - 0.80]
+        top_rings, bot_rings = [], []
+        for ri, (rr, zt, zb) in enumerate(zip(radii, z_top_ring, z_bot_ring)):
+            tr, br_v = [], []
+            for k in range(n_seg):
+                ang = 2.0 * math.pi * k / n_seg
+                wob = 1.0 + (0.07 * math.sin(ang * 3 + 0.7) + 0.04 * math.cos(ang * 5 - 1.1)) * (ri / (len(radii) - 1))
+                px, py = sx + rr * wob * math.cos(ang), sy + rr * wob * math.sin(ang)
+                dz_n = (0.05 * math.sin(ang * 3 + ri) + 0.03 * math.cos(ang * 5)) if ri >= 2 else 0.0
+                tr.append(bm_b.verts.new((px, py, zt + dz_n)))
+                br_v.append(bm_b.verts.new((px, py, zb)))
+            top_rings.append(tr)
+            bot_rings.append(br_v)
+        for ri in range(len(radii) - 1):
+            for k in range(n_seg):
+                k2 = (k + 1) % n_seg
+                bm_b.faces.new((top_rings[ri][k], top_rings[ri + 1][k], top_rings[ri + 1][k2], top_rings[ri][k2]))
+                bm_b.faces.new((bot_rings[ri][k2], bot_rings[ri + 1][k2], bot_rings[ri + 1][k], bot_rings[ri][k]))
+        for k in range(n_seg):
+            k2 = (k + 1) % n_seg
+            bm_b.faces.new((bot_rings[0][k], bot_rings[0][k2], top_rings[0][k2], top_rings[0][k]))
+            bm_b.faces.new((top_rings[-1][k], top_rings[-1][k2], bot_rings[-1][k2], bot_rings[-1][k]))
+        bmesh.ops.recalc_face_normals(bm_b, faces=bm_b.faces[:])
+        ob_berm = to_object(bm_b, P['name'] + '_tmp_berm')
+        mb = ob_s.modifiers.new('sky_berm', 'BOOLEAN')
+        mb.operation = 'UNION'
+        mb.solver = 'EXACT'
+        mb.object = ob_berm
+        cutters.append(ob_berm)
+        # Open shaft cutter punching cleanly through the top shell and thick berm
+        bm_sc = bmesh.new()
+        bmesh.ops.create_cone(bm_sc, cap_ends=True, cap_tris=False, segments=96,
+                              radius1=sr, radius2=sr, depth=z_top + 2.5,
+                              matrix=Matrix.Translation((sx, sy, (z_top + 2.5) * 0.5 + 0.5)))
+        bmesh.ops.recalc_face_normals(bm_sc, faces=bm_sc.faces[:])
+        ob_sc = to_object(bm_sc, P['name'] + '_tmp_skycut')
+        cutters.append(ob_sc)
     for c in cutters:
+        if c.name.endswith('_tmp_berm'):
+            continue
         m = ob_s.modifiers.new('cut', 'BOOLEAN')
         m.operation = 'DIFFERENCE'
         m.solver = 'EXACT'
@@ -231,9 +280,43 @@ def build_room(P):
             piece.socket(b, out, joint_too=False)
             sweep(piece.bm, [(b - out * SLEEVE, out), (b + out * SLEEVE, out)], offset(WE.RING_S, SHELL - SLEEVE_IN), offset(WE.RING_S, SHELL + SLEEVE_T), closed=True, mat=0)
         else:
-            sweep(piece.bm, [(a, out), (b, out)], INNER, OUTER, closed=True, mat=0)
-            piece.frames = False
-            piece.socket(b, out)
+            if os.environ.get('W2_SHORT_STUB', '0') == '1' and (b - a).length > 0.6:
+                _fid = piece.bm.faces.layers.int.get('rem_stub') or piece.bm.faces.layers.int.new('rem_stub')
+                mid_rem = b - out * 0.18
+                mid_keep = b - out * 0.35
+                _ns1 = max(2, math.ceil((mid_rem - a).length / 0.25))
+                _rem_pts = [(a + (mid_rem - a) * (i / _ns1), out) for i in range(_ns1 + 1)]
+                _f_rem = sweep(piece.bm, _rem_pts, INNER, OUTER, closed=True, mat=0)
+                for _f in _f_rem:
+                    if _f.is_valid:
+                        _f[_fid] = -1
+                inner_flare = offset(INNER, 0.08)
+                _kpts = [(mid_keep, out), (b - out * 0.14, out), (b, out)]
+                _kprofs = [inner_flare, INNER, INNER]
+                _ra, _rb = [], []
+                for _pos, _pa in zip(_kpts, _kprofs):
+                    _p, _tan = _pos
+                    _right = _tan.cross(Z).normalized()
+                    _ra.append([piece.bm.verts.new(v) for v in ring(_p, _right, _pa)])
+                    _rb.append([piece.bm.verts.new(v) for v in ring(_p, _right, OUTER)])
+                _n = len(INNER)
+                for _i in range(len(_kpts) - 1):
+                    for _rs in (_ra, _rb):
+                        for _k in range(_n):
+                            _k2 = (_k + 1) % _n
+                            _f = piece.bm.faces.new((_rs[_i][_k], _rs[_i][_k2], _rs[_i + 1][_k2], _rs[_i + 1][_k]))
+                            _f.material_index = 0
+                for _i in (0, len(_kpts) - 1):
+                    for _k in range(_n):
+                        _k2 = (_k + 1) % _n
+                        _f = piece.bm.faces.new((_ra[_i][_k], _ra[_i][_k2], _rb[_i][_k2], _rb[_i][_k]))
+                        _f.material_index = 0
+                piece.frames = False
+                piece.socket(b, out)
+            else:
+                sweep(piece.bm, [(a, out), (b, out)], INNER, OUTER, closed=True, mat=0)
+                piece.frames = False
+                piece.socket(b, out)
     piece.frames = False
     P['_open'] = opens
     P['_paths'] = [Vector((o['base'].x, o['base'].y, 0)) for o in opens]

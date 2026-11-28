@@ -162,6 +162,7 @@ def split_for_remesh(me, sockets):
     bm.from_mesh(me)
     bm.faces.ensure_lookup_table()
     fid = bm.faces.layers.int.get('fid')
+    rem_stub_l = bm.faces.layers.int.get('rem_stub')
     comps = components(bm)
     biggest = max(comps, key=len)
     keep_faces = set()
@@ -180,8 +181,9 @@ def split_for_remesh(me, sockets):
             d = Vector((max(lo.x - pos.x, 0.0, pos.x - hi.x), max(lo.y - pos.y, 0.0, pos.y - hi.y), max(lo.z - pos.z, 0.0, pos.z - hi.z)))
             return d.length
         near_joint = any(gap(pos) < 0.3 for pos, out in sockets)
+        is_rem_stub = rem_stub_l is not None and any(f[rem_stub_l] == -1 for f in comp)
         is_frame = all(f.material_index == MAT_WOOD for f in comp)       # a timber frame inside a dug tube: kept exact
-        if not is_form and (near_joint or is_frame):
+        if not is_form and not is_rem_stub and (near_joint or is_frame):
             keep_faces.update(comp)
             why['joint'] += 1
         elif is_form and max(hi.x - lo.x, hi.y - lo.y) < KEEP_SMALL:
@@ -382,6 +384,14 @@ def importance_groups(ob, picks, sockets, void_tree=None):
             if hit[0] is None:
                 outside[k] = True
         w[outside] = 0.0
+    sky = getattr(P.get('_shape'), 'sky_shaft', None)
+    if sky is not None:
+        _r_xy = np.hypot(co[:, 0] - sky['x'], co[:, 1] - sky['y'])
+        _on_berm = (co[:, 2] >= sky['z_top'] - sky['skirt_drop'] - 0.3) & (_r_xy <= sky['berm_r'] + 0.5)
+        _on_rim = (co[:, 2] >= sky['z_top'] - 0.8) & (_r_xy <= sky['r'] + 1.5)
+        outside[_on_berm] = False
+        w[_on_berm] = np.maximum(w[_on_berm], 0.75)
+        w[_on_rim] = 1.0
     kd = KDTree(len(picks) + len(sockets) + 1)
     rad = []
     for pk in picks:
@@ -595,6 +605,8 @@ w2_retag(final)
 bpy.data.meshes.remove(tmp_m)
 bpy.data.meshes.remove(tmp_k)
 me.clear_geometry()                 # keeps the material slots; to_mesh keeps each face's material index
+for _e in final.edges:
+    _e.smooth = not (len(_e.link_faces) == 2 and _e.calc_face_angle(0.0) > math.radians(50))
 final.to_mesh(me)
 for p_ in me.polygons:
     p_.use_smooth = p_.material_index in (MAT_EARTH, MAT_GLOW)

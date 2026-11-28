@@ -51,7 +51,8 @@ BASE = dict(rx=4.0, ry=4.0, h=3.0, depth=1.5, p=2.7, wobble=0.08, pools=0, pool_
 def squeeze_p():
     """TT_Cave_Pass_SqueezeP: standing ends, a diagonal jog (no sight line) and 3.5 m of prone crawl, roof 1.22 m by design."""
     cv = Cave2D('TT_Cave_Pass_SqueezeP', 103, H0=2.75, wa=0.7, pa=2.4, k_corner=0.5, k_floor=0.5, wall_noise=(0.30, 0.12),
-                head_noise=(0.08, 0.04), floor_noise=(0.03, 0.012), wall_open_r=(1.5, 3.2))
+                head_noise=(0.08, 0.04), floor_noise=(0.03, 0.012), wall_open_r=(1.2, 2.8),
+                floor_tilt=(0.06, 0.04), funnel=(2.2, 0.5))
     p = cv.add_path([(0, -7.4, 1.35), (0, -5.0, 1.35), (-1.8, -2.4, 1.8), (1.8, 2.4, 1.8), (0, 5.0, 1.35), (0, 7.4, 1.35)], smooth=0.9)
     L, m = p.L, p.L / 2
     cv.prof_head = (Profile([(0, 2.75), (m - 5.4, 2.75), (m - 1.85, 1.22), (m + 1.85, 1.22), (m + 5.4, 2.75), (L, 2.75)], L, 0.9), 2.5)
@@ -70,7 +71,8 @@ ASSETS = {'squeezep': squeeze_p}
 
 def build(key):
     if key not in ASSETS:
-        import W2_assets2, W2_assets3
+        import W2_assets2, W2_assets3, W2_assets4_bamiyan
         ASSETS.update(W2_assets2.ASSETS)
         ASSETS.update(W2_assets3.ASSETS)
+        ASSETS.update(W2_assets4_bamiyan.ASSETS)
     return ASSETS[key]()

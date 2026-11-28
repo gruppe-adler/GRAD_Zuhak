@@ -57,15 +57,20 @@ def uvt(key, tiling):
 def material(NAME):
     mask = resource(os.path.join(CAVE, NAME + '_MASK.edds.meta'))
     n = NAME
+    bamiyan = '_Bamiyan_' in NAME
+    has_sandstone = os.path.exists(os.path.join(TEX, 'Cave_Sandstone_BCR.edds.meta')) and os.path.exists(os.path.join(TEX, 'Cave_Sandstone_NMO.edds.meta'))
+    base_tex = 'Cave_Sandstone' if (bamiyan and has_sandstone) else ('Cave_Limestone' if bamiyan else 'Cave_Chalk')
+    base_col = '1 0.88 0.74 1' if bamiyan else '1 0.96 0.9 1'
+    sed_tex = 'Cave_Gravel' if ('_Breakdown' in NAME or '_FaultSlot' in NAME) else 'Cave_Sediment'
     emat = f"""MatPBRMulti {{
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
  MaskMap "{mask}"
  DirtOpacity 0
  DirtBCRMap "{tex('Cave_Mud', 'BCR')}"
- Color_1 1 0.96 0.9 1
- BCR_1 "{tex('Cave_Chalk', 'BCR')}"
- NMO_1 "{tex('Cave_Chalk', 'NMO')}"
+ Color_1 {base_col}
+ BCR_1 "{tex(base_tex, 'BCR')}"
+ NMO_1 "{tex(base_tex, 'NMO')}"
  UVTransform_1 {uvt(n + '.uv1', 6)}
  Roughness_1 1
  Metalness_1 0
@@ -85,8 +90,8 @@ def material(NAME):
  Metalness_3 0
  Enabled_4 1
  Color_4 0.95 0.9 0.84 1
- BCR_4 "{tex('Cave_Sediment', 'BCR')}"
- NMO_4 "{tex('Cave_Sediment', 'NMO')}"
+ BCR_4 "{tex(sed_tex, 'BCR')}"
+ NMO_4 "{tex(sed_tex, 'NMO')}"
  UVTransform_4 {uvt(n + '.uv4', 5)}
  Roughness_4 0.95
  Metalness_4 0

@@ -18,7 +18,7 @@ Building {
  {
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "F97A58F2C98AD36A"
-   coords -0.078 0.869 -0.011
+   coords -0.088 1.328 -0.013
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
@@ -29,10 +29,20 @@ Building {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "BC7610B2BEBBC7DD"
      Box BoundingVolume "{E36A3994A0ED5BAA}" {
-      Size 8.22 6.12 24.48
+      Size 9.15 6.14 24.49
      }
     }
    }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "FB2EF9AF78B010D2"
+   coords 0 -0.350 -3.2
+   scale 5.200
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/TT/TT_Cave_WaterPlane.et" {
+   ID "B62F043FD8F66311"
+   coords 0 -0.350 3.2
+   scale 5.200
   }
  }
 }

@@ -436,7 +436,7 @@ class SP_TunnelCatalog
 			kind = SP_TunnelKind.ROOM;
 		else if (name.Contains("Hall_") || name.Contains("Chamber_") || name.Contains("Crawl_") || name.Contains("Ledge_") || name.Contains("Jct_") || name.Contains("Grotto_") || name.Contains("Brk_"))
 			kind = SP_TunnelKind.ROOM;		// the other cave pieces (CaveKit_Concept_30.md) and the dug-to-cave breakthroughs: chambers with their own openings
-		else if (name.Contains("Entry"))
+		else if (name.Contains("Entry") || name.Contains("Wellhead_Entrance"))
 			kind = SP_TunnelKind.ENTRANCE;
 
 		return kind >= 0;
