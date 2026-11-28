@@ -36,6 +36,9 @@ EMAT_REFS = {
 }
 
 
+SINK_M = 0.10  # haystack body is sunk 10 cm below the ground plane (origin stays at z = 0)
+
+
 def _np_fbm3(pts, scale, seed=0.0):
     x = pts[:, 0] * scale + seed * 3.17
     y = pts[:, 1] * scale - seed * 1.93
@@ -64,7 +67,9 @@ def make_vanilla_hay_preview_mat(slot_name, bcr_dds, nmo_dds, alpha_dds=None, ti
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
+    # Match Enfusion DirectX UV scaling around top-left (U*tu, 1 - (1 - V)*tv = V*tv + (1 - tv))
     mp.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
+    mp.inputs["Location"].default_value = (0.0, 1.0 - uv_scale[1], 0.0)
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
 
     tb = nt.nodes.new("ShaderNodeTexImage")
@@ -123,14 +128,16 @@ def make_vanilla_hay_preview_mat(slot_name, bcr_dds, nmo_dds, alpha_dds=None, ti
 # High-Detail Layered Haystack Core + Protruding 3D Hay Straw Alpha-Card Generator
 
 def add_curved_straw_card(bm, uv_layer, root_pt, surf_normal, tangent_w, width, length,
-                          out_angle_deg=26.0, droop=0.048, Twist=0.10, mat_idx=1, rng=None):
+                          out_angle_deg=26.0, droop=0.048, Twist=0.10, mat_idx=1, rng=None,
+                          double_sided=False, uv_tiling=(1.0, 1.0), z_floor=0.003):
     """Adds a smooth 3D straw-fringe card erupting out of `root_pt`.
     CRITICAL:
       - In `Hay_01_A.edds`, the individual transparent straw stalks stick out at the BOTTOM of the image (`V = 0.08..0.38`),
         while `V > 0.45` is solid hay across `U = 0..1`.
-      - By burying the entire lower portion of the card (`V = 0.34..0.60`, `dist <= 0`) inside the solid haystack core and
-        only letting the `V = 0.08..0.34` straw-tip strip emerge above the surface (`dist > 0`), ZERO straight side edges
-        and ZERO distorted/bent corner triangles are ever visible — ONLY crisp individual hay stalks stick out!
+      - When a material has `GlobalMapsUVTransform` (`TilingU = tu, TilingV = tv`), Enfusion evaluates:
+            `u_eff = u * tu`, `v_dx_eff = (1.0 - v_blender) * tv`.
+        By compensating `v_blender = 1.0 - (1.0 - v_target) / tv` and `u = u_target / tu`, the effective sampled UV in Enfusion
+        is 100% identical to `Hay_01_Alpha` (`Tiling = 1, 1`), so `v_dx_eff` NEVER exceeds `0.945` and NEVER wraps or stretches!
     """
     n = surf_normal.normalized()
     w_dir = tangent_w.normalized()
@@ -138,25 +145,23 @@ def add_curved_straw_card(bm, uv_layer, root_pt, surf_normal, tangent_w, width, 
     ang = math.radians(out_angle_deg)
     emit_dir = (n * math.cos(ang) + perp * math.sin(ang)).normalized()
 
-    # Keep U strictly within [0.10, 0.62] so even with TilingU=1.41 in Hay_02_Alpha, U*1.41 stays <= 0.87 (never hitting border!)
-    u_span = min(0.32, max(0.22, width * 0.54))
-    u0 = rng.uniform(0.10, 0.30) if rng else 0.14
+    tu, tv = uv_tiling
+    u_span = min(0.42, max(0.26, width * 0.62)) / tu
+    u0 = (rng.uniform(0.10, 0.42) if rng else 0.16) / tu
 
     x_norms = [-1.0, -0.50, 0.0, 0.50, 1.0]
     u_cols = [u0 + (xn + 1.0) * 0.5 * u_span for xn in x_norms]
-    # Gentle natural dome across width (no harsh side folding!)
     dome_weights = [0.70, 0.92, 1.00, 0.92, 0.70]
 
-    # 4 uniform UV rings:
-    #   ring 0 (dist = -0.055m, buried inside core): V = 0.54
-    #   ring 1 (dist = -0.006m, just under surface): V = 0.36  <-- above this (V < 0.36), Hay_01_A is ONLY isolated hay stalks!
-    #   ring 2 (dist = +0.48 * length, mid-air):     V = 0.21
-    #   ring 3 (dist = +1.00 * length, straw tips):  V = 0.07
+    def _comp_v(v_target):
+        # Maps target DirectX V = (1 - v_target) so that after Enfusion multiplies by tv, (1 - v_blender) * tv == (1 - v_target)!
+        return 1.0 - (1.0 - v_target) / tv
+
     ring_specs = [
-        (-0.055, 0.00, 0.54),
-        (-0.006, 0.06, 0.36),
-        ( 0.48,  0.42, 0.21),
-        ( 1.00,  1.00, 0.07),
+        (-0.055, 0.00, _comp_v(0.56)),
+        (-0.006, 0.06, _comp_v(0.37)),
+        ( 0.48,  0.42, _comp_v(0.21)),
+        ( 1.00,  1.00, _comp_v(0.055)),
     ]
 
     grid = []
@@ -173,8 +178,8 @@ def add_curved_straw_card(bm, uv_layer, root_pt, surf_normal, tangent_w, width, 
                 d_here = (dist_val * length) * dw
                 dr_here = droop * (droop_t ** 1.5) * dw
             pt = root_pt + w_rot * xo + emit_dir * d_here + Vector((0.0, 0.0, -dr_here))
-            if pt.z < 0.003:
-                pt.z = 0.003
+            if pt.z < z_floor:
+                pt.z = z_floor
             row_verts.append((bm.verts.new(pt), v_uv))
         grid.append(row_verts)
 
@@ -191,6 +196,37 @@ def add_curved_straw_card(bm, uv_layer, root_pt, surf_normal, tangent_w, width, 
             f.loops[1][uv_layer].uv = (u_cols[c + 1], uv_v01)
             f.loops[2][uv_layer].uv = (u_cols[c + 1], uv_v11)
             f.loops[3][uv_layer].uv = (u_cols[c],     uv_v10)
+
+    if double_sided:
+        # Vanilla Hay_02_Alpha_green.emat lacks `Cull none` (unlike Hay_01_Alpha.emat which has `Cull none`).
+        # Emit a back-facing quad sheet offset by -0.5mm so green straw cards are visible from 360 degrees in Enfusion!
+        back_grid = []
+        for dist_val, droop_t, v_uv in ring_specs:
+            row_verts = []
+            tw_ang = Twist * droop_t
+            w_rot = (w_dir * math.cos(tw_ang) + perp * math.sin(tw_ang)).normalized()
+            for xn, dw in zip(x_norms, dome_weights):
+                xo = xn * 0.5 * width
+                d_here = dist_val if dist_val <= 0.0 else (dist_val * length) * dw
+                dr_here = 0.0 if dist_val <= 0.0 else droop * (droop_t ** 1.5) * dw
+                pt = root_pt + w_rot * xo + emit_dir * d_here + Vector((0.0, 0.0, -dr_here)) - perp * 0.0006
+                if pt.z < 0.003:
+                    pt.z = 0.003
+                row_verts.append((bm.verts.new(pt), v_uv))
+            back_grid.append(row_verts)
+        for r in range(len(back_grid) - 1):
+            for c in range(len(x_norms) - 1):
+                v00, uv_v00 = back_grid[r][c]
+                v01, uv_v01 = back_grid[r][c + 1]
+                v11, uv_v11 = back_grid[r + 1][c + 1]
+                v10, uv_v10 = back_grid[r + 1][c]
+                fb = bm.faces.new((v00, v10, v11, v01))
+                fb.material_index = mat_idx
+                fb.smooth = True
+                fb.loops[0][uv_layer].uv = (u_cols[c],     uv_v00)
+                fb.loops[1][uv_layer].uv = (u_cols[c],     uv_v10)
+                fb.loops[2][uv_layer].uv = (u_cols[c + 1], uv_v11)
+                fb.loops[3][uv_layer].uv = (u_cols[c + 1], uv_v01)
 
 
 def add_center_poplar_pole(bm, uv_layer, h_hay, pole_mat_idx, straw_mat_idx, variant=1, rng=None):
@@ -293,6 +329,7 @@ def add_center_poplar_pole(bm, uv_layer, h_hay, pole_mat_idx, straw_mat_idx, var
         f.loops[2][uv_layer].uv = (0.5, 0.5)
 
     # Collar of upward-hugging hay straw tufts where the pole emerges from the haystack apex
+    collar_tiling = (1.41, 1.05) if variant == 2 else (1.0, 1.0)
     for k in range(10):
         az = (2.0 * math.pi * k) / 10.0 + (0.15 if variant == 2 else 0.0)
         r_col = r_bot * 1.15
@@ -307,7 +344,7 @@ def add_center_poplar_pole(bm, uv_layer, h_hay, pole_mat_idx, straw_mat_idx, var
             bm, uv_layer, pt_col, nrm_col, tan_col,
             width=0.26, length=0.22,
             out_angle_deg=12.0, droop=0.015, Twist=rng.uniform(-0.10, 0.10) if rng else 0.0,
-            mat_idx=straw_mat_idx, rng=rng
+            mat_idx=straw_mat_idx, rng=rng, double_sided=False, uv_tiling=collar_tiling
         )
 
 
@@ -325,14 +362,15 @@ def build_haystack_mesh(name, variant=1):
     h_top   = 1.98 if variant == 1 else 1.72
 
     rings = []
+    SINK = SINK_M  # whole mesh sits this many metres below the ground plane (origin stays at ground level)
 
     for ei in range(n_el + 1):
         t = ei / n_el  # 0 at base -> 1 at top apex
         z_nom = h_top * (t ** 0.88)
 
-        # Smooth natural haystack / hay-mound silhouette (slight base tuck, broad rounded shoulder, organic dome top)
+        # Smooth natural haystack / hay-mound silhouette: slightly flared, buried foot -> broad rounded shoulder -> organic dome top
         if t < 0.08:
-            env = 0.90 + 0.10 * (t / 0.08) ** 0.65
+            env = 1.0 + 0.07 * (1.0 - t / 0.08) ** 2
         else:
             u_top = (t - 0.08) / 0.92
             env = math.cos(u_top * math.pi * 0.5) ** (0.58 if variant == 1 else 0.50)
@@ -352,9 +390,9 @@ def build_haystack_mesh(name, variant=1):
             r_scale = max(0.015, env + asym * math.sin(t * math.pi))
             px = rx_base * r_scale * ca + (0.05 * math.sin(t * 3.1) if variant == 2 else 0.025 * math.cos(t * 2.7))
             py = ry_base * r_scale * sa + (0.035 * math.cos(t * 2.4) if variant == 2 else -0.025 * math.sin(t * 2.9))
-            pz = max(0.0, z_nom + 0.028 * math.sin(az * 4.0 + t * 5.0) * math.sin(t * math.pi))
+            pz = z_nom + 0.028 * math.sin(az * 4.0 + t * 5.0) * math.sin(t * math.pi) - SINK
             if ei == 0:
-                pz = 0.0
+                pz = -SINK
             v = bm.verts.new((px, py, pz))
             row.append((v, az, t))
         rings.append(row)
@@ -364,13 +402,13 @@ def build_haystack_mesh(name, variant=1):
     pts = np.array([[v.co.x, v.co.y, v.co.z] for v in core_verts], dtype=np.float64)
     fbm = _np_fbm3(pts, 2.8, seed=variant * 13.7)
     for idx, v in enumerate(core_verts):
-        if v.co.z > 0.04:
+        if v.co.z > -SINK + 0.04:
             rad = math.hypot(v.co.x, v.co.y)
             if rad > 1e-4:
                 d = 0.028 * float(fbm[idx])
                 v.co.x += (v.co.x / rad) * d
                 v.co.y += (v.co.y / rad) * d
-                v.co.z = max(0.0, v.co.z + 0.45 * d)
+                v.co.z = v.co.z + 0.45 * d
 
     tile_m = 0.62  # ~1650 px/m on 1024x1024 vanilla Hay_01_BCR / Hay_02_BCR!
     for ei in range(n_el):
@@ -382,10 +420,9 @@ def build_haystack_mesh(name, variant=1):
             v11, _,   t1 = rings[ei + 1][an]
             v10, _,   _  = rings[ei + 1][ai]
             f = bm.faces.new((v00, v01, v11, v10))
-            if variant == 2 and (t_mid > 0.68 or math.sin(az0 * 3.0 + t_mid * 4.5) > 0.35):
-                f.material_index = 1  # Hay_01_green
-            else:
-                f.material_index = 0  # Hay_01 (variant 1) or Bamiyan_Hay_02 (variant 2)
+            # NEVER split the continuous quad core mesh between two different material indices (which creates a stair-stepped polygon seam!).
+            # Use slot 0 across the entire solid core: Hay_01.emat for variant 1, Bamiyan_Hay_02.emat (Hay_02_BCR) for variant 2!
+            f.material_index = 0
             f.smooth = True
 
             r_avg = 0.5 * (rx_base + ry_base) * max(0.25, math.cos(t_mid * 1.2))
@@ -398,10 +435,44 @@ def build_haystack_mesh(name, variant=1):
             f.loops[2][uv_lay].uv = (u1, v1)
             f.loops[3][uv_lay].uv = (u0, v1)
 
+    # Buried foundation skirt: vertical wall continuing 55cm BELOW the foot so the body never shows a gap or floats,
+    # whatever the slope / tilt of the terrain under it (hidden underground on flat ground).
+    prev_row = rings[0]
+    foundation_dz = [0.18, 0.36, 0.55]
+    u_circ = 2.0 * math.pi * 1.2 / tile_m
+    for fi, dz in enumerate(foundation_dz):
+        row = [(bm.verts.new((v.co.x * (1.0 + 0.03 * (fi + 1)), v.co.y * (1.0 + 0.03 * (fi + 1)), -SINK - dz)), az, 0.0)
+               for (v, az, _) in rings[0]]
+        for ai in range(n_az):
+            an = (ai + 1) % n_az
+            f = bm.faces.new((row[ai][0], row[an][0], prev_row[an][0], prev_row[ai][0]))
+            f.material_index = 0
+            f.smooth = True
+            u0 = (ai / n_az) * u_circ
+            u1 = ((ai + 1) / n_az) * u_circ
+            vb = -dz / tile_m
+            vt = -(foundation_dz[fi - 1] if fi > 0 else 0.0) / tile_m
+            f.loops[0][uv_lay].uv = (u0, vb)
+            f.loops[1][uv_lay].uv = (u1, vb)
+            f.loops[2][uv_lay].uv = (u1, vt)
+            f.loops[3][uv_lay].uv = (u0, vt)
+        prev_row = row
+
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 
     # Spawn dense tangential/grazing 3D protruding hay straw cards across the entire surface, shoulders, and crown!
-    alpha_slots = (1, 2) if variant == 1 else (2, 3)
+    # IMPORTANT:
+    #   - Variant 1 (Golden Haystack_01): uses ONLY slot 1 (`Hay_01_Alpha.emat`) for all protruding hay straws!
+    #   - Variant 2 (Green Haystack_02): uses ONLY slot 1 (`Hay_02_Alpha_green.emat`, single-sided, NO double-sided duplicate sheet
+    #     and NO mixed yellow `Hay_01_Alpha` cards!) so there is ZERO Z-fighting/flickering and ZERO yellow hay inside `Haystack_02`!
+    alpha_slots = (1, 1)
+
+    def _card_kwargs(m_slot):
+        # Slot 1 in variant 2 is `Hay_02_Alpha_green.emat`, which has `TilingU 1.41, TilingV 1.05`.
+        # Keep `double_sided=False` to prevent translucent alpha-sort / Z-fighting flicker in Enfusion!
+        if variant == 2:
+            return dict(double_sided=False, uv_tiling=(1.41, 1.05))
+        return dict(double_sided=False, uv_tiling=(1.0, 1.0))
 
     for ei in range(3, n_el - 2, 3):
         t = ei / n_el
@@ -423,20 +494,23 @@ def build_haystack_mesh(name, variant=1):
                 out_angle_deg=rng.uniform(14.0, 28.0),
                 droop=rng.uniform(0.030, 0.055),
                 Twist=rng.uniform(-0.15, 0.15),
-                mat_idx=mat_a, rng=rng
+                mat_idx=mat_a, rng=rng, **_card_kwargs(mat_a)
             )
 
             # B) Meridional / vertical-diagonal silhouette-breaking straw card (guarantees side silhouettes have real straws sticking out!)
             if (ai // step_ai + ei) % 2 == 0:
                 tan_vert = nrm.cross(tan_horiz).normalized()
                 tan_diag = (tan_vert * 0.85 + tan_horiz * rng.choice([-0.52, 0.52])).normalized()
+                mat_b = alpha_slots[1 if mat_a == alpha_slots[0] else 0]
+                # Offset root by +8mm along normal + 18mm along tangent so Card B never shares a root vertex with Card A (zero Z-fighting!)
+                pt_b = pt + nrm * 0.008 + tan_horiz * 0.018
                 add_curved_straw_card(
-                    bm, uv_lay, pt, nrm, tan_diag,
+                    bm, uv_lay, pt_b, nrm, tan_diag,
                     width=rng.uniform(0.44, 0.58), length=rng.uniform(0.15, 0.21),
-                    out_angle_deg=rng.uniform(14.0, 26.0),
+                    out_angle_deg=rng.uniform(16.0, 28.0),
                     droop=rng.uniform(0.022, 0.048),
                     Twist=rng.uniform(-0.16, 0.16),
-                    mat_idx=alpha_slots[1 if mat_a == alpha_slots[0] else 0], rng=rng
+                    mat_idx=mat_b, rng=rng, **_card_kwargs(mat_b)
                 )
 
     # 2) Top Crown & Upper Shoulder Unruly Protruding Straw Tufts (sticking up against the sky like vanilla photo!)
@@ -448,31 +522,47 @@ def build_haystack_mesh(name, variant=1):
             nrm = Vector((0.45 * math.cos(az), 0.45 * math.sin(az), 0.88)).normalized()
             ang_w = az + rng.uniform(0.0, math.pi)
             tan_w = Vector((math.cos(ang_w), math.sin(ang_w), rng.uniform(-0.12, 0.12))).normalized()
+            mat_c = alpha_slots[rng.randint(0, 1)]
             add_curved_straw_card(
                 bm, uv_lay, pt, nrm, tan_w,
                 width=rng.uniform(0.42, 0.56), length=rng.uniform(0.15, 0.22),
                 out_angle_deg=rng.uniform(10.0, 26.0),
                 droop=rng.uniform(0.018, 0.040),
                 Twist=rng.uniform(-0.18, 0.18),
-                mat_idx=alpha_slots[rng.randint(0, 1)], rng=rng
+                mat_idx=mat_c, rng=rng, **_card_kwargs(mat_c)
             )
 
-    # 3) Loose Ground-Skirt Straw Cards around the Base Perimeter
-    for ai in range(0, n_az, 3):
-        v, az, _ = rings[2][ai]
-        pt = Vector((v.co.x, v.co.y, 0.055))
-        nrm = Vector((math.cos(az), math.sin(az), 0.18)).normalized()
-        tan_h = Vector((-math.sin(az), math.cos(az), 0.0)).normalized()
-        add_curved_straw_card(
-            bm, uv_lay, pt, nrm, tan_h,
-            width=rng.uniform(0.48, 0.62), length=rng.uniform(0.17, 0.24),
-            out_angle_deg=15.0, droop=0.028, Twist=rng.uniform(-0.10, 0.10),
-            mat_idx=alpha_slots[0], rng=rng
-        )
+    # 3) Slope-/sink-tolerant ground-contact tufts (NOT a flat plate):
+    #    The prefab may be placed several cm below the terrain and on tilted/uneven ground, so a flat ring at one fixed height
+    #    gets half-buried or floats. Instead, roots are scattered over a tall height band (-0.02 .. +0.30 m) and radii (1.0x .. 1.28x),
+    #    every card tilts UP 14-44 deg (tips always rise above the soil, even 10-15cm deeper than designed), nothing is clamped
+    #    onto a plane, and the 55cm buried foundation wall closes any gap on the downhill side.
+    mat_s = alpha_slots[0]
+    for row_idx, (ring_i, r_lo, r_hi, z_lo, z_hi, ang_lo, ang_hi, l_lo, l_hi, keep) in enumerate([
+            (3, 1.00, 1.06, 0.02, 0.18, 14.0, 34.0, 0.24, 0.38, 1.00),   # skirt hugging the foot
+            (5, 1.00, 1.04, 0.14, 0.34, 18.0, 40.0, 0.22, 0.34, 0.85),   # second skirt a bit higher up the body
+            (2, 1.06, 1.18, -0.02, 0.14, 16.0, 38.0, 0.30, 0.48, 0.90),  # spill onto the ground, mid radius
+            (2, 1.16, 1.30, -0.02, 0.10, 18.0, 44.0, 0.28, 0.46, 0.55)]):  # sparse far wisps (30-50cm out)
+        for ai in range(0, n_az, 1):
+            if rng.random() > keep * (0.55 if row_idx < 2 else 0.80):
+                continue  # irregular, non-uniform scatter
+            v, az, _ = rings[ring_i][(ai + row_idx) % n_az]
+            az_j = az + rng.uniform(-0.06, 0.06)
+            rs = rng.uniform(r_lo, r_hi)
+            pt = Vector((v.co.x * rs, v.co.y * rs, rng.uniform(z_lo, z_hi)))
+            nrm = Vector((math.cos(az_j), math.sin(az_j), 0.08)).normalized()
+            tan_h = Vector((-math.sin(az_j), math.cos(az_j), 0.0)).normalized()
+            add_curved_straw_card(
+                bm, uv_lay, pt, nrm, tan_h,
+                width=rng.uniform(0.34, 0.56), length=rng.uniform(l_lo, l_hi),
+                out_angle_deg=rng.uniform(ang_lo, ang_hi), droop=0.010, Twist=rng.uniform(-0.18, 0.18),
+                mat_idx=mat_s, rng=rng, z_floor=-1.0, **_card_kwargs(mat_s)
+            )
 
     # 4) Central Hand-Hewn Poplar Stacking Pole (Staddle / Tir-Chob) + Straw Collar
-    pole_slot = 3 if variant == 1 else 4
-    add_center_poplar_pole(bm, uv_lay, h_top, pole_mat_idx=pole_slot, straw_mat_idx=alpha_slots[0], variant=variant, rng=rng)
+    pole_slot = 2
+    collar_straw_slot = 1
+    add_center_poplar_pole(bm, uv_lay, h_top - SINK, pole_mat_idx=pole_slot, straw_mat_idx=collar_straw_slot, variant=variant, rng=rng)
 
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     me = bpy.data.meshes.new(name + "_LOD0")
@@ -592,7 +682,7 @@ def export_haystack_asset(name, variant, slots, preview_mats):
     bm_col = bmesh.new()
     rx = 1.18 if variant == 1 else 1.35
     ht = 2.02 if variant == 1 else 1.75
-    HD.add_cyl(bm_col, (0, 0, 0), (0, 0, ht), rx, 0.28, segs=12, mat_idx=0)
+    HD.add_cyl(bm_col, (0, 0, -0.55), (0, 0, ht - SINK_M), rx, 0.28, segs=12, mat_idx=0)
     bmesh.ops.triangulate(bm_col, faces=bm_col.faces[:])
     bmesh.ops.recalc_face_normals(bm_col, faces=bm_col.faces[:])
     me_col = bpy.data.meshes.new("UTM_" + name)
@@ -666,11 +756,11 @@ b_nm.inputs["Strength"].default_value = 1.35
 bnt.links.new(b_comb.outputs["Color"], b_nm.inputs["Color"])
 bnt.links.new(b_nm.outputs["Normal"], b_bsdf.inputs["Normal"])
 
-slots_01 = ["Hay_01", "Hay_01_Alpha", "Hay_02_Alpha", "Bamiyan_Chaikhana_Canopy_Baked"]
-mats_01  = [m_hay01, m_hay01_alpha, m_hay02_alpha, m_bark]
+slots_01 = ["Hay_01", "Hay_01_Alpha", "Bamiyan_Chaikhana_Canopy_Baked"]
+mats_01  = [m_hay01, m_hay01_alpha, m_bark]
 
-slots_02 = ["Bamiyan_Hay_02", "Hay_01_green", "Hay_02_Alpha_green", "Hay_02_Alpha", "Bamiyan_Chaikhana_Canopy_Baked"]
-mats_02  = [m_hay02_body, m_hay01_grn, m_hay02_agrn, m_hay02_alpha, m_bark]
+slots_02 = ["Bamiyan_Hay_02", "Hay_02_Alpha_green", "Bamiyan_Chaikhana_Canopy_Baked"]
+mats_02  = [m_hay02_body, m_hay02_agrn, m_bark]
 
 # Export Bamiyan_Haystack_01, Bamiyan_GrainStack_Mud (updated in-place to match 01!), and Bamiyan_Haystack_02
 ob_g = export_haystack_asset("Bamiyan_GrainStack_Mud", 1, slots_01, mats_01)
@@ -731,13 +821,32 @@ sc.render.resolution_y = 920
 sc.render.filepath = RENDER_OVERVIEW
 bpy.ops.render.render(write_still=True)
 
-# 2) 40cm First-Person Close-Up looking directly at the Top Crown, Protruding Hay Straws & Hand-Hewn Center Wood Pole of Haystack_01!
+# 2) 40cm First-Person Close-Up of Haystack_02 (Green-Gold) & Haystack_01 (Golden) Straw Cards + Center Pole
 cd.lens = 42
-co.location = Vector((-1.75, -1.35, 1.88))
-co.rotation_euler = (Vector((-1.70, 0.0, 2.12)) - co.location).to_track_quat("-Z", "Y").to_euler()
+co.location = Vector((1.85, -1.55, 1.55))
+co.rotation_euler = (Vector((1.80, 0.0, 1.75)) - co.location).to_track_quat("-Z", "Y").to_euler()
 sc.render.resolution_x = 1400
 sc.render.resolution_y = 780
 sc.render.filepath = RENDER_CLOSEUP
+bpy.ops.render.render(write_still=True)
+
+# 3) 40cm ground-contact close-up (base transition / apron)
+co.location = Vector((-1.75, -2.35, 0.42))
+co.rotation_euler = (Vector((-1.75, -1.2, 0.10)) - co.location).to_track_quat("-Z", "Y").to_euler()
+sc.render.resolution_x = 1400
+sc.render.resolution_y = 780
+sc.render.filepath = RENDER_CLOSEUP.replace("closeup", "base_closeup")
+bpy.ops.render.render(write_still=True)
+
+# 4) Stress test: ground tilted 16 deg and 10cm HIGHER than designed (= 20cm effective sink) -> must still look grounded, no gaps/plates
+gnd.rotation_euler = (math.radians(16.0), 0.0, 0.0)
+gnd.location = Vector((0.0, 0.0, 0.10))
+cd.lens = 36
+co.location = Vector((0.0, -6.0, 1.0))
+co.rotation_euler = (Vector((0.05, 0.0, 0.45)) - co.location).to_track_quat("-Z", "Y").to_euler()
+sc.render.resolution_x = 1500
+sc.render.resolution_y = 780
+sc.render.filepath = RENDER_CLOSEUP.replace("closeup", "slope_test")
 bpy.ops.render.render(write_still=True)
 
 print("HAYSTACKS_01_02_DONE", flush=True)
