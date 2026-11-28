@@ -1,5 +1,5 @@
-//! Easter-egg trap for TT_Cave_Grotto_NuttyPutty: escalates breathing, fades screen to black,
-//! displays the Nutty Putty diagram shortly before death, and kills players wedged in the false birth canal.
+//! Easter-egg trap for TT_Cave_Grotto_NuttyPutty: pins the player in place, escalates breathing,
+//! fades the screen to black, shows the Nutty Putty diagram shortly before death, then kills.
 [ComponentEditorProps(category: "EoH/Tunnels", description: "Kills players entering the Nutty Putty false birth canal trap zone")]
 class SP_NuttyPuttyTrapComponentClass : ScriptComponentClass
 {
@@ -13,7 +13,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	[Attribute("1.8", UIWidgets.EditBox, "Trigger radius in metres")]
 	protected float m_fTrapRadius;
 
-	[Attribute("6500", UIWidgets.EditBox, "Delay in ms after entering the pinch before killing the player (0 = instant)")]
+	[Attribute("30000", UIWidgets.EditBox, "Delay in ms after entering the pinch before killing the player (0 = instant)")]
 	protected int m_iKillDelayMs;
 
 	[Attribute("200", UIWidgets.EditBox, "Server check interval in ms")]
@@ -22,6 +22,9 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "Nutty Putty diagram texture (.edds) shown shortly before death", "edds")]
 	protected ResourceName m_sDiagramTexture;
 
+	//! Extra distance a trapped player must be moved (teleport etc.) before the trap lets go
+	protected static const float RELEASE_MARGIN = 1.5;
+
 	protected ref map<int, float> m_mEnteredAt = new map<int, float>();
 
 	// Client-side panic/fade/overlay state
@@ -29,6 +32,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	protected float m_fNextBreathMs = 0.0;
 	protected bool m_bBreathInNext = true;
 	protected bool m_bBreathEndPlayed = false;
+	protected CharacterControllerComponent m_LockedController;
 
 	protected Widget m_wOverlayRoot;
 	protected ImageWidget m_wBlackFade;
@@ -57,6 +61,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 			GetGame().GetCallqueue().Remove(CheckTrapServer);
 			GetGame().GetCallqueue().Remove(UpdateLocalEffects);
 		}
+		UnlockMovement();
 		DestroyOverlay();
 		super.OnDelete(owner);
 	}
@@ -73,7 +78,6 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 			return;
 
 		vector trapWorld = owner.CoordToParent(m_vTrapLocalOffset);
-		float rSq = m_fTrapRadius * m_fTrapRadius;
 		float nowMs = GetGame().GetWorld().GetWorldTime();
 
 		array<int> players = {};
@@ -96,7 +100,11 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 
 			vector pos = ent.GetOrigin();
 			float distSq = vector.DistanceSq(pos, trapWorld);
-			if (distSq <= rSq)
+			float radius = m_fTrapRadius;
+			if (m_mEnteredAt.Contains(pid))
+				radius += RELEASE_MARGIN;
+
+			if (distSq <= radius * radius)
 			{
 				if (!m_mEnteredAt.Contains(pid))
 					m_mEnteredAt.Set(pid, nowMs);
@@ -137,10 +145,13 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 		}
 
 		vector trapWorld = owner.CoordToParent(m_vTrapLocalOffset);
-		float rSq = m_fTrapRadius * m_fTrapRadius;
 		float distSq = vector.DistanceSq(localEnt.GetOrigin(), trapWorld);
 
-		if (distSq > rSq)
+		float radius = m_fTrapRadius;
+		if (m_fLocalEnteredMs >= 0.0)
+			radius += RELEASE_MARGIN;
+
+		if (distSq > radius * radius)
 		{
 			ResetLocalState();
 			return;
@@ -155,6 +166,8 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 			m_bBreathEndPlayed = false;
 			EnsureOverlay();
 		}
+
+		LockMovement(localEnt);
 
 		float delay = m_iKillDelayMs;
 		if (delay < 1.0)
@@ -173,8 +186,38 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 		{
 			m_fLocalEnteredMs = -1.0;
 			m_bBreathEndPlayed = false;
+			UnlockMovement();
 			DestroyOverlay();
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Re-applied every tick in case something else re-enables the controls
+	protected void LockMovement(IEntity charEnt)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(charEnt);
+		if (!character)
+			return;
+
+		CharacterControllerComponent controller = character.GetCharacterController();
+		if (!controller)
+			return;
+
+		if (m_LockedController && m_LockedController != controller)
+			UnlockMovement();
+
+		m_LockedController = controller;
+		controller.SetDisableMovementControls(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void UnlockMovement()
+	{
+		if (!m_LockedController)
+			return;
+
+		m_LockedController.SetDisableMovementControls(false);
+		m_LockedController = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -197,7 +240,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 		if (!soundComp)
 			return;
 
-		if (progress >= 0.90)
+		if (progress >= 0.94)
 		{
 			if (!m_bBreathEndPlayed)
 			{
@@ -216,8 +259,8 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 
 			m_bBreathInNext = !m_bBreathInNext;
 
-			// Escalate breathing cadence from 800 ms down to 300 ms
-			float intervalMs = 800.0 - (500.0 * Math.Clamp(progress / 0.85, 0.0, 1.0));
+			// Escalate breathing cadence from calm (1600 ms) to panic (400 ms)
+			float intervalMs = Math.Lerp(1600.0, 400.0, Math.Clamp(progress / 0.9, 0.0, 1.0));
 			m_fNextBreathMs = nowMs + intervalMs;
 		}
 	}
@@ -270,7 +313,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 				FrameSlot.SetAnchorMax(m_wDiagram, 0.5, 0.5);
 				FrameSlot.SetAlignment(m_wDiagram, 0.5, 0.5);
 				FrameSlot.SetPos(m_wDiagram, 0.0, -30.0);
-				FrameSlot.SetSize(m_wDiagram, 658.0, 432.0);
+				FrameSlot.SetSize(m_wDiagram, 656.0, 432.0);
 			}
 		}
 
@@ -283,7 +326,7 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 		));
 		if (m_wCaption)
 		{
-			m_wCaption.SetText("NUTTY PUTTY CAVE - FALSE BIRTH CANAL\nYou are wedged upside-down (intentional Easter egg, not a bug).");
+			m_wCaption.SetText("You die wedged upside-down. A true life lesson.");
 			FrameSlot.SetAnchorMin(m_wCaption, 0.5, 0.5);
 			FrameSlot.SetAnchorMax(m_wCaption, 0.5, 0.5);
 			FrameSlot.SetAlignment(m_wCaption, 0.5, 0.0);
@@ -297,14 +340,14 @@ class SP_NuttyPuttyTrapComponent : ScriptComponent
 	{
 		if (m_wBlackFade)
 		{
-			float blackAlpha = Math.Clamp(progress / 0.85, 0.0, 1.0);
+			float blackAlpha = Math.Clamp(progress / 0.9, 0.0, 1.0);
 			m_wBlackFade.SetColor(new Color(0.0, 0.0, 0.0, blackAlpha));
 		}
 
-		// Show diagram & caption in the final ~45% of the countdown before death
+		// Show diagram & caption in the final ~30% of the countdown before death
 		float infoAlpha = 0.0;
-		if (progress >= 0.55)
-			infoAlpha = Math.Clamp((progress - 0.55) / 0.15, 0.0, 1.0);
+		if (progress >= 0.70)
+			infoAlpha = Math.Clamp((progress - 0.70) / 0.10, 0.0, 1.0);
 
 		if (m_wDiagram)
 			m_wDiagram.SetColor(new Color(1.0, 1.0, 1.0, infoAlpha));

@@ -1,6 +1,5 @@
 Building {
  ID "F400B76248CEF9DB"
- UndergroundStructure 1
  components {
   MeshObject "{970A322CFA4B68E0}" {
    Object "{48C1E143310E7F8D}Assets/Tunnels/Cave/TT_Cave_Grotto_NuttyPutty.xob"
@@ -10,40 +9,42 @@ Building {
    SimState Collision
    ModelGeometry 1
   }
+  SP_NuttyPuttyTrapComponent "{A7E2B194C380D512}" {
+   m_vTrapLocalOffset -11.2 -5.5 11.9
+   m_fTrapRadius 3.8
+   m_iKillDelayMs 30000
+   m_iCheckIntervalMs 1000
+   m_sDiagramTexture "{3DB6E44E3C125E67}Assets/Tunnels/Cave/Textures/TT_NuttyPutty_Diagram.edds"
+  }
   SP_TunnelExposureComponent "{13103740A3C25675}" {
    m_bKeepRendered 1
    m_bExposureControl 0
   }
-  SP_NuttyPuttyTrapComponent "{A7E2B194C380D512}" {
-   m_vTrapLocalOffset -11.2 -5.5 11.9
-   m_fTrapRadius 3.8
-   m_iKillDelayMs 6500
-   m_sDiagramTexture "{3DB6E44E3C125E67}Assets/Tunnels/Cave/Textures/TT_NuttyPutty_Diagram.edds"
-  }
  }
+ UndergroundStructure 1
  {
-  GenericEntity : "{A7E2B194C380D520}Prefabs/Tunnels/TT/TT_Statue_GruppeAdler.et" {
-   ID "A7E2B194C380D513"
-   coords 5.8 -1.8 13.6
-   angles 0 200 0
-  }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "D1F19B7662C7D697"
-   coords -5.00 -7.50 2.50
+   coords -5 -7.5 2.5
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
    DiffuseColor 1 1 1 1
-   VisiblePercentBlack 90
    VisiblePercentWhite 55
+   VisiblePercentBlack 90
    {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "20276C1190FEAF95"
      Box BoundingVolume "{14951FB9815AE4E8}" {
-      Size 32.00 24.00 42.00
+      Size 32 24 42
      }
     }
    }
+  }
+  GenericEntity : "{A7E2B194C380D520}Prefabs/Tunnels/TT/TT_Statue_GruppeAdler.et" {
+   ID "A7E2B194C380D513"
+   coords 5.8 -1.373 13.6
+   angles 0 200 0
   }
  }
 }
