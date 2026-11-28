@@ -121263,7 +121263,6 @@ $grp SplineShapeEntity {
       {
        coords 119.626 -1.048 515.683
        angles -1.983 -122.534 -1.643
-       scale 1
       }
       {
        coords 93.94 -1.234 486.177
@@ -121418,7 +121417,6 @@ $grp SplineShapeEntity {
       {
        coords 58.788 -1.614 435.003
        angles 2.151 -60.591 2.031
-       scale 1
       }
       {
        coords 56.024 -1.573 429.128
@@ -122703,7 +122701,6 @@ $grp SplineShapeEntity {
       {
        coords -55.444 -1.501 216.621
        angles -1.632 162.471 1.075
-       scale 1
       }
       {
        coords -58.123 -1.818 207.33
@@ -130233,10 +130230,6 @@ $grp Building : "{07590CB9868F5A7A}Prefabs/Tunnels/TT/TT_Straight_2.et" {
   coords 1954.719 -47.623 1285.462
   angles 0 145.228 0
  }
- {
-  coords 2071.505 -36.355 1297.9
-  angles 0 95.23 0
- }
 }
 $grp Building : "{0780E3AC1D4044F2}Prefabs/Tunnels/TT/TT_Straight_Narrow.et" {
  {
@@ -130267,10 +130260,6 @@ $grp Building : "{0780E3AC1D4044F2}Prefabs/Tunnels/TT/TT_Straight_Narrow.et" {
   coords 2040.858 -41.843 1169.329
   angles 0 -79.869 0
  }
- {
-  coords 2055.451 -36.363 1299.253
-  angles 0 95.232 0
- }
 }
 $grp Building : "{1094B174D328543D}Prefabs/Tunnels/TT/TT_Curve_10_A.et" {
  {
@@ -130298,19 +130287,9 @@ $grp Building : "{1094B174D328543D}Prefabs/Tunnels/TT/TT_Curve_10_A.et" {
   angles 0 145.229 0
  }
 }
-$grp Building : "{15B34B44A4B7F84D}Prefabs/Tunnels/TT/TT_Dogleg_L_A.et" {
- {
-  coords 2000.029 -47.896 1187.209
-  angles 0 -19.772 0
- }
- {
-  coords 2069.77 -40.573 1190.866
-  angles 0 117.049 0
- }
- {
-  coords 2077.54 -36.351 1297.406
-  angles 0 95.23 0
- }
+Building : "{15B34B44A4B7F84D}Prefabs/Tunnels/TT/TT_Dogleg_L_A.et" {
+ coords 2000.029 -47.896 1187.209
+ angles 0 -19.772 0
 }
 $grp Building : "{1BEB90A14EFF96E2}Prefabs/Tunnels/TT/TT_Slope_C.et" {
  {
@@ -130342,10 +130321,6 @@ $grp Building : "{1BEB90A14EFF96E2}Prefabs/Tunnels/TT/TT_Slope_C.et" {
   angles 0 15.206 0
  }
  {
-  coords 2055.852 -41.29 1304.238
-  angles 0 15.179 0
- }
- {
   coords 2054.827 -40.087 1311.66
   angles 0 -74.839 0
  }
@@ -130368,14 +130343,6 @@ $grp Building : "{1BEB90A14EFF96E2}Prefabs/Tunnels/TT/TT_Slope_C.et" {
  {
   coords 2050.208 -28.072 1308.012
   angles 0 -74.964 0
- }
- {
-  coords 2107.036 -40.372 1213.846
-  angles 0 24.462 0
- }
- {
-  coords 2066.195 -41.803 1192.624
-  angles 0 116.594 0
  }
  {
   coords 1964.978 -41.031 1336.912
@@ -130436,18 +130403,6 @@ $grp Building : "{2305E5BED27B86B9}Prefabs/Tunnels/TT/TT_Curve_10_C.et" {
   coords 2031.367 -21.768 1435.11
   angles 0 180 0
  }
- {
-  coords 2102.093 -38.003 1228.396
-  angles 0 -67.075 0
- }
- {
-  coords 2078.757 -40.542 1191.83
-  angles 0 -72.493 0
- }
- {
-  coords 2082.608 -40.48 1190.83
-  angles 0 103.414 0
- }
 }
 Building : "{26AF927917313926}Prefabs/Tunnels/TT/TT_Cave_Room_Pillars.et" {
  coords 1992.974 -47.696 1197.67
@@ -130485,14 +130440,6 @@ $grp Building : "{324FC540AB600888}Prefabs/Tunnels/TT/TT_Slope.et" {
  {
   coords 2045.111 -26.87 1311.135
   angles 0 15.018 0
- }
- {
-  coords 2105.339 -41.564 1210.294
-  angles 0 24.846 0
- }
- {
-  coords 2107.209 -39.187 1221.295
-  angles 0 -66.307 0
  }
  {
   coords 1961.119 -42.22 1337.96
@@ -130549,10 +130496,6 @@ $grp Building : "{32E08BBD7BD98A2A}Prefabs/Tunnels/TT/TT_Turn90_A.et" {
   angles 0 -74.973 0
  }
  {
-  coords 2088.769 -40.418 1190.552
-  angles 0 24.32 0
- }
- {
   coords 1966.715 -47.505 1232.64
   angles 0 -109.772 0
  }
@@ -130563,10 +130506,6 @@ $grp Building : "{32E08BBD7BD98A2A}Prefabs/Tunnels/TT/TT_Turn90_A.et" {
  {
   coords 2000.185 -24.423 1334.65
   angles 0 -164.963 0
- }
- {
-  coords 2093.226 -36.343 1298.976
-  angles 0 115.23 0
  }
 }
 $grp Building : "{332A4DE316B3C349}Prefabs/Tunnels/TT/TT_Curve_10.et" {
@@ -130599,15 +130538,9 @@ $grp Building : "{332A4DE316B3C349}Prefabs/Tunnels/TT/TT_Curve_10.et" {
   angles 0 -84.767 0
  }
 }
-$grp Building : "{3B18EE71ECAAF79E}Prefabs/Tunnels/TT/TT_Cave_Pass_Meander.et" {
- {
-  coords 1986.697 -47.496 1218.087
-  angles 0 -19.772 0
- }
- {
-  coords 2082.534 -40.357 1208.323
-  angles 0 115.23 0
- }
+Building : "{3B18EE71ECAAF79E}Prefabs/Tunnels/TT/TT_Cave_Pass_Meander.et" {
+ coords 1986.697 -47.496 1218.087
+ angles 0 -19.772 0
 }
 Building : "{3BA6367C2BDBC1F1}Prefabs/Tunnels/TT/TT_Brk_Hole.et" {
  coords 2027.677 -47.296 1287.534
@@ -130627,27 +130560,13 @@ $grp Building : "{45EBC58C7D61ED79}Prefabs/Tunnels/TT/TT_Straight_4_C.et" {
   angles 0 73.866 0
  }
  {
-  coords 2098.58 -38.011 1230.189
-  angles 0 -57.462 0
- }
- {
   coords 2039.398 -36.372 1300.606
   angles 0 95.233 0
  }
- {
-  coords 2067.491 -36.357 1298.238
-  angles 0 95.231 0
- }
 }
-$grp Building : "{47602509158BC835}Prefabs/Tunnels/TT/TT_Room_Drip_D.et" {
- {
-  coords 1974.018 -47.496 1253.361
-  angles 0 -19.772 0
- }
- {
-  coords 2096.24 -38.057 1252.716
-  angles 0 115.23 0
- }
+Building : "{47602509158BC835}Prefabs/Tunnels/TT/TT_Room_Drip_D.et" {
+ coords 1974.018 -47.496 1253.361
+ angles 0 -19.772 0
 }
 $grp Building : "{49A0A1A96FE00F64}Prefabs/Tunnels/TT/TT_Slope_A.et" {
  {
@@ -130669,10 +130588,6 @@ $grp Building : "{49A0A1A96FE00F64}Prefabs/Tunnels/TT/TT_Slope_A.et" {
  {
   coords 2046.167 -25.669 1314.939
   angles 0 15.009 0
- }
- {
-  coords 2060.449 -43.065 1187.582
-  angles 0 25.685 0
  }
  {
   coords 1957.863 -43.397 1332.832
@@ -130719,19 +130634,9 @@ Building : "{60B99E24A3F30C85}Prefabs/Tunnels/TT/TT_Cave_Pass_GalleryCrawl.et" {
  coords 1996.977 -47.496 1261.082
  angles 0 70.228 0
 }
-$grp Building : "{688FE6CF4DBAC7CE}Prefabs/Tunnels/TT/TT_Cave_Room_CrawlSlab.et" {
- {
-  coords 2021.181 -47.118 1268.083
-  angles 0 70.228 0
- }
- {
-  coords 2053.197 -38.479 1257.079
-  angles 0 -64.77 0
- }
-}
-Building : "{6F863F050522A878}Prefabs/Tunnels/TT/TT_Curve_5_A.et" {
- coords 2089.508 -36.345 1300.495
- angles 0 110.228 0
+Building : "{688FE6CF4DBAC7CE}Prefabs/Tunnels/TT/TT_Cave_Room_CrawlSlab.et" {
+ coords 2021.181 -47.118 1268.083
+ angles 0 70.228 0
 }
 Building : "{73ACA96642FC3E6C}Prefabs/Tunnels/TT/TT_Cave_Room_SwimThrough.et" {
  coords 1977.609 -46.486 1301.168
@@ -130755,36 +130660,8 @@ $grp Building : "{753D5E5E61E3CC4D}Prefabs/Tunnels/TT/TT_Straight_4.et" {
   angles 0 -174.775 0
  }
  {
-  coords 2032.624 -21.768 1416.65
-  angles 0 -165 0
- }
- {
-  coords 2031.588 -21.768 1412.786
-  angles 0 -165 0
- }
- {
-  coords 2030.553 -21.768 1408.923
-  angles 0 -165 0
- }
- {
-  coords 2029.518 -21.768 1405.059
-  angles 0 -165 0
- }
- {
-  coords 2028.482 -21.768 1401.195
-  angles 0 -165 0
- }
- {
   coords 2047.425 -36.368 1299.929
   angles 0 95.232 0
- }
- {
-  coords 2059.465 -36.361 1298.915
-  angles 0 95.231 0
- }
- {
-  coords 2081.574 -36.349 1301.685
-  angles 0 95.229 0
  }
 }
 $grp Building : "{7795C11EEF484114}Prefabs/Tunnels/TT/TT_Curve_15_C.et" {
@@ -130825,19 +130702,9 @@ $grp Building : "{7795C11EEF484114}Prefabs/Tunnels/TT/TT_Curve_15_C.et" {
   angles 0 155.227 0
  }
 }
-$grp Building : "{78344B3ACADEAC26}Prefabs/Tunnels/TT/TT_Cave_Grotto_Sump.et" {
- {
-  coords 2027.323 -20.308 1311.613
-  angles 0 -165 0
- }
- {
-  coords 2057.313 -38.339 1270.506
-  angles 0 25.23 0
- }
-}
-Building : "{79B6A6A4E26F9695}Prefabs/Tunnels/TT/TT_Room_Drip_E.et" {
- coords 2067.348 -39.257 1239.799
- angles 0 25.23 0
+Building : "{78344B3ACADEAC26}Prefabs/Tunnels/TT/TT_Cave_Grotto_Sump.et" {
+ coords 2027.323 -20.308 1311.613
+ angles 0 -165 0
 }
 $grp Building : "{7A6835D8302F8444}Prefabs/Tunnels/TT/TT_Turn90_C.et" {
  {
@@ -130853,10 +130720,6 @@ $grp Building : "{7A6835D8302F8444}Prefabs/Tunnels/TT/TT_Turn90_C.et" {
   angles 0 -164.955 0
  }
  {
-  coords 2094.092 -38.026 1237.145
-  angles 0 121.769 0
- }
- {
   coords 1958.911 -42.209 1336.694
   angles 0 15.214 0
  }
@@ -130865,15 +130728,9 @@ $grp Building : "{7A6835D8302F8444}Prefabs/Tunnels/TT/TT_Turn90_C.et" {
   angles 0 -74.972 0
  }
 }
-$grp Building : "{7FCCC84B9CCE4D05}Prefabs/Tunnels/TT/TT_Cave_Crawl_Rubble.et" {
- {
-  coords 2025.894 -21.768 1391.536
-  angles 0 105 0
- }
- {
-  coords 1966.403 -42.686 1320.916
-  angles 0 15.233 0
- }
+Building : "{7FCCC84B9CCE4D05}Prefabs/Tunnels/TT/TT_Cave_Crawl_Rubble.et" {
+ coords 1966.403 -42.686 1320.916
+ angles 0 15.233 0
 }
 Building : "{874C38B0619199EF}Prefabs/Tunnels/TT/TT_Cave_Grotto_Crawl.et" {
  coords 1970.429 -41.896 1223.598
@@ -130911,16 +130768,8 @@ $grp Building : "{9021CD48139F73D5}Prefabs/Tunnels/TT/TT_Turn90_Wide.et" {
   angles 0 105.17 0
  }
  {
-  coords 2107.193 -39.18 1221.372
-  angles 0 114.077 0
- }
- {
   coords 2048.66 -41.878 1169.568
   angles 0 -154.803 0
- }
- {
-  coords 2062.182 -41.834 1191.219
-  angles 0 26.14 0
  }
  {
   coords 1995.671 -32.71 1331.711
@@ -130931,78 +130780,34 @@ $grp Building : "{9021CD48139F73D5}Prefabs/Tunnels/TT/TT_Turn90_Wide.et" {
   angles 0 15.009 0
  }
 }
-$grp Building : "{94D49DAD442E53D1}Prefabs/Tunnels/TT/TT_Cave_Pass_Crack.et" {
- {
-  coords 2020.311 -23.268 1374.561
-  angles 0 15 0
- }
- {
-  coords 1983.332 -42.686 1315.27
-  angles 0 105.233 0
- }
+Building : "{94D49DAD442E53D1}Prefabs/Tunnels/TT/TT_Cave_Pass_Crack.et" {
+ coords 1983.332 -42.686 1315.27
+ angles 0 105.233 0
 }
-$grp Building : "{9830724EE353AEF9}Prefabs/Tunnels/TT/TT_Curve_5.et" {
- {
-  coords 1992.772 -47.449 1242.049
-  angles 0 70.228 0
- }
- {
-  coords 2091.994 -38.049 1244.991
-  angles 0 -154.386 0
- }
+Building : "{970D3C2A2ED04693}Prefabs/Tunnels/TT/TT_Cave_Grotto_NuttyPutty.et" {
+ coords 2024.897 -21.768 1405.589
+ angles 0 -165.001 0
 }
-$grp Building : "{A1E08C645BF80A0F}Prefabs/Tunnels/TT/TT_Dogleg_L_C.et" {
- {
-  coords 2029.112 -21.768 1421.318
-  angles 0 -165 0
- }
- {
-  coords 2040.566 -47.296 1288.912
-  angles 0 -76.196 0
- }
+Building : "{9830724EE353AEF9}Prefabs/Tunnels/TT/TT_Curve_5.et" {
+ coords 1992.772 -47.449 1242.049
+ angles 0 70.228 0
 }
-Building : "{A60B2D23B9E61477}Prefabs/Tunnels/TT/TT_Dogleg_R.et" {
- coords 2103.563 -37.995 1222.824
- angles 0 -66.691 0
+Building : "{A1E08C645BF80A0F}Prefabs/Tunnels/TT/TT_Dogleg_L_C.et" {
+ coords 2040.566 -47.296 1288.912
+ angles 0 -76.196 0
 }
-$grp Building : "{B1C65D918FA7AE8B}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeC.et" {
- {
-  coords 2014.865 -23.268 1354.236
-  angles 0 15 0
- }
- {
-  coords 2003.824 -41.186 1309.69
-  angles 0 105.233 0
- }
+Building : "{B1C65D918FA7AE8B}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeC.et" {
+ coords 2003.824 -41.186 1309.69
+ angles 0 105.233 0
 }
-$grp Building : "{B7C7A7ECB2C56503}Prefabs/Tunnels/TT/TT_Curve_5_C.et" {
- {
-  coords 2029.977 -21.768 1425.222
-  angles 0 -170.003 0
- }
- {
-  coords 2082.61 -40.511 1190.797
-  angles 0 -77.041 0
- }
+Building : "{B7C7A7ECB2C56503}Prefabs/Tunnels/TT/TT_Curve_5_C.et" {
+ coords 2029.977 -21.768 1425.222
+ angles 0 -170.003 0
 }
 DecalEntity : "{BD7194E89FF448BA}PrefabLibrary/DefaultLibrary/Decals/Stains/Decal_OilStain_01_large.et" {
  coords 1279.408 0 1128.438
  angles -90 -63.278 -180
  scale 2.223
-}
-$grp Building : "{BDF2AFA7294AF89A}Prefabs/Tunnels/TT/TT_Cave_Jct_Tri.et" {
- {
-  coords 2011.022 -23.268 1337.965
-  angles 0 -165 0
- }
- {
-  coords 2098.796 -40.357 1201.213
-  angles 0 115.23 0
- }
- {
-  coords 2053.925 -41.896 1178.39
-  angles 0 115.23 0
- }
 }
 $grp Building : "{BF9DAEE232803035}Prefabs/Tunnels/TT/TT_Straight_Wide.et" {
  {
@@ -131014,9 +130819,45 @@ $grp Building : "{BF9DAEE232803035}Prefabs/Tunnels/TT/TT_Straight_Wide.et" {
   angles 0 75.002 0
  }
 }
+$grp GenericEntity : "{C0B358AC0335BD4B}Prefabs/Props/Bamiyan/Bamiyan_Haystack_02.et" {
+ {
+  coords 1326.575 -38.937 971.313
+  angles 0 -19.505 0
+ }
+ {
+  coords 1325.697 -38.79 965.379
+  angles 0 130.562 0
+  scale 1.2
+ }
+ {
+  coords 1325.248 -38.652 958.719
+  angles 0 91.045 0
+  scale 1.25
+ }
+}
 Building : "{C1474445D8EFA109}Prefabs/Tunnels/TT/TT_Cave_Chamber_Bubble.et" {
  coords 2049.872 -24.468 1326.313
  angles 0 105 0
+}
+$grp GenericEntity : "{C2F760F0E1992EF2}Prefabs/Props/Bamiyan/Bamiyan_Haystack_01.et" {
+ {
+  coords 1458.009 -39.172 963.514
+  angles -5.39 0 0
+  scale 1.18
+ }
+ {
+  coords 1462.428 -39.225 963.419
+  angles -1.121 118.305 -2.21
+ }
+ {
+  coords 1467.512 -39.518 965.302
+  angles 0 118.261 -5.215
+  scale 1.24
+ }
+ {
+  coords 1473.008 -39.736 966.084
+  angles 0 118.261 -6.458
+ }
 }
 Building : "{C6AD8D3098F4C43F}Prefabs/Tunnels/TT/TT_Cave_Ledge_Collapse.et" {
  coords 2031.818 -24.468 1330.322
@@ -131035,18 +130876,6 @@ $grp Building : "{C8B5F393FF6B1CFC}Prefabs/Tunnels/TT/TT_Curve_15_A.et" {
   coords 2032.93 -41.826 1170.207
   angles 0 85.099 0
  }
- {
-  coords 2085.587 -36.347 1301.347
-  angles 0 95.229 0
- }
-}
-Building : "{CE0B814FBFE7AE97}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeP.et" {
- coords 2036.123 -24.468 1354.114
- angles 0 15 0
-}
-Building : "{DCFD82F896680163}Prefabs/Tunnels/TT/TT_Cave_Room_Grotto.et" {
- coords 2040.099 -24.468 1368.951
- angles 0 15 0
 }
 Building : "{E4180A497EB79016}Prefabs/Tunnels/TT/TT_Room_Drip_B.et" {
  coords 2046.925 -47.296 1275.627
@@ -131076,22 +130905,6 @@ $grp Building : "{E7E68F8E17CC2094}Prefabs/Tunnels/TT/TT_Turn90.et" {
  {
   coords 2044.178 -34.081 1324.369
   angles 0 15.107 0
- }
- {
-  coords 2095.224 -38.018 1232.262
-  angles 0 -57.846 0
- }
- {
-  coords 2090.709 -38.041 1239.072
-  angles 0 -58.999 0
- }
- {
-  coords 2088.771 -40.449 1190.519
-  angles 0 -156.134 0
- }
- {
-  coords 2093.538 -40.388 1192.365
-  angles 0 -155.225 0
  }
  {
   coords 1999.833 -27.966 1347.167
@@ -131148,23 +130961,7 @@ $grp Building : "{EB68EE7A72EA7F67}Prefabs/Tunnels/TT/TT_Adapter_Cave.et" {
   angles 0 15 0
  }
  {
-  coords 2105.322 -41.557 1210.372
-  angles 0 -154.77 0
- }
- {
-  coords 2092.011 -38.057 1244.914
-  angles 0 25.23 0
- }
- {
   coords 2048.665 -41.896 1169.574
-  angles 0 25.23 0
- }
- {
-  coords 2060.451 -43.096 1187.549
-  angles 0 -154.77 0
- }
- {
-  coords 2093.536 -40.357 1192.398
   angles 0 25.23 0
  }
  {
@@ -131178,10 +130975,6 @@ $grp Building : "{EB68EE7A72EA7F67}Prefabs/Tunnels/TT/TT_Adapter_Cave.et" {
  {
   coords 2015.96 -41.186 1306.385
   angles 0 -74.767 0
- }
- {
-  coords 2094.117 -36.341 1296.607
-  angles 0 -154.77 0
  }
 }
 $grp Building : "{EF6923D2568B9913}Prefabs/Tunnels/TT/TT_Curve_15.et" {
@@ -131244,10 +131037,6 @@ $grp Building : "{FCD6046B33E5618D}Prefabs/Tunnels/TT/TT_Straight_4_A.et" {
   angles 0 170.226 0
  }
  {
-  coords 2094.108 -38.034 1237.067
-  angles 0 -58.615 0
- }
- {
   coords 2031.548 -36.376 1302.314
   angles 0 105.231 0
  }
@@ -131258,13 +131047,5 @@ $grp Building : "{FCD6046B33E5618D}Prefabs/Tunnels/TT/TT_Straight_4_A.et" {
  {
   coords 2051.438 -36.365 1299.591
   angles 0 95.232 0
- }
- {
-  coords 2063.478 -36.359 1298.576
-  angles 0 95.231 0
- }
- {
-  coords 2073.526 -36.353 1297.744
-  angles 0 95.23 0
  }
 }
