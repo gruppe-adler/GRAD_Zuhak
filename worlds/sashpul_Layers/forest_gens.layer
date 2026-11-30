@@ -137293,6 +137293,10 @@ Building : "{15B34B44A4B7F84D}Prefabs/Tunnels/TT/TT_Dogleg_L_A.et" {
  coords 2000.029 -47.896 1187.209
  angles 0 -19.772 0
 }
+SCR_DestructibleBuildingEntity : "{1748316CFCAE8117}Prefarbs/USE_THIS_New_buildings/Damaged_house_01_WinDoor.et" {
+ coords 382.674 0 902.707
+ angles 0 138.513 0
+}
 $grp Building : "{1BEB90A14EFF96E2}Prefabs/Tunnels/TT/TT_Slope_C.et" {
  {
   coords 2024.375 -43.096 1178.696
@@ -137624,9 +137628,17 @@ Building : "{49BCFF0BBFACE27B}Prefabs/Tunnels/TT/TT_Entry_Incline.et" {
  coords 2031.367 -17.768 1442.483
  angles -10.021 0 0
 }
+SCR_DestructibleBuildingEntity : "{4AB6E149C6CB0A50}Prefarbs/USE_THIS_New_buildings/Shed_02_WinDoor.et" {
+ coords 372.355 -0.56 894.333
+ angles 0 144.405 0
+}
 Building : "{4FD654333D04C93C}Prefabs/Tunnels/TT/TT_Cave_Pass_Flooded.et" {
  coords 2002.051 -46.486 1294.512
  angles 0 -74.767 0
+}
+SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
+ coords 413.207 -8.305 887.347
+ angles 0 -101.653 0
 }
 Building : "{5E74C18A47EE67FD}Prefabs/Tunnels/TT/TT_Brk_Cutting.et" {
  coords 2003.194 -47.896 1178.405
@@ -137639,6 +137651,10 @@ Building : "{60B99E24A3F30C85}Prefabs/Tunnels/TT/TT_Cave_Pass_GalleryCrawl.et" {
 Building : "{688FE6CF4DBAC7CE}Prefabs/Tunnels/TT/TT_Cave_Room_CrawlSlab.et" {
  coords 2021.181 -47.118 1268.083
  angles 0 70.228 0
+}
+SCR_DestructibleBuildingEntity : "{70789EA714968E0B}Prefabs/Structures/Bulding/HouseK/House_K_1_EP1.et" {
+ coords 351.369 -3.996 882.104
+ angles 0 -122.249 0
 }
 Building : "{73ACA96642FC3E6C}Prefabs/Tunnels/TT/TT_Cave_Room_SwimThrough.et" {
  coords 1977.609 -46.486 1301.168
@@ -137802,6 +137818,14 @@ Building : "{B1C65D918FA7AE8B}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeC.et" {
  coords 2003.824 -41.186 1309.69
  angles 0 105.233 0
 }
+SCR_DestructibleBuildingEntity : "{B56CBC1D463F9A16}Prefarbs/USE_THIS_New_buildings/Shed_01_WinDoor.et" {
+ coords 328.559 0 881.767
+ angles 0 -109.867 0
+}
+SCR_DestructibleBuildingEntity : "{B69D520D1514EF48}Prefabs/Structures/Bulding/Favella Shed/F_Blue_Shed_04.et" {
+ coords 434.585 0.007 888.812
+ angles 0 76.196 0
+}
 GameEnvironmentProbeEntity : "{B6B6A21399C5571B}Prefabs/World/DefaultWorld/EnvProbe_Default.et" {
  coords 1430.203 -37.1 987.364
 }
@@ -137813,6 +137837,10 @@ DecalEntity : "{BD7194E89FF448BA}PrefabLibrary/DefaultLibrary/Decals/Stains/Deca
  coords 1279.408 0 1128.438
  angles -90 -63.278 -180
  scale 2.223
+}
+SCR_DestructibleBuildingEntity : "{BE064DA02A8D9D0A}Prefarbs/USE_THIS_New_buildings/House_03_WinDoor.et" {
+ coords 316.44 0.005 931.851
+ angles 0 163.267 0
 }
 $grp Building : "{BF9DAEE232803035}Prefabs/Tunnels/TT/TT_Straight_Wide.et" {
  {
@@ -138035,6 +138063,10 @@ $grp Building : "{F120F6DEE0EC5C19}Prefabs/Tunnels/TT/TT_Trans_S_P.et" {
   coords 2029.977 -21.768 1425.222
   angles 0 9.997 0
  }
+}
+SCR_DestructibleBuildingEntity : "{F53BBDED56025161}Prefabs/Structures/Bulding/Favella Shed/F_Gray_Shed_03.et" {
+ coords 440.441 0.004 896.871
+ angles 0 168.876 0
 }
 $grp Building : "{FCD6046B33E5618D}Prefabs/Tunnels/TT/TT_Straight_4_A.et" {
  {
