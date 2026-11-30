@@ -137802,6 +137802,9 @@ Building : "{B1C65D918FA7AE8B}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeC.et" {
  coords 2003.824 -41.186 1309.69
  angles 0 105.233 0
 }
+GameEnvironmentProbeEntity : "{B6B6A21399C5571B}Prefabs/World/DefaultWorld/EnvProbe_Default.et" {
+ coords 1430.203 -37.1 987.364
+}
 Building : "{B7C7A7ECB2C56503}Prefabs/Tunnels/TT/TT_Curve_5_C.et" {
  coords 2029.977 -21.768 1425.222
  angles 0 -170.003 0
@@ -137878,6 +137881,10 @@ $grp Building : "{C8B5F393FF6B1CFC}Prefabs/Tunnels/TT/TT_Curve_15_A.et" {
   coords 2032.93 -41.826 1170.207
   angles 0 85.099 0
  }
+}
+GenericEntity : "{D9A0A009D0724216}Prefabs/Structures/CitadelTower_01.et" {
+ coords 1732.306 16.328 961.721
+ angles 0 -132.451 0
 }
 Building : "{E4180A497EB79016}Prefabs/Tunnels/TT/TT_Room_Drip_B.et" {
  coords 2046.925 -47.296 1275.627

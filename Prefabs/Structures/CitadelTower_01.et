@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "343B1AEF22244919"
+ components {
+  MeshObject "{DB30996218EA43A1}" {
+   Object "{3CE2B213879FD706}Prefabs/Structures/CitadelTower_01/CitadelTower_01.xob"
+  }
+  RigidBody "{E23376332DEC0562}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ coords 0 0 0
+}

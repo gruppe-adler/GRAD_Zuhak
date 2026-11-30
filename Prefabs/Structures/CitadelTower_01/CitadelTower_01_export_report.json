@@ -1,0 +1,262 @@
+{
+ "lods": {
+  "CitadelTower_01_LOD0": 197284,
+  "CitadelTower_01_LOD1": 97999,
+  "CitadelTower_01_LOD2": 49000,
+  "CitadelTower_01_LOD3": 23999,
+  "CitadelTower_01_LOD4": 12000,
+  "CitadelTower_01_LOD5": 5999,
+  "CitadelTower_01_LOD6": 3000,
+  "CitadelTower_01_LOD7": 1500
+ },
+ "lod0_split_vertices": 119314,
+ "lod0_materials": [
+  "CitadelTower_01_Wall",
+  "CitadelTower_01_Base",
+  "CitadelTower_01_Bark",
+  "CitadelTower_01_WoodEnd",
+  "CitadelTower_01_WallB",
+  "CitadelTower_01_WallC"
+ ],
+ "dimensions_m": [
+  13.09,
+  13.07,
+  9.54
+ ],
+ "colliders": {
+  "UTM_CitadelTower_01_Wall": {
+   "tris": 10000,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "removed_crumb_tris": 0,
+   "deviation_m": {
+    "mean": 0.009,
+    "p95": 0.024
+   }
+  },
+  "UTM_CitadelTower_01_Base": {
+   "tris": 4998,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "removed_crumb_tris": 2,
+   "deviation_m": {
+    "mean": 0.018,
+    "p95": 0.046
+   }
+  }
+ },
+ "beam_colliders": 9,
+ "walk": {
+  "floor_z_by_y": {
+   "7.0": -2.08,
+   "6.5": -0.83,
+   "6.0": -0.71,
+   "5.5": -0.5,
+   "5.0": -0.31,
+   "4.5": -0.22,
+   "4.0": -0.23,
+   "3.5": -0.25,
+   "3.0": -0.15,
+   "2.5": -0.06,
+   "2.0": -0.07,
+   "1.5": -0.05,
+   "1.0": 0.0,
+   "0.5": 0.0,
+   "0.0": 0.02
+  },
+  "max_step_per_10cm_from_door_to_centre": 0.07,
+  "min_half_width_clearance_m": 0.53,
+  "narrowest_at_y": 5.0,
+  "max_step_whole_path": 0.74
+ },
+ "sections": {
+  "CitadelTower_01_LOD0": {
+   "CitadelTower_01_WallB": [
+    54506,
+    33727
+   ],
+   "CitadelTower_01_WallC": [
+    54505,
+    31692
+   ],
+   "CitadelTower_01_Wall": [
+    54506,
+    34529
+   ],
+   "CitadelTower_01_Base": [
+    29987,
+    18005
+   ],
+   "CitadelTower_01_Bark": [
+    2880,
+    1737
+   ],
+   "CitadelTower_01_WoodEnd": [
+    900,
+    549
+   ]
+  },
+  "CitadelTower_01_LOD1": {
+   "CitadelTower_01_WallB": [
+    24100,
+    16449
+   ],
+   "CitadelTower_01_WallC": [
+    27024,
+    16679
+   ],
+   "CitadelTower_01_Wall": [
+    23888,
+    16848
+   ],
+   "CitadelTower_01_Base": [
+    22520,
+    13944
+   ],
+   "CitadelTower_01_Bark": [
+    409,
+    312
+   ],
+   "CitadelTower_01_WoodEnd": [
+    58,
+    76
+   ]
+  },
+  "CitadelTower_01_LOD2": {
+   "CitadelTower_01_WallB": [
+    10928,
+    8426
+   ],
+   "CitadelTower_01_WallC": [
+    12790,
+    8585
+   ],
+   "CitadelTower_01_Wall": [
+    10833,
+    8709
+   ],
+   "CitadelTower_01_Base": [
+    14315,
+    9391
+   ],
+   "CitadelTower_01_Bark": [
+    104,
+    118
+   ],
+   "CitadelTower_01_WoodEnd": [
+    30,
+    48
+   ]
+  },
+  "CitadelTower_01_LOD3": {
+   "CitadelTower_01_WallB": [
+    4881,
+    4461
+   ],
+   "CitadelTower_01_WallC": [
+    5849,
+    4448
+   ],
+   "CitadelTower_01_Wall": [
+    4884,
+    4637
+   ],
+   "CitadelTower_01_Base": [
+    8308,
+    5921
+   ],
+   "CitadelTower_01_Bark": [
+    64,
+    82
+   ],
+   "CitadelTower_01_WoodEnd": [
+    13,
+    31
+   ]
+  },
+  "CitadelTower_01_LOD4": {
+   "CitadelTower_01_WallB": [
+    2194,
+    2495
+   ],
+   "CitadelTower_01_WallC": [
+    2684,
+    2454
+   ],
+   "CitadelTower_01_Wall": [
+    2195,
+    2642
+   ],
+   "CitadelTower_01_Base": [
+    4867,
+    3862
+   ],
+   "CitadelTower_01_Bark": [
+    53,
+    71
+   ],
+   "CitadelTower_01_WoodEnd": [
+    7,
+    21
+   ]
+  },
+  "CitadelTower_01_LOD5": {
+   "CitadelTower_01_WallC": [
+    1261,
+    1437
+   ],
+   "CitadelTower_01_WallB": [
+    1008,
+    1338
+   ],
+   "CitadelTower_01_Wall": [
+    991,
+    1377
+   ],
+   "CitadelTower_01_Base": [
+    2698,
+    2472
+   ],
+   "CitadelTower_01_Bark": [
+    41,
+    61
+   ]
+  },
+  "CitadelTower_01_LOD6": {
+   "CitadelTower_01_WallC": [
+    664,
+    917
+   ],
+   "CitadelTower_01_WallB": [
+    475,
+    686
+   ],
+   "CitadelTower_01_Wall": [
+    477,
+    712
+   ],
+   "CitadelTower_01_Base": [
+    1384,
+    1540
+   ]
+  },
+  "CitadelTower_01_LOD7": {
+   "CitadelTower_01_WallC": [
+    410,
+    645
+   ],
+   "CitadelTower_01_WallB": [
+    249,
+    378
+   ],
+   "CitadelTower_01_Wall": [
+    231,
+    351
+   ],
+   "CitadelTower_01_Base": [
+    610,
+    859
+   ]
+  }
+ }
+}
