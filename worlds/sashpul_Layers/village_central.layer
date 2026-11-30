@@ -8,88 +8,31 @@ $grp PolylineShapeEntity {
    ShapePoint "{6AF971DC25A7BCC8}" {
     Position 35.61 0.912 3.682
    }
-   ShapePoint "{6AF971DCDC5C28A9}" {
-    Position -0.12 0.003 -0.125
-   }
-   ShapePoint "{6AF971DCF4432C24}" {
-    Position 7.113 0.423 5.52
-   }
-   ShapePoint "{6AF971DCF213D265}" {
-    Position 17.738 0.685 15.392
-   }
-   ShapePoint "{6AF971DCD1D8BAE5}" {
-    Position 20.122 0.896 12.249
+   ShapePoint "{6AFD6364D2FD1C63}" {
+    Position 22.459 0.944 2.096
    }
   }
   LineColor 0 0 0 0
   {
    WallGeneratorEntity : "{25A2E591AC54EF71}Prefabs/WEGenerators/Walls/Metal/WG_TinWall_01_rusty.et" {
     Flags 0x100003 0
-    m_iSeed 24786
+    m_iSeed 29978
     {
-     $grp SCR_DestructibleEntity : "{0C1D044EBE92ADBF}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_A_rusty.et" {
-      {
-       coords 29.689 0.928 3.199
-       angles 0 -186.363 0
-      }
-      {
-       coords 17.808 0.877 1.874
-       angles 0 -186.363 0
-      }
-      {
-       coords 11.348 0.711 9.465
-       angles 0 -42.848 0
-      }
+     SCR_DestructibleEntity : "{4CED256B088E2FF8}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_B_rusty.et" {
+      coords 35.63 0.912 3.862
+      angles 0 -187.634 0
      }
-     $grp SCR_DestructibleEntity : "{4CED256B088E2FF8}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_B_rusty.et" {
-      {
-       coords 35.629 0.912 3.861
-       angles 0 -186.363 0
-      }
-      {
-       coords 11.868 0.734 1.211
-       angles 0 -186.363 0
-      }
-      {
-       coords 5.927 0.243 0.549
-       angles 0 -186.363 0
-      }
-      {
-       coords 6.966 0.405 5.401
-       angles 0 -42.848 0
-      }
-     }
-     $grp SCR_DestructibleEntity : "{B2ED652EFDDC43B4}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_C_rusty.et" {
-      {
-       coords 23.749 0.98 2.536
-       angles 0 -186.363 0
-      }
-      {
-       coords -0.081 0.003 -0.141
-       angles 0 -38.201 0
-      }
+     SCR_DestructibleEntity : "{B2ED652EFDDC43B4}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_C_rusty.et" {
+      coords 29.703 0.928 3.067
+      angles 0 -187.634 0
      }
      SCR_DestructibleEntity : "{B8AE0A0E4A79C2B2}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_Pole_rusty.et" {
-      coords 19.558 0.845 13.116
-      angles 0 56.948 0
+      coords 23.78 0.936 2.274
+      angles 0 -187.634 0
      }
-     $grp SCR_DestructibleEntity : "{D34F3DD5D61E2F71}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_3m_rusty.et" {
-      {
-       coords 35.282 0.91 6.871
-       angles 0 84.136 0
-      }
-      {
-       coords 4.615 0.102 3.554
-       angles 0 -38.201 0
-      }
-      {
-       coords 15.729 0.692 13.529
-       angles 0 -42.848 0
-      }
-      {
-       coords 17.929 0.683 15.62
-       angles 0 56.948 0
-      }
+     SCR_DestructibleEntity : "{D34F3DD5D61E2F71}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_3m_rusty.et" {
+      coords 35.282 0.91 6.871
+      angles 0 84.13 0
      }
     }
    }
@@ -288,123 +231,543 @@ $grp PolylineShapeEntity {
    }
   }
  }
-}
-SplineShapeEntity {
- coords 1576.936 -41.72 1163.497
- Points {
-  ShapePoint "{6AF971DFF6D43980}" {
-   Position 6.406 0.008 5.882
-  }
-  ShapePoint "{6AF971DFF6D7FDB3}" {
-   Position -5.713 -0.052 -7.058
-   Data {
-    SplinePointData SplinePointData {
-     InTangent -1.378 -0.274 -16.172
-     OutTangent -1.378 -0.274 -16.172
-    }
+ {
+  coords 1526.71 -42.286 1113.074
+  Points {
+   ShapePoint "{6AFD6364D0215866}" {
+    Position 19.486 0.914 1.667
+   }
+   ShapePoint "{6AF971DCDC5C28A9}" {
+    Position -1.231 0.764 -0.615
+   }
+   ShapePoint "{6AF971DCF4432C24}" {
+    Position 6.726 0.73 5.937
+   }
+   ShapePoint "{6AF971DCF213D265}" {
+    Position 17.895 0.681 15.58
+   }
+   ShapePoint "{6AF971DCD1D8BAE5}" {
+    Position 21.328 0.843 10.985
    }
   }
-  ShapePoint "{6AF971DFF310670A}" {
-   Position 2.324 -0.283 -16.334
-   Data {
-    SplinePointData SplinePointData {
-     InTangent 2.78 -0.023 -1.437
-     OutTangent 2.78 -0.023 -1.437
+  LineColor 0 0 0 0
+  {
+   WallGeneratorEntity : "{25A2E591AC54EF71}Prefabs/WEGenerators/Walls/Metal/WG_TinWall_01_rusty.et" {
+    Flags 0x100003 0
+    m_iSeed 20069
+    {
+     $grp SCR_DestructibleEntity : "{0C1D044EBE92ADBF}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_A_rusty.et" {
+      {
+       coords 19.524 0.835 1.671
+       angles 0 -186.286 0
+      }
+      {
+       coords 13.581 0.779 1.016
+       angles 0 -186.286 0
+      }
+      {
+       coords 10.14 0.717 8.917
+       angles 0 -40.667 0
+      }
+     }
+     $grp SCR_DestructibleEntity : "{4CED256B088E2FF8}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_B_rusty.et" {
+      {
+       coords -1.347 0.765 -0.649
+       angles 0 -39.207 0
+      }
+      {
+       coords 5.605 0.738 5.021
+       angles 0 -40.667 0
+      }
+      {
+       coords 16.945 0.682 14.813
+       angles 0 41.128 0
+      }
+     }
+     SCR_DestructibleEntity : "{B2ED652EFDDC43B4}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_C_rusty.et" {
+      coords 7.637 0.423 0.362
+      angles 0 -186.286 0
+     }
+     SCR_DestructibleEntity : "{B8AE0A0E4A79C2B2}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_6m_Pole_rusty.et" {
+      coords 21.444 0.844 10.884
+      angles 0 41.128 0
+     }
+     $grp SCR_DestructibleEntity : "{D34F3DD5D61E2F71}Prefabs/Structures/Walls/Metal/TinWall_01_rusty/TinWall_01_3m_rusty.et" {
+      {
+       coords 1.694 0.622 -0.293
+       angles 0 -186.286 0
+      }
+      {
+       coords 3.286 0.745 3.131
+       angles 0 -39.207 0
+      }
+      {
+       coords 14.675 0.694 12.814
+       angles 0 -40.667 0
+      }
+     }
     }
    }
-  }
-  ShapePoint "{6AF971DFF09B3AE8}" {
-   Position 14.121 -0.269 -27.915
-  }
-  ShapePoint "{6AF971DFFE6E5A19}" {
-   Position 15.743 -0.232 -35.451
-  }
-  ShapePoint "{6AF971DFFECE0594}" {
-   Position 3.894 0.028 -46.781
-  }
-  ShapePoint "{6AF971DFFC05AFF5}" {
-   Position -17.794 0.39 -50
-  }
-  ShapePoint "{6AF971DFFA365D44}" {
-   Position -40.198 0.124 -51.806
-  }
-  ShapePoint "{6AF971DFFAB0847B}" {
-   Position -54.068 -0.483 -53.767
-  }
-  ShapePoint "{6AF971DFF87E4C2A}" {
-   Position -65.684 -0.309 -60.686
   }
  }
  {
-  RoadGeneratorEntity : "{41CEDBF0493A26A5}PrefabLibrary/DefaultLibrary/Generators/Roads/Dirt/RG_Road_Dirt_02.et" {
-   coords -66.618 15.912 -52.528
-   RoadWidth 4
-   RoadFalloffWidth 10
-   {
-    RoadEntity {
-     ID "556C65569DF42CF7"
-     SplinePoints {
-      ShapePoint "{556C65561A62B78A}" {
-       Position 73.024 -15.905 58.41
-      }
-      ShapePoint "{556C65561A62EBA9}" {
-       Position 60.905 -15.964 45.47
-       Data {
-        SplinePointData "{00000000D8F1BA4F}" {
-         InTangent -1.378 -0.274 -16.172
-         OutTangent -1.378 -0.274 -16.172
-        }
-       }
-      }
-      ShapePoint "{6A5B594C8E113F5B}" {
-       Position 68.942 -16.195 36.194
-       Data {
-        SplinePointData "{00000000D8F1BA4F}" {
-         InTangent 2.78 -0.023 -1.437
-         OutTangent 2.78 -0.023 -1.437
-        }
-       }
-      }
-      ShapePoint "{6A5B594C8E113CFD}" {
-       Position 80.739 -16.181 24.613
-      }
-      ShapePoint "{6A5B594C8E113CA7}" {
-       Position 82.361 -16.144 17.077
-      }
-      ShapePoint "{6A8D3328CEA2AA8D}" {
-       Position 70.512 -15.884 5.747
-      }
-      ShapePoint "{6AF971DFD5661F56}" {
-       Position 48.824 -15.522 2.528
-      }
-      ShapePoint "{6AF971DFD5661F0B}" {
-       Position 26.42 -15.788 0.722
-      }
-      ShapePoint "{6AF971DFD5661FE3}" {
-       Position 12.55 -16.395 -1.239
-      }
-      ShapePoint "{6AF971DFD5661C50}" {
-       Position 0.934 -16.221 -8.158
-      }
+  coords 1526.71 -42.286 1113.074
+  Points {
+   ShapePoint "{6AFD6364D0215866}" {
+    Position 17.378 0.87 1.544
+   }
+  }
+  LineColor 0 0 0 0
+  {
+   WallGeneratorEntity : "{25A2E591AC54EF71}Prefabs/WEGenerators/Walls/Metal/WG_TinWall_01_rusty.et" {
+    Flags 0x100003 0
+    m_iSeed 5129
+   }
+  }
+ }
+}
+$grp SplineShapeEntity {
+ {
+  coords 1576.936 -41.72 1163.497
+  Points {
+   ShapePoint "{6AF971DFF6D43980}" {
+    Position 1.472 0.015 1.053
+   }
+   ShapePoint "{6AF971DFF6D7FDB3}" {
+    Position -4.792 -0.069 -7.598
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 2.645 -0.249 -15.035
+      OutTangent 2.645 -0.249 -15.035
      }
-     IsClosedSpline 0
-     Width 4
+    }
+   }
+   ShapePoint "{6AF971DFF310670A}" {
+    Position 2.638 -0.277 -15.773
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 6.413 -0.059 -5.11
+      OutTangent 6.413 -0.059 -5.11
+     }
+    }
+   }
+   ShapePoint "{6AF971DFF09B3AE8}" {
+    Position 14.121 -0.269 -27.915
+   }
+   ShapePoint "{6AF971DFFE6E5A19}" {
+    Position 15.743 -0.232 -35.451
+   }
+   ShapePoint "{6AF971DFFECE0594}" {
+    Position 3.894 0.028 -46.781
+   }
+   ShapePoint "{6AF971DFFC05AFF5}" {
+    Position -17.794 0.39 -50
+   }
+   ShapePoint "{6AF971DFFA365D44}" {
+    Position -40.198 0.124 -51.806
+   }
+   ShapePoint "{6AF971DFFAB0847B}" {
+    Position -54.068 -0.483 -53.767
+   }
+   ShapePoint "{6AF971DFF87E4C2A}" {
+    Position -65.684 -0.309 -60.686
+   }
+  }
+  {
+   RoadGeneratorEntity : "{41CEDBF0493A26A5}PrefabLibrary/DefaultLibrary/Generators/Roads/Dirt/RG_Road_Dirt_02.et" {
+    coords -66.618 15.912 -52.528
+    RoadWidth 4
+    RoadFalloffWidth 10
+    {
+     RoadEntity {
+      ID "556C65569DF42CF7"
+      SplinePoints {
+       ShapePoint "{556C65561A62B78A}" {
+        Position 68.09 -15.897 53.581
+       }
+       ShapePoint "{556C65561A62EBA9}" {
+        Position 61.826 -15.981 44.93
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 2.645 -0.249 -15.035
+          OutTangent 2.645 -0.249 -15.035
+         }
+        }
+       }
+       ShapePoint "{6A5B594C8E113F5B}" {
+        Position 69.256 -16.189 36.755
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 6.413 -0.059 -5.11
+          OutTangent 6.413 -0.059 -5.11
+         }
+        }
+       }
+       ShapePoint "{6A5B594C8E113CFD}" {
+        Position 80.739 -16.181 24.613
+       }
+       ShapePoint "{6A5B594C8E113CA7}" {
+        Position 82.361 -16.144 17.077
+       }
+       ShapePoint "{6A8D3328CEA2AA8D}" {
+        Position 70.512 -15.884 5.747
+       }
+       ShapePoint "{6AF971DFD5661F56}" {
+        Position 48.824 -15.522 2.528
+       }
+       ShapePoint "{6AF971DFD5661F0B}" {
+        Position 26.42 -15.788 0.722
+       }
+       ShapePoint "{6AF971DFD5661FE3}" {
+        Position 12.55 -16.395 -1.239
+       }
+       ShapePoint "{6AF971DFD5661C50}" {
+        Position 0.934 -16.221 -8.158
+       }
+      }
+      IsClosedSpline 0
+      Width 4
+     }
     }
    }
   }
  }
+ {
+  coords 1584.595 -41.991 1153.151
+  Points {
+   ShapePoint "{6AFD63634C783C77}" {
+    Position -1.373 -0.006 0.872
+   }
+   ShapePoint "{6AFD63634C7BE412}" {
+    Position 1.874 -0.006 -6.178
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.428 -0.001 -4.809
+      OutTangent 0.428 -0.001 -4.809
+     }
+    }
+   }
+   ShapePoint "{6AFD63634AA3CA69}" {
+    Position 2.589 -0.006 -12.153
+   }
+   ShapePoint "{6AFD63634BEF3C39}" {
+    Position 6.511 0.002 -17.406
+   }
+  }
+  {
+   RoadGeneratorEntity : "{41CEDBF0493A26A5}PrefabLibrary/DefaultLibrary/Generators/Roads/Dirt/RG_Road_Dirt_02.et" {
+    coords -7.46 0.087 -0.176
+    RoadWidth 4
+    RoadFalloffWidth 10
+    {
+     RoadEntity {
+      ID "556C65569DF42CF7"
+      SplinePoints {
+       ShapePoint "{556C65561A62B78A}" {
+        Position 6.087 -0.093 1.047
+       }
+       ShapePoint "{556C65561A62EBA9}" {
+        Position 9.334 -0.093 -6.003
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 0.428 -0.001 -4.809
+          OutTangent 0.428 -0.001 -4.809
+         }
+        }
+       }
+       ShapePoint "{6A5B594C8E113F5B}" {
+        Position 10.049 -0.093 -11.978
+       }
+       ShapePoint "{6A5B594C8E113CFD}" {
+        Position 13.971 -0.085 -17.23
+       }
+      }
+      IsClosedSpline 0
+      Width 4
+     }
+    }
+   }
+  }
+ }
+ {
+  coords 1541.363 -41.528 1121.344
+  Points {
+   ShapePoint "{6AFD6366C67A58FC}" {
+    Position -1.932 -0.05 1.755
+   }
+   ShapePoint "{6AFD6366C67A027F}" {
+    Position 4.391 0.08 -1.751
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 4.015 0.06 -4.57
+      OutTangent 4.015 0.06 -4.57
+     }
+    }
+   }
+   ShapePoint "{6AFD6366C789F412}" {
+    Position 7.412 0.077 -7.023
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 5.734 0.058 -7.952
+      OutTangent 5.734 0.058 -7.952
+     }
+    }
+   }
+   ShapePoint "{6AFD6366C5576052}" {
+    Position 17.725 0.201 -7.795
+   }
+  }
+  {
+   RoadGeneratorEntity : "{41CEDBF0493A26A5}PrefabLibrary/DefaultLibrary/Generators/Roads/Dirt/RG_Road_Dirt_02.et" {
+    coords 5.267 0.049 -8.376
+    RoadWidth 4
+    RoadFalloffWidth 10
+    {
+     RoadEntity {
+      ID "556C65569DF42CF7"
+      SplinePoints {
+       ShapePoint "{556C65561A62B78A}" {
+        Position -7.199 -0.099 10.131
+       }
+       ShapePoint "{556C65561A62EBA9}" {
+        Position -0.876 0.032 6.625
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 4.015 0.06 -4.57
+          OutTangent 4.015 0.06 -4.57
+         }
+        }
+       }
+       ShapePoint "{6A5B594C8E113F5B}" {
+        Position 2.145 0.028 1.353
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 5.734 0.058 -7.952
+          OutTangent 5.734 0.058 -7.952
+         }
+        }
+       }
+       ShapePoint "{6A5B594C8E113CFD}" {
+        Position 12.459 0.153 0.581
+       }
+      }
+      IsClosedSpline 0
+      Width 4
+     }
+    }
+   }
+  }
+ }
+}
+GenericEntity : "{0069250C5CBB7F7B}PrefabLibrary/DefaultLibrary/Props/Civilian/SackTruck_01.et" {
+ coords 1545.137 -41.494 1123.531
+ angles -0.856 0.013 -0.856
 }
 SCR_DestructibleBuildingEntity : "{0A7F65814BBE3771}Prefabs/Structures/Bulding/HouseK/House_K_3_EP1_Full.et" {
  coords 1568.772 -41.536 1143.539
  angles 0 -134.858 0
 }
+StaticModelEntity : "{1166DF37DD84C408}PrefabLibrary/DefaultLibrary/Props/Civilian/Garden/VegetableBed_01_big.et" {
+ coords 1574.486 -0.134 1121.931
+ angles 0 -95.575 0
+}
+GenericEntity : "{1C550797FEBCB68F}PrefabLibrary/DefaultLibrary/Props/Industrial/GasWelder_01.et" {
+ coords 1541.068 -41.585 1124.411
+ angles 0.273 140.296 0.329
+}
+$grp Tree : "{1CE46A53F513E951}PrefabLibrary/DefaultLibrary/Vegetation/Plants/p_artemisia_vulgaris_0s.et" {
+ {
+  coords 1591.166 0.021 1142.803
+  angles 0.922 178.742 -4.257
+  scale 1.116
+ }
+ {
+  coords 1595.215 -0.032 1138.159
+  angles 1.455 -173.976 -4.105
+  scale 1.116
+ }
+}
+DecalEntity : "{23547DEEEC8AB053}Prefabs/Decals/Blood/Decal_Blood_2.et" {
+ coords 1537.677 0.007 1117.333
+ angles -90 -180 -180
+ scale 0.68
+}
+StaticModelEntity : "{2692D2E817172D1B}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalGate_01_Long_S.et" {
+ coords 1546.195 0.024 1114.868
+ angles 0 -6.474 0
+}
+$grp StaticModelEntity : "{28523544C90FE721}PrefabLibrary/DefaultLibrary/Vegetation/Plants/c_achillea_millefolium_01.et" {
+ {
+  coords 1591.776 0 1141.684
+  angles -0.373 -119.339 0.21
+  scale 1.156
+ }
+ {
+  coords 1593.319 0 1139.115
+  angles 0 118.389 0
+  scale 1.127
+ }
+}
 GenericEntity : "{2BCCA31989E825C8}PrefabLibrary/DefaultLibrary/Props/Military/BTR70_wreck.et" {
  coords 1604.504 -41.182 1132.025
  angles -0.566 46.157 -1.027
 }
+GenericEntity : "{2DFD11FA1B85A6CA}PrefabLibrary/DefaultLibrary/Props/Industrial/CargoContainer_01_10ft/CargoContainer_01_10ft_grey.et" {
+ coords 1531.658 -41.761 1115.891
+ angles 3.073 51.583 -0.254
+}
+GenericEntity : "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et" {
+ coords 1529.938 -40.862 1114.848
+ angles -2.604 -124.178 0.734
+}
+GenericEntity : "{39CFEF5150FEA35A}PrefabLibrary/DefaultLibrary/Props/Civilian/ChairOld_01.et" {
+ coords 1531.123 -41.616 1115.437
+ angles 3.07 50.989 -0.286
+}
+GenericEntity : "{3D54B486FA666640}Prefabs/Structures/Market/SmallStand.et" {
+ coords 1587.524 -41.989 1135.499
+ angles 0 -135.317 0
+}
+$grp SCR_DestructibleEntity : "{3E4497B965824BD3}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_octa_Base.et" {
+ {
+  coords 1586.319 -41.76 1162.817
+  angles 0 -43.953 0
+ }
+ {
+  coords 1587.307 -41.777 1163.768
+  angles 0 -40.601 0
+ }
+ {
+  coords 1588.293 -41.786 1164.671
+  angles 0 -41.87 0
+ }
+ {
+  coords 1589.319 -41.785 1165.572
+  angles 0 -39.35 0
+ }
+}
+$grp Tree : "{407A7B6D0444D05B}PrefabLibrary/DefaultLibrary/Vegetation/Plants/b_urtica_dioica_0s.et" {
+ {
+  coords 1590.303 0.023 1143.241
+  angles -1.007 212.098 -2.823
+  scale 1.231
+ }
+ {
+  coords 1591.604 0 1142.193
+  angles 0.176 24.344 -0.39
+  scale 0.954
+ }
+ {
+  coords 1594.415 -0.036 1138.703
+  angles -0.645 -140.63 -2.404
+  scale 1.231
+ }
+ {
+  coords 1575.15 0.091 1120.036
+  angles -1.85 -12.583 -3.058
+  scale 1.143
+ }
+ {
+  coords 1574.13 0.078 1120.034
+  angles 3.329 -75.459 -1.002
+  scale 1.143
+ }
+ {
+  coords 1573.875 0.095 1120.936
+  angles -2.612 -75.331 -3.494
+  scale 1.143
+ }
+ {
+  coords 1574.895 0.15 1120.938
+  angles 1.82 -11.711 13.08
+  scale 1.143
+ }
+ {
+  coords 1573.92 0.122 1122.633
+  angles 2.047 165.633 -1.873
+  scale 1.143
+ }
+ {
+  coords 1574.842 0.133 1122.656
+  angles -0.492 100.882 7.887
+  scale 1.143
+ }
+ {
+  coords 1574.863 0.153 1121.744
+  angles -3.922 100.923 15.147
+  scale 1.143
+ }
+ {
+  coords 1573.847 0.142 1121.714
+  angles 1.723 167.785 -8.408
+  scale 1.143
+ }
+ {
+  coords 1573.897 0.177 1123.639
+  angles -2.436 168.252 -7.465
+  scale 1.143
+ }
+ {
+  coords 1574.749 0.185 1123.463
+  angles -2.024 100.562 3.619
+  scale 1.143
+ }
+}
+GenericEntity : "{43890921C37778E9}PrefabLibrary/DefaultLibrary/Props/Industrial/MarsBoxContainer_01.et" {
+ coords 1548.811 -41.443 1122.44
+ angles 0 -133.106 0
+}
+GenericEntity : "{48C9E7CE89BA2360}PrefabLibrary/DefaultLibrary/Props/Garbage/TirePile_01_medium.et" {
+ coords 1537.213 -41.571 1120.125
+ angles 0 -48.219 0
+}
 SCR_DestructibleBuildingEntity : "{4C2C7FEB6DE91EAF}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full_White.et" {
  coords 1582.007 -41.905 1130.556
  angles 0 -42.682 0
+}
+GenericEntity : "{518CE3793C15C5F2}PrefabLibrary/DefaultLibrary/Props/Agricultural/WaterTank_01/WaterTank_01_v2.et" {
+ coords 1595.303 -42.014 1153.394
+ angles -0.653 -130.312 0.554
+}
+GenericEntity : "{520CC573CA9FBC4F}Prefabs/Structures/Wreck/uh60.et" {
+ coords 1811.423 -48.424 1675.754
+ angles -0.495 54.682 -0.698
+}
+GenericEntity : "{5452BDA9DEFBA5E6}PrefabLibrary/DefaultLibrary/Props/Garbage/TirePile_01_small.et" {
+ coords 1537.206 -41.028 1120.207
+ angles 0.119 -159.993 1.348
+}
+GenericEntity : "{5D31850B326BA246}Prefabs/Props/Industrial/AirCompressor_01/AirCompressor_01.et" {
+ coords 1538.89 -41.58 1122.105
+ angles 0.43 53.239 -0.855
+}
+GenericEntity : "{62624FA037F8B71B}PrefabLibrary/DefaultLibrary/Props/Civilian/Recreation/DeckChair_01/DeckChair_01_greenstripe.et" {
+ coords 1527.914 -41.957 1113.658
+ angles 2.107 63.651 -0.566
+}
+GenericEntity : "{6C80117E4E9740AC}Prefabs/Structures/Market/Meal.et" {
+ coords 1588.953 -41.979 1130.49
+ angles 0 -54.391 0
+}
+$grp Tree : "{7340DB3BF8D6DABB}PrefabLibrary/DefaultLibrary/Vegetation/Plants/p_echium_vulgare_0s.et" {
+ {
+  coords 1590.86 0.009 1142.353
+  angles -3.249 234.752 0.377
+  scale 1.218
+ }
+ {
+  coords 1592.554 0 1140.623
+  angles -2.2 341.85 -5.931
+  scale 1.407
+ }
+ {
+  coords 1594.854 -0.04 1137.752
+  angles -3.076 -117.999 0.904
+  scale 1.218
+ }
+}
+GenericEntity : "{74BA7E97319D69C3}PrefabsEditable/Auto/Props/VehicleParts/Tires/E_Tire_Ural4320_pile.et" {
+ coords 1552.67 -41.384 1118.118
 }
 SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Bulding/HouseL/House_L_3_EP1_Full.et" {
  coords 1568.05 -41.704 1120.577
@@ -415,8 +778,13 @@ SCR_DestructibleBuildingEntity : "{7C7C2357690B0BC2}Prefabs/Structures/Bulding/H
  angles 0 137.71 0
 }
 SCR_DestructibleBuildingEntity : "{89732831F26334E8}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1_Full.et" {
- coords 1583.837 -41.936 1159.439
+ coords 1583.837 -42.074 1159.439
  angles 0 47.077 0
+}
+Tree : "{8BE77738D77B8ACE}PrefabLibrary/DefaultLibrary/Vegetation/Plants/p_carduus_acanthoides_0s.et" {
+ coords 1593.581 0.04 1139.763
+ angles 0 34.839 0
+ scale 1.049
 }
 SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Bulding/HouseL/House_L_7_EP1.et" {
  coords 1597.243 -41.739 1144.51
@@ -426,9 +794,135 @@ GenericEntity : "{9BEF8533BCBEBFC1}PrefabLibrary/DefaultLibrary/Props/Military/S
  coords 1586.974 -41.896 1127.781
  angles 0.946 -144.731 0.145
 }
+GenericEntity : "{A10A168FDA3FA657}PrefabLibrary/DefaultLibrary/Props/Industrial/ConcretePanel_01_stack.et" {
+ coords 1536.489 -41.583 1115.066
+ angles -0.148 -6.611 -1.275
+}
+GenericEntity : "{A7C844EE85DBB3F5}PrefabLibrary/DefaultLibrary/Props/Civilian/WateringCan_01.et" {
+ coords 1589.692 -41.996 1144.662
+ angles 0 156.384 0
+}
+$grp GenericEntity : "{A9ABB5DF9160A75B}PrefabLibrary/DefaultLibrary/Props/Industrial/VehicleGarbage_01_pile_small.et" {
+ {
+  coords 1581.529 -41.996 1152.575
+  angles 0 -91.529 0
+ }
+ {
+  coords 1588.909 -41.93 1154.188
+  angles 0.138 161.219 0.405
+ }
+ {
+  coords 1544.268 -41.52 1123.684
+  angles 0.652 -156.058 1.694
+ }
+}
+$grp GenericEntity : "{AEDCB4708FE94641}PrefabLibrary/DefaultLibrary/Props/Industrial/VehicleGarbage_01_pile_medium.et" {
+ {
+  coords 1585.896 -41.976 1153.916
+  angles 0.233 139.34 0.928
+ }
+ {
+  coords 1543.007 -41.565 1124.471
+  angles -1.226 -92.522 1.339
+ }
+}
+SCR_DestructibleBuildingEntity : "{BC75DD14FA38D773}Prefabs/Structures/Bulding/Military/Toilet.et" {
+ coords 1534.785 -0.001 1119.344
+ angles -0.862 -37.649 -0.416
+}
+$grp GenericEntity : "{BEC5AFE34DD32C87}Prefabs/Structures/flowers/canabis_sign.et" {
+ {
+  coords 1589.197 -41.173 1165.636
+ }
+ {
+  coords 1588.257 -41.283 1164.696
+  angles 0 43.316 0
+ }
+ {
+  coords 1587.203 -41.265 1163.859
+ }
+ {
+  coords 1586.198 -41.245 1162.867
+ }
+}
+GenericEntity : "{C70D9DAB40548BCF}PrefabLibrary/DefaultLibrary/Props/Industrial/TableWorkshop_01_short.et" {
+ coords 1529.921 -41.868 1114.837
+ angles 2.539 51.36 -0.934
+}
+GenericEntity : "{C7355C677790A42C}PrefabsEditable/Auto/Compositions/Misc/SubCompositions/E_Tire_Ural4320_pile_01.et" {
+ coords 1553.814 -41.386 1118.813
+ angles 0 -130.901 0
+}
+GenericEntity : "{CB057766B806B3D1}PrefabLibrary/DefaultLibrary/Props/Industrial/MarsBoxContainer_01_dst.et" {
+ coords 1550.129 -41.443 1120.803
+ angles 0 46.914 0
+}
 SCR_DestructibleBuildingEntity : "{CDEC6290D9424C36}PrefabLibrary/DefaultLibrary/Structures/Industrial/RampVehicle_01_metal.et" {
  coords 1605.332 -0.048 1132.895
  angles 0 -134.059 0
+}
+GenericEntity : "{CE99ED95803B77BE}Prefabs/Structures/Market/CarpetRack.et" {
+ coords 1590.994 -41.979 1146.29
+ angles 0 -45.243 0
+}
+GenericEntity : "{D486FC7879A7AC40}PrefabLibrary/DefaultLibrary/Props/Industrial/EngineCrane_01.et" {
+ coords 1540.371 -41.56 1122.66
+ angles 0.712 114.586 -1.556
+}
+GenericEntity : "{D70034C04BF6173B}PrefabLibrary/DefaultLibrary/Props/Industrial/MarsBoxContainer_01_Wood.et" {
+ coords 1551.595 -41.443 1119.363
+ angles 0 -132.484 0
+}
+Tree : "{DAC73D725C55686B}PrefabLibrary/DefaultLibrary/Vegetation/Plants/p_arctium_lappa_0s.et" {
+ coords 1596.79 -0.001 1136.124
+ angles -0.267 -141.41 0.335
+ scale 1.16
+}
+GenericEntity : "{DAF6B1C250F964B0}Prefabs/Structures/Market/StandCar.et" {
+ coords 1568.725 -41.583 1124.936
+ angles 0 -95.806 0
+}
+$grp StaticModelEntity : "{DE03975F0803FCCB}PrefabLibrary/DefaultLibrary/Vegetation/Plants/c_vaccinium_myrtillus_01.et" {
+ {
+  coords 1592.943 0 1140.06
+  angles 0 48.155 0
+  scale 1.056
+ }
+ {
+  coords 1594.039 0 1139.145
+  angles 0 48.155 0
+  scale 1.056
+ }
+ {
+  coords 1595.916 0 1137.523
+  angles 0 48.155 0
+  scale 1.056
+ }
+ {
+  coords 1597.604 0 1135.316
+  angles 0 48.155 0
+  scale 1.056
+ }
+}
+GenericEntity : "{E9001839B5F2D85E}Prefabs/Structures/Wreck/volha.et" {
+ coords 1578.459 -41.717 1122.855
+ angles 1.036 -59.336 1.609
+}
+GenericEntity : "{E90B0E28F74CCA3F}PrefabLibrary/DefaultLibrary/Props/Garbage/Junk_01_pile_long.et" {
+ coords 1541.765 -41.486 1116.234
+ angles -0.477 -3.306 -0.83
+}
+$grp DecalEntity : "{EDC06ABFC31E334F}Prefabs/Decals/Blood/Decal_Blood_9.et" {
+ {
+  coords 1534.009 0.037 1117.171
+  angles -90 0 72.481
+  scale 2.5
+ }
+ {
+  coords 1536.401 -0.006 1117.434
+  angles -90 0 92.539
+  scale 2.5
+ }
 }
 $grp Tree : "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1f.et" {
  {
@@ -456,4 +950,77 @@ $grp Tree : "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_b
   angles -1.047 146.853 -0.093
   scale 0.955
  }
+}
+$grp GenericEntity : "{F337792A8F2A669B}PrefabsEditable/Auto/Props/Civilian/E_BeerBottle_01_empty_brown.et" {
+ {
+  coords 1529.43 -40.883 1114.967
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.957 -40.869 1114.3
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.548 -40.882 1114.689
+  angles -0.191 -22.476 -2.698
+ }
+ {
+  coords 1529.978 -40.867 1114.381
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.776 -40.875 1114.469
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.498 -40.882 1114.86
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.696 -40.875 1114.687
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1530.103 -40.346 1114.634
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.798 -40.353 1115.104
+  angles 0.854 -0.038 -2.567
+ }
+ {
+  coords 1529.901 -40.352 1114.899
+  angles 0.854 -0.038 -2.567
+ }
+}
+$grp GenericEntity : "{F47C56E3678C7D87}PrefabLibrary/DefaultLibrary/Props/Industrial/VehicleGarbage_01_pile_large.et" {
+ {
+  coords 1590.147 -41.699 1169.517
+  angles -0.226 -130.238 -0.93
+ }
+ {
+  coords 1547.016 -41.458 1123.576
+  angles -0.65 -49.419 -0.557
+ }
+ {
+  coords 1545.259 -41.514 1124.756
+  angles 2.046 121.6 0.756
+ }
+ {
+  coords 1543.537 -41.586 1126.191
+  angles -0.101 -147.396 0.952
+ }
+}
+GenericEntity : "{F615B6A4B659E1BA}Prefabs/Structures/Wreck/lada_white.et" {
+ coords 1585.249 -41.997 1150.127
+ angles 0 -29.57 0
+}
+GenericEntity : "{FBAD3E320F88F397}Prefabs/Structures/Wreck/tractor_2.et" {
+ coords 1550.728 -41.59 1134.861
+ angles 0.005 135.515 -0.605
+}
+DecalEntity : "{FBFC142F9503AE0F}Prefabs/Decals/Blood/Decal_Blood_4.et" {
+ coords 1532.907 -0.021 1116.773
+ angles -90 -180 -180
+ scale 1.776
 }
