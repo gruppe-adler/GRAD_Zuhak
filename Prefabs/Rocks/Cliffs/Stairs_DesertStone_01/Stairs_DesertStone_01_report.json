@@ -1,0 +1,30 @@
+{
+ "asset": "Stairs_DesertStone_01",
+ "source": "Meshy_AI_Desert_Stone_Stairway_20261130_generate.fbx (3.2M tris), scaled x2.5",
+ "dimensions_m": [
+  4.15,
+  4.75,
+  2.67
+ ],
+ "m_per_uv_unit": 9.078,
+ "mask_px_per_m": 451,
+ "lods": {
+  "Stairs_DesertStone_01_LOD0": 70000,
+  "Stairs_DesertStone_01_LOD1": 35000,
+  "Stairs_DesertStone_01_LOD2": 17500,
+  "Stairs_DesertStone_01_LOD3": 8800,
+  "Stairs_DesertStone_01_LOD4": 4400,
+  "Stairs_DesertStone_01_LOD5": 2200,
+  "Stairs_DesertStone_01_LOD6": 1100
+ },
+ "collider": {
+  "tris": 7834,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "deviation_from_LOD0_m": {
+   "mean": 0.004,
+   "p95": 0.01,
+   "max": 0.039
+  }
+ }
+}

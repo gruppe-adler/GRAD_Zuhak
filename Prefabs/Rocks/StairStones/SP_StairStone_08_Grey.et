@@ -1,0 +1,13 @@
+GenericEntity : "{5A10000000000801}Prefabs/Rocks/StairStones/SP_StairStone_08.et" {
+ ID "225C52691DAF8274"
+ components {
+  MeshObject "{316C4F6C43DDB889}" {
+   Materials {
+    MaterialAssignClass "{5296B9BA305C094C}" {
+     SourceMaterial "SP_StairStone"
+     AssignedMaterial "{57E584770CB16A46}Prefabs/Rocks/StairStones/Data/SP_StairStone_Grey.emat"
+    }
+   }
+  }
+ }
+}

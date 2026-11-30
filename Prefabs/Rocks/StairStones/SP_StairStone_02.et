@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "E47923161BD64252"
+ components {
+  MeshObject "{F64AC635C12B1039}" {
+   Object "{5E25B739FC40F742}Prefabs/Rocks/StairStones/Data/SP_StairStone_02.xob"
+   LODFactors {
+    4 4 4 4
+   }
+   PixelSizeScale 4
+   ObjectHeightmapBias 1
+  }
+  RigidBody "{8426449CE79C0349}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

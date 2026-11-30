@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "2002DA2CF6033649"
+ components {
+  MeshObject "{D35FD20C2EF90F6E}" {
+   Object "{30E76E188389F39F}Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01.xob"
+  }
+  RigidBody "{7877445A11C38B49}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

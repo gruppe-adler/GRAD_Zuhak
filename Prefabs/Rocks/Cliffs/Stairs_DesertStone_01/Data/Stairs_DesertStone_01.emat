@@ -1,0 +1,33 @@
+MatPBRMulti {
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ MaskMap "{B2B293B17504A13F}Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01_MASK.edds"
+ GlobalNMOMap "{F931F51E210FB265}Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01_NMO.edds"
+ BCR_1 "{2CE1BF1D7F82CCC0}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_ScreeWarm_BCR.edds"
+ NMO_1 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ UVTransform_1 MatUVTransform {
+  TilingU 4.54
+  TilingV 4.54
+ }
+ Enabled_2 1
+ BCR_2 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
+ NMO_2 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ UVTransform_2 MatUVTransform {
+  TilingU 3.36
+  TilingV 3.36
+  Rotation 90
+ }
+ Enabled_3 1
+ BCR_3 "{88C99B64B7A637E7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneTan_BCR.edds"
+ NMO_3 "{B01120F66ED16579}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneTan_NMO.edds"
+ UVTransform_3 MatUVTransform {
+  TilingU 5.67
+  TilingV 5.67
+ }
+ Enabled_4 1
+ BCR_4 "{695F589A45B69C59}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneDark_BCR.edds"
+ NMO_4 "{5187E3089CC1CEC7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneDark_NMO.edds"
+ UVTransform_4 MatUVTransform {
+  TilingU 5.67
+  TilingV 5.67
+ }
+}
