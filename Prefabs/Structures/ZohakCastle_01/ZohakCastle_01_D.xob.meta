@@ -1,0 +1,189 @@
+MetaFileClass {
+ Name "{16EFD0CF88FAFA4F}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_D.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{BAB27A83BB5CB123}" {
+     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
+     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
+    }
+    MaterialAssignClass "{FDAFAA9FF57F8C37}" {
+     SourceMaterial "ZohakCastle_01_D_Wall"
+     AssignedMaterial "{AFCDB3D8B5B40A04}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_D_Wall.emat"
+    }
+    MaterialAssignClass "{3DB4753EE672C1BC}" {
+     SourceMaterial "ZohakCastle_01_D_Ground"
+     AssignedMaterial "{A88FB2C115EAF172}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_D_Ground.emat"
+    }
+    MaterialAssignClass "{CA292E8A03D37515}" {
+     SourceMaterial "ZohakCastle_01_D_Cave"
+     AssignedMaterial "{8B1CDBF1B01C1886}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_D_Cave.emat"
+    }
+    MaterialAssignClass "{83533BC04982837A}" {
+     SourceMaterial "ZohakCastle_01_D_Wall2"
+     AssignedMaterial "{AFCDB3D8B5B40A04}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_D_Wall.emat"
+    }
+   }
+   VolumeParams {
+    VolumeParam BOXVOL_01 {
+     Lerp 200
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_02 {
+     Lerp 200
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_03 {
+     Lerp 200
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_04 {
+     Lerp 200
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_05 {
+     Lerp 150
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_06 {
+     Lerp 150
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_07 {
+     Lerp 200
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_08 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_09 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_10 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_11 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_12 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_13 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_14 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_15 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_16 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_17 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_18 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_19 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_20 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_21 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_22 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_23 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+   }
+   MeshParams {
+    MeshParam ZohakCastle_01_D {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_ZohakCastle_01_D {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{5EB83EE4CD0F5958}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{129778FE7212357C}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{EA58D6AE138EBA19}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{96399BF7300D2096}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{72A33DBEC05594C2}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{0D03BFCEF1EEAB5E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{A56299F8F86592CD}" {
+   }
+  }
+ }
+}

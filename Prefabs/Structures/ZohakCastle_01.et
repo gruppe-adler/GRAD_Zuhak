@@ -1,0 +1,86 @@
+GenericEntity {
+ ID "F177007A17B54360"
+ coords 0 0 0
+ {
+  GenericEntity {
+   ID "2B92D985CBFF7861"
+   components {
+    MeshObject "{B1716BFB77BBC6DE}" {
+     Object "{8E3D1A88A746900A}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_A.xob"
+    }
+    RigidBody "{8A868328D7543E96}" {
+     LayerPreset "BuildingFireView"
+     SimState Collision
+     ModelGeometry 1
+    }
+   }
+   coords 0 0 0
+   {
+    GameEnvironmentProbeEntity : "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et" {
+     ID "A1086ED5533755D1"
+     coords -33.5 2.8 1
+    }
+   }
+  }
+  GenericEntity {
+   ID "C4EFD93B31F49513"
+   components {
+    MeshObject "{4C4DD27CB714CF3E}" {
+     Object "{9F7FA6162301B62F}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_B.xob"
+    }
+    RigidBody "{77E6AC0AFF3859B3}" {
+     LayerPreset "BuildingFireView"
+     SimState Collision
+     ModelGeometry 1
+    }
+   }
+   coords 0 0 0
+   {
+    GameEnvironmentProbeEntity : "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et" {
+     ID "E0D5B161E9B18A67"
+     coords -0.5 3.1 0.3
+    }
+   }
+  }
+  GenericEntity {
+   ID "347B13C32D577A76"
+   components {
+    MeshObject "{D0C6BF72D48C6F17}" {
+     Object "{34ADA8E2F44EDD73}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_C.xob"
+    }
+    RigidBody "{42BAC2AF14F84653}" {
+     LayerPreset "BuildingFireView"
+     SimState Collision
+     ModelGeometry 1
+    }
+   }
+   coords 0 0 0
+   {
+    GameEnvironmentProbeEntity : "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et" {
+     ID "39AB1DBFBE0AACDA"
+     coords 22.877 3.4 -0.533
+    }
+   }
+  }
+  GenericEntity {
+   ID "BE073A44D7EFAE31"
+   components {
+    MeshObject "{9222739C5ADBD114}" {
+     Object "{16EFD0CF88FAFA4F}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_D.xob"
+    }
+    RigidBody "{19388AE8ADA93DE9}" {
+     LayerPreset "BuildingFireView"
+     SimState Collision
+     ModelGeometry 1
+    }
+   }
+   coords 0 0 0
+   {
+    GameEnvironmentProbeEntity : "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et" {
+     ID "9C171CAFDF36E10E"
+     coords 28.929 2.432 -5.912
+    }
+   }
+  }
+ }
+}

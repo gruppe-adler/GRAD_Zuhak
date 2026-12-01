@@ -1,0 +1,51 @@
+MatPBRMulti {
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ MaskMap "{30BF185E808CD48C}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_D_Ground_MASK.edds"
+ GlobalNMOMap "{2DA4CC9661D19793}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_D_Ground_NMO.edds"
+ VFXMap "{D920C9DCE160E48C}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_Flat_VFX.edds"
+ DirtOpacity 0.8
+ DirtLayerSharpness 1
+ DirtColor 0.05 0.024 0.017 1
+ DirtRoughness 0.95
+ DirtBCRMap "{8A03DBCC196B321C}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_Dirt_BCR.edds"
+ DirtMaskMap "{79CE6EE109F2318D}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_D_Ground_DirtMASK.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 0.7 0.62 0.6 1
+ BCR_1 "{456F9AC41EC2E1CA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds"
+ NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ DetNormal_1 0.9
+ UVTransform_1 MatUVTransform {
+  TilingU 23.337
+  TilingV 23.337
+ }
+ Enabled_2 1
+ Color_2 0.95 0.85 0.8 1
+ BCR_2 "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
+ NMO_2 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ DetNormal_2 0.9
+ UVTransform_2 MatUVTransform {
+  TilingU 40.309
+  TilingV 40.309
+ }
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{C739D3C45FB9D9E8}Prefabs/Structures/ZohakCastle_01/_Layers/ZohakLayer_Strata_BCR.edds"
+ NMO_3 "{9169AB7C52786457}Prefabs/Structures/ZohakCastle_01/_Layers/ZohakLayer_Strata_NMO.edds"
+ DetNormal_3 0.9
+ UVTransform_3 MatUVTransform {
+  TilingU 11.085
+  TilingV 11.085
+ }
+ Enabled_4 1
+ Color_4 0.72 0.66 0.64 1
+ BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
+ NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ DetNormal_4 0.9
+ UVTransform_4 MatUVTransform {
+  TilingU 26.082
+  TilingV 26.082
+ }
+}

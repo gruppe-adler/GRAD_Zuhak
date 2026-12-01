@@ -1,0 +1,51 @@
+MatPBRMulti {
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ MaskMap "{7F6ACFFE829F79E6}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_A_Wall_MASK.edds"
+ GlobalNMOMap "{CAC42ADE48555455}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_A_Wall_NMO.edds"
+ VFXMap "{D920C9DCE160E48C}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_Flat_VFX.edds"
+ DirtOpacity 0.8
+ DirtLayerSharpness 1
+ DirtColor 0.05 0.024 0.017 1
+ DirtRoughness 0.95
+ DirtBCRMap "{8A03DBCC196B321C}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_Dirt_BCR.edds"
+ DirtMaskMap "{83EF277AD26C58E1}Prefabs/Structures/ZohakCastle_01/ZohakCastle_01_A_Wall_DirtMASK.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 0.7 0.76 0.8 1
+ BCR_1 "{456F9AC41EC2E1CA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds"
+ NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ DetNormal_1 0.9
+ UVTransform_1 MatUVTransform {
+  TilingU 21.216
+  TilingV 21.216
+ }
+ Enabled_2 1
+ Color_2 1 1 1 1
+ BCR_2 "{4397A62498710EF4}Prefabs/Structures/CitadelTower_01/_Layers/CitadelTowerLayer_MudBrick_BCR.edds"
+ NMO_2 "{BB90D6186DF69D56}Prefabs/Structures/CitadelTower_01/_Layers/CitadelTowerLayer_MudBrick_NMO.edds"
+ DetNormal_2 0.9
+ UVTransform_2 MatUVTransform {
+  TilingU 28.793
+  TilingV 28.793
+ }
+ Enabled_3 1
+ Color_3 0.84 0.68 0.6 1
+ BCR_3 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_3 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ DetNormal_3 0.9
+ UVTransform_3 MatUVTransform {
+  TilingU 26.873
+  TilingV 26.873
+ }
+ Enabled_4 1
+ Color_4 0.74 0.66 0.72 1
+ BCR_4 "{4397A62498710EF4}Prefabs/Structures/CitadelTower_01/_Layers/CitadelTowerLayer_MudBrick_BCR.edds"
+ NMO_4 "{BB90D6186DF69D56}Prefabs/Structures/CitadelTower_01/_Layers/CitadelTowerLayer_MudBrick_NMO.edds"
+ DetNormal_4 0.9
+ UVTransform_4 MatUVTransform {
+  TilingU 28.793
+  TilingV 28.793
+ }
+}
