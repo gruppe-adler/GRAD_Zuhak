@@ -7,18 +7,14 @@ TerrainMaterial {
  DielectricReflectance 0.02
  ScaleUV 3
  ParallaxScale 0.03
- SatMapBlend 0.5
- SatMapBrightness 0.21
+ SatMapBrightness 0
  DetailMaxDistance 40
  DetailBlendDistance 40
  PlantMat "{CD0C004DA4C323AA}Assets/Clutter/Procedural/cp_wheat_01_green.emat"
  DebugColor 0.839 0.839 0.359 1
- MiddleColor 0.546 1 0.159 1
- BCRMiddleMap "{925CCBC4C551F269}Terrains/Common/Surfaces/Data/Crop_Field_01_Middle_BCR.edds"
+ MiddleColor 0.523 1 0.06 1
+ BCRMiddleMap "{4197822CB3A86E7B}Terrains/Common/Surfaces/Data/Crop_Field_02_Middle_BCR.edds"
  NHOMiddleMap "{44DAF8EB024976B4}Terrains/Common/Surfaces/Data/Crop_Field_Middle_NHO.edds"
- MiddleScaleUV 150
- MiddleNOBlend 0.5
- MiddleNOPower 0.8
  MiddleBCRBlend 0
  WetnessScale 0.22
  WaterAccumDetail 0.6
