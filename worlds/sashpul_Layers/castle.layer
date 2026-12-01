@@ -2,11 +2,11 @@ GenericEntity : "{007746B94AD0D2C6}Prefabs/Structures/ZohakCastle_01.et" {
  coords 1649.525 19.881 872.805
  angles 0 -159.441 0
 }
-$grp GenericEntity : "{E24A324BDAA2EEE3}Prefabs/Props/Industrial/BarrelMetal_01_blue_open.et" {
- tiny_black_triangle_at_wall {
-  coords 1617.448 24.769 883.683
+$grp GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+ make_entrance_darker {
+  coords 1666.327 20.403 863.235
  }
- uvmap_artifacts {
-  coords 1651.54 28.563 872.09
+ darkbox_visible_onground {
+  coords 1674.052 30.273 862.487
  }
 }
