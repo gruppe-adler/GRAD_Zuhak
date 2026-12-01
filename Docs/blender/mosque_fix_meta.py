@@ -5,7 +5,8 @@ R = "Prefabs/Structures/Mosque_01"; m = open(R + "/Mosque_01.xob.meta", encoding
 tm = open(R + "/Data/Mosque_01_Carpet.emat.meta", encoding="utf-8").read()
 m2 = re.sub(r'    MaterialAssignClass "\{[0-9A-F]+\}" \{\n     SourceMaterial ""\n     AssignedMaterial "[^"]*"\n    \}\n', '', m)
 for src, g in re.findall(r'SourceMaterial "(PRT_[^"]*)"\n\s+AssignedMaterial "\{([0-9A-F]+)\}', m2):
-    open(f"{R}/Data/{src}.emat", "w", newline="\n").write("MatLightPortal {\n}")
+    # inherit the base game's portal settings: an empty MatLightPortal lets no light into the room
+    open(f"{R}/Data/{src}.emat", "w", newline="\n").write('MatLightPortal : "{956AF4DDF2A8C917}Assets/_SharedMaterials/Portals/PRT_Parent.emat" {\n}')
     open(f"{R}/Data/{src}.emat.meta", "w", newline="\n").write(tm.replace("{5F51CC1EBC288A0D}Prefabs/Structures/Mosque_01/Data/Mosque_01_Carpet.emat", "{%s}%s/Data/%s.emat" % (g, R, src)))
     print("portal emat", src, g)
 

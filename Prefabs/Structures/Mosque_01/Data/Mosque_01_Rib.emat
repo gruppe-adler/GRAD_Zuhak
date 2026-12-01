@@ -1,9 +1,47 @@
 MatPBRMulti {
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
- BCR_1 "{01B09F8DCC870BA5}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_BandPaint_BCR.edds"
- NMO_1 "{3968241F15F0593B}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_BandPaint_NMO.edds"
- UVTransform_1 MatUVTransform "{6AB17DCAD1FCAEB1}" {
-  TilingU 87.65
-  TilingV 87.65
+ MaskMap "{FE76A3687F757EA6}Prefabs/Structures/Mosque_01/Mosque_01_v5_Rib_MASK.edds"
+ GlobalNMOMap "{ECACD2B66B9CFCE9}Prefabs/Structures/Mosque_01/Mosque_01_v5_Rib_NMO.edds"
+ VFXMap "{E1FCC75E0635BFC1}Prefabs/Structures/Mosque_01/Mosque_01_v5_Flat_VFX.edds"
+ DirtOpacity 0.8
+ DirtLayerSharpness 1
+ DirtColor 0.085 0.066 0.047 1
+ DirtRoughness 0.95
+ DirtBCRMap "{BA7BDB9BE5B84772}Prefabs/Structures/Mosque_01/Mosque_01_v5_Dirt_BCR.edds"
+ DirtMaskMap "{D08B1A031E06C801}Prefabs/Structures/Mosque_01/Mosque_01_v5_Rib_DirtMASK.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 1 1 1 1
+ BCR_1 "{CAD79108CE0E674B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Rib_BCR.edds"
+ NMO_1 "{1C82F04B6F2B270B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Rib_NMO.edds"
+ UVTransform_1 MatUVTransform {
+  TilingU 8.671
+  TilingV 8.671
+ }
+ Enabled_2 1
+ Color_2 1 1 1 1
+ BCR_2 "{B94A8E53CCD6D3F8}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Band_BCR.edds"
+ NMO_2 "{CB726097DB2D2B27}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Band_NMO.edds"
+ UVTransform_2 MatUVTransform {
+  TilingU 6.503
+  TilingV 6.503
+ }
+ Enabled_3 1
+ Color_3 0.9 0.9 0.9 1
+ BCR_3 "{81E5E5D7576DB3F8}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_BCR.edds"
+ NMO_3 "{F63AAC8ABAA54905}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_NMO.edds"
+ UVTransform_3 MatUVTransform {
+  TilingU 5.202
+  TilingV 5.202
+ }
+ Enabled_4 1
+ Color_4 1 1 1 1
+ BCR_4 "{D72A92CF9C789455}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Dome_BCR.edds"
+ NMO_4 "{38C59DDF0E9E7B2C}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Dome_NMO.edds"
+ UVTransform_4 MatUVTransform {
+  TilingU 5.202
+  TilingV 5.202
  }
 }

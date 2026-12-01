@@ -1,0 +1,19 @@
+MetaFileClass {
+ Name "{7FA97235A3435845}Prefabs/Structures/Mosque_01/Windows"
+ Configurations {
+  FolderResourceClass PC {
+  }
+  FolderResourceClass XBOX_ONE : PC {
+  }
+  FolderResourceClass XBOX_SERIES : PC {
+  }
+  FolderResourceClass PS4 : PC {
+  }
+  FolderResourceClass PS5 : PC {
+  }
+  FolderResourceClass HEADLESS : PC {
+  }
+  FolderResourceClass Xbox : PC {
+  }
+ }
+}

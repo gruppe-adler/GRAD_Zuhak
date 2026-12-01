@@ -1,33 +1,47 @@
 MatPBRMulti {
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
- MaskMap "{076F2B80C00AE4DA}Prefabs/Structures/Mosque_01/Mosque_01_MASK.edds"
- GlobalNMOMap "{43B1ABC07769810A}Prefabs/Structures/Mosque_01/Mosque_01_NMO.edds"
- Enabled_4 1
- BCR_4 "{828438D2FC5632C6}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Grime_BCR.edds"
- NMO_4 "{BA5C834025216058}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Grime_NMO.edds"
- UVTransform_4 MatUVTransform "{6AB17DCBB646974D}" {
-  TilingU 63.66
-  TilingV 63.66
+ MaskMap "{C81340DE62A30E71}Prefabs/Structures/Mosque_01/Mosque_01_v5_Stone_MASK.edds"
+ GlobalNMOMap "{D0DFAA6B2B9B9E10}Prefabs/Structures/Mosque_01/Mosque_01_v5_Stone_NMO.edds"
+ VFXMap "{E1FCC75E0635BFC1}Prefabs/Structures/Mosque_01/Mosque_01_v5_Flat_VFX.edds"
+ DirtOpacity 0.8
+ DirtLayerSharpness 1
+ DirtColor 0.085 0.066 0.047 1
+ DirtRoughness 0.95
+ DirtBCRMap "{BA7BDB9BE5B84772}Prefabs/Structures/Mosque_01/Mosque_01_v5_Dirt_BCR.edds"
+ DirtMaskMap "{7AF350E7BC05C714}Prefabs/Structures/Mosque_01/Mosque_01_v5_Stone_DirtMASK.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
  }
- Enabled_3 1
- BCR_3 "{B62AE3C2B68F3C4C}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_StoneWorn_BCR.edds"
- NMO_3 "{8EF258506FF86ED2}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_StoneWorn_NMO.edds"
- UVTransform_3 MatUVTransform "{6AB17DCBB6469762}" {
-  TilingU 43.8
-  TilingV 43.8
+ Color_1 1 1 1 1
+ BCR_1 "{3825A42E8BE1881B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_BCR.edds"
+ NMO_1 "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
+ UVTransform_1 MatUVTransform {
+  TilingU 27.613
+  TilingV 27.613
  }
  Enabled_2 1
- BCR_2 "{564809ECAD5B7283}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Marble_BCR.edds"
- NMO_2 "{6E90B27E742C201D}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Marble_NMO.edds"
- CombineMode_2 1
- UVTransform_2 MatUVTransform "{6AB17DCBB646978E}" {
-  TilingU 43.8
-  TilingV 43.8
+ Color_2 1 1 1 1
+ BCR_2 "{08DED99D071F3426}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_BCR.edds"
+ NMO_2 "{E446A376516B0A5B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_NMO.edds"
+ UVTransform_2 MatUVTransform {
+  TilingU 32.485
+  TilingV 32.485
  }
- BCR_1 "{FCF7B4D1DE5812A1}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_StoneBase_BCR.edds"
- NMO_1 "{C42F0F43072F403F}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_StoneBase_NMO.edds"
- UVTransform_1 MatUVTransform "{6AB17DCBB64697B0}" {
-  TilingU 87.65
-  TilingV 87.65
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{FF9FF6CE6A20B946}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Trim_BCR.edds"
+ NMO_3 "{C27B2DE5EDB1E58A}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Trim_NMO.edds"
+ UVTransform_3 MatUVTransform {
+  TilingU 55.225
+  TilingV 55.225
+ }
+ Enabled_4 1
+ Color_4 0.55 0.55 0.55 1
+ BCR_4 "{08DED99D071F3426}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_BCR.edds"
+ NMO_4 "{E446A376516B0A5B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_NMO.edds"
+ UVTransform_4 MatUVTransform {
+  TilingU 32.485
+  TilingV 32.485
  }
 }

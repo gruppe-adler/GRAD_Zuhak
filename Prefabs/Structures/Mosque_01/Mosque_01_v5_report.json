@@ -1,0 +1,239 @@
+{
+ "sections": {
+  "Plaster": {
+   "metres_per_uv": 64.006,
+   "mask_texels_per_m": 64,
+   "tris": 11858,
+   "area_m2": 647.9,
+   "layers": [
+    [
+     "Plaster",
+     1.0
+    ],
+    [
+     "Band",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     1.0
+    ],
+    [
+     "Joint",
+     1.0
+    ]
+   ]
+  },
+  "Stone": {
+   "metres_per_uv": 55.225,
+   "mask_texels_per_m": 74,
+   "tris": 8418,
+   "area_m2": 1484.6,
+   "layers": [
+    [
+     "Concrete",
+     1.0
+    ],
+    [
+     "ConcreteDark",
+     1.0
+    ],
+    [
+     "Trim",
+     1.0
+    ],
+    [
+     "ConcreteDark",
+     0.55
+    ]
+   ]
+  },
+  "Roof": {
+   "metres_per_uv": 19.151,
+   "mask_texels_per_m": 107,
+   "tris": 460,
+   "area_m2": 262.6,
+   "layers": [
+    [
+     "Concrete",
+     1.0
+    ],
+    [
+     "ConcreteDark",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     0.85
+    ],
+    [
+     "ConcreteDark",
+     0.5
+    ]
+   ]
+  },
+  "Trim": {
+   "metres_per_uv": 25.381,
+   "mask_texels_per_m": 81,
+   "tris": 11740,
+   "area_m2": 106.1,
+   "layers": [
+    [
+     "Trim",
+     1.0
+    ],
+    [
+     "Band",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     1.0
+    ],
+    [
+     "Joint",
+     1.0
+    ]
+   ]
+  },
+  "Dome": {
+   "metres_per_uv": 17.154,
+   "mask_texels_per_m": 119,
+   "tris": 2696,
+   "area_m2": 181.5,
+   "layers": [
+    [
+     "Dome",
+     1.0
+    ],
+    [
+     "Rib",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     1.0
+    ],
+    [
+     "Plaster",
+     1.0
+    ]
+   ]
+  },
+  "Rib": {
+   "metres_per_uv": 10.405,
+   "mask_texels_per_m": 98,
+   "tris": 1795,
+   "area_m2": 30.1,
+   "layers": [
+    [
+     "Rib",
+     1.0
+    ],
+    [
+     "Band",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     0.9
+    ],
+    [
+     "Dome",
+     1.0
+    ]
+   ]
+  },
+  "Paint": {
+   "metres_per_uv": 6.71,
+   "mask_texels_per_m": 76,
+   "tris": 41,
+   "area_m2": 25.0,
+   "layers": [
+    [
+     "Trim",
+     1.05
+    ],
+    [
+     "Plaster",
+     1.0
+    ],
+    [
+     "PlasterOld",
+     1.0
+    ],
+    [
+     "Joint",
+     1.0
+    ]
+   ]
+  },
+  "Interior": {
+   "metres_per_uv": 40.228,
+   "mask_texels_per_m": 51,
+   "tris": 9651,
+   "area_m2": 811.9,
+   "layers": [
+    [
+     "Dome",
+     1.08
+    ],
+    [
+     "Band",
+     1.05
+    ],
+    [
+     "Plaster",
+     1.0
+    ],
+    [
+     "Joint",
+     0.95
+    ]
+   ]
+  },
+  "Floor": {
+   "metres_per_uv": 16.874,
+   "mask_texels_per_m": 121,
+   "tris": 6,
+   "area_m2": 233.8,
+   "layers": [
+    [
+     "Trim",
+     1.0
+    ],
+    [
+     "Plaster",
+     1.0
+    ],
+    [
+     "Trim",
+     0.9
+    ],
+    [
+     "Band",
+     0.75
+    ]
+   ]
+  }
+ },
+ "dirt": {
+  "color_linear": [
+   0.085,
+   0.066,
+   0.047
+  ],
+  "opacity": 0.8
+ },
+ "repeat_m": {
+  "Plaster": 2.0,
+  "Band": 1.6,
+  "Joint": 1.2,
+  "PlasterOld": 2.0,
+  "Trim": 1.0,
+  "Concrete": 2.0,
+  "ConcreteDark": 1.7,
+  "Dome": 2.0,
+  "Rib": 1.2
+ }
+}
