@@ -13,11 +13,20 @@ GLASS_EMAT = "{0A11BCBCE1D63AB2}Assets/Structures/BuildingsParts/Windows/Data/wi
 FRAME_EMAT = "{5D11FDD2580C842A}Prefabs/Structures/Mosque_01/Panes/Data/Mosque_01_PaneFrame.emat"
 tmpl = open(ROOT + "/Panes/Pane_Body.xob.meta", encoding="utf-8").read()
 
+# collider surface and layer as on the vanilla church window; Workbench otherwise invents "<material name>.gamemat" files that do not exist
+SURFACE = {"Mosque_01_PaneFrame": ("FireGeo", "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"),
+           "Mosque_01_Glass": ("GlassFire", "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat")}
+
+def fix_surface(t, src_mat):
+    layer, gamemat = SURFACE[src_mat]
+    return re.sub(r'(GeometryParam UTM_\w+ \{\n)(?:\s*LayerPreset "[^"]*"\n)?([ \t]*)SurfaceProperties \{\n(?:[ \t]*"[^"]*"\n)+[ \t]*\}',
+                  lambda m: '%s%sLayerPreset "%s"\n%sSurfaceProperties {\n%s "%s"\n%s}' % (m.group(1), m.group(2), layer, m.group(2), m.group(2), gamemat, m.group(2)), t)
+
 def xob_meta(base, src_mat, emat):
     mp = '%s/%s.xob.meta' % (WIN, base)
-    if os.path.exists(mp):      # Workbench generated it (ExportFBXResource): keep its GUID, only fix the material assignment
+    if os.path.exists(mp):      # Workbench generated it (ExportFBXResource): keep its GUID, only fix material and collider surface
         t = open(mp, encoding='utf-8').read(); guids[base + '.xob'] = re.search(r'Name "\{([0-9A-F]{16})\}', t).group(1)
-        t = re.sub(r'AssignedMaterial "[^"]*"', 'AssignedMaterial "%s"' % emat, t); open(mp, 'w', newline='\n').write(t); return
+        t = re.sub(r'AssignedMaterial "[^"]*"', 'AssignedMaterial "%s"' % emat, t); open(mp, 'w', newline='\n').write(fix_surface(t, src_mat)); return
     t = tmpl.replace("{5276EAB3D29C2206}Prefabs/Structures/Mosque_01/Panes/Pane_Body.xob", "{%s}%s/%s.xob" % (G(base + '.xob'), WIN, base))
     a = t.index("   MaterialAssigns {"); b = t.index("   MeshParams {")
     t = t[:a] + '   MaterialAssigns {\n    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n   }\n' % (G(base + '.ma'), src_mat, emat) + t[b:]

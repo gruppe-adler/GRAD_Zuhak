@@ -14,9 +14,9 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Glass_Mosque_Drum {
+     LayerPreset "GlassFire"
      SurfaceProperties {
-      "{7F8506D6D5A29695}Mosque_01_Glass.gamemat"
-      "{2664DD46E95BF4EE}Mosque_01_PaneFrame.gamemat"
+      "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
      }
      Mass 0
      Margin 0

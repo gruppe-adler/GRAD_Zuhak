@@ -14,9 +14,9 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Win_Mosque_Body {
+     LayerPreset "FireGeo"
      SurfaceProperties {
-      "{7F8506D6D5A29695}Mosque_01_Glass.gamemat"
-      "{2664DD46E95BF4EE}Mosque_01_PaneFrame.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
      }
      Mass 0
      Margin 0
