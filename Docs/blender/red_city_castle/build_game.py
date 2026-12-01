@@ -21,7 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRATCH = os.path.join(HERE, "_scratch")
 ADDON = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 NAME = "ZohakCastle_01"
-DEST = os.path.join(ADDON, "Prefabs", "Structures", NAME)
+# textures go to a staging folder when TEX_DIR is set: Workbench imports a .tif the moment it appears in the
+# prefab folder, which fails while Blender is still writing it
+DEST = os.environ.get("TEX_DIR") or os.path.join(ADDON, "Prefabs", "Structures", NAME)
 
 SECTIONS = "ABCD"
 CUTS = (-27.0, 0.5, 28.0)
@@ -30,7 +32,7 @@ LOD0_TRIS = 640_000          # whole castle, about 160k per section
 PIVOT = Vector((0.0, 0.0, 2.2))   # ground line of the lower caves
 COLLIDER_TRIS = 26_000       # per section
 RES = {"Wall": 2048, "Ground": 2048, "Cave": 2048}
-AO_FLOOR = {"Wall": 0.3, "Ground": 0.3, "Cave": 0.6}
+AO_FLOOR = {"Wall": 0.45, "Ground": 0.45, "Cave": 0.45}
 SECTION_LIMIT = 65000
 
 T0 = time.time()
@@ -123,10 +125,8 @@ def underside(ob):
     down = Vector((0, 0, -1))
     doomed = []
     for f in bm.faces:
-        if f.normal.z > -0.2:
-            continue
-        c = f.calc_center_median()
-        if c.z < 5.0 and bvh.ray_cast(c + down * 0.02, down)[0] is None:
+        # the flat bottom of the footing, deep underground; its walls stay closed
+        if f.normal.z < -0.5 and f.calc_center_median().z < -2.15:
             doomed.append(f)
     bmesh.ops.delete(bm, geom=doomed, context="FACES")
     # crumbs: small loose islands left by the voxel carve
@@ -182,6 +182,46 @@ def neighbours(tri):
     return out
 
 
+def overlap_layers(co, tri, neigh, labels, u, w, depth, cell=0.06, apart=0.25):
+    """Layer number per face: faces of one connected chart that lie over each
+    other in projection get different numbers, so they do not share texels."""
+    chart = np.full(len(tri), -1)
+    listed, kinds = neigh.tolist(), labels.tolist()
+    count = 0
+    for first in range(len(tri)):
+        if chart[first] >= 0:
+            continue
+        chart[first] = count
+        stack = [first]
+        while stack:
+            f = stack.pop()
+            for g in listed[f]:
+                if g >= 0 and chart[g] < 0 and kinds[g] == kinds[f]:
+                    chart[g] = count
+                    stack.append(g)
+        count += 1
+    # 21 sample points per triangle: with only a few, two overlapping triangles of 15-30 cm almost never put a
+    # sample into the same grid cell, and stacked floors of one chart (joined by stairs) kept sharing texels
+    steps = 5
+    bary = np.array([[i, j, steps - i - j] for i in range(steps + 1) for j in range(steps + 1 - i)], np.float64) / steps
+    su, sw, sd = (u @ bary.T), (w @ bary.T), (depth @ bary.T)          # (faces, samples)
+    face = np.repeat(np.arange(len(tri)), len(bary))
+    key_u = np.floor(su / cell).astype(np.int64).ravel()
+    key_w = np.floor(sw / cell).astype(np.int64).ravel()
+    key_c = chart[face]
+    d = sd.ravel()
+    order = np.lexsort((d, key_w, key_u, key_c))
+    same = ((key_c[order][1:] == key_c[order][:-1]) & (key_u[order][1:] == key_u[order][:-1])
+            & (key_w[order][1:] == key_w[order][:-1]))
+    jump = np.concatenate([[False], same & (np.diff(d[order]) > apart)])
+    start = np.concatenate([[True], ~same])
+    total = np.cumsum(jump)
+    rank = total - np.maximum.accumulate(np.where(start, total, 0))   # depth steps below, per cell
+    layer = np.zeros(len(tri), np.int64)
+    np.maximum.at(layer, face[order], rank)
+    return np.minimum(layer, 6)
+
+
 def box_unwrap(ob, rotate):
     """Unique box projected UVs. rotate=False keeps islands upright, so the
     sandstone beds of the tiling layer stay level."""
@@ -218,7 +258,10 @@ def box_unwrap(ob, rotate):
     flip = np.where(ls, -1.0, 1.0)
     u = np.where(la == 0, v[:, 1] * flip, np.where(la == 1, -v[:, 0] * flip, v[:, 0]))
     w = np.where(la == 2, v[:, 1] * flip, v[:, 2])
-    uv = np.stack([u + la * 400.0 + ls * 200.0, w], 1)
+    depth = np.where(la == 0, v[:, 0], np.where(la == 1, v[:, 1], v[:, 2]))
+    layer = overlap_layers(co, tri, neigh, labels, u.reshape(-1, 3), w.reshape(-1, 3), depth.reshape(-1, 3))
+    log("faces moved off overlapping texels", int((layer > 0).sum()))
+    uv = np.stack([u + la * 400.0 + ls * 200.0, w + np.repeat(layer, 3) * 150.0], 1)
     uv -= uv.min(0)
     uv /= uv.max()
     if not me.uv_layers:
@@ -456,8 +499,8 @@ def stage_bake():
                 scene.cycles.samples = samples
                 bake = scene.render.bake
                 bake.use_selected_to_active = True
-                bake.cage_extrusion = 0.07
-                bake.max_ray_distance = 0.18
+                bake.cage_extrusion = 0.16
+                bake.max_ray_distance = 0.36
                 bake.margin = 8
                 bake.normal_g = "NEG_Y"          # Enfusion / DirectX
                 bpy.ops.object.bake(type=kind, use_clear=True)
@@ -567,16 +610,45 @@ def vector_attr(me, name):
     return a.reshape(-1, 3)
 
 
+BORDER_FADE = (0.15, 1.1)      # metres from a material border over which the layers fade in
+BORDER_DIRT = 0.15
+
+
+def border_tree():
+    """Points that two materials share (they were split from one mesh)."""
+    from mathutils import kdtree
+    kinds = {}
+    for o in bpy.data.objects:
+        if not o.name.startswith("P_"):
+            continue
+        co, _ = arrays(o.data)
+        kind = o.name.rsplit("_", 1)[1]
+        for key in map(tuple, np.round(co, 3).tolist()):
+            kinds.setdefault(key, set()).add(kind)
+    shared = [k for k, v in kinds.items() if len(v) > 1]
+    tree = kdtree.KDTree(len(shared))
+    for i, k in enumerate(shared):
+        tree.insert(k, i)
+    tree.balance()
+    log("material border points", len(shared))
+    return tree
+
+
 def stage_paint():
     bpy.ops.wm.open_mainfile(filepath=os.path.join(SCRATCH, "game.blend"))
+    tree = border_tree()
     for letter in SECTIONS:
         for mname in MATERIALS:
             ob = bpy.data.objects[f"P_{letter}_{mname}"]
             me = ob.data
             res = RES[mname]
             co, _ = arrays(me)
-            data = np.concatenate([co + np.array(PIVOT, np.float32), vector_attr(me, "src_no"), vector_attr(me, "src_zone")], 1)
+            away = np.array([tree.find(c)[2] for c in co.tolist()], np.float32)
+            fade_v = step(BORDER_FADE[0], BORDER_FADE[1], away)
+            data = np.concatenate([co + np.array(PIVOT, np.float32), vector_attr(me, "src_no"), vector_attr(me, "src_zone"),
+                                   fade_v[:, None]], 1)
             tex, cov = raster(ob, res, data)
+            fade = tex[cov][:, 9]
             p, n, zone = tex[cov][:, 0:3], tex[cov][:, 3:6], tex[cov][:, 6:9]
             n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
             weights = np.zeros((len(p), 3), np.float32)
@@ -584,6 +656,8 @@ def stage_paint():
             for k in range(0, len(p), 600_000):
                 sl = slice(k, k + 600_000)
                 weights[sl], dirt[sl] = layer_weights(mname, p[sl], n[sl], zone[sl])
+            weights *= fade[:, None]
+            dirt = dirt * fade + BORDER_DIRT * (1 - fade)
             mask = np.zeros((res, res, 3), np.float32)
             mask[cov] = weights
             ao = np.load(os.path.join(SCRATCH, f"ao_{letter}_{mname}.npy")).astype(np.float32)

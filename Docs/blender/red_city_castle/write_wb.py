@@ -27,6 +27,8 @@ DUMMY = "dummyvolume_D3975B51F51E6BD5"
 DUMMY_EMAT = "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
 # dim fixed cave ambient from the base game, no sky capture
 PROBE = "{94B6B47CDA125A62}Prefabs/Structures/Core/ProbeEnvCave_base.et"
+# overrides on the probe: how dark the caves are (base game cave probe: -5 diffuse, -8 reflection)
+PROBE_DIFFUSE, PROBE_REFLECTION = -7, -10
 
 # layer: (source, tile size in m, target mean colour sRGB, strength of the tint)
 # source "ref:<path stem>" = textures already in the project, tinted in the emat exactly as on the
@@ -44,13 +46,14 @@ LAYERS = {
 # material kind: four (layer, colour) pairs (1 = base, 2-4 = mask R, G, B), dirt colour (linear), dirt opacity.
 # Colours of the project layers are those of CitadelTower_01 (Wall and Base materials).
 DIRT = (0.050, 0.024, 0.017)
+BASE = (0.70, 0.68, 0.68)          # the same base on every material, so their borders do not show
 KINDS = {
-    "Wall": ((("Porous", (0.70, 0.76, 0.80)), ("MudBrick", (1.0, 1.0, 1.0)),
+    "Wall": ((("Porous", BASE), ("MudBrick", (1.0, 1.0, 1.0)),
               ("Sand", (0.84, 0.68, 0.60)), ("MudBrick", (0.74, 0.66, 0.72))), DIRT, 0.8),
-    "Ground": ((("Porous", (0.70, 0.62, 0.60)), ("Scree", (0.95, 0.85, 0.80)),
+    "Ground": ((("Porous", BASE), ("Scree", (0.95, 0.85, 0.80)),
                 ("Strata", (1.0, 1.0, 1.0)), ("PaleRock", (0.72, 0.66, 0.64))), DIRT, 0.8),
-    "Cave": ((("Porous", (0.64, 0.52, 0.50)), ("Scree", (0.95, 0.85, 0.80)),
-              ("Sand", (0.74, 0.60, 0.54)), ("MudBrick", (0.72, 0.64, 0.68))), DIRT, 0.65),
+    "Cave": ((("Porous", BASE), ("Scree", (0.95, 0.85, 0.80)),
+              ("Sand", (0.74, 0.60, 0.54)), ("MudBrick", (0.72, 0.64, 0.68))), DIRT, 0.8),
 }
 
 guid_file = os.path.join(HERE, "guids.json")
@@ -169,7 +172,9 @@ def main():
             stem = "%s_%s_%s" % (NAME, letter, kind)
             metres = geometry[letter][kind]["metres_per_uv"]
             base = "%s/%s" % (REL, stem)
-            lines = ["MatPBRMulti {", ' SurfaceProperties "%s"' % STONE,
+            # tunnel interiors take no world fog, like the TT tunnel and cave kits (DisableFog 1 on their materials);
+            # without it the fog fills the tunnels with blue haze
+            lines = ["MatPBRMulti {"] + ([" DisableFog 1"] if kind == "Cave" else []) + [' SurfaceProperties "%s"' % STONE,
                      ' MaskMap "%s"' % texture(base + "_MASK", "mask"),
                      ' GlobalNMOMap "%s"' % texture(base + "_NMO", "normal"),
                      ' VFXMap "%s"' % flat_vfx,
@@ -210,6 +215,14 @@ def main():
         x = re.sub(r'(TXOCommonClass )"\{[0-9A-F]+\}"', lambda m: '%s"{%s}"' % (m.group(1), new_guid()), x)
         assert "Stairs" not in x
         write(xob_rel + ".meta", x, keep=True)
+        # an existing meta keeps its settings, but the slot list must follow the model: a slot that is
+        # not assigned here gets a blank white material from Workbench
+        current = read(xob_rel + ".meta")
+        full = assigns + ('    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n'
+                          % (guid("assign/%s/%s" % (letter, DUMMY)), DUMMY, DUMMY_EMAT))
+        a = current.index("   MaterialAssigns {\n") + len("   MaterialAssigns {\n")
+        b = current.index("\n   }\n", a - 1) + 1
+        write(xob_rel + ".meta", current[:a] + full + current[b:])
         xobs[letter] = ref(xob_rel)
 
     # ------------------------------------------------------------ probe volumes in the model settings
@@ -217,10 +230,6 @@ def main():
     for letter in SECTIONS:
         meta = "%s/%s_%s.xob.meta" % (REL, NAME, letter)
         x = read(meta)
-        if 'SourceMaterial "%s"' % DUMMY not in x:
-            at = x.index("   MaterialAssigns {\n") + len("   MaterialAssigns {\n")
-            x = x[:at] + ('    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n'
-                          % (guid("assign/%s/%s" % (letter, DUMMY)), DUMMY, DUMMY_EMAT)) + x[at:]
         x = re.sub(r"   VolumeParams \{\n(?:    VolumeParam \w+ \{\n(?:     [^\n]*\n)*?    \}\n)*   \}\n", "", x)
         block = "".join("    VolumeParam BOXVOL_%02d {\n     Lerp %s\n     Ev %s\n     FarEvBias %s\n    }\n"
                         % (i, number(b["lerp"]), number(b["ev"]), number(b["far_ev"]))
@@ -249,12 +258,15 @@ def main():
     GameEnvironmentProbeEntity : "%s" {
      ID "%s"
      coords %s
+     LVReflectionBrightness %s
+     LVDiffuseBrightness %s
     }
    }
   }
 """ % (guid("et-child-" + letter), guid("et-mesh-" + letter), xobs[letter], guid("et-body-" + letter),
        PROBE, guid("et-probe-" + letter),
-       " ".join(number(volumes[letter]["probe"][i]) for i in (0, 2, 1)))      # engine (x, up, y)
+       " ".join(number(volumes[letter]["probe"][i]) for i in (0, 2, 1)),      # engine (x, up, y)
+       PROBE_REFLECTION, PROBE_DIFFUSE)
     et_rel = "Prefabs/Structures/%s.et" % NAME
     write(et_rel, 'GenericEntity {\n ID "%s"\n coords 0 0 0\n {\n%s }\n}' % (guid("et-root"), children))
     write(et_rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", et_rel), keep=True)

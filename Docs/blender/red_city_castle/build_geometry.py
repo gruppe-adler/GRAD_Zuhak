@@ -25,7 +25,9 @@ CHUNK = 128          # voxels per X slab
 SHARPEN = 0.9        # unsharp mask strength on the distance field
 STEP_RUN = 0.30      # stair tread depth
 
-BOUND_MIN = np.array([-56.0, -20.5, -0.8])
+BOUND_MIN = np.array([-56.0, -20.5, -3.2])
+FOOT_BOTTOM = -2.5     # the walls of the base continue down to here, below any terrain
+FOOT_BELOW = 4.5       # only where the ground itself is lower than this (not under overhangs)
 BOUND_MAX = np.array([56.0, 20.5, 23.2])
 
 
@@ -227,8 +229,41 @@ def sculpt(p, n, w, carved):
     return np.where(carved, np.where(floor, (fbm(p * 2.3, 2, 62) - 0.5) * 0.035, hewn), disp)
 
 
+def footing(field, axes):
+    """Fill every column below its lowest ground surface, so the castle stands on
+    a solid foot instead of ending in a ragged open shell."""
+    z = axes[2]
+    solid = field < 0
+    has = solid.any(2)
+    first = np.where(has, solid.argmax(2), 0)
+    own = has & (z[first] < FOOT_BELOW)
+    foot = own.astype(np.float32)
+    # smooth outline, so the side of the foot is a clean wall and not a staircase of voxels
+    for ax in (0, 1):
+        for _ in range(24):
+            lo = [slice(None)] * 2
+            mid = [slice(None)] * 2
+            hi = [slice(None)] * 2
+            lo[ax], mid[ax], hi[ax] = slice(0, -2), slice(1, -1), slice(2, None)
+            t = foot.copy()
+            t[tuple(mid)] = 0.25 * foot[tuple(lo)] + 0.5 * foot[tuple(mid)] + 0.25 * foot[tuple(hi)]
+            foot = t
+    outline = (0.5 - foot) * 0.9                       # metres, negative inside the footprint
+    # notches in the rim (no ground of their own) are filled too, but never higher than the
+    # lowest ground next to them: a default height there left needles standing on the rim
+    near = np.where(own, z[first], 1e3).astype(np.float32)
+    for _ in range(9):
+        for ax in (0, 1):
+            near = np.minimum(near, np.minimum(np.roll(near, 1, ax), np.roll(near, -1, ax)))
+    top = np.where(own, z[first] + 0.12, np.where(near < 1e3, near, FOOT_BOTTOM)).astype(np.float32)
+    below = z[None, None, :] - top[:, :, None]         # negative below the ground surface
+    under = FOOT_BOTTOM - z[None, None, :]             # negative above the bottom of the foot
+    shape = np.maximum(np.maximum(outline[:, :, None], below), under)
+    return np.minimum(field, np.clip(shape, -BAND * VS, BAND * VS)).astype(np.float32)
+
+
 def process_slab(grid, ix0, nx, origin, shape, shapes, out):
-    pad = 6
+    pad = 12
     size = (nx + 2 * pad, shape[1], shape[2])
     start = (int(origin[0] + ix0 - pad), int(origin[1]), int(origin[2]))
     f = np.empty(size, np.float32)
@@ -257,6 +292,7 @@ def process_slab(grid, ix0, nx, origin, shape, shapes, out):
     carved = np.maximum(f, np.clip(-air, -BAND * VS, BAND * VS))
     carved = np.minimum(carved, np.clip(steps, -BAND * VS, BAND * VS))
     del steps
+    carved = footing(carved, axes)
     # one light pass removes the voxel sized speckle of the generated mesh,
     # the unsharp mask then works on the larger edges only
     base = blur(carved, 2)

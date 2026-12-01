@@ -1,0 +1,120 @@
+MetaFileClass {
+ Name "{891E88A035F03D34}Prefabs/Structures/FarewellGate_01/FarewellGate_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{5883AB1F60CDD34F}" {
+     SourceMaterial "FarewellGate_01_Brick"
+     AssignedMaterial "{E9F9C6F9DA98E63F}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Brick.emat"
+    }
+    MaterialAssignClass "{F9289471B8740E8E}" {
+     SourceMaterial "FarewellGate_01_Plinth"
+     AssignedMaterial "{BB8CA7D258A3B807}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Plinth.emat"
+    }
+    MaterialAssignClass "{232AD73C4D4897E0}" {
+     SourceMaterial "FarewellGate_01_Trim"
+     AssignedMaterial "{C2AADE2388FFA599}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Trim.emat"
+    }
+    MaterialAssignClass "{8FE95F8C794A182F}" {
+     SourceMaterial "FarewellGate_01_WoodYellow"
+     AssignedMaterial "{A57087D9A9090FDD}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_WoodYellow.emat"
+    }
+    MaterialAssignClass "{94DFC1CA49F8073B}" {
+     SourceMaterial "FarewellGate_01_Glass"
+     AssignedMaterial "{755137D41EC3CAD1}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Glass.emat"
+    }
+    MaterialAssignClass "{55614F81F7EA27BB}" {
+     SourceMaterial "FarewellGate_01_DarkInterior"
+     AssignedMaterial "{AA05372EA5FA2314}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_DarkInterior.emat"
+    }
+    MaterialAssignClass "{C8FBE0DFB21001E1}" {
+     SourceMaterial "FarewellGate_01_Metal"
+     AssignedMaterial "{824A14DF0B6B5EA7}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Metal.emat"
+    }
+    MaterialAssignClass "{F3442C8288573101}" {
+     SourceMaterial "FarewellGate_01_Plaques"
+     AssignedMaterial "{7B8B3624779DD174}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Plaques.emat"
+    }
+    MaterialAssignClass "{A97C606745CC2D42}" {
+     SourceMaterial "FarewellGate_01_TrimB"
+     AssignedMaterial "{C2AADE2388FFA599}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_Trim.emat"
+    }
+   }
+   MeshParams {
+    MeshParam FarewellGate_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_FarewellGate_01_Masonry {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FarewellGate_01_Win01 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FarewellGate_01_Win02 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FarewellGate_01_Win03 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FarewellGate_01_Win04 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{137AFAC37E3FE9FF}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E9E215A129809F3A}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{292ABC481194E914}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{38243ADC0575FAF4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{B5744A348AFFFAAD}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{97D48F56590E8BAD}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{658E1B29628974F5}" {
+   }
+  }
+ }
+}

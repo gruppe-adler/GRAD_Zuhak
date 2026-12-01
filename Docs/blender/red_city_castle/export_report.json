@@ -1,14 +1,14 @@
 {
  "sections": {
   "A": {
-   "volumes": 25,
+   "volumes": 8,
    "lods": [
-    138743,
-    69370,
-    34684,
-    17341,
-    8669,
-    4334
+    139320,
+    69660,
+    34829,
+    17414,
+    8707,
+    4353
    ],
    "materials": [
     "ZohakCastle_01_A_Wall",
@@ -18,38 +18,38 @@
    ],
    "counts": {
     "ZohakCastle_01_A_Wall": [
-     54772,
-     34614
+     49134,
+     31231
     ],
     "ZohakCastle_01_A_Ground": [
-     34532,
-     22042
+     38415,
+     24289
     ],
     "ZohakCastle_01_A_Ground2": [
-     34531,
-     22239
+     38415,
+     24167
     ],
     "ZohakCastle_01_A_Cave": [
-     14908,
-     9574
+     13356,
+     8689
     ]
    },
-   "collider_tris": 22906,
+   "collider_tris": 23250,
    "dimensions_m": [
-    28.52,
-    33.5,
-    21.94
+    28.65,
+    33.54,
+    24.65
    ]
   },
   "B": {
-   "volumes": 38,
+   "volumes": 15,
    "lods": [
-    172743,
-    86371,
-    43184,
-    21592,
-    10795,
-    5397
+    165337,
+    82667,
+    41333,
+    20665,
+    10331,
+    5165
    ],
    "materials": [
     "ZohakCastle_01_B_Wall",
@@ -60,113 +60,123 @@
    ],
    "counts": {
     "ZohakCastle_01_B_Wall": [
-     38001,
-     24436
+     33951,
+     21944
     ],
     "ZohakCastle_01_B_Wall2": [
-     38000,
-     24234
+     33950,
+     21808
     ],
     "ZohakCastle_01_B_Ground": [
-     37624,
-     23897
+     39095,
+     24345
     ],
     "ZohakCastle_01_B_Ground2": [
-     37624,
-     24402
+     39095,
+     24488
     ],
     "ZohakCastle_01_B_Cave": [
-     21494,
-     13533
+     19246,
+     12428
     ]
    },
-   "collider_tris": 27663,
+   "collider_tris": 26851,
    "dimensions_m": [
-    28.19,
-    32.84,
-    21.7
+    28.27,
+    32.78,
+    24.45
    ]
   },
   "C": {
-   "volumes": 35,
+   "volumes": 19,
    "lods": [
-    179195,
-    89597,
-    44798,
-    22399,
-    11198,
-    5598
+    179988,
+    89993,
+    44996,
+    22497,
+    11247,
+    5623
    ],
    "materials": [
     "ZohakCastle_01_C_Wall",
     "ZohakCastle_01_C_Ground",
     "ZohakCastle_01_C_Cave",
-    "ZohakCastle_01_C_Wall2"
+    "ZohakCastle_01_C_Wall2",
+    "ZohakCastle_01_C_Ground2"
    ],
    "counts": {
     "ZohakCastle_01_C_Wall": [
-     52703,
-     32997
+     47329,
+     29938
     ],
     "ZohakCastle_01_C_Wall2": [
-     52702,
-     32728
+     47329,
+     29547
     ],
     "ZohakCastle_01_C_Ground": [
-     57120,
-     37790
+     35163,
+     22512
+    ],
+    "ZohakCastle_01_C_Ground2": [
+     35163,
+     23610
     ],
     "ZohakCastle_01_C_Cave": [
-     16670,
-     10522
+     15004,
+     9745
     ]
    },
-   "collider_tris": 27282,
+   "collider_tris": 27649,
    "dimensions_m": [
-    28.23,
-    37.49,
-    18.99
+    28.28,
+    37.58,
+    22.97
    ]
   },
   "D": {
-   "volumes": 23,
+   "volumes": 12,
    "lods": [
-    149319,
-    74659,
-    37329,
-    18664,
-    9332,
-    4666
+    155354,
+    77676,
+    38837,
+    19418,
+    9709,
+    4854
    ],
    "materials": [
     "ZohakCastle_01_D_Wall",
     "ZohakCastle_01_D_Ground",
     "ZohakCastle_01_D_Cave",
-    "ZohakCastle_01_D_Wall2"
+    "ZohakCastle_01_D_Wall2",
+    "ZohakCastle_01_D_Ground2"
    ],
    "counts": {
     "ZohakCastle_01_D_Wall": [
-     44527,
-     27811
+     39893,
+     25111
     ],
     "ZohakCastle_01_D_Wall2": [
-     44526,
-     28501
+     39892,
+     25822
     ],
     "ZohakCastle_01_D_Ground": [
-     45055,
-     29972
+     30973,
+     19828
+    ],
+    "ZohakCastle_01_D_Ground2": [
+     30973,
+     20154
     ],
     "ZohakCastle_01_D_Cave": [
-     15211,
-     9649
+     13623,
+     8819
     ]
    },
-   "collider_tris": 22662,
+   "collider_tris": 23737,
    "dimensions_m": [
-    27.64,
-    38.29,
-    18.27
+    27.52,
+    38.37,
+    21.01
    ]
   }
  },

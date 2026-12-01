@@ -168,7 +168,7 @@ def main():
             o.hide_set(False)
             o.select_set(True)
         bpy.context.view_layer.objects.active = lod0
-        bpy.ops.export_scene.fbx(filepath=os.path.join(DEST, f"{NAME}_{letter}.fbx"), use_selection=True,
+        bpy.ops.export_scene.fbx(filepath=os.path.join(os.environ.get("EXPORT_DIR", DEST), f"{NAME}_{letter}.fbx"), use_selection=True,
                                  object_types={"MESH"}, use_mesh_modifiers=True, mesh_smooth_type="OFF",
                                  add_leaf_bones=False, bake_anim=False, path_mode="AUTO", use_custom_props=True)
         count = len(boxes)

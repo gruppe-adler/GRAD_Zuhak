@@ -2,10 +2,12 @@ GenericEntity {
  ID "6A773DCA8B5D7F53"
  components {
   MeshObject "{6A773DCA4F559A3D}" {
-   Object "{31B5657B175EDFB0}Assets/Structures/Gate/gate_collider_manual.xob"
+   Object "{891E88A035F03D34}Prefabs/Structures/FarewellGate_01/FarewellGate_01.xob"
   }
   RigidBody "{6A773DCA9F08457A}" {
+   LayerPreset "BuildingFireView"
    SimState Collision
+   ModelGeometry 1
   }
  }
 }

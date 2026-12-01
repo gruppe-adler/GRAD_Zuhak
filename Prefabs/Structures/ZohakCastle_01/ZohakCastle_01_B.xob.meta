@@ -3,10 +3,6 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{24D1729280CA8AE5}" {
-     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
-     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
-    }
     MaterialAssignClass "{FDEAFA3F93592014}" {
      SourceMaterial "ZohakCastle_01_B_Wall"
      AssignedMaterial "{8F22B29F4DEC7C2A}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_B_Wall.emat"
@@ -27,195 +23,84 @@ MetaFileClass {
      SourceMaterial "ZohakCastle_01_B_Ground2"
      AssignedMaterial "{4F42E502CFDB92E9}Prefabs/Structures/ZohakCastle_01/Data/ZohakCastle_01_B_Ground.emat"
     }
+    MaterialAssignClass "{24D1729280CA8AE5}" {
+     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
+     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
+    }
    }
    VolumeParams {
     VolumeParam BOXVOL_01 {
-     Lerp 200
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_02 {
-     Lerp 200
-     Ev 0
+     Lerp 0
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_03 {
-     Lerp 100
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_04 {
-     Lerp 100
-     Ev 0
+     Lerp 80
+     Ev -2.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_05 {
-     Lerp 150
+     Lerp 80
      Ev 0
      FarEvBias 0
     }
     VolumeParam BOXVOL_06 {
-     Lerp 100
-     Ev 0
+     Lerp 250
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_07 {
-     Lerp 100
-     Ev 0
+     Lerp 80
+     Ev -2.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_08 {
-     Lerp 100
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_09 {
      Lerp 0
-     Ev 0
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_10 {
      Lerp 0
-     Ev 0
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_11 {
-     Lerp 0
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_12 {
-     Lerp 0
+     Lerp 80
      Ev 0
      FarEvBias 0
     }
     VolumeParam BOXVOL_13 {
-     Lerp 0
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_14 {
-     Lerp 0
-     Ev 0
+     Lerp 80
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_15 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_16 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_17 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_18 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_19 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_20 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_21 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_22 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_23 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_24 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_25 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_26 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_27 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_28 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_29 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_30 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_31 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_32 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_33 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_34 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_35 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_36 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_37 {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_38 {
-     Lerp 0
+     Lerp 150
      Ev 0
      FarEvBias 0
     }

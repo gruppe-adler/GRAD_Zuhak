@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "A9474037046FF141"
+ components {
+  MeshObject "{E71395F19B495A71}" {
+   Object "{891E88A035F03D34}Prefabs/Structures/FarewellGate_01/FarewellGate_01.xob"
+  }
+  RigidBody "{58DFE641C2B9C6A1}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ coords 0 0 0
+}

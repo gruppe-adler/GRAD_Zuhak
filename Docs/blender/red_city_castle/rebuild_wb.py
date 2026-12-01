@@ -47,9 +47,13 @@ def files(extension):
 
 
 def stale(source, built_ext):
-    built = os.path.join(ADDON, *source.split("/"))
-    built, source = os.path.splitext(built)[0] + built_ext, built
-    return not os.path.exists(built) or os.path.getmtime(built) < os.path.getmtime(source) - 1
+    source = os.path.join(ADDON, *source.split("/"))
+    built = os.path.splitext(source)[0] + built_ext
+    if not os.path.exists(built):
+        return True
+    # Workbench rewrites a model's .xob.meta after every build, so file times cannot tell whether the model
+    # saw its latest settings: check_built.py reads them out of the .xob instead
+    return os.path.getmtime(built) < os.path.getmtime(source) - 1
 
 
 for extension, built_ext in ((".tif", ".edds"), (".fbx", ".xob")):

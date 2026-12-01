@@ -1,0 +1,51 @@
+MatPBRMulti {
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ MaskMap "{A6BEC86B92C64686}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Brick_MASK.edds"
+ GlobalNMOMap "{90C43917BD74ACCA}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Brick_NMO.edds"
+ VFXMap "{3AD1DEF49E8EA80A}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Flat_VFX.edds"
+ DirtOpacity 0.72
+ DirtLayerSharpness 1
+ DirtColor 0.075 0.055 0.038 1
+ DirtRoughness 0.95
+ DirtBCRMap "{51F973F333DCB684}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Dirt_BCR.edds"
+ DirtMaskMap "{5503B7C82D73F336}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Brick_DirtMASK.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 1 1 1 1
+ BCR_1 "{C82537141229D822}Prefabs/Structures/FarewellGate_01/_Layers/GateLayer_BrickTan_BCR.edds"
+ NMO_1 "{E9808F1223DBC562}Prefabs/Structures/FarewellGate_01/_Layers/GateLayer_BrickTan_NMO.edds"
+ DetNormal_1 1.15
+ UVTransform_1 MatUVTransform {
+  TilingU 23.278
+  TilingV 23.278
+ }
+ Enabled_2 1
+ Color_2 1 1 1 1
+ BCR_2 "{9F17BA35E4AFA28C}Prefabs/Structures/FarewellGate_01/_Layers/GateLayer_BrickWarm_BCR.edds"
+ NMO_2 "{53C911B56C07EEDA}Prefabs/Structures/FarewellGate_01/_Layers/GateLayer_BrickWarm_NMO.edds"
+ DetNormal_2 1.15
+ UVTransform_2 MatUVTransform {
+  TilingU 23.278
+  TilingV 23.278
+ }
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{81E5E5D7576DB3F8}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_BCR.edds"
+ NMO_3 "{F63AAC8ABAA54905}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_NMO.edds"
+ DetNormal_3 1.15
+ UVTransform_3 MatUVTransform {
+  TilingU 16.812
+  TilingV 16.812
+ }
+ Enabled_4 1
+ Color_4 0.92 0.84 0.74 1
+ BCR_4 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_4 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ DetNormal_4 1.15
+ UVTransform_4 MatUVTransform {
+  TilingU 20.174
+  TilingV 20.174
+ }
+}
