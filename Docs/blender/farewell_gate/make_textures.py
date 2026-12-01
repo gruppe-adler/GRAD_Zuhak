@@ -26,6 +26,7 @@ os.makedirs(PREVIEWS, exist_ok=True)
 sys.path.insert(0, HERE)
 from tiff_io import load_image_rgba, save_tiff
 from persian_shaper import shape_rtl
+from adler_relief import build_adler_height_and_masks, blur2d, _bilinear_resample
 
 
 def to_linear(s):
@@ -124,14 +125,6 @@ mg_metal = np.full_like(mg_r, 0.85)
 mg_ao = np.clip(0.85 + 0.15 * wd_ao[::4, ::4], 0.75, 1.0)
 save_tiff(os.path.join(LAYERS_OUT, "GateLayer_MetalGalv_BCR.tif"), np.dstack([to_srgb(mg_lin), mg_rough]))
 save_tiff(os.path.join(LAYERS_OUT, "GateLayer_MetalGalv_NMO.tif"), np.dstack([mg_n[..., 0], mg_n[..., 1], mg_metal, mg_ao]))
-
-# 1E: GateLayer_DarkInterior (128x128 dark room backing behind window glass)
-dk_lin = np.full((128, 128, 3), 0.012, np.float32)
-dk_rough = np.full((128, 128), 0.95, np.float32)
-dk_nmo = np.dstack([np.full((128, 128), 0.5, np.float32), np.full((128, 128), 0.5, np.float32),
-                    np.zeros((128, 128), np.float32), np.full((128, 128), 0.5, np.float32)])
-save_tiff(os.path.join(LAYERS_OUT, "GateLayer_DarkInterior_BCR.tif"), np.dstack([to_srgb(dk_lin), dk_rough]))
-save_tiff(os.path.join(LAYERS_OUT, "GateLayer_DarkInterior_NMO.tif"), dk_nmo)
 
 
 # ==============================================================================
@@ -269,114 +262,38 @@ add_text_2d("Good bye", 0.26, 0.780, 0.042, FONT_SERIF, MAT_CARVED_INK, z=0.02, 
 add_emblem_crest(0.50, 0.780, 0.048, 0.088)
 add_text_2d(shape_rtl("خدا نگهدار"), 0.74, 0.780, 0.046, FONT_PERSIAN, MAT_CARVED_INK, z=0.02, max_w=0.28)
 
-# 3. Welcome Buddha Relief Panels (+Y): buddha_left (0.02..0.21, 0.02..0.69), buddha_right (0.23..0.42, 0.02..0.69)
-BUDDHA_SPECS = [
-    (0.02, 0.02, 0.21, 0.69, "تندیس صلصل - بامیان باستانی", [
+# 3. Welcome Monk-Eagle Relief Panels (+Y): buddha_left (0.02..0.21, 0.02..0.69), buddha_right (0.23..0.42, 0.02..0.69)
+ADLER_SPECS = [
+    (0.02, 0.02, 0.21, 0.69, "نگهبان دره بامیان - یادگار کهن", [
         "بامیان مهد تمدن و فرهنگ کهن",
         "گذرگاه تاریخی جاده ابریشم",
-        "سرزمین صلصل و شمامه سرفراز",
+        "نگهبان صخره ها و دره بامیان",
         "نگین درخشان کوه پایه های بابا",
         "میراث جاودان تاریخ بشریت",
-    ], "SALSAL NICHE - ANCIENT BAMIYAN", 1.0),
-    (0.23, 0.02, 0.42, 0.69, "تندیس شمامه - دره بامیان", [
+    ], "ADLER GUARDIAN NICHE - BAMIYAN"),
+    (0.23, 0.02, 0.42, 0.69, "دروازه باستانی بامیان", [
         "خوش آمدید به شهر باستانی بامیان",
         "دیار بند امیر و شهر غلغله",
         "سرزمین مهمان نوازی و همدلی",
         "یادگار هزاران سال هنر و معرفت",
         "سفر خوش در دره سبز بامیان",
-    ], "SHAMAMA NICHE - BAMIYAN VALLEY", 0.93),
+    ], "ADLER GUARDIAN NICHE - BAMIYAN"),
 ]
 
-for (u0, v0, u1, v1, title_fa, lines_fa, sub_en, stature) in BUDDHA_SPECS:
-    # Warm Bamiyan sandstone base at Z = -0.30 so 3D Buddha alcove [-0.14..+0.16] sits cleanly in front!
-    add_rect_2d(u0, v0, u1, v1, -0.30, MAT_BASE_SAND)
+V_NICHE_BOT_FRAC = (3.56 - 2.45) / (5.80 - 2.45)  # matches build_gate.py lower tablet / upper relief split
+
+for (u0, v0, u1, v1, title_fa, lines_fa, sub_en) in ADLER_SPECS:
+    # Warm Bamiyan sandstone base over entire panel (upper relief heightfield stamped at 4K float32 after render!)
+    add_rect_2d(u0, v0, u1, v1, 0.00, MAT_BASE_SAND)
     uc = (u0 + u1) * 0.5
     uw = (u1 - u0)
-    # Upper cliff niche region: v in [0.24, 0.68], lower inscription tablet: v in [0.03, 0.21]
-    add_rect_2d(u0 + 0.004, v0 + 0.008, u1 - 0.004, v0 + 0.212, 0.00, MAT_BASE_SAND)
-    add_border_2d(u0 + 0.008, v0 + 0.012, u1 - 0.008, v0 + 0.205, 0.003, 0.003, 0.012, MAT_CARVED_SAND)
-    add_text_2d(shape_rtl(title_fa), uc, v0 + 0.175, 0.015, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
+    # Lower inscription tablet: v in [v0 + 0.010, v0 + 0.200]
+    add_border_2d(u0 + 0.008, v0 + 0.010, u1 - 0.008, v0 + 0.196, 0.003, 0.003, 0.012, MAT_CARVED_SAND)
+    add_text_2d(shape_rtl(title_fa), uc, v0 + 0.168, 0.015, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
     for li, line in enumerate(lines_fa):
-        vy = v0 + 0.142 - li * 0.022
-        add_text_2d(shape_rtl(line), uc, vy, 0.0125, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
-    add_text_2d(sub_en, uc, v0 + 0.028, 0.0085, FONT_SERIF, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
-
-    # Detailed 2.5D heightfield mesh for the Bamiyan Cliff Niche + Standing Buddha drapery folds!
-    bm_b = bmesh.new()
-    NX, NY = 96, 160
-    vb_lo, vb_hi = v0 + 0.23, v1 - 0.015
-    ub_lo, ub_hi = u0 + 0.008, u1 - 0.008
-    # We'll bake vertex-height into vertex colors? Even simpler: create per-face emissive shades? No!
-    # Wait: EEVEE renders Z-buffer / Mist pass natively!
-    # Let's place REAL 3D Z-displacement on bm_b (Z in [-0.25 .. +0.25]) and read the camera Z/Mist pass for 16-bit smooth relief normals!
-    grid = []
-    for iy in range(NY + 1):
-        fy = iy / NY
-        vy = vb_lo + (vb_hi - vb_lo) * fy
-        row = []
-        for ix in range(NX + 1):
-            fx = ix / NX
-            ux = ub_lo + (ub_hi - ub_lo) * fx
-            dx = (fx - 0.5) * 2.0  # -1..+1
-            zn = fy                # 0..1
-            # Cliff rock stratification & small monastic caves around outer cliff margin
-            strata = 0.012 * math.sin(zn * 42.0 + 0.3 * math.sin(dx * 9.0))
-            niche_hw = (0.74 - 0.07 * zn) if zn < 0.72 else 0.69 * math.sqrt(max(0.0, 1.0 - ((zn - 0.72) / 0.28) ** 2))
-            # Trilobed shoulder lobes characteristic of Salsal & Shamama niches
-            if 0.62 < zn < 0.82:
-                niche_hw += 0.06 * math.sin((zn - 0.62) / 0.20 * math.pi)
-            inside = niche_hw - abs(dx)
-            if inside > 0.0:
-                h_z = -0.14 * min(1.0, inside / 0.08)
-                zb = (zn - 0.03) / (0.88 * stature)
-                # Lotus pedestal
-                if 0.0 <= zb < 0.08 and abs(dx) < 0.36:
-                    p = math.sqrt(max(0.0, 1.0 - (dx / 0.36) ** 2))
-                    petals = 0.008 * abs(math.cos(dx * 32.0))
-                    h_z += 0.11 * p + petals
-                # Standing Buddha body & draped sanghati folds
-                elif 0.08 <= zb < 0.70:
-                    t_body = (zb - 0.08) / 0.62
-                    sw = 0.24 + 0.13 * math.sin(t_body * math.pi * 0.88)
-                    if abs(dx) < sw:
-                        prof = math.sqrt(max(0.0, 1.0 - (dx / sw) ** 2))
-                        # Classic Bamiyan concentric U-shaped robe pleats hanging from shoulders
-                        u_dist = math.hypot(dx * 1.35, (t_body - 0.86) * 0.75)
-                        pleats = 0.012 * math.cos(u_dist * 58.0) * prof
-                        # Raised forearms at waist/chest level
-                        arms = 0.0
-                        if 0.45 < t_body < 0.68 and 0.11 < abs(dx) < 0.25:
-                            arms = 0.028 * math.sin((t_body - 0.45) / 0.23 * math.pi)
-                        h_z += 0.145 * prof + pleats + arms
-                # Neck, head, serene halo ring & ushnisha
-                elif 0.70 <= zb < 0.96:
-                    # Carved halo ring on back wall behind head
-                    hr_dist = math.hypot(dx, (zb - 0.80) * 1.35)
-                    if 0.20 < hr_dist < 0.25:
-                        h_z += 0.025
-                    head_w = 0.145 if zb < 0.87 else 0.085
-                    r2 = (dx / head_w) ** 2 + ((zb - 0.79) / 0.12) ** 2
-                    if r2 < 1.0:
-                        h_z += 0.14 * math.sqrt(1.0 - r2)
-            else:
-                h_z = 0.02 + strata
-                # Small cliffside monastic cave cells flanking the niche
-                for cy_cave in (0.18, 0.38, 0.58, 0.76):
-                    for cx_cave in (-0.86, 0.86):
-                        if (dx - cx_cave) ** 2 / 0.006 + (zn - cy_cave) ** 2 / 0.004 < 1.0:
-                            h_z = -0.09
-            row.append(bm_b.verts.new((ux, vy, h_z)))
-        grid.append(row)
-
-    for iy in range(NY):
-        for ix in range(NX):
-            f = bm_b.faces.new((grid[iy][ix], grid[iy][ix + 1], grid[iy + 1][ix + 1], grid[iy + 1][ix]))
-            f.smooth = True
-    me_b = bpy.data.meshes.new("buddha_relief")
-    bm_b.to_mesh(me_b)
-    bm_b.free()
-    me_b.materials.append(MAT_BASE_SAND)
-    COLL.objects.link(bpy.data.objects.new("buddha_relief", me_b))
+        vy = v0 + 0.136 - li * 0.021
+        add_text_2d(shape_rtl(line), uc, vy, 0.0122, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
+    add_text_2d(sub_en, uc, v0 + 0.026, 0.0082, FONT_SERIF, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
 
 # 4. Farewell White Veined Marble Poem Tablets (-Y): poem_left (0.44..0.63), poem_right (0.65..0.84), v in [0.02, 0.69]
 POEMS = [
@@ -511,7 +428,7 @@ height_png = os.path.join(SCRATCH, "plaque_height.png")
 scene.render.filepath = height_png
 bpy.ops.render.render(write_still=True)
 
-# Composite 4096x4096 Plaque BCR + NMO over real photo-scanned Marble & Sandstone!
+# Composite 4096x4096 Plaque BCR + NMO over photo-scanned Marble & Sandstone!
 print("Compositing 4K Plaque BCR & DirectX NMO over photo-scanned Marble & Sandstone...")
 mask_img = load_image_rgba(mask_png)[..., :3]
 h_img = load_image_rgba(height_png)[..., 0]
@@ -523,36 +440,50 @@ h_smooth = (
     (h_pad[:-2, 1:-1] + h_pad[2:, 1:-1] + h_pad[1:-1, :-2] + h_pad[1:-1, 2:]) * 0.15
 )
 
+# Stamp 32-bit float Winged Facepalming Monk-Eagle relief heightfield directly onto both Welcome niches!
+adler_cove = np.zeros((RES_P, RES_P), dtype=np.float32)
+for (u0, v0, u1, v1, _, _, _) in ADLER_SPECS:
+    v_sub0 = v0 + (v1 - v0) * V_NICHE_BOT_FRAC
+    px0, px1 = int(round(u0 * RES_P)), int(round(u1 * RES_P))
+    py0, py1 = int(round((1.0 - v1) * RES_P)), int(round((1.0 - v_sub0) * RES_P))
+    h_adler, _, _, cove_m = build_adler_height_and_masks(px1 - px0, py1 - py0)
+    h_smooth[py0:py1, px0:px1] = np.clip(0.50 + h_adler * 2.4, 0.05, 0.95)
+    adler_cove[py0:py1, px0:px1] = cove_m
+
 # Compute tangent-space DirectX normal from heightmap (top-to-bottom row 0 = top -> dy_down = row+1 - row-1)
 hp = np.pad(h_smooth, 1, mode="edge")
 dh_dx = (hp[1:-1, 2:] - hp[1:-1, :-2]) * 14.0
 dh_dy_down = (hp[2:, 1:-1] - hp[:-2, 1:-1]) * 14.0
-# OpenGL normal would be (-dh_dx, +dh_dy_up, 1) = (-dh_dx, -dh_dy_down, 1)
-# DirectX normal G = 1 - G_gl -> vector is (-dh_dx, +dh_dy_down, 1) -> 0.5 + 0.5 * v!
 inv_l = 1.0 / np.sqrt(dh_dx * dh_dx + dh_dy_down * dh_dy_down + 1.0)
 rel_nor_dx = np.stack([0.5 - 0.5 * dh_dx * inv_l, 0.5 + 0.5 * dh_dy_down * inv_l], axis=-1)
 
-# Compute multi-scale cavity Ambient Occlusion from heightmap!
+# Compute multi-scale horizon/cavity Ambient Occlusion from heightmap (captures deep Adler alcove & folds!)
 ao_rel = np.ones_like(h_smooth)
-for step in (2, 5, 12):
+for step, weight in ((2, 3.8), (5, 3.6), (14, 3.0), (34, 2.2)):
     hs = np.pad(h_smooth, step, mode="edge")
     nbr_mean = 0.25 * (
         hs[:-2 * step, step:-step] + hs[2 * step:, step:-step] +
         hs[step:-step, :-2 * step] + hs[step:-step, 2 * step:]
     )
     cavity = np.maximum(0.0, nbr_mean - h_smooth)
-    ao_rel -= np.clip(cavity * 4.5, 0.0, 0.32)
-ao_rel = np.clip(ao_rel, 0.32, 1.0)
+    ao_rel -= np.clip(cavity * weight, 0.0, 0.26)
+ao_rel = np.clip(ao_rel, 0.28, 1.0)
 
-# Load real 2048x2048 photo-scanned Marble & Plaster/Sandstone from Mosque_01/_Layers and tile 2x2 -> 4096x4096!
+# Load real 2048x2048 photo-scanned Marble & Plaster/Sandstone + Cliff Porous Rock, tiled 3x3 for >1800 px/m micro-grain!
 MOS_L = os.path.join(ADDON, "Prefabs", "Structures", "Mosque_01", "_Layers")
+CLF_L = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Layers")
 marb_bcr = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif")), (2, 2, 1))
 marb_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_NMO.tif")), (2, 2, 1))
-sand_bcr = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_BCR.tif")), (2, 2, 1))
-sand_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_NMO.tif")), (2, 2, 1))
+
+pl_bcr = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_BCR.tif")), 1366, 1366)
+pl_nmo = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_NMO.tif")), 1366, 1366)
+rk_bcr = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_BCR.tif")), 1366, 1366)
+rk_nmo = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_NMO.tif")), 1366, 1366)
+sand_bcr = np.tile(0.75 * pl_bcr + 0.25 * rk_bcr, (3, 3, 1))[:RES_P, :RES_P]
+sand_nmo = np.tile(0.75 * pl_nmo + 0.25 * rk_nmo, (3, 3, 1))[:RES_P, :RES_P]
 
 marb_lin = to_linear(marb_bcr[..., :3]) * np.array([0.96, 0.95, 0.94], np.float32)  # natural white veined marble
-sand_lin = to_linear(sand_bcr[..., :3]) * np.array([0.82, 0.67, 0.50], np.float32)  # rich warm Bamiyan cliff sandstone
+sand_lin = to_linear(sand_bcr[..., :3]) * np.array([0.84, 0.69, 0.52], np.float32)  # warm Bamiyan cliff sandstone
 
 ink_mask = mask_img[..., 1][..., None]
 sand_sel = np.clip((mask_img[..., 2] - 0.60) / 0.35, 0.0, 1.0)[..., None]
@@ -563,20 +494,51 @@ stone_rough = marb_bcr[..., 3] * (1.0 - sand_sel[..., 0]) + np.clip(sand_bcr[...
 stone_nor = marb_nmo[..., :2] * (1.0 - sand_sel) + sand_nmo[..., :2] * sand_sel
 stone_ao = marb_nmo[..., 3] * (1.0 - sand_sel[..., 0]) + sand_nmo[..., 3] * sand_sel[..., 0]
 
-# Rich sculptural alcove depth + cavity patina on carved sandstone Buddha niches
-alcove_shade = (1.0 - sand_sel) + sand_sel * (np.clip(0.54 + 0.86 * h_smooth, 0.52, 1.12)[..., None] * (0.55 + 0.45 * ao_rel[..., None]))
-stone_lin = stone_lin * alcove_shade
+# Rich sculptural alcove depth + cavity patina on carved sandstone Winged Adler niches
+alcove_shade = (1.0 - sand_sel) + sand_sel * (
+    np.clip(0.56 + 0.90 * h_smooth, 0.48, 1.12)[..., None] * (0.48 + 0.52 * ao_rel[..., None])
+)
+# Deep back-wall patina inside Adler cove
+cove_warm = 1.0 - 0.18 * adler_cove[..., None] * np.clip((0.52 - h_smooth) / 0.25, 0.0, 1.0)[..., None]
+stone_lin = stone_lin * alcove_shade * cove_warm
 
-# Dark charcoal-slate carved calligraphy ink (linear ~0.024) + warm bronze-slate on sand tablets (linear ~0.045)
+# Dark charcoal-slate carved calligraphy ink + warm bronze-slate on sand tablets
 ink_col = np.array([0.022, 0.024, 0.028], np.float32) * (1.0 - sand_sel) + np.array([0.055, 0.036, 0.024], np.float32) * sand_sel
-# Subtle heritage slate-teal tint on emblem crest
 emblem_col = np.array([0.045, 0.095, 0.085], np.float32)
 final_lin = stone_lin * (1.0 - ink_mask * 0.92) + ink_col * (ink_mask * 0.92)
 final_lin = final_lin * (1.0 - emblem_sel * 0.65) + emblem_col * (emblem_sel * 0.65)
 
+# Realistic plaque rain-drip streaks from top border & dust accumulation in lower corners!
+# Derive organic vertical streaks purely from photo-scanned rock luminance blurred vertically (no synthetic Wave!)
+from adler_relief import _box_blur_1d
+streak_src = np.clip((sand_bcr[..., :3].mean(-1) - 0.35) / 0.40, 0.0, 1.0)
+streak_col = _box_blur_1d(_box_blur_1d(streak_src, 90, axis=0), 90, axis=0)
+streak_col = _box_blur_1d(streak_col, 3, axis=1)
+streak_pat = np.clip((streak_col - float(np.percentile(streak_col, 38))) * 4.5, 0.0, 1.0)
+
+plaque_drip = np.zeros((RES_P, RES_P), dtype=np.float32)
+PLAQUE_BOXES = [
+    (0.02, 0.86, 0.98, 0.98), (0.02, 0.72, 0.98, 0.84),
+    (0.02, 0.02, 0.21, 0.69), (0.23, 0.02, 0.42, 0.69),
+    (0.44, 0.02, 0.63, 0.69), (0.65, 0.02, 0.84, 0.69),
+    (0.86, 0.52, 0.98, 0.69), (0.86, 0.35, 0.98, 0.51),
+    (0.86, 0.18, 0.98, 0.34), (0.86, 0.02, 0.98, 0.17),
+]
+for (u0, v0, u1, v1) in PLAQUE_BOXES:
+    px0, px1 = int(round(u0 * RES_P)), int(round(u1 * RES_P))
+    py0, py1 = int(round((1.0 - v1) * RES_P)), int(round((1.0 - v0) * RES_P))
+    ph, pw = py1 - py0, px1 - px0
+    v_down = np.linspace(0.0, 1.0, ph, dtype=np.float32)[:, None]
+    u_edge = np.abs(np.linspace(-1.0, 1.0, pw, dtype=np.float32))[None, :]
+    top_drip = np.exp(-v_down / 0.22) * (0.45 + 0.55 * (u_edge ** 2))
+    bot_dust = np.clip((v_down - 0.82) / 0.18, 0.0, 1.0) * (0.35 + 0.65 * (u_edge ** 2)) * 0.45
+    plaque_drip[py0:py1, px0:px1] = np.clip(top_drip * streak_pat[py0:py1, px0:px1] + bot_dust, 0.0, 1.0)
+
+final_lin = final_lin * (1.0 - 0.22 * plaque_drip[..., None]) + np.array([0.070, 0.054, 0.038], np.float32) * (0.14 * plaque_drip[..., None])
 final_rough = np.clip(stone_rough * (1.0 - ink_mask[..., 0] * 0.5) + 0.84 * (ink_mask[..., 0] * 0.5), 0.34, 0.96)
+final_rough = np.clip(final_rough + 0.16 * plaque_drip, 0.34, 0.96)
 final_nor = rnm_blend(stone_nor, rel_nor_dx)
-final_ao = np.clip(stone_ao * ao_rel, 0.28, 1.0)
+final_ao = np.clip(stone_ao * ao_rel, 0.26, 1.0)
 
 save_tiff(os.path.join(DEST, "FarewellGate_01_Plaques_BCR.tif"), np.dstack([to_srgb(final_lin), final_rough]))
 save_tiff(os.path.join(DEST, "FarewellGate_01_Plaques_NMO.tif"),

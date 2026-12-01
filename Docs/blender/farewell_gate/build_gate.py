@@ -10,13 +10,15 @@ all Meshy defects and building both distinct real-world faces:
 
 Outputs _scratch/gate_geo.blend with separate clean objects per material slot + UV layout.
 """
-import bpy, bmesh, math, os, random, json
+import bpy, bmesh, math, os, sys, random, json
 import numpy as np
 from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRATCH = os.path.join(HERE, "_scratch")
 os.makedirs(SCRATCH, exist_ok=True)
+sys.path.insert(0, HERE)
+from adler_relief import build_adler_height_and_masks
 
 random.seed(42)
 
@@ -29,7 +31,7 @@ for mat in list(bpy.data.materials):
     bpy.data.materials.remove(mat)
 
 # Create named material placeholders
-MAT_NAMES = ("FG_BRICK", "FG_TRIM", "FG_PLINTH", "FG_WOOD", "FG_GLASS", "FG_METAL", "FG_PLAQUE", "FG_DARK")
+MAT_NAMES = ("FG_BRICK", "FG_TRIM", "FG_PLINTH", "FG_WOOD", "FG_GLASS", "FG_METAL", "FG_PLAQUE")
 MATS = {}
 for mn in MAT_NAMES:
     m = bpy.data.materials.new(mn)
@@ -107,6 +109,39 @@ def make_arch_prism(name, xc, width, z_bottom, z_spring, radius, y0, y1, n_arc=4
     return new_mesh_obj(name, bm, "FG_BRICK")
 
 
+def make_arch_prism_x(name, yc, width, z_bottom, z_spring, radius, x0, x1, n_arc=24):
+    """Extruded arch cutter/volume along X from min(x0,x1) to max(x0,x1)."""
+    xa, xb = min(x0, x1), max(x0, x1)
+    hw = width * 0.5
+    dx_c = math.sqrt(max(0.0, radius * radius - hw * hw))
+    zc = z_spring - dx_c
+    a_max = math.asin(min(1.0, hw / radius))
+
+    pts_2d = [(yc - hw, z_bottom)]
+    for i in range(n_arc + 1):
+        t = -a_max + (2.0 * a_max) * (i / n_arc)
+        pts_2d.append((yc + radius * math.sin(t), zc + radius * math.cos(t)))
+    pts_2d.append((yc + hw, z_bottom))
+
+    bm = bmesh.new()
+    left = [bm.verts.new((xa, y, z)) for (y, z) in pts_2d]
+    right = [bm.verts.new((xb, y, z)) for (y, z) in pts_2d]
+    bm.faces.new(left)
+    bm.faces.new(right[::-1])
+    n = len(pts_2d)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((left[j], left[i], right[i], right[j]))
+    return new_mesh_obj(name, bm, "FG_BRICK")
+
+
+def make_xz_prism(name, pts_xz, y0, y1):
+    """Extruded closed XZ polygon along Y from min(y0,y1) to max(y0,y1)."""
+    bm = bmesh.new()
+    make_profile_extrusion_y(bm, pts_xz, min(y0, y1), max(y0, y1))
+    return new_mesh_obj(name, bm, "FG_BRICK")
+
+
 def make_profile_extrusion_y(bm, pts_xz, y0, y1, bevel=0.0):
     """Extrude a closed counter-clockwise XZ polygon from y0 to y1 into existing bmesh."""
     # Ensure CCW winding in XZ so front (y0) faces -Y and back (y1) faces +Y
@@ -149,8 +184,8 @@ MAIN_SPRING = MAIN_ZC + math.sqrt(MAIN_R**2 - MAIN_HW**2)
 
 PED_XC = 8.21          # center of pedestrian arches (+-8.21 m)
 PED_W = 1.50           # 1.50 m clear width (7.46 .. 8.96 m)
-PED_SPRING = 1.85
-PED_R = 0.75           # crown at 2.60 m
+PED_SPRING = 1.75
+PED_R = 0.75           # crown at 2.50 m (leaves >= 0.37m solid vault under Flight 1)
 
 # Upper silhouette curve z_bridge(x) for |x| in [0, 5.32]
 TURRET_X0 = 5.32
@@ -158,12 +193,12 @@ TURRET_X1 = 7.36
 Z_BRIDGE_DECK = 7.36
 Z_BRIDGE_PARAPET = 8.28
 Z_RAMP_TOP = 9.42
-Z_TURRET_DECK = 8.84
+Z_TURRET_DECK = 7.36
 Z_TURRET_WALL = 9.50
 Z_TURRET_MERLON = 10.02
 Z_WING_DECK = 7.36
-Z_WING_WALL = 7.72
-Z_WING_MERLON = 8.24
+Z_WING_WALL = 8.00
+Z_WING_MERLON = 8.44
 
 
 def z_rampart(ax):
@@ -213,6 +248,9 @@ for sx in (-1.0, 1.0):
     # Left & right turret side walls (between front & back walls)
     add_box_bm(bm_brick, txa, txa + TUR_T, -Y_WALL + TUR_T, Y_WALL - TUR_T, Z_TURRET_DECK - 0.15, Z_TURRET_WALL)
     add_box_bm(bm_brick, txb - TUR_T, txb, -Y_WALL + TUR_T, Y_WALL - TUR_T, Z_TURRET_DECK - 0.15, Z_TURRET_WALL)
+    # Raised turret south corner step-box (covers Flight 2 ceiling at |X|=7.36 & acts as firing step for south turret embrasures)
+    step_x0, step_x1 = sorted((sx * 6.36, sx * 7.36))
+    add_box_bm(bm_brick, step_x0, step_x1, -Y_WALL + TUR_T, -0.14, Z_TURRET_DECK - 0.15, 8.16)
 
 # Add Outer Wing Parapet Walls (|x| in [7.36, 11.435], front, back, and outer X end)
 for sx in (-1.0, 1.0):
@@ -343,12 +381,12 @@ for sx in (-1.0, 1.0):
         c_tn = make_arch_prism(f"cut_tn_{sx}_{dx}", tx_mid + dx, 0.34, 8.98, 9.27, 0.17, -Y_WALL - 0.3, Y_WALL + 0.3, n_arc=16)
         bool_op(brick_obj, c_tn, "DIFFERENCE")
 
-# 5. 4 Recessed Arched Window Alcoves (X = +-8.21, Z = 4.22..5.86, depth 0.30m on -Y and +Y)
+# 5. 4 Recessed / Two-Sided Arched Windows (X = +-8.21, Z = 4.22..5.86, depth 0.48m piercing into stair shafts!)
 WIN_W = 0.86
 WIN_Z0 = 4.22
 WIN_SPRING = 5.43
 WIN_R = 0.43  # crown at 5.86m
-WIN_DEPTH = 0.30
+WIN_DEPTH = 0.48
 for sx in (-1.0, 1.0):
     for sy in (-1.0, 1.0):
         y0 = -Y_WALL - 0.15 if sy < 0 else Y_WALL - WIN_DEPTH
@@ -356,23 +394,129 @@ for sx in (-1.0, 1.0):
         c_win = make_arch_prism(f"cut_win_{sx}_{sy}", sx * PED_XC, WIN_W, WIN_Z0, WIN_SPRING, WIN_R, y0, y1, n_arc=24)
         bool_op(brick_obj, c_win, "DIFFERENCE")
 
-# 6. Recessed Buddha Cliff-Alcove Pocket on +Y (1.24m wide > 1.06m alcove, strictly inside 1.38m Gate_Plaque panel!)
+# 6. Recessed Monk-Eagle Cliff-Alcove Pocket on +Y (1.24m wide, strictly inside 1.38m Gate_Plaque panel!)
 PLAQUE_XC = 10.17
 for sx in (-1.0, 1.0):
-    c_bud = make_arch_prism(f"cut_bud_{sx}", sx * PLAQUE_XC, 1.24, 3.56, 5.14, 0.62, Y_WALL - 0.16, Y_WALL + 0.15, n_arc=28)
+    c_bud = make_arch_prism(f"cut_bud_{sx}", sx * PLAQUE_XC, 1.24, 3.58, 5.14, 0.62, Y_WALL - 0.16, Y_WALL + 0.15, n_arc=28)
     bool_op(brick_obj, c_bud, "DIFFERENCE")
 
-# Clean up internal overlapping coplanar faces in Gate_Brick via self-union / bmesh cleanup
+# 7. Outermost-End Arched Entrances, 2-Flight Interior Stairwells, Mid U-Turn Landing & Rooftop Turret Portals!
+for sx in (-1.0, 1.0):
+    # 7A. Outermost-end arched entrance doorway (|X| = 11.435, Y in [+0.16, +1.28], Z = 0.54..2.86)
+    xa, xb = sorted((sx * 10.95, sx * 11.75))
+    c_door = make_arch_prism_x(f"cut_door_{sx}", 0.72, 1.12, 0.54, 2.30, 0.56, xa, xb, n_arc=24)
+    bool_op(brick_obj, c_door, "DIFFERENCE")
+
+    # 7B. Interior North Stair Shaft (Flight 1, Y in [+0.14, +1.30])
+    f1_poly = [(sx * x, z) for (x, z) in (
+        (11.25, 0.54), (11.08, 0.54), (6.44, 4.32), (5.40, 4.32), (5.40, 7.08), (11.25, 7.08)
+    )]
+    c_f1 = make_xz_prism(f"cut_f1_{sx}", f1_poly, 0.14, 1.30)
+    bool_op(brick_obj, c_f1, "DIFFERENCE")
+
+    # 7C. Mid-level U-Turn Landing (|X| in [5.40, 6.44], Y in [-1.30, +1.30], Z = 4.32..7.08)
+    lxa, lxb = sorted((sx * 5.40, sx * 6.44))
+    bm_l = bmesh.new()
+    add_box_bm(bm_l, lxa, lxb, -1.30, 1.30, 4.32, 7.08)
+    c_land = new_mesh_obj(f"cut_land_{sx}", bm_l, "FG_BRICK")
+    bool_op(brick_obj, c_land, "DIFFERENCE")
+
+    # 7D. Interior South Stair Shaft (Flight 2, Y in [-1.30, -0.14], opening onto Z=7.36 outer wing roof)
+    f2_poly = [(sx * x, z) for (x, z) in (
+        (6.40, 4.32), (6.44, 4.32), (10.04, 7.36), (10.08, 7.36),
+        (10.08, 8.60), (7.36, 8.60), (7.36, 7.90), (6.40, 7.90)
+    )]
+    c_f2 = make_xz_prism(f"cut_f2_{sx}", f2_poly, -1.30, -0.14)
+    bool_op(brick_obj, c_f2, "DIFFERENCE")
+
+    # 7E. Outer Turret Walk-Through Portal (|X| = 7.36, Y in [+0.08, +1.24], Z = 7.36..9.44)
+    pxa, pxb = sorted((sx * 6.90, sx * 7.50))
+    c_tp_out = make_arch_prism_x(f"cut_tp_out_{sx}", 0.66, 1.16, 7.36, 8.86, 0.58, pxa, pxb, n_arc=24)
+    bool_op(brick_obj, c_tp_out, "DIFFERENCE")
+
+    # 7F. Inner Turret Walk-Through Portal onto Central Bridge (|X| = 5.32, Y in [-0.14, +1.18], Z = 7.36..9.44)
+    qxa, qxb = sorted((sx * 5.15, sx * 5.80))
+    c_tp_in = make_arch_prism_x(f"cut_tp_in_{sx}", 0.52, 1.32, 7.36, 8.78, 0.66, qxa, qxb, n_arc=24)
+    bool_op(brick_obj, c_tp_in, "DIFFERENCE")
+
+# Clean up internal overlapping coplanar faces in Gate_Brick via bmesh cleanup
 bm_clean = bmesh.new()
 bm_clean.from_mesh(brick_obj.data)
 bmesh.ops.remove_doubles(bm_clean, verts=bm_clean.verts[:], dist=1e-4)
 bmesh.ops.dissolve_degenerate(bm_clean, dist=1e-4, edges=bm_clean.edges[:])
-# Triangulate n-gons (>4 verts) so UV unwrap and shading have zero concave n-gon artifacts
 ngons = [f for f in bm_clean.faces if len(f.verts) > 4]
 bmesh.ops.triangulate(bm_clean, faces=ngons, quad_method="BEAUTY", ngon_method="BEAUTY")
 bmesh.ops.recalc_face_normals(bm_clean, faces=bm_clean.faces[:])
 bm_clean.to_mesh(brick_obj.data)
 bm_clean.free()
+
+# ==============================================================================
+# 1B. SMOOTH-RAMP PHYSICS COLLIDER (Gate_Collider, hide_render=True)
+# ==============================================================================
+# Built from the clean cut shell BEFORE adding stepped brick tread teeth so soldiers glide smoothly!
+col_obj = brick_obj.copy()
+col_obj.data = brick_obj.data.copy()
+col_obj.name = col_obj.data.name = "Gate_Collider"
+COLL.objects.link(col_obj)
+
+bm_col_add = bmesh.new()
+for sx in (-1.0, 1.0):
+    # Rooftop stairwell safety balustrade guard wall (|X| in [7.36, 10.04], Y in [-0.14, +0.02], Z = 7.30..8.24)
+    bxa, bxb = sorted((sx * 7.36, sx * 10.04))
+    add_box_bm(bm_col_add, bxa, bxb, -0.14, 0.02, 7.30, 8.24)
+    # Smooth exterior stoop ramp (|X| from 12.28 -> 11.435 rising Z = 0.00 -> 0.54, Y in [+0.06, +1.38])
+    stoop_poly = [(sx * x, z) for (x, z) in ((11.40, -0.35), (12.28, -0.35), (12.28, 0.02), (11.435, 0.54), (11.40, 0.54))]
+    make_profile_extrusion_y(bm_col_add, stoop_poly, 0.06, 1.38)
+    # Exterior stoop cheek curbs
+    cxa, cxb = sorted((sx * 11.435, sx * 12.28))
+    add_box_bm(bm_col_add, cxa, cxb, -0.06, 0.06, -0.35, 0.72)
+    add_box_bm(bm_col_add, cxa, cxb, 1.38, 1.50, -0.35, 0.72)
+col_addon = new_mesh_obj("_col_addon", bm_col_add, "FG_BRICK")
+bool_op(col_obj, col_addon, "UNION")
+
+bm_cc = bmesh.new()
+bm_cc.from_mesh(col_obj.data)
+bmesh.ops.remove_doubles(bm_cc, verts=bm_cc.verts[:], dist=1e-4)
+bmesh.ops.dissolve_degenerate(bm_cc, dist=1e-4, edges=bm_cc.edges[:])
+bmesh.ops.triangulate(bm_cc, faces=bm_cc.faces[:])
+bmesh.ops.recalc_face_normals(bm_cc, faces=bm_cc.faces[:])
+bm_cc.to_mesh(col_obj.data)
+bm_cc.free()
+col_obj.hide_render = True
+
+# ==============================================================================
+# 1C. VISUAL STAIR TREADS & ROOFTOP STAIRWELL SAFETY BALUSTRADE (Gate_Brick)
+# ==============================================================================
+bm_vis = bmesh.new()
+bm_vis.from_mesh(brick_obj.data)
+for sx in (-1.0, 1.0):
+    # Rooftop safety balustrade guarding open Flight 2 shaft
+    bxa, bxb = sorted((sx * 7.36, sx * 10.04))
+    add_box_bm(bm_vis, bxa, bxb, -0.14, 0.02, 7.34, 8.20)
+    # Flight 1 visual brick steps (20 steps: |X|=11.08, Z=0.54 -> |X|=6.44, Z=4.32, Y in [+0.14, +1.30])
+    n1 = 20
+    for i in range(n1):
+        ax0 = 11.08 - i * (4.64 / n1)
+        ax1 = 11.08 - (i + 1) * (4.64 / n1)
+        z0 = 0.54 + i * (3.78 / n1) - 0.04
+        z1 = 0.54 + (i + 1) * (3.78 / n1) - 0.025  # leave 2.5cm for white stone nosing
+        sxa, sxb = sorted((sx * ax0, sx * ax1))
+        add_box_bm(bm_vis, sxa, sxb, 0.14, 1.30, z0, z1)
+    # Flight 2 visual steps (16 steps: |X|=6.44, Z=4.32 -> |X|=10.04, Z=7.36, Y in [-1.30, -0.14])
+    n2 = 16
+    for i in range(n2):
+        ax0 = 6.44 + i * (3.60 / n2)
+        ax1 = 6.44 + (i + 1) * (3.60 / n2)
+        z0 = 4.32 + i * (3.04 / n2) - 0.04
+        z1 = 4.32 + (i + 1) * (3.04 / n2) - 0.025
+        sxa, sxb = sorted((sx * ax0, sx * ax1))
+        add_box_bm(bm_vis, sxa, sxb, -1.30, -0.14, z0, z1)
+
+ngons_v = [f for f in bm_vis.faces if len(f.verts) > 4]
+bmesh.ops.triangulate(bm_vis, faces=ngons_v, quad_method="BEAUTY", ngon_method="BEAUTY")
+bmesh.ops.recalc_face_normals(bm_vis, faces=bm_vis.faces[:])
+bm_vis.to_mesh(brick_obj.data)
+bm_vis.free()
 
 
 # ==============================================================================
@@ -417,6 +561,29 @@ for px0, px1 in PIER_RANGES:
 
 plinth_obj = new_mesh_obj("Gate_Plinth", bm_plinth, "FG_PLINTH")
 
+# Cut outermost-end arched entrance doorways (|X| = 11.435, Y in [+0.16, +1.28], Z = 0.54..2.86) through plinth & cap
+for sx in (-1.0, 1.0):
+    xa, xb = sorted((sx * 10.90, sx * 11.75))
+    c_pdoor = make_arch_prism_x(f"cut_pdoor_{sx}", 0.72, 1.12, 0.54, 2.30, 0.56, xa, xb, n_arc=24)
+    bool_op(plinth_obj, c_pdoor, "DIFFERENCE")
+
+# Add 3-step exterior stone stoop + flanking stone cheek curbs outside |X| = 11.435 m
+bm_stoop = bmesh.new()
+bm_stoop.from_mesh(plinth_obj.data)
+for sx in (-1.0, 1.0):
+    for (ax0, ax1, z_top) in ((11.995, 12.275, 0.18), (11.715, 11.995, 0.36), (11.435, 11.715, 0.54)):
+        sxa, sxb = sorted((sx * ax0, sx * ax1))
+        add_box_bm(bm_stoop, sxa, sxb, 0.06, 1.38, Z_BASE, z_top, bevel=0.006)
+    cxa, cxb = sorted((sx * 11.435, sx * 12.275))
+    add_box_bm(bm_stoop, cxa, cxb, -0.06, 0.06, Z_BASE, 0.72, bevel=0.006)
+    add_box_bm(bm_stoop, cxa, cxb, 1.38, 1.50, Z_BASE, 0.72, bevel=0.006)
+ngons_p = [f for f in bm_stoop.faces if len(f.verts) > 4]
+if ngons_p:
+    bmesh.ops.triangulate(bm_stoop, faces=ngons_p, quad_method="BEAUTY", ngon_method="BEAUTY")
+bmesh.ops.recalc_face_normals(bm_stoop, faces=bm_stoop.faces[:])
+bm_stoop.to_mesh(plinth_obj.data)
+bm_stoop.free()
+
 
 # ==============================================================================
 # 3. WHITE ARCHITECTURAL TRIM, ARCHITRAVES, COPINGS & DIAMOND INLAYS (FG_TRIM)
@@ -430,6 +597,28 @@ def add_arch_band(bm, xc, r_in, r_out, hw, zc, y0, y1, n_seg=72, bevel=0.006):
     inner = [(xc + float(x), zc + math.sqrt(max(0.01, r_in * r_in - x * x))) for x in xs]
     outer = [(xc + float(x), zc + math.sqrt(max(0.01, r_out * r_out - x * x))) for x in reversed(xs)]
     make_profile_extrusion_y(bm, inner + outer, y0, y1, bevel=bevel)
+
+
+def add_arch_band_x(bm, yc, r_in, r_out, hw, zc, x0, x1, n_seg=24, bevel=0.005):
+    """Curved arch molding band extruded along X from min(x0,x1) to max(x0,x1)."""
+    xa, xb = min(x0, x1), max(x0, x1)
+    ys = np.linspace(-hw, hw, n_seg + 1)
+    inner = [(yc + float(y), zc + math.sqrt(max(0.01, r_in * r_in - y * y))) for y in ys]
+    outer = [(yc + float(y), zc + math.sqrt(max(0.01, r_out * r_out - y * y))) for y in reversed(ys)]
+    pts = inner + outer
+    area = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    if area < 0:
+        pts = list(reversed(pts))
+    lv = [bm.verts.new((xa, py, pz)) for (py, pz) in pts]
+    rv = [bm.verts.new((xb, py, pz)) for (py, pz) in pts]
+    bm.faces.new(lv)
+    bm.faces.new(rv[::-1])
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((lv[j], lv[i], rv[i], rv[j]))
+    if bevel > 0.0:
+        edges = list({e for v in lv + rv for e in v.link_edges})
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=1, affect="EDGES", clamp_overlap=True)
 
 
 # A. Molded Central Architrave Frames on -Y and +Y + Vertical Pilasters
@@ -490,12 +679,47 @@ for sx in (-1.0, 1.0):
             ys1 = -Y_WALL + TUR_T + 0.02 if sy < 0 else Y_WALL + 0.04
             add_box_bm(bm_trim, tx_mid + dx - 0.20, tx_mid + dx + 0.20, ys0, ys1, 8.94, 8.99, bevel=0.004)
 
-# Projecting Stone Sills for the 4 Arched Windows (X = +-8.21, Z = 4.15..4.23)
+# Projecting Stone Sills for the 4 Arched Windows (X = +-8.21, Z = 4.15..4.23, extended inward to stairwell)
 for sx in (-1.0, 1.0):
     for sy in (-1.0, 1.0):
-        ys0 = -Y_WALL - 0.075 if sy < 0 else Y_WALL - WIN_DEPTH - 0.02
-        ys1 = -Y_WALL + WIN_DEPTH + 0.02 if sy < 0 else Y_WALL + 0.075
+        ys0 = -Y_WALL - 0.075 if sy < 0 else 1.26
+        ys1 = -1.26 if sy < 0 else Y_WALL + 0.075
         add_box_bm(bm_trim, sx * PED_XC - 0.50, sx * PED_XC + 0.50, ys0, ys1, WIN_Z0 - 0.065, WIN_Z0 + 0.005, bevel=0.006)
+
+# B2. Molded Arched Surrounds for Outermost Entrances & Rooftop Turret Portals, Stairwell Balustrade Coping & Stair Nosings
+for sx in (-1.0, 1.0):
+    # Outermost-end arched doorway surround (|X| = 11.435)
+    dxa, dxb = sorted((sx * 11.425, sx * 11.480))
+    add_box_bm(bm_trim, dxa, dxb, 0.04, 0.16, Z_PLINTH + 0.055, 2.30, bevel=0.005)
+    add_box_bm(bm_trim, dxa, dxb, 1.28, 1.40, Z_PLINTH + 0.055, 2.30, bevel=0.005)
+    add_arch_band_x(bm_trim, 0.72, 0.56, 0.68, 0.66, 2.30, dxa, dxb, n_seg=24, bevel=0.005)
+
+    # Outer Turret Portal surround (|X| = 7.00..7.36 -> trim protruding 3cm on both faces)
+    txa, txb = sorted((sx * 6.97, sx * 7.39))
+    add_arch_band_x(bm_trim, 0.66, 0.58, 0.68, 0.66, 8.86, txa, txb, n_seg=24, bevel=0.004)
+    # Inner Turret Portal surround (|X| = 5.32..5.68 -> trim protruding 3cm on both faces)
+    ixa, ixb = sorted((sx * 5.29, sx * 5.71))
+    add_arch_band_x(bm_trim, 0.52, 0.66, 0.76, 0.74, 8.78, ixa, ixb, n_seg=24, bevel=0.004)
+
+    # Rooftop stairwell safety balustrade coping (Z = 8.20..8.26)
+    bxa, bxb = sorted((sx * 7.36, sx * 10.04))
+    add_box_bm(bm_trim, bxa, bxb, -0.16, 0.04, 8.20, 8.26, bevel=0.006)
+
+    # White stone stair tread nosings (Flight 1: 20 steps, Flight 2: 16 steps)
+    n1 = 20
+    for i in range(n1):
+        ax0 = 11.08 - i * (4.64 / n1)
+        ax1 = 11.08 - (i + 1) * (4.64 / n1)
+        z_top = 0.54 + (i + 1) * (3.78 / n1)
+        sxa, sxb = sorted((sx * (ax0 + 0.018), sx * ax1))
+        add_box_bm(bm_trim, sxa, sxb, 0.14, 1.30, z_top - 0.028, z_top, bevel=0.004)
+    n2 = 16
+    for i in range(n2):
+        ax0 = 6.44 + i * (3.60 / n2)
+        ax1 = 6.44 + (i + 1) * (3.60 / n2)
+        z_top = 4.32 + (i + 1) * (3.04 / n2)
+        sxa, sxb = sorted((sx * (ax0 - 0.018), sx * ax1))
+        add_box_bm(bm_trim, sxa, sxb, -1.30, -0.14, z_top - 0.028, z_top, bevel=0.004)
 
 # C. White Chevron Coping Trim on All Merlons + Concave Rampart Sweeps
 for (mxc, myc, mw, mt, mz0, mz1, along_x) in MERLON_SPECS:
@@ -621,11 +845,10 @@ trim_obj = new_mesh_obj("Gate_Trim", bm_trim, "FG_TRIM")
 
 
 # ==============================================================================
-# 4. YELLOW PAINTED WOODEN ARCHED WINDOWS + GLASS + DARK BACKING (FG_WOOD, FG_GLASS, FG_DARK)
+# 4. YELLOW PAINTED WOODEN ARCHED WINDOWS + TWO-SIDED GLASS (FG_WOOD, FG_GLASS)
 # ==============================================================================
 bm_wood = bmesh.new()
 bm_glass = bmesh.new()
-bm_dark = bmesh.new()
 uv_wood = bm_wood.loops.layers.uv.new("UVMap")
 
 
@@ -673,9 +896,7 @@ def add_wood_bar(bm, uv_layer, p0, p1, w_perp, d_y):
 for sx in (-1.0, 1.0):
     wxc = sx * PED_XC
     for sy in (-1.0, 1.0):
-        wy = (-Y_WALL + 0.18) if sy < 0 else (Y_WALL - 0.18)
-        y_glass = wy + (0.025 if sy < 0 else -0.025)
-        y_back = wy + (0.10 if sy < 0 else -0.10)
+        wy = (-Y_WALL + 0.24) if sy < 0 else (Y_WALL - 0.24)
 
         # Outer vertical stiles (left & right from Z=4.23 to Z=5.43)
         hw = WIN_W * 0.5 - 0.028
@@ -701,19 +922,18 @@ for sx in (-1.0, 1.0):
             q1 = (wxc + r_m * math.sin(a1), wy, WIN_SPRING + r_m * math.cos(a1))
             add_wood_bar(bm_wood, uv_wood, q0, q1, 0.056, 0.075)
 
-        # Glass pane + Dark interior backing plate (arched shape filling window opening)
-        for target_bm, y_plane, flip in ((bm_glass, y_glass, sy < 0), (bm_dark, y_back, sy < 0)):
+        # Two-sided glass pane (front & back faces at +-4mm with opposite normals so visible inside & outside!)
+        for y_plane, flip in ((wy - 0.004, True), (wy + 0.004, False)):
             g_pts = [(wxc - WIN_W * 0.48, y_plane, WIN_Z0 + 0.02)]
             for i in range(17):
                 a = -math.pi * 0.5 + math.pi * (i / 16)
                 g_pts.append((wxc + WIN_R * 0.96 * math.sin(a), y_plane, WIN_SPRING + WIN_R * 0.96 * math.cos(a)))
             g_pts.append((wxc + WIN_W * 0.48, y_plane, WIN_Z0 + 0.02))
-            vs = [target_bm.verts.new(p) for p in (g_pts[::-1] if flip else g_pts)]
-            target_bm.faces.new(vs)
+            vs = [bm_glass.verts.new(p) for p in (g_pts[::-1] if flip else g_pts)]
+            bm_glass.faces.new(vs)
 
 wood_obj = new_mesh_obj("Gate_Wood", bm_wood, "FG_WOOD")
 glass_obj = new_mesh_obj("Gate_Glass", bm_glass, "FG_GLASS")
-dark_obj = new_mesh_obj("Gate_Dark", bm_dark, "FG_DARK")
 
 
 # ==============================================================================
@@ -734,15 +954,15 @@ def add_cylinder_z(bm, xc, yc, z0, z1, r0, r1, segs=16):
         bm.faces.new((rings[0][i], rings[0][j], rings[1][j], rings[1][i]))
 
 
-# Twin Flagpoles on Turrets (visible in Photos 1 & 2!)
+# Twin Flagpoles on Turret South Parapet Piers (leaving Z=7.36 Turret Court walkway 100% unobstructed!)
 for sx in (-1.0, 1.0):
     tx_mid = sx * (TURRET_X0 + TURRET_X1) * 0.5
-    add_cylinder_z(bm_metal, tx_mid, 0.0, Z_TURRET_DECK - 0.05, 11.85, 0.032, 0.018, segs=16)
+    add_cylinder_z(bm_metal, tx_mid, -1.52, Z_TURRET_WALL - 0.05, 11.95, 0.032, 0.018, segs=16)
     # Base flange + top finial sphere
-    add_cylinder_z(bm_metal, tx_mid, 0.0, Z_TURRET_DECK - 0.02, Z_TURRET_DECK + 0.06, 0.09, 0.07, segs=16)
+    add_cylinder_z(bm_metal, tx_mid, -1.52, Z_TURRET_WALL - 0.02, Z_TURRET_WALL + 0.06, 0.09, 0.07, segs=16)
     res = bmesh.ops.create_icosphere(bm_metal, subdivisions=2, radius=0.055)
     for v in res["verts"]:
-        v.co += Vector((tx_mid, 0.0, 11.89))
+        v.co += Vector((tx_mid, -1.52, 11.99))
 
 # Galvanized Rainwater Downpipes tucked next to inner arch pilasters (visible in Photo 1!)
 for sx in (-1.0, 1.0):
@@ -832,63 +1052,41 @@ for sx, key in ((-1.0, "poem_left"), (1.0, "poem_right")):
         UV_RECTS[key]
     )
 
-# 3. Welcome (+Y) Left & Right Panels WITH Real 3D Bas-Relief Standing Buddha Statue inside Recessed Niche!
+# 3. Welcome (+Y) Left & Right Panels WITH Real 3D Bas-Relief Monk-Robed Winged Eagle inside Recessed Niche!
 # Viewer at +Y looking -Y: viewer's LEFT is +X (+10.17), viewer's RIGHT is -X (-10.17)!
 yp_w = Y_WALL + 0.022
-for sx, key, stature in ((1.0, "buddha_left", 1.0), (-1.0, "buddha_right", 0.93)):
+_, h_adler_mesh, _, _ = build_adler_height_and_masks(65, 97)
+# Lower tablet spans Z in [2.45, 3.48], upper relief niche spans Z in [3.56, 5.80]
+# (3.48..3.56 is covered by FG_TRIM horizontal divider bar)
+V_TAB_TOP_FRAC = (3.48 - OUTER_PLAQUE_Z0) / (OUTER_PLAQUE_Z1 - OUTER_PLAQUE_Z0)   # 0.3075
+V_NICHE_BOT_FRAC = (3.56 - OUTER_PLAQUE_Z0) / (OUTER_PLAQUE_Z1 - OUTER_PLAQUE_Z0) # 0.3313
+
+for sx, key in ((1.0, "buddha_left"), (-1.0, "buddha_right")):
     xc = sx * PLAQUE_XC
     hw = OUTER_PLAQUE_W * 0.5
     u0, v0, u1, v1 = UV_RECTS[key]
-    # Subdivide panel into a 28 x 68 grid over [xc+hw .. xc-hw] x [Z0 .. Z1] and displace inward for the cliff niche
-    # and outward inside the niche for the standing Bamiyan Buddha bas-relief!
-    NX, NZ = 28, 68
+    dv = v1 - v0
+
+    # 3A. Lower flat historical inscription quad (Z = 2.45..3.48)
+    add_uv_quad(
+        bm_plaque, uv_plaque,
+        (xc + hw, yp_w, OUTER_PLAQUE_Z0), (xc - hw, yp_w, OUTER_PLAQUE_Z0),
+        (xc - hw, yp_w, 3.48), (xc + hw, yp_w, 3.48),
+        (u0, v0, u1, v0 + dv * V_TAB_TOP_FRAC)
+    )
+
+    # 3B. Upper 64 x 96 3D displaced Monk-Eagle relief grid (Z = 3.56..5.80)
+    NX, NZ = 64, 96
+    v_sub0 = v0 + dv * V_NICHE_BOT_FRAC
     grid_v = []
     for iz in range(NZ + 1):
         vz = iz / NZ
-        z = OUTER_PLAQUE_Z0 + (OUTER_PLAQUE_Z1 - OUTER_PLAQUE_Z0) * vz
+        z = 3.56 + (OUTER_PLAQUE_Z1 - 3.56) * vz
         row = []
         for ix in range(NX + 1):
             ux = ix / NX
-            # Viewer left-to-right on +Y goes from +hw down to -hw
             x = (xc + hw) - (2.0 * hw) * ux
-            dx = (x - xc) / hw            # -1..+1
-            # Upper niche region: z in [3.58, 5.74]
-            disp_y = yp_w
-            if z > 3.58:
-                # Trilobed / arched Bamiyan cliff niche boundary
-                zn = (z - 3.60) / (5.70 - 3.60)  # 0 at feet, 1 at top of halo arch
-                # Niche half-width profile: 0.76 at bottom, narrowing slightly then trilobed halo at top
-                if zn < 0.72:
-                    niche_hw = 0.76 - 0.08 * zn
-                else:
-                    t_arch = (zn - 0.72) / 0.28
-                    niche_hw = 0.70 * math.sqrt(max(0.0, 1.0 - t_arch * t_arch))
-                inside = niche_hw - abs(dx)
-                if inside > 0.0:
-                    # Smooth recessed cliff alcove (-0.11m into wall)
-                    alcove = -0.135 * min(1.0, inside / 0.10)
-                    # Standing Buddha silhouette inside alcove (centered at dx=0, zn in 0.04..0.88 * stature)
-                    zb = zn / stature
-                    buddha_h = 0.0
-                    # Pedestal lotus base (zb in 0.0..0.08)
-                    if 0.0 <= zb < 0.08 and abs(dx) < 0.34:
-                        buddha_h = 0.075 * math.sqrt(max(0.0, 1.0 - (dx / 0.34) ** 2))
-                    # Flowing monastic robe & body (zb in 0.08..0.68)
-                    elif 0.08 <= zb < 0.68:
-                        shoulder_w = (0.25 + 0.11 * math.sin((zb - 0.08) / 0.60 * math.pi * 0.85))
-                        if abs(dx) < shoulder_w:
-                            prof = math.sqrt(max(0.0, 1.0 - (dx / shoulder_w) ** 2))
-                            # Draped U-shaped robe folds
-                            folds = 0.008 * math.cos(26.0 * math.hypot(dx * 1.2, zb - 0.58))
-                            buddha_h = 0.095 * prof + folds
-                    # Serene head + ushnisha topknot (zb in 0.68..0.88)
-                    elif 0.68 <= zb < 0.90:
-                        head_r = 0.145 if zb < 0.84 else 0.085
-                        dz_h = (zb - 0.76) * 1.4
-                        r2 = (dx / head_r) ** 2 + (dz_h / 0.16) ** 2
-                        if r2 < 1.0:
-                            buddha_h = 0.092 * math.sqrt(1.0 - r2)
-                    disp_y = Y_WALL + 0.022 + alcove + buddha_h
+            disp_y = yp_w + float(h_adler_mesh[NZ - iz, ix])
             row.append(bm_plaque.verts.new((x, disp_y, z)))
         grid_v.append(row)
 
@@ -898,14 +1096,12 @@ for sx, key, stature in ((1.0, "buddha_left", 1.0), (-1.0, "buddha_right", 0.93)
             v_br = grid_v[iz][ix + 1]
             v_tr = grid_v[iz + 1][ix + 1]
             v_tl = grid_v[iz + 1][ix]
-            # Winding facing +Y: (x decreases as ix increases, z increases as iz increases)
-            # d1 = (-dx, 0, 0), d2 = (0, 0, +dz) -> d1 x d2 = (0, +dx*dz, 0) = +Y!
             f = bm_plaque.faces.new((v_bl, v_br, v_tr, v_tl))
             f.smooth = True
             ua = u0 + (u1 - u0) * (ix / NX)
             ub = u0 + (u1 - u0) * ((ix + 1) / NX)
-            va = v0 + (v1 - v0) * (iz / NZ)
-            vb = v0 + (v1 - v0) * ((iz + 1) / NZ)
+            va = v_sub0 + (v1 - v_sub0) * (iz / NZ)
+            vb = v_sub0 + (v1 - v_sub0) * ((iz + 1) / NZ)
             for loop, uv_co in zip(f.loops, ((ua, va), (ub, va), (ub, vb), (ua, vb))):
                 loop[uv_plaque].uv = uv_co
 
@@ -1013,24 +1209,26 @@ def unwrap_upright_multi_sheet(ob, angle_deg=62.0):
     return metres_per_uv
 
 
-# Also give Gate_Glass, Gate_Dark, and Gate_Metal clean UVs
-for simple_ob in (glass_obj, dark_obj, metal_obj):
+# Also give Gate_Glass and Gate_Metal clean UVs
+for simple_ob in (glass_obj, metal_obj):
     unwrap_upright_multi_sheet(simple_ob)
 
 uv_metrics = {}
 for m_ob, key in ((brick_obj, "Brick"), (trim_obj, "Trim"), (plinth_obj, "Plinth")):
     uv_metrics[key] = round(unwrap_upright_multi_sheet(m_ob), 4)
 
-# Verify total triangle counts per object
+# Verify total triangle counts per visual object (keep Gate_Collider hidden from renders & recorded separately)
 summary = {}
 for ob in bpy.context.scene.objects:
-    if ob.type == "MESH":
+    if ob.type == "MESH" and ob.name != "Gate_Collider":
         ob.data.calc_loop_triangles()
         summary[ob.name] = len(ob.data.loop_triangles)
-print("Geometry triangle summary:", summary, "Total tris:", sum(summary.values()))
+col_obj.data.calc_loop_triangles()
+col_obj.hide_render = True
+print("Geometry triangle summary:", summary, "Total visual tris:", sum(summary.values()), "Collider tris:", len(col_obj.data.loop_triangles))
 
 with open(os.path.join(SCRATCH, "geo_metrics.json"), "w") as f:
-    json.dump({"uv_metres_per_uv": uv_metrics, "tris": summary}, f, indent=2)
+    json.dump({"uv_metres_per_uv": uv_metrics, "tris": summary, "collider_tris": len(col_obj.data.loop_triangles)}, f, indent=2)
 
 out_blend = os.path.join(SCRATCH, "gate_geo.blend")
 bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=False)
