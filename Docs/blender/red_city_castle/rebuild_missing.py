@@ -29,7 +29,10 @@ def settle(extension, built, patience=45, limit=600):
         time.sleep(3)
 
 
+STAGES = os.environ.get("STAGES", "tif,fbx").split(",")     # env STAGES=tif or fbx: only that kind
 for extension, built in ((".tif", ".edds"), (".fbx", ".xob")):
+    if extension[1:] not in STAGES:
+        continue
     print("waiting for Workbench's own import of changed %s files..." % extension, flush=True)
     settle(extension, built)
     todo = [p for p in files(extension) if stale(p, built)]

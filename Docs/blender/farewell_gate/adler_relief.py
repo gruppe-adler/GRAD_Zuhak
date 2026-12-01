@@ -81,15 +81,16 @@ def _max_filter_3x3(arr):
 def build_adler_height_and_masks(out_w, out_h):
     """Return (height_m_full, height_m_mesh, stele, cove) top-to-bottom float32 arrays."""
     rgb = load_image_rgba(REF_PATH)[..., :3]
-    # Native-resolution warm sandstone stele segmentation & de-inking
+    # Native-resolution warm sandstone stele segmentation & outline-only de-inking
     stele_nat = np.clip(((rgb[..., 0] - rgb[..., 2]) - 0.032) / 0.040, 0.0, 1.0)
     lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
     lum_max3 = _max_filter_3x3(lum)
-    w_ink = np.clip((lum_max3 - lum - 0.08) / 0.14, 0.0, 0.75)
+    w_ink = np.clip((lum_max3 - lum - 0.11) / 0.16, 0.0, 0.60)
     clean_lum_nat = lum * (1.0 - w_ink) + lum_max3 * w_ink
 
     # Smoothly upsample de-inked luminance & stele mask to target resolution
     clean_lum = _bilinear_resample(clean_lum_nat, out_h, out_w)
+    lum_n = np.clip((clean_lum - 0.16) / 0.56, 0.0, 1.0)
     stele = np.clip(_bilinear_resample(stele_nat, out_h, out_w), 0.0, 1.0)
 
     # Normalized coordinates: u in [-1, +1] left-to-right, v in [0, 1] top-to-bottom
@@ -154,16 +155,20 @@ def build_adler_height_and_masks(out_w, out_h):
     h_foot_r = 0.155 * np.sqrt(np.maximum(0.0, 1.0 - ((u - 0.20) / 0.13) ** 2 - ((v - 0.86) / 0.05) ** 2))
 
     fig_above_wall = np.maximum.reduce([h_wings, h_body, h_head, h_elbow, h_arm_r, h_arm_l, h_foot_l, h_foot_r])
-    fig_above_wall = blur2d(fig_above_wall, max(1, int(round(out_w * 0.018))))
+    fig_above_wall = blur2d(fig_above_wall, max(1, int(round(out_w * 0.007))))
 
-    alcove_h = (-0.125 + fig_above_wall) * cove
+    alcove_h = (-0.130 + 0.72 * fig_above_wall) * cove
     macro_h = frame_h + alcove_h
 
-    # Multi-band high-pass chisel, feather, drapery & rock fracture detail from monk_eagle_ref.jpg
-    lum_wide = blur2d(clean_lum, max(2, int(round(out_w * 0.075))))
-    lum_mid = blur2d(clean_lum, max(1, int(round(out_w * 0.018))))
-    detail_h = stele * (0.042 * (lum_mid - lum_wide) + 0.026 * (clean_lum - lum_mid))
+    # Multi-scale sculptural relief & chisel, feather, drapery, and rock fracture detail from monk_eagle_ref.jpg
+    lum_broad = blur2d(lum_n, max(2, int(round(out_w * 0.032))))
+    lum_med = blur2d(lum_n, max(1, int(round(out_w * 0.006))))
+    sculpt_h = stele * (
+        0.068 * (lum_n - 0.42) * cove +
+        0.062 * (lum_med - lum_broad) +
+        0.042 * (lum_n - lum_med)
+    )
 
-    height_m_full = np.clip(macro_h + detail_h, -0.135, 0.120).astype(np.float32)
-    height_m_mesh = blur2d(height_m_full, max(1, int(round(out_w * 0.008)))).astype(np.float32)
+    height_m_full = np.clip(macro_h + sculpt_h, -0.145, 0.135).astype(np.float32)
+    height_m_mesh = blur2d(height_m_full, max(1, int(round(out_w * 0.0035)))).astype(np.float32)
     return height_m_full, height_m_mesh, stele.astype(np.float32), cove.astype(np.float32)

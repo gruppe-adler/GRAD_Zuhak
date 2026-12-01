@@ -19,6 +19,10 @@ TEX_SRC = os.path.join(SCRATCH, "tex")
 ADDON = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 DEST = os.path.join(ADDON, "Prefabs", "Structures", "FarewellGate_01")
 LAYERS_OUT = os.path.join(DEST, "_Layers")
+OUT_TEX = os.environ.get("GATE_TEX_OUT") or DEST
+if os.environ.get("GATE_TEX_OUT"):
+    LAYERS_OUT = os.path.join(OUT_TEX, "_layers_unchanged")      # the layer textures do not change: keep them out of the prefab
+    os.makedirs(OUT_TEX, exist_ok=True)
 PREVIEWS = os.path.join(HERE, "previews")
 os.makedirs(LAYERS_OUT, exist_ok=True)
 os.makedirs(PREVIEWS, exist_ok=True)
@@ -26,6 +30,7 @@ os.makedirs(PREVIEWS, exist_ok=True)
 sys.path.insert(0, HERE)
 from tiff_io import load_image_rgba, save_tiff
 from persian_shaper import shape_rtl
+import plaque_layout as PL   # equal texel density atlas layout, shared with build_gate.py
 from adler_relief import build_adler_height_and_masks, blur2d, _bilinear_resample
 
 
@@ -211,7 +216,7 @@ def add_text_2d(body, cx, cy, size, font, mat, z=0.02, max_w=None, align_x="CENT
     # Fit within max_w if needed so text never overflows a plaque border
     if max_w and ob.dimensions.x > max_w and ob.dimensions.x > 1e-5:
         ob.scale.x = max_w / ob.dimensions.x
-        ob.scale.y = min(1.0, (max_w / ob.dimensions.x) * 1.12)
+        ob.scale.y = ob.scale.x      # uniform: glyphs keep their proportions
     ob.location = (cx, cy, z)
     ob.data.materials.append(mat)
     return ob
@@ -250,28 +255,72 @@ def add_emblem_crest(cx, cy, w, h, z=0.025):
     COLL.objects.link(bpy.data.objects.new("crest_fig", me_f))
 
 
-# 1. Welcome Architrave (+Y): u in [0.02, 0.98], v in [0.86, 0.98]
-add_border_2d(0.024, 0.868, 0.976, 0.972, 0.003, 0.004, 0.01, MAT_GROOVE_M)
-add_text_2d("Welcome to Bamiyan City", 0.25, 0.920, 0.036, FONT_SERIF, MAT_CARVED_INK, z=0.02, max_w=0.38)
-add_emblem_crest(0.50, 0.920, 0.048, 0.088)
-add_text_2d(shape_rtl("به شهر باستانی بامیان خوش آمدید"), 0.75, 0.920, 0.040, FONT_PERSIAN, MAT_CARVED_INK, z=0.02, max_w=0.39)
+# ---- metre based drawing helpers: every piece of the atlas has the same px/m in both directions (plaque_layout.py),
+# so a circle drawn here is a circle on the model and text is not stretched.
+UM = PL.UM
 
-# 2. Farewell Architrave (-Y): u in [0.02, 0.98], v in [0.72, 0.84]
-add_border_2d(0.024, 0.728, 0.976, 0.832, 0.003, 0.004, 0.01, MAT_GROOVE_M)
-add_text_2d("Good bye", 0.26, 0.780, 0.042, FONT_SERIF, MAT_CARVED_INK, z=0.02, max_w=0.26)
-add_emblem_crest(0.50, 0.780, 0.048, 0.088)
-add_text_2d(shape_rtl("خدا نگهدار"), 0.74, 0.780, 0.046, FONT_PERSIAN, MAT_CARVED_INK, z=0.02, max_w=0.28)
+
+def P(key, x_m, y_m):
+    return PL.to_uv(key, x_m, y_m)
+
+
+def rect_m(key, x0, y0, x1, y1, z, mat):
+    (ua, va), (ub, vb) = P(key, x0, y0), P(key, x1, y1)
+    add_rect_2d(ua, va, ub, vb, z, mat)
+
+
+def border_m(key, x0, y0, x1, y1, t, z, mat):
+    (ua, va), (ub, vb) = P(key, x0, y0), P(key, x1, y1)
+    add_border_2d(ua, va, ub, vb, t * UM, t * UM, z, mat)
+
+
+def text_m(key, body, x_m, y_m, size_m, font, mat, z=0.02, max_w_m=None):
+    u, v = P(key, x_m, y_m)
+    return add_text_2d(body, u, v, size_m * UM, font, mat, z=z, max_w=(max_w_m * UM if max_w_m else None))
+
+
+def crest_m(key, x_m, y_m, diameter_m, z=0.025):
+    u, v = P(key, x_m, y_m)
+    add_emblem_crest(u, v, diameter_m * UM, diameter_m * UM, z)      # w == h in a square atlas: a true circle
+
+
+STRIP_H = PL.STRIP_H
+
+
+def strip_frame(key, left_cap=False, right_cap=False):
+    w, h = PL.PIECES[key]
+    rect_m(key, 0.0, 0.040, w, 0.052, 0.010, MAT_GROOVE_M)
+    rect_m(key, 0.0, h - 0.052, w, h - 0.040, 0.010, MAT_GROOVE_M)
+    if left_cap:
+        rect_m(key, 0.040, 0.040, 0.052, h - 0.040, 0.010, MAT_GROOVE_M)
+    if right_cap:
+        rect_m(key, w - 0.052, 0.040, w - 0.040, h - 0.040, 0.010, MAT_GROOVE_M)
+
+
+# 1./2. Architraves: Welcome (+Y) and Farewell (-Y), each in three pieces: text | crest | text (left to right for the viewer)
+for tag, latin, persian, latin_size, persian_size in (
+    ("welcome", "Welcome to Bamiyan City", "به شهر باستانی بامیان خوش آمدید", 0.21, 0.22),
+    ("farewell", "Good bye", "خدا نگهدار", 0.24, 0.24),
+):
+    kL, kC, kR = "arch_%s_L" % tag, "arch_%s_C" % tag, "arch_%s_R" % tag
+    strip_frame(kL, left_cap=True)
+    strip_frame(kC)
+    strip_frame(kR, right_cap=True)
+    text_m(kL, latin, PL.SIDE_W * 0.5, STRIP_H * 0.5, latin_size, FONT_SERIF, MAT_CARVED_INK, z=0.02, max_w_m=PL.SIDE_W * 0.86)
+    crest_m(kC, PL.CREST_W * 0.5, STRIP_H * 0.5, 0.40)
+    text_m(kR, shape_rtl(persian), PL.SIDE_W * 0.5, STRIP_H * 0.5, persian_size, FONT_PERSIAN, MAT_CARVED_INK, z=0.02,
+           max_w_m=PL.SIDE_W * 0.86)
 
 # 3. Welcome Monk-Eagle Relief Panels (+Y): buddha_left (0.02..0.21, 0.02..0.69), buddha_right (0.23..0.42, 0.02..0.69)
 ADLER_SPECS = [
-    (0.02, 0.02, 0.21, 0.69, "نگهبان دره بامیان - یادگار کهن", [
+    (*PL.UV_RECTS["buddha_left"], "نگهبان دره بامیان - یادگار کهن", [
         "بامیان مهد تمدن و فرهنگ کهن",
         "گذرگاه تاریخی جاده ابریشم",
         "نگهبان صخره ها و دره بامیان",
         "نگین درخشان کوه پایه های بابا",
         "میراث جاودان تاریخ بشریت",
     ], "ADLER GUARDIAN NICHE - BAMIYAN"),
-    (0.23, 0.02, 0.42, 0.69, "دروازه باستانی بامیان", [
+    (*PL.UV_RECTS["buddha_right"], "دروازه باستانی بامیان", [
         "خوش آمدید به شهر باستانی بامیان",
         "دیار بند امیر و شهر غلغله",
         "سرزمین مهمان نوازی و همدلی",
@@ -282,22 +331,21 @@ ADLER_SPECS = [
 
 V_NICHE_BOT_FRAC = (3.56 - 2.45) / (5.80 - 2.45)  # matches build_gate.py lower tablet / upper relief split
 
-for (u0, v0, u1, v1, title_fa, lines_fa, sub_en) in ADLER_SPECS:
+PANEL_W, PANEL_H = PL.PANEL_W, PL.PANEL_H
+for key, (u0, v0, u1, v1, title_fa, lines_fa, sub_en) in zip(("buddha_left", "buddha_right"), ADLER_SPECS):
     # Warm Bamiyan sandstone base over entire panel (upper relief heightfield stamped at 4K float32 after render!)
-    add_rect_2d(u0, v0, u1, v1, 0.00, MAT_BASE_SAND)
-    uc = (u0 + u1) * 0.5
-    uw = (u1 - u0)
-    # Lower inscription tablet: v in [v0 + 0.010, v0 + 0.200]
-    add_border_2d(u0 + 0.008, v0 + 0.010, u1 - 0.008, v0 + 0.196, 0.003, 0.003, 0.012, MAT_CARVED_SAND)
-    add_text_2d(shape_rtl(title_fa), uc, v0 + 0.168, 0.015, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
+    rect_m(key, 0.0, 0.0, PANEL_W, PANEL_H, 0.00, MAT_BASE_SAND)
+    # Lower inscription tablet: 0.05 m .. 0.98 m from the bottom of the panel (the relief niche starts at 1.11 m)
+    border_m(key, 0.05, 0.05, PANEL_W - 0.05, 0.98, 0.017, 0.012, MAT_CARVED_SAND)
+    text_m(key, shape_rtl(title_fa), PANEL_W * 0.5, 0.84, 0.075, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w_m=PANEL_W * 0.84)
     for li, line in enumerate(lines_fa):
-        vy = v0 + 0.136 - li * 0.021
-        add_text_2d(shape_rtl(line), uc, vy, 0.0122, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
-    add_text_2d(sub_en, uc, v0 + 0.026, 0.0082, FONT_SERIF, MAT_CARVED_SAND, z=0.02, max_w=uw * 0.84)
+        text_m(key, shape_rtl(line), PANEL_W * 0.5, 0.68 - li * 0.105, 0.061, FONT_PERSIAN, MAT_CARVED_SAND, z=0.02,
+               max_w_m=PANEL_W * 0.84)
+    text_m(key, sub_en, PANEL_W * 0.5, 0.13, 0.041, FONT_SERIF, MAT_CARVED_SAND, z=0.02, max_w_m=PANEL_W * 0.84)
 
 # 4. Farewell White Veined Marble Poem Tablets (-Y): poem_left (0.44..0.63), poem_right (0.65..0.84), v in [0.02, 0.69]
 POEMS = [
-    (0.44, 0.02, 0.63, 0.69, "خدا نگهدار ای مسافر دیار کهن", [
+    (*PL.UV_RECTS["poem_left"], "خدا نگهدار ای مسافر دیار کهن", [
         "سفر بخیر مسافر دیار بامیان",
         "به یاد دار شکوه بلند کوه بابا",
         "زلال آبی بند امیر و دره سبز",
@@ -312,7 +360,7 @@ POEMS = [
         "پناه حق به رهت باد در همه دوران",
         "خدا نگهدار و یار و یاور تان باد",
     ]),
-    (0.65, 0.02, 0.84, 0.69, "به امید دیدار دوباره در بامیان", [
+    (*PL.UV_RECTS["poem_right"], "به امید دیدار دوباره در بامیان", [
         "وداع نیک به مهمان شهر باستانی",
         "قدم به خیر نهادی به وادی تاریخ",
         "نشان صلصل و شمامه در دل کهسار",
@@ -329,38 +377,32 @@ POEMS = [
     ]),
 ]
 
-for (u0, v0, u1, v1, header, verses) in POEMS:
-    uc = (u0 + u1) * 0.5
-    uw = (u1 - u0)
-    add_rect_2d(u0, v0, u1, v1, 0.00, MAT_BASE_MARBLE)
+for key, (u0, v0, u1, v1, header, verses) in zip(("poem_left", "poem_right"), POEMS):
+    rect_m(key, 0.0, 0.0, PANEL_W, PANEL_H, 0.00, MAT_BASE_MARBLE)
     # Double carved marble frame border (placed at Z=+0.01..+0.02 in front of base; MAT_GROOVE_M carves negative height!)
-    add_border_2d(u0 + 0.007, v0 + 0.012, u1 - 0.007, v1 - 0.012, 0.003, 0.003, 0.010, MAT_GROOVE_M)
-    add_border_2d(u0 + 0.014, v0 + 0.020, u1 - 0.014, v1 - 0.020, 0.0018, 0.0018, 0.012, MAT_GROOVE_M)
+    border_m(key, 0.055, 0.055, PANEL_W - 0.055, PANEL_H - 0.055, 0.020, 0.010, MAT_GROOVE_M)
+    border_m(key, 0.110, 0.100, PANEL_W - 0.110, PANEL_H - 0.100, 0.013, 0.012, MAT_GROOVE_M)
     # Header title + decorative divider rule
-    add_text_2d(shape_rtl(header), uc, v1 - 0.058, 0.016, FONT_PERSIAN, MAT_CARVED_INK, z=0.020, max_w=uw * 0.80)
-    add_rect_2d(u0 + 0.025, v1 - 0.082, u1 - 0.025, v1 - 0.079, 0.015, MAT_GROOVE_M)
+    text_m(key, shape_rtl(header), PANEL_W * 0.5, PANEL_H - 0.29, 0.080, FONT_PERSIAN, MAT_CARVED_INK, z=0.020, max_w_m=PANEL_W * 0.80)
+    rect_m(key, 0.18, PANEL_H - 0.43, PANEL_W - 0.18, PANEL_H - 0.41, 0.015, MAT_GROOVE_M)
     for li, verse in enumerate(verses):
-        vy = v1 - 0.115 - li * 0.041
-        add_text_2d(shape_rtl(verse), uc, vy, 0.0135, FONT_PERSIAN, MAT_CARVED_INK, z=0.020, max_w=uw * 0.80)
+        text_m(key, shape_rtl(verse), PANEL_W * 0.5, PANEL_H - 0.575 - li * 0.205, 0.0675, FONT_PERSIAN, MAT_CARVED_INK, z=0.020,
+               max_w_m=PANEL_W * 0.80)
 
-# 5. 4 Turret Emblem Plaques (u in [0.86, 0.98])
-for (u0, v0, u1, v1, label) in (
-    (0.86, 0.52, 0.98, 0.69, "بامیان"),
-    (0.86, 0.35, 0.98, 0.51, "شاروالی بامیان"),
-    (0.86, 0.18, 0.98, 0.34, "بامیان باستانی"),
-    (0.86, 0.02, 0.98, 0.17, "خدا نگهدار"),
-):
-    add_rect_2d(u0, v0, u1, v1, 0.00, MAT_BASE_MARBLE)
-    add_border_2d(u0 + 0.006, v0 + 0.008, u1 - 0.006, v1 - 0.008, 0.0025, 0.003, 0.010, MAT_GROOVE_M)
-    uc, vc = (u0 + u1) * 0.5, (v0 + v1) * 0.5
-    add_emblem_crest(uc, vc + 0.018, (u1 - u0) * 0.62, (v1 - v0) * 0.56, z=0.020)
-    add_text_2d(shape_rtl(label), uc, v0 + 0.026, 0.013, FONT_PERSIAN, MAT_CARVED_INK, z=0.020, max_w=(u1 - u0) * 0.78)
+# 5. 4 Turret Emblem Plaques
+TW, TH = PL.TURRET_W, PL.TURRET_H
+for key, label in (("turret_wl", "بامیان"), ("turret_wr", "شاروالی بامیان"), ("turret_fl", "بامیان باستانی"), ("turret_fr", "خدا نگهدار")):
+    rect_m(key, 0.0, 0.0, TW, TH, 0.00, MAT_BASE_MARBLE)
+    border_m(key, 0.04, 0.04, TW - 0.04, TH - 0.04, 0.017, 0.010, MAT_GROOVE_M)
+    crest_m(key, TW * 0.5, TH * 0.5 + 0.10, 0.42, z=0.020)
+    text_m(key, shape_rtl(label), TW * 0.5, 0.13, 0.065, FONT_PERSIAN, MAT_CARVED_INK, z=0.020, max_w_m=TW * 0.78)
 
 # Ensure extruded/recessed text & borders affect Z height too: set Z on all objects consistently
 # Let's render TWO 4096x4096 orthographic passes:
 #   1) Mask pass (RGB emissive: R=base_h, G=ink, B=sand_vs_marble)
 #   2) Z-height pass via world-Z shader `(Position.Z + 0.20) / 0.40` so both Buddha 3D sculpt AND carved grooves/letters produce smooth float height!
-RES_P = 4096
+RES_P = PL.ATLAS_PX          # 8192
+S_RES = RES_P / 4096.0       # pixel-based radii below were tuned at 4096
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x = RES_P
@@ -452,33 +494,34 @@ for (u0, v0, u1, v1, _, _, _) in ADLER_SPECS:
 
 # Compute tangent-space DirectX normal from heightmap (top-to-bottom row 0 = top -> dy_down = row+1 - row-1)
 hp = np.pad(h_smooth, 1, mode="edge")
-dh_dx = (hp[1:-1, 2:] - hp[1:-1, :-2]) * 14.0
-dh_dy_down = (hp[2:, 1:-1] - hp[:-2, 1:-1]) * 14.0
+dh_dx = (hp[1:-1, 2:] - hp[1:-1, :-2]) * 24.0
+dh_dy_down = (hp[2:, 1:-1] - hp[:-2, 1:-1]) * 24.0
 inv_l = 1.0 / np.sqrt(dh_dx * dh_dx + dh_dy_down * dh_dy_down + 1.0)
 rel_nor_dx = np.stack([0.5 - 0.5 * dh_dx * inv_l, 0.5 + 0.5 * dh_dy_down * inv_l], axis=-1)
 
 # Compute multi-scale horizon/cavity Ambient Occlusion from heightmap (captures deep Adler alcove & folds!)
 ao_rel = np.ones_like(h_smooth)
-for step, weight in ((2, 3.8), (5, 3.6), (14, 3.0), (34, 2.2)):
+for step, weight in tuple((max(1, int(round(st * S_RES))), wt) for st, wt in ((1, 6.5), (3, 5.5), (8, 4.5), (20, 3.5), (44, 2.6))):
     hs = np.pad(h_smooth, step, mode="edge")
     nbr_mean = 0.25 * (
         hs[:-2 * step, step:-step] + hs[2 * step:, step:-step] +
         hs[step:-step, :-2 * step] + hs[step:-step, 2 * step:]
     )
     cavity = np.maximum(0.0, nbr_mean - h_smooth)
-    ao_rel -= np.clip(cavity * weight, 0.0, 0.26)
-ao_rel = np.clip(ao_rel, 0.28, 1.0)
+    ao_rel -= np.clip(cavity * weight, 0.0, 0.30)
+ao_rel = np.clip(ao_rel, 0.22, 1.0)
 
 # Load real 2048x2048 photo-scanned Marble & Plaster/Sandstone + Cliff Porous Rock, tiled 3x3 for >1800 px/m micro-grain!
 MOS_L = os.path.join(ADDON, "Prefabs", "Structures", "Mosque_01", "_Layers")
 CLF_L = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Layers")
-marb_bcr = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif")), (2, 2, 1))
-marb_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_NMO.tif")), (2, 2, 1))
+marb_bcr = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif")), (RES_P // 2048, RES_P // 2048, 1))
+marb_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_NMO.tif")), (RES_P // 2048, RES_P // 2048, 1))
 
-pl_bcr = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_BCR.tif")), 1366, 1366)
-pl_nmo = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_NMO.tif")), 1366, 1366)
-rk_bcr = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_BCR.tif")), 1366, 1366)
-rk_nmo = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_NMO.tif")), 1366, 1366)
+TILE_PX = int(round(1366 * S_RES))            # same physical tile size as before (1366 px at 4096), more pixels per tile
+pl_bcr = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_BCR.tif")), TILE_PX, TILE_PX)
+pl_nmo = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_NMO.tif")), TILE_PX, TILE_PX)
+rk_bcr = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_BCR.tif")), TILE_PX, TILE_PX)
+rk_nmo = _bilinear_resample(load_image_rgba(os.path.join(CLF_L, "CliffLayer_RockPorous_NMO.tif")), TILE_PX, TILE_PX)
 sand_bcr = np.tile(0.75 * pl_bcr + 0.25 * rk_bcr, (3, 3, 1))[:RES_P, :RES_P]
 sand_nmo = np.tile(0.75 * pl_nmo + 0.25 * rk_nmo, (3, 3, 1))[:RES_P, :RES_P]
 
@@ -496,10 +539,10 @@ stone_ao = marb_nmo[..., 3] * (1.0 - sand_sel[..., 0]) + sand_nmo[..., 3] * sand
 
 # Rich sculptural alcove depth + cavity patina on carved sandstone Winged Adler niches
 alcove_shade = (1.0 - sand_sel) + sand_sel * (
-    np.clip(0.56 + 0.90 * h_smooth, 0.48, 1.12)[..., None] * (0.48 + 0.52 * ao_rel[..., None])
+    np.clip(0.52 + 0.94 * h_smooth, 0.44, 1.14)[..., None] * (0.38 + 0.62 * ao_rel[..., None])
 )
 # Deep back-wall patina inside Adler cove
-cove_warm = 1.0 - 0.18 * adler_cove[..., None] * np.clip((0.52 - h_smooth) / 0.25, 0.0, 1.0)[..., None]
+cove_warm = 1.0 - 0.34 * adler_cove[..., None] * np.clip((0.50 - h_smooth) / 0.22, 0.0, 1.0)[..., None]
 stone_lin = stone_lin * alcove_shade * cove_warm
 
 # Dark charcoal-slate carved calligraphy ink + warm bronze-slate on sand tablets
@@ -512,18 +555,12 @@ final_lin = final_lin * (1.0 - emblem_sel * 0.65) + emblem_col * (emblem_sel * 0
 # Derive organic vertical streaks purely from photo-scanned rock luminance blurred vertically (no synthetic Wave!)
 from adler_relief import _box_blur_1d
 streak_src = np.clip((sand_bcr[..., :3].mean(-1) - 0.35) / 0.40, 0.0, 1.0)
-streak_col = _box_blur_1d(_box_blur_1d(streak_src, 90, axis=0), 90, axis=0)
-streak_col = _box_blur_1d(streak_col, 3, axis=1)
+streak_col = _box_blur_1d(_box_blur_1d(streak_src, int(round(90 * S_RES)), axis=0), int(round(90 * S_RES)), axis=0)
+streak_col = _box_blur_1d(streak_col, max(1, int(round(3 * S_RES))), axis=1)
 streak_pat = np.clip((streak_col - float(np.percentile(streak_col, 38))) * 4.5, 0.0, 1.0)
 
 plaque_drip = np.zeros((RES_P, RES_P), dtype=np.float32)
-PLAQUE_BOXES = [
-    (0.02, 0.86, 0.98, 0.98), (0.02, 0.72, 0.98, 0.84),
-    (0.02, 0.02, 0.21, 0.69), (0.23, 0.02, 0.42, 0.69),
-    (0.44, 0.02, 0.63, 0.69), (0.65, 0.02, 0.84, 0.69),
-    (0.86, 0.52, 0.98, 0.69), (0.86, 0.35, 0.98, 0.51),
-    (0.86, 0.18, 0.98, 0.34), (0.86, 0.02, 0.98, 0.17),
-]
+PLAQUE_BOXES = list(PL.UV_RECTS.values())    # every piece of the layout
 for (u0, v0, u1, v1) in PLAQUE_BOXES:
     px0, px1 = int(round(u0 * RES_P)), int(round(u1 * RES_P))
     py0, py1 = int(round((1.0 - v1) * RES_P)), int(round((1.0 - v0) * RES_P))
@@ -540,13 +577,13 @@ final_rough = np.clip(final_rough + 0.16 * plaque_drip, 0.34, 0.96)
 final_nor = rnm_blend(stone_nor, rel_nor_dx)
 final_ao = np.clip(stone_ao * ao_rel, 0.26, 1.0)
 
-save_tiff(os.path.join(DEST, "FarewellGate_01_Plaques_BCR.tif"), np.dstack([to_srgb(final_lin), final_rough]))
-save_tiff(os.path.join(DEST, "FarewellGate_01_Plaques_NMO.tif"),
+save_tiff(os.path.join(OUT_TEX, "FarewellGate_01_Plaques_BCR.tif"), np.dstack([to_srgb(final_lin), final_rough]))
+save_tiff(os.path.join(OUT_TEX, "FarewellGate_01_Plaques_NMO.tif"),
           np.dstack([final_nor[..., 0], final_nor[..., 1], np.zeros_like(final_ao), final_ao]))
 
 # Save a 2048x2048 PNG preview of the Plaque BCR so we can visually inspect typography & Buddha reliefs!
 prev_img = bpy.data.images.new("PrevPlaque", 2048, 2048, alpha=False)
-sub_srgb = to_srgb(final_lin)[::2, ::2][::-1]  # flip back bottom-to-top for bpy
+sub_srgb = to_srgb(final_lin)[::int(RES_P // 2048), ::int(RES_P // 2048)][::-1]  # flip back bottom-to-top for bpy
 rgba_flat = np.dstack([sub_srgb, np.ones((2048, 2048, 1), np.float32)]).ravel()
 prev_img.pixels.foreach_set(rgba_flat)
 prev_img.filepath_raw = os.path.join(PREVIEWS, "plaques_4k_preview.png")

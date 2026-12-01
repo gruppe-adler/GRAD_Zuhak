@@ -1,8 +1,8 @@
 {
   "uv_metres_per_uv": {
-    "Brick": 30.2613,
-    "Trim": 25.5483,
-    "Plinth": 24.7419
+    "Brick": 41.6654,
+    "Trim": 29.5761,
+    "Plinth": 28.2314
   },
   "multi_recipes": {
     "Brick": {
@@ -45,11 +45,11 @@
         ]
       ],
       "dirt_color": [
-        0.075,
-        0.055,
-        0.038
+        0.05,
+        0.036,
+        0.025
       ],
-      "dirt_opacity": 0.72
+      "dirt_opacity": 0.84
     },
     "Trim": {
       "layers": [
@@ -91,11 +91,11 @@
         ]
       ],
       "dirt_color": [
-        0.085,
-        0.068,
-        0.05
+        0.075,
+        0.058,
+        0.042
       ],
-      "dirt_opacity": 0.52
+      "dirt_opacity": 0.62
     },
     "Plinth": {
       "layers": [
@@ -137,11 +137,11 @@
         ]
       ],
       "dirt_color": [
-        0.075,
-        0.058,
-        0.042
+        0.068,
+        0.052,
+        0.036
       ],
-      "dirt_opacity": 0.74
+      "dirt_opacity": 0.8
     }
   }
 }

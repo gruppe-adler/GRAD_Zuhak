@@ -3,9 +3,9 @@ MatPBRMulti {
  MaskMap "{97506622D2B60BE8}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Plinth_MASK.edds"
  GlobalNMOMap "{464D584C5A0B9FD9}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Plinth_NMO.edds"
  VFXMap "{3AD1DEF49E8EA80A}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Flat_VFX.edds"
- DirtOpacity 0.74
+ DirtOpacity 0.8
  DirtLayerSharpness 1
- DirtColor 0.075 0.058 0.042 1
+ DirtColor 0.068 0.052 0.036 1
  DirtRoughness 0.95
  DirtBCRMap "{51F973F333DCB684}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Dirt_BCR.edds"
  DirtMaskMap "{ED205979520BED8D}Prefabs/Structures/FarewellGate_01/FarewellGate_01_Plinth_DirtMASK.edds"
@@ -18,8 +18,8 @@ MatPBRMulti {
  NMO_1 "{6E90B27E742C201D}Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Marble_NMO.edds"
  DetNormal_1 1.15
  UVTransform_1 MatUVTransform {
-  TilingU 20.618
-  TilingV 20.618
+  TilingU 23.526
+  TilingV 23.526
  }
  Enabled_2 1
  Color_2 0.96 0.96 0.95 1
@@ -27,8 +27,8 @@ MatPBRMulti {
  NMO_2 "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
  DetNormal_2 1.15
  UVTransform_2 MatUVTransform {
-  TilingU 15.464
-  TilingV 15.464
+  TilingU 17.645
+  TilingV 17.645
  }
  Enabled_3 1
  Color_3 0.85 0.84 0.82 1
@@ -36,8 +36,8 @@ MatPBRMulti {
  NMO_3 "{E446A376516B0A5B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_NMO.edds"
  DetNormal_3 1.15
  UVTransform_3 MatUVTransform {
-  TilingU 16.495
-  TilingV 16.495
+  TilingU 18.821
+  TilingV 18.821
  }
  Enabled_4 1
  Color_4 0.9 0.82 0.72 1
@@ -45,7 +45,7 @@ MatPBRMulti {
  NMO_4 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
  DetNormal_4 1.15
  UVTransform_4 MatUVTransform {
-  TilingU 16.495
-  TilingV 16.495
+  TilingU 18.821
+  TilingV 18.821
  }
 }

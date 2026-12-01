@@ -13,7 +13,7 @@ DEST = os.path.join(ADDON, *REL.split("/"))
 
 STONE = "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
 WOOD  = "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
-METAL = "{536BF67B2052B869}material/metal.gamemat"
+METAL = "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"   # the reference used everywhere else in this addon (the old GUID/path did not exist)
 
 TEMPLATES = {
     "colour": "Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds.meta",
@@ -40,7 +40,6 @@ OWN_LAYERS = {
     "BrickWarm":    f"{REL}/_Layers/GateLayer_BrickWarm",
     "WoodYellow":   f"{REL}/_Layers/GateLayer_WoodYellow",
     "MetalGalv":    f"{REL}/_Layers/GateLayer_MetalGalv",
-    "DarkInterior": f"{REL}/_Layers/GateLayer_DarkInterior",
 }
 
 guid_file = os.path.join(HERE, "guids.json")
@@ -190,9 +189,7 @@ def stage_materials():
         f"{NAME}_WoodYellow":   build_basic_emat(f"{OWN_LAYERS['WoodYellow']}_BCR.edds",
                                                  f"{OWN_LAYERS['WoodYellow']}_NMO.edds", surf=WOOD, normal_pow=1.15),
         f"{NAME}_Glass":        build_basic_emat(f"{EXTERNAL_LAYERS['Glass']}_BCR.edds",
-                                                 f"{EXTERNAL_LAYERS['Glass']}_NMO.edds", surf=STONE, normal_pow=1.0, cavity=False),
-        f"{NAME}_DarkInterior": build_basic_emat(f"{OWN_LAYERS['DarkInterior']}_BCR.edds",
-                                                 f"{OWN_LAYERS['DarkInterior']}_NMO.edds", surf=STONE, normal_pow=1.0, cavity=False),
+                                                 f"{EXTERNAL_LAYERS['Glass']}_NMO.edds", surf=STONE, normal_pow=1.0, cavity=False, blend_alpha=True),
         f"{NAME}_Metal":        build_basic_emat(f"{OWN_LAYERS['MetalGalv']}_BCR.edds",
                                                  f"{OWN_LAYERS['MetalGalv']}_NMO.edds", surf=METAL, metal_scale=1.0, normal_pow=1.0),
         f"{NAME}_Plaques":      build_basic_emat(f"{REL}/{NAME}_Plaques_BCR.edds",

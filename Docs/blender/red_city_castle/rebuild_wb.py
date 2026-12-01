@@ -10,7 +10,7 @@ import json, os, socket, struct, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
-REL = "Prefabs/Structures/ZohakCastle_01"
+REL = os.environ.get("REL", "Prefabs/Structures/ZohakCastle_01")   # env REL: another asset folder (e.g. the gate)
 
 
 def pascal(text):

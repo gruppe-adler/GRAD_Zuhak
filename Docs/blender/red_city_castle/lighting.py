@@ -39,7 +39,7 @@ MAX_VOLUMES = 38         # per model; Workbench warned at 43
 STEP = 0.4
 SEEDS = 10
 # exposure of a volume by how far (m of air) the surfaces it darkens are from daylight
-EV_BY_DEPTH = ((5.0, 0.0), (8.0, -1.5), (1e9, -2.5))   # was -1 / -2 until 2026-12-01 evening (a little darker)
+EV_BY_DEPTH = ((3.0, -0.5), (5.0, -1.0), (8.0, -1.5), (1e9, -2.5))   # finer steps so the first metres darken too (user: make the entrance darker)
 
 
 def volume_ev(surface, box):
@@ -67,10 +67,12 @@ def solid_grid():
     return f < 0, origin
 
 
-def sky_share(solid):
-    """For every air cell the share of 17 upward / level grid directions that leave the grid."""
+def sky_share(solid, want_up=False):
+    """For every air cell the share of 17 upward / level grid directions that leave the grid.
+    want_up: also return the share of the 9 upward directions alone (is the cell open to the sky above?)."""
     air = ~solid
     total = np.zeros(solid.shape, np.float32)
+    up = np.zeros(solid.shape, np.float32)
     dirs = [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (0, 1) if (i, j, k) != (0, 0, 0)]
     weights = [2.0 if d[2] else 1.0 for d in dirs]
     for d, w in zip(dirs, weights):
@@ -93,6 +95,10 @@ def sky_share(solid):
             dst[axis] = i
             reach[tuple(dst)] &= ahead
         total += reach * w
+        if d[2]:
+            up += reach * w
+    if want_up:
+        return total / sum(weights), up / sum(w for d, w in zip(dirs, weights) if d[2])
     return total / sum(weights)
 
 
@@ -124,12 +130,14 @@ def daylight_distance(solid, share):
 class Surface:
     def __init__(self):
         bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, "_scratch", "game.blend"))
-        points, normals, edges = [], [], []
+        points, normals, edges, tris = [], [], [], []
         count = 0
         for o in bpy.data.objects:
             if not o.name.startswith("P_"):
                 continue
             me = o.data
+            me.calc_loop_triangles()
+            tris.append(np.array([t.vertices[:] for t in me.loop_triangles], np.int64).reshape(-1, 3) + count)
             co = np.empty(len(me.vertices) * 3, np.float32)
             me.vertices.foreach_get("co", co)
             no = np.empty(len(me.vertices) * 3, np.float32)
@@ -146,19 +154,49 @@ class Surface:
         self.edges = np.concatenate(edges)
 
         solid, origin = solid_grid()
-        share = sky_share(solid)
+        share, up = sky_share(solid, want_up=True)
         dist = daylight_distance(solid, share)
         # a surface takes the distance of the air just in front of it
         best = np.full(len(self.p), 99.0)
+        open_above = np.zeros(len(self.p))
         for ahead in (0.3, 0.55, 0.85):
             i = np.clip(np.round((self.p + self.n * ahead) / VS).astype(int) - origin, 0, np.array(solid.shape) - 1)
             best = np.minimum(best, dist[i[:, 0], i[:, 1], i[:, 2]])
+            open_above = np.maximum(open_above, up[i[:, 0], i[:, 1], i[:, 2]])
         self.d = best
+        self.up = open_above       # share of the upward directions that reach the sky from the air in front
         self.lit = best < NEAR
         self.dark = (best > FAR) & (best < 90) & (self.p[:, 2] > -0.5)   # 99 = sealed cavity, never seen
         self.lit |= self.p[:, 2] <= -0.5           # the footing below ground
         print("surface vertices", len(self.p), "daylit", int(self.lit.sum()), "dark", int(self.dark.sum()),
               "between", int((~self.lit & ~self.dark).sum()), "unreached", int((best >= 90).sum()), flush=True)
+        self.tri = np.concatenate(tris)
+        self._samples()
+
+    def _samples(self, per_area=0.1, most=12):
+        """Points inside the triangles too: a volume box can cut through a large triangle whose corners all lie outside.
+        sp = positions, sd = daylight distance interpolated from the corners."""
+        a, b, c = (self.p[self.tri[:, k]] for k in range(3))
+        area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
+        rng = np.random.default_rng(5)
+        fixed = np.array([[1 / 3, 1 / 3, 1 / 3], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]])
+        corner_p = np.stack([a, b, c], 1)                                  # (T, 3, 3)
+        corner_d = self.d[self.tri]                                        # (T, 3)
+        sp = [np.einsum("kj,tjc->tkc", fixed, corner_p).reshape(-1, 3)]
+        sd = [(fixed @ corner_d.T).T.reshape(-1)]
+        extra = np.clip(np.floor(area / per_area) - 4, 0, most).astype(int)
+        for j in range(most):
+            idx = np.nonzero(extra > j)[0]
+            if not len(idx):
+                break
+            u = rng.random((len(idx), 2))
+            flip = u.sum(1) > 1
+            u[flip] = 1 - u[flip]
+            w = np.stack([1 - u.sum(1), u[:, 0], u[:, 1]], 1)               # (n, 3)
+            sp.append(np.einsum("nj,njc->nc", w, corner_p[idx]))
+            sd.append((w * corner_d[idx]).sum(1))
+        self.sp, self.sd = np.concatenate(sp), np.concatenate(sd)
+        print("surface samples inside triangles:", len(self.sp), flush=True)
 
 
 def weight(points, box):

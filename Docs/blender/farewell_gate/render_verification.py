@@ -10,6 +10,8 @@ PREVIEWS = os.path.join(HERE, "previews")
 os.makedirs(PREVIEWS, exist_ok=True)
 
 scene = bpy.context.scene
+if "Gate_Collider" in bpy.data.objects:
+    bpy.data.objects["Gate_Collider"].hide_render = True
 scene.render.engine = "CYCLES"
 try:
     prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -102,23 +104,22 @@ def render_shot(name, pos, tgt, lens_mm, sun_az_deg, res=(1800, 1012)):
 
 
 # --- OVERVIEWS ---
-# 1. Welcome to Bamiyan City (+Y face, driver's eye approaching from Shashpul checkpoint)
+# 1. Welcome to Bamiyan City (+Y face showing Winged Adler niches & rain-drip weathering)
 render_shot("final_overview_welcome", (0.0, 23.5, 3.8), (0.0, 1.70, 4.8), lens_mm=32, sun_az_deg=148)
-# 2. Farewell / Good bye (-Y face, driver's eye departing Bamiyan)
+# 2. Farewell / Good bye (-Y face showing rain streaks under sills/niches & road dust)
 render_shot("final_overview_farewell", (0.0, -23.5, 3.8), (0.0, -1.70, 4.8), lens_mm=32, sun_az_deg=-32)
-# 3. Elevated 3/4 architectural view
-render_shot("final_overview_3q", (15.5, 19.5, 8.6), (0.0, 0.0, 4.8), lens_mm=34, sun_az_deg=142)
+# 3. Elevated 3/4 architectural view (showing outermost-end arched entrance, stone stoop, stairwell balustrade & turret portals)
+render_shot("final_overview_3q", (17.5, 16.5, 8.2), (1.0, 0.0, 4.4), lens_mm=32, sun_az_deg=138)
 
-# --- MANDATORY FIRST-PERSON CLOSE-UPS (35-45 cm from surface per AGENTS.md Rule 5!) ---
-# 4. 38 cm close-up: Fired brick courses + stepped white diamond inlay + marble plinth cap & joint (-Y inner pier)
-#    Wall is at Y = -1.70 (plinth cap at -1.76, Z=1.18; inverted diamond pediment at X=6.24, Z=1.55)
-render_shot("final_closeup_brick_plinth_38cm", (6.12, -2.12, 1.42), (6.24, -1.72, 1.40), lens_mm=28, sun_az_deg=-38, res=(1600, 1066))
+# --- FIRST-PERSON GAMEPLAY & CLOSE-UP VERIFICATION (35-45 cm close-ups per AGENTS.md!) ---
+# 4. First-person soldier POV standing on rooftop Wing Walkway looking through turret archway across central bridge!
+render_shot("final_rooftop_bridge_pov", (-8.1, 0.66, 9.02), (3.5, 0.52, 8.65), lens_mm=26, sun_az_deg=142, res=(1600, 1000))
 
-# 5. 45 cm close-up: Yellow painted timber arched window + brick reveal + stone sill (X=8.21, Y=-1.52, Z=4.85)
-render_shot("final_closeup_window_45cm", (8.05, -2.02, 4.82), (8.21, -1.55, 4.88), lens_mm=28, sun_az_deg=-38, res=(1600, 1066))
+# 5. Outermost-end arched doorway + 3-step stone stoop looking up sunlit interior Flight 1 stairs!
+render_shot("final_closeup_entrance_stairs", (14.4, 1.55, 1.85), (10.5, 0.68, 1.72), lens_mm=28, sun_az_deg=120, res=(1600, 1066))
 
-# 6. 42 cm close-up: 3D Sculpted Bamiyan Buddha Cliff-Niche + Carved Persian/English Tablet (+Y face, X=10.17, Y=+1.72)
-render_shot("final_closeup_buddha_42cm", (10.02, 2.16, 3.92), (10.17, 1.72, 3.96), lens_mm=26, sun_az_deg=145, res=(1600, 1066))
+# 6. 46 cm close-up: 3D Sandstone Winged Facepalming Monk-Eagle Relief (+Y face, X=10.17, Y=+1.72) with grazing sun
+render_shot("final_closeup_adler_42cm", (10.17, 2.18, 4.86), (10.17, 1.72, 4.86), lens_mm=20, sun_az_deg=118, res=(1600, 1066))
 
-# 7. 40 cm close-up: White Veined Marble Farewell Poem Calligraphy Plaque (-Y face, X=-10.17, Y=-1.72)
-render_shot("final_closeup_marble_poem_40cm", (-10.05, -2.13, 4.35), (-10.17, -1.72, 4.35), lens_mm=28, sun_az_deg=-35, res=(1600, 1066))
+# 7. 40 cm close-up: Projecting window sill corner & vertical rain-drip streaks beneath sill (-Y face, X=8.56, Z=4.04)
+render_shot("final_closeup_weathering_sill_40cm", (8.52, -2.10, 4.02), (8.56, -1.70, 4.04), lens_mm=24, sun_az_deg=-38, res=(1600, 1066))

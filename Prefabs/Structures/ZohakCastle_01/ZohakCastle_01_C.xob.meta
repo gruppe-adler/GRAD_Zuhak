@@ -30,98 +30,193 @@ MetaFileClass {
    }
    VolumeParams {
     VolumeParam BOXVOL_01 {
-     Lerp 300
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_02 {
-     Lerp 0
-     Ev -1.5
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_03 {
-     Lerp 0
-     Ev -2.5
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_04 {
      Lerp 80
      Ev -2.5
      FarEvBias 0
     }
+    VolumeParam BOXVOL_03 {
+     Lerp 80
+     Ev -1.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_04 {
+     Lerp 50
+     Ev -1.5
+     FarEvBias 0
+    }
     VolumeParam BOXVOL_05 {
-     Lerp 300
+     Lerp 80
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_06 {
-     Lerp 80
-     Ev -2.5
-     FarEvBias 0
-    }
-    VolumeParam BOXVOL_07 {
-     Lerp 0
+     Lerp 300
      Ev -1.5
      FarEvBias 0
     }
+    VolumeParam BOXVOL_07 {
+     Lerp 50
+     Ev -2.5
+     FarEvBias 0
+    }
     VolumeParam BOXVOL_08 {
-     Lerp 0
+     Lerp 300
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_09 {
      Lerp 80
-     Ev -1.5
+     Ev -2.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_10 {
-     Lerp 0
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_11 {
-     Lerp 150
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_12 {
-     Lerp 80
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_13 {
-     Lerp 0
-     Ev -1.5
+     Lerp 150
+     Ev -2.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_14 {
-     Lerp 0
+     Lerp 80
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_15 {
-     Lerp 0
-     Ev -2.5
+     Lerp 50
+     Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_16 {
-     Lerp 0
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_17 {
-     Lerp 200
-     Ev -1.5
+     Lerp 50
+     Ev -2.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_18 {
-     Lerp 0
+     Lerp 50
      Ev -1.5
      FarEvBias 0
     }
     VolumeParam BOXVOL_19 {
-     Lerp 0
-     Ev 0
+     Lerp 200
+     Ev -1.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_20 {
+     Lerp 50
+     Ev -1.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_21 {
+     Lerp 50
+     Ev -1.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_22 {
+     Lerp 50
+     Ev -2.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_23 {
+     Lerp 80
+     Ev -1.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_24 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_25 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_26 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_27 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_28 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_29 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_30 {
+     Lerp 50
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_31 {
+     Lerp 50
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_32 {
+     Lerp 50
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_33 {
+     Lerp 50
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_34 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_35 {
+     Lerp 80
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_36 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_37 {
+     Lerp 180
+     Ev -0.5
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_38 {
+     Lerp 180
+     Ev -1.5
      FarEvBias 0
     }
    }

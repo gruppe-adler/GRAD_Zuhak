@@ -35,7 +35,6 @@ SLOT_MAP = {
     "FG_PLINTH": f"{NAME}_Plinth",
     "FG_WOOD":   f"{NAME}_WoodYellow",
     "FG_GLASS":  f"{NAME}_Glass",
-    "FG_DARK":   f"{NAME}_DarkInterior",
     "FG_METAL":  f"{NAME}_Metal",
     "FG_PLAQUE": f"{NAME}_Plaques",
 }
@@ -57,7 +56,7 @@ def tris_of(o):
 
 
 # 1. Join all visual Gate_* parts into FarewellGate_01_LOD0 with clean engine material names
-src_names = ("Gate_Brick", "Gate_Plinth", "Gate_Trim", "Gate_Wood", "Gate_Glass", "Gate_Dark", "Gate_Metal", "Gate_Plaque")
+src_names = ("Gate_Brick", "Gate_Plinth", "Gate_Trim", "Gate_Wood", "Gate_Glass", "Gate_Metal", "Gate_Plaque")
 copies = []
 for sname in src_names:
     src = bpy.data.objects[sname]
@@ -190,22 +189,20 @@ for lvl, ratio, drop_small in LOD_SPECS:
 print("LOD triangle counts:", {o.name: tris_of(o) for o in lods})
 
 
-# 3. Build Clean, Watertight Manifold Colliders (UTM_FarewellGate_01_Masonry + UCX_ poles)
-# Construct an exact architectural collision shell matching Gate_Brick + Plinth + Architrave outer bounds
-# with zero open/non-manifold edges so trucks & soldiers collide accurately without 26k-tri voxel bloat!
+# 3. Build Clean, Watertight Manifold Colliders (UTM_FarewellGate_01_Masonry from smooth-ramp Gate_Collider + UCX_Win01..04)
 def make_clean_gate_collider():
-    # Duplicate Gate_Brick + Gate_Plinth core, simplify merlon/window micro-details via clean 0.10m voxel + decimate?
-    #Wait: Gate_Brick itself is ALREADY a clean 6,832-triangle watertight manifold mesh with exact arch openings!
-    o = bpy.data.objects["Gate_Brick"].copy()
-    o.data = bpy.data.objects["Gate_Brick"].data.copy()
+    src_col = bpy.data.objects["Gate_Collider"]
+    o = src_col.copy()
+    o.data = src_col.data.copy()
     o.name = o.data.name = f"UTM_{NAME}_Masonry"
+    o.hide_set(False)
+    o.hide_render = False
     coll.objects.link(o)
 
     bm = bmesh.new()
     bm.from_mesh(o.data)
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
     bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges[:])
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(3.0), verts=bm.verts[:], edges=bm.edges[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     open_e = sum(e.is_boundary for e in bm.edges)
@@ -213,18 +210,66 @@ def make_clean_gate_collider():
     bm.to_mesh(o.data)
     bm.free()
 
-    # If exact boolean left any tiny non-manifold seam, fallback to clean closed remesh; otherwise keep exact 3k-tri crisp collider!
     if open_e > 0 or nonman_e > 0:
-        print(f"Collider had open={open_e} nonman={nonman_e}, running clean voxel seal...")
-        m_rem = o.modifiers.new("r", "REMESH")
+        print(f"UTM_{NAME}_Masonry initial edges open={open_e} nonman={nonman_e}; repairing via 4.5cm voxel remesh...")
+        m_rem = o.modifiers.new("rem", "REMESH")
         m_rem.mode = "VOXEL"
-        m_rem.voxel_size = 0.08
+        m_rem.voxel_size = 0.045
+        m_rem.use_smooth_shade = False
         activate(o)
         bpy.ops.object.modifier_apply(modifier=m_rem.name)
-        m_dec = o.modifiers.new("d", "DECIMATE")
-        m_dec.ratio = min(1.0, 4500.0 / max(1, tris_of(o)))
-        m_dec.use_collapse_triangulate = True
-        bpy.ops.object.modifier_apply(modifier=m_dec.name)
+
+        cur_t = tris_of(o)
+        if cur_t > 14000:
+            m_dec = o.modifiers.new("dec", "DECIMATE")
+            m_dec.ratio = min(1.0, 14000.0 / cur_t)
+            m_dec.use_collapse_triangulate = True
+            activate(o)
+            bpy.ops.object.modifier_apply(modifier=m_dec.name)
+
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        for _ in range(6):
+            bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
+            bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges[:])
+            unvisited = set(bm.faces)
+            while unvisited:
+                seed = unvisited.pop()
+                comp = {seed}
+                stack = [seed]
+                while stack:
+                    f = stack.pop()
+                    for e in f.edges:
+                        for nf in e.link_faces:
+                            if nf in unvisited:
+                                unvisited.remove(nf)
+                                comp.add(nf)
+                                stack.append(nf)
+                if len(comp) < 40:
+                    bmesh.ops.delete(bm, geom=list(comp), context="FACES")
+            bad_faces = {f for e in bm.edges if (not e.is_manifold and not e.is_boundary) for f in e.link_faces}
+            if bad_faces:
+                bmesh.ops.delete(bm, geom=list(bad_faces), context="FACES")
+            loose_e = [e for e in bm.edges if not e.link_faces]
+            if loose_e:
+                bmesh.ops.delete(bm, geom=loose_e, context="EDGES")
+            loose_v = [v for v in bm.verts if not v.link_faces]
+            if loose_v:
+                bmesh.ops.delete(bm, geom=loose_v, context="VERTS")
+            bnd = [e for e in bm.edges if e.is_boundary]
+            if bnd:
+                bmesh.ops.holes_fill(bm, edges=bnd, sides=0)
+            bmesh.ops.triangulate(bm, faces=bm.faces[:])
+            open_e = sum(e.is_boundary for e in bm.edges)
+            nonman_e = sum(not e.is_manifold for e in bm.edges)
+            if open_e == 0 and nonman_e == 0:
+                break
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.to_mesh(o.data)
+        bm.free()
+
+    print(f"UTM_{NAME}_Masonry: tris={tris_of(o)}, open_edges={open_e}, nonmanifold_edges={nonman_e}")
+    assert open_e == 0 and nonman_e == 0, f"Collider not watertight: open={open_e} nonman={nonman_e}"
 
     me = o.data
     for a in list(me.color_attributes):
@@ -288,6 +333,82 @@ print(f"Clearance check -> Central roadway hits: {road_hits} (expect 0), Pedestr
 assert road_hits == 0 and ped_hits == 0, (road_hits, ped_hits)
 
 
+def verify_soldier_bridge_traversal(bvh_tree):
+    """Walk-test continuous soldier traversal from Left Ground -> Stairs -> Central Bridge -> Right Stairs -> Right Ground."""
+    # Key nodes: (x, y, expected_z)
+    nodes = [
+        (-12.20,  0.72, 0.06),
+        (-11.435, 0.72, 0.54),
+        (-11.08,  0.72, 0.54),
+        ( -6.44,  0.72, 4.32),
+        ( -5.90,  0.72, 4.32),
+        ( -5.90, -0.72, 4.32),
+        ( -6.44, -0.72, 4.32),
+        (-10.04, -0.72, 7.36),
+        (-10.55, -0.72, 7.36),
+        (-10.55,  0.66, 7.36),
+        ( -7.00,  0.66, 7.36),
+        ( -5.32,  0.52, 7.36),
+        (  5.32,  0.52, 7.36),
+        (  7.00,  0.66, 7.36),
+        ( 10.55,  0.66, 7.36),
+        ( 10.55, -0.72, 7.36),
+        ( 10.04, -0.72, 7.36),
+        (  6.44, -0.72, 4.32),
+        (  5.90, -0.72, 4.32),
+        (  5.90,  0.72, 4.32),
+        (  6.44,  0.72, 4.32),
+        ( 11.08,  0.72, 0.54),
+        ( 11.435, 0.72, 0.54),
+        ( 12.20,  0.72, 0.06),
+    ]
+    pts = []
+    for (x0, y0, z0), (x1, y1, z1) in zip(nodes[:-1], nodes[1:]):
+        dist = math.hypot(x1 - x0, y1 - y0)
+        steps = max(1, int(math.ceil(dist / 0.15)))
+        for k in range(steps):
+            t = k / steps
+            pts.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t))
+    pts.append(nodes[-1])
+
+    floors = []
+    min_headroom = 99.0
+    max_dz = 0.0
+    worst_hr_pt = None
+    for (x, y, z_exp) in pts:
+        hit_dn = bvh_tree.ray_cast(Vector((x, y, z_exp + 0.90)), Vector((0.0, 0.0, -1.0)), 3.0)
+        assert hit_dn[0] is not None, f"Missing floor support at ({x:.2f}, {y:.2f}, exp={z_exp:.2f})"
+        zf = float(hit_dn[0].z)
+        if floors:
+            dz = abs(zf - floors[-1])
+            if dz > max_dz:
+                max_dz = dz
+            assert dz <= 0.16, f"Step jump too steep dz={dz:.3f}m at ({x:.2f}, {y:.2f}, z={zf:.2f})"
+        floors.append(zf)
+
+        hit_up = bvh_tree.ray_cast(Vector((x, y, zf + 0.15)), Vector((0.0, 0.0, 1.0)), 12.0)
+        if hit_up[0] is not None:
+            hr = float(hit_up[0].z) - zf
+            if hr < min_headroom:
+                min_headroom = hr
+                worst_hr_pt = (round(x, 2), round(y, 2), round(zf, 2))
+            assert hr >= 1.98, f"Low headroom {hr:.3f}m at ({x:.2f}, {y:.2f}, z={zf:.2f})"
+
+    rep = {
+        "waypoints": len(pts),
+        "min_floor_z": round(min(floors), 3),
+        "max_floor_z": round(max(floors), 3),
+        "max_step_dz_per_15cm": round(max_dz, 3),
+        "min_headroom_m": round(min_headroom, 3),
+        "worst_headroom_at": worst_hr_pt,
+    }
+    print("Soldier bridge walk-test PASSED:", rep)
+    return rep
+
+
+walk_report = verify_soldier_bridge_traversal(bvh)
+
+
 # 5. Export FBX with only LODs + Colliders
 export_objs = lods + colliders
 bpy.ops.object.select_all(action="DESELECT")
@@ -296,7 +417,10 @@ for o in bpy.data.objects:
     o.select_set(o in export_objs)
 bpy.context.view_layer.objects.active = lod0
 
-fbx_path = os.path.join(DEST, f"{NAME}.fbx")
+# the model goes to a staging folder when GATE_FBX_OUT is set (Workbench imports an FBX the moment it changes)
+FBX_DIR = os.environ.get("GATE_FBX_OUT") or DEST
+os.makedirs(FBX_DIR, exist_ok=True)
+fbx_path = os.path.join(FBX_DIR, f"{NAME}.fbx")
 bpy.ops.export_scene.fbx(
     filepath=fbx_path,
     use_selection=True,
@@ -317,6 +441,7 @@ export_report = {
     "colliders": {o.name: tris_of(o) for o in colliders},
     "dimensions_m": [round(float(v), 3) for v in lod0.dimensions],
     "clearance": {"road_hits": road_hits, "pedestrian_hits": ped_hits},
+    "walk_traversal": walk_report,
 }
 with open(os.path.join(DEST, f"{NAME}_export_report.json"), "w") as f:
     json.dump(export_report, f, indent=2)
