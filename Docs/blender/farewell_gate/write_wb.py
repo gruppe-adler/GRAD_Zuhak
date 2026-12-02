@@ -32,7 +32,6 @@ EXTERNAL_LAYERS = {
     "Marble":       "Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Marble",
     "Concrete":     "Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete",
     "ConcreteDark": "Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark",
-    "Glass":        "Prefabs/Structures/Mosque_01/_Layers/MosqueLayer_Glass",
 }
 
 OWN_LAYERS = {
@@ -280,8 +279,6 @@ def stage_materials():
         f"{NAME}_Plinth":       build_multi_emat("Plinth", bake_rep),
         f"{NAME}_WoodYellow":   build_basic_emat(f"{OWN_LAYERS['WoodYellow']}_BCR.edds",
                                                  f"{OWN_LAYERS['WoodYellow']}_NMO.edds", surf=WOOD, normal_pow=1.15),
-        f"{NAME}_Glass":        build_basic_emat(f"{EXTERNAL_LAYERS['Glass']}_BCR.edds",
-                                                 f"{EXTERNAL_LAYERS['Glass']}_NMO.edds", surf=STONE, normal_pow=1.0, cavity=False, blend_alpha=True),
         f"{NAME}_Metal":        build_basic_emat(f"{OWN_LAYERS['MetalGalv']}_BCR.edds",
                                                  f"{OWN_LAYERS['MetalGalv']}_NMO.edds", surf=METAL, metal_scale=1.0, normal_pow=1.0),
         f"{NAME}_Plaques":      build_basic_emat(f"{REL}/{NAME}_Plaques_BCR.edds",

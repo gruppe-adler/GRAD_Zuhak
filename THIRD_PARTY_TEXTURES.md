@@ -1,0 +1,133 @@
+# Texture Sources and Licenses
+
+This document tracks the provenance and license of every texture set shipped in or referenced by **GRAD Zuhak** (`Shashpul`). Sets from external PBR libraries are re-packed into Enfusion's channel layout (`BCR` = sRGB base colour + roughness in alpha; `NMO` = DirectX normal X/Y + metalness + ambient occlusion) and are frequently colour-graded, tiled, or baked onto custom geometry in Blender.
+
+Status as of **2026-12-02**.
+
+---
+
+## License Summary
+
+| Source / Category | License | Attribution Required | Redistribution in Addon |
+|---|---|---|---|
+| **Poly Haven** (`https://polyhaven.com`) | [CC0 1.0 Universal (Public Domain)](https://polyhaven.com/license) | No | Yes (unrestricted) |
+| **ambientCG** (`https://ambientcg.com`) | [CC0 1.0 Universal (Public Domain)](https://docs.ambientcg.com/license/) | No | Yes (unrestricted) |
+| **In-house procedural, Cycles bakes & terrain masks** | Project license (All Rights Reserved by Gruppe Adler / authors until a repo license is chosen; underlying scans are CC0) | Internal | Yes |
+| **In-house AI-generated textures (Google Gemini)** | [Google Generative AI Terms](https://policies.google.com/terms/generative-ai) (project-owned output) | No | Yes |
+| **Meshy AI** (`https://www.meshy.ai`) | [Meshy Terms of Use](https://www.meshy.ai/terms-of-use): Paid tier = commercial ownership; Free tier = [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Yes if Free tier (`Gate` prototype) | Yes (verify tier / attribute if Free) |
+| **Bohemia Interactive (Base Game & Takistan)** | [Bohemia Interactive Game Content Usage Rules / Arma Reforger Tools EULA](https://www.bohemia.net/community/game-content-usage-rules) (non-commercial, Arma ecosystem only) | Yes (BI credit) | Derived retextures in Arma Workshop addons only; base `.edds` referenced by GUID |
+
+---
+
+## 1. Poly Haven — CC0 1.0 Universal (Public Domain)
+
+- **License URL:** https://creativecommons.org/publicdomain/zero/1.0/ (see also https://polyhaven.com/license)
+- **Terms:** Dedicated to the public domain worldwide. May be copied, modified, channel-packed, baked, and redistributed for any purpose without attribution.
+
+| Addon Path / Asset Group | Local Texture Stems | Poly Haven Asset ID |
+|---|---|---|
+| **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`, `Terrains/Common/Surfaces`) | `CliffLayer_RockPorous_{BCR,NMO,NHO,T_BCR,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_RockPorousCream_BCR` | `cracked_red_ground` |
+| **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_SandstonePale_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandstonePaleCream_BCR` | `worn_rock_natural_01` |
+| **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`, `Terrains/Common/Surfaces`) | `CliffLayer_Sand_{BCR,NMO,NHO,T_BCR,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandCream_BCR` | `sandy_gravel_02` |
+| **Cliffs** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_Scree_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_ScreeCream_BCR`, `CliffLayer_ScreeWarm_BCR` | `red_laterite_soil_stones` |
+| **Rock Debris** (`Prefabs/Rocks/Debris/_Layers`) | `RockLayer_Rock05_{BCR,NMO}`, `RockLayer_Rock05Cream_BCR` | `rock_05` |
+| **`ZohakCastle_01`** (`Prefabs/Structures/ZohakCastle_01/_Layers`) | `ZohakLayer_Strata_{BCR,NMO}` | `cliff_side` |
+| **`CitadelTower_01`** (`Prefabs/Structures/CitadelTower_01`, `_Layers`) | `CitadelTower_01_Bark_{BCR,NMO}` (beam sides), `CitadelTowerLayer_MudBrick_{BCR,NMO}` (mud brick) | `bark_willow_02`, `clay_block_wall` |
+| **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_BrickTan_{BCR,NMO}`, `GateLayer_BrickWarm_{BCR,NMO}` | `red_brick` |
+| **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_WoodYellow_{BCR,NMO}`, micro-surface detail in `GateLayer_MetalGalv_{BCR,NMO}` | `fine_grained_wood` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Plaster_{BCR,NMO}`, `MosqueV5Layer_Dome_{BCR,NMO}` | `beige_wall_001` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Band_{BCR,NMO}`, `MosqueV5Layer_Rib_{BCR,NMO}` | `beige_wall_002` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Joint_{BCR,NMO}`, `MosqueV5Layer_Trim_{BCR,NMO}` | `white_stucco` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_PlasterOld_{BCR,NMO}` | `worn_plaster_wall` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Concrete_{BCR,NMO}`, `MosqueV5Layer_ConcreteDark_{BCR,NMO}` | `concrete_floor_worn_02` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`, see `LICENSE.txt` there) | `Cave_Flowstone_{BCR,NMO}` | `marble_rock_02` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Wall_{BCR,NMO}` | `rock_face_03` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_WallDark_{BCR,NMO}` | `dark_rock_02` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Floor_{BCR,NMO}` | `dry_riverbed_rock` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Riverbed_{BCR,NMO}` | `river_small_rocks` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Limestone_{BCR,NMO}` | `marble_rock_03` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Dripstone_{BCR,NMO}` | `marble_cliff_05` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Mud_{BCR,NMO}` | `brown_mud_02` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Chalk_{BCR,NMO}` | `rock_boulder_dry` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Sediment_{BCR,NMO}` | `brown_mud_03` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Gravel_{BCR,NMO}` | `low_tide_rocks` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Sandstone_{BCR,NMO}` | `sandstone_cracks` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`, see `LICENSE.txt` there) | `Bamiyan_CorrugatedRust_{BCR,NMO}` | `corrugated_iron_02` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RustMetal_{BCR,NMO}` | `green_metal_rust` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_PoplarBark_{BCR,NMO}` | `bark_willow` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_ClayPlaster_{BCR,NMO}` | `clay_plaster` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RugFabric_{BCR,NMO}` | `fabric_pattern_07` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_WhitePlaster_{BCR,NMO}` | `damaged_plaster` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_ReedThatch_{BCR,NMO}` | `reed_roof_03` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_Burlap_{BCR,NMO}` | `hessian_230` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_WeatheredPlanks_{BCR,NMO}` | `wood_planks_dirt` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RustCoarse_{BCR,NMO}` | `rust_coarse_01` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_Rubber_{BCR,NMO}` | `rubber_tiles` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_AshGround_{BCR,NMO}` | `asphalt_04` |
+| **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `red_dirt_mud_01_diff_4k`, `red_dirt_mud_01_N` | `red_dirt_mud_01` |
+
+---
+
+## 2. ambientCG — CC0 1.0 Universal (Public Domain)
+
+- **License URL:** https://creativecommons.org/publicdomain/zero/1.0/ (see also https://docs.ambientcg.com/license/)
+- **Terms:** Dedicated to the public domain worldwide. No attribution required.
+
+| Addon Path / Asset Group | Local Texture Stems | ambientCG Asset ID |
+|---|---|---|
+| **`CitadelTower_01`** (`Prefabs/Structures/CitadelTower_01`) | `CitadelTower_01_WoodEnd_{BCR,NMO}` (sawn timber beam ends) | `TreeEnd002` |
+| **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `Bricks083_1K-JPG_Color_BCR`, `Bricks083_1K-JPG_NormalDX` | `Bricks083` |
+
+---
+
+## 3. Meshy AI — Meshy Terms of Use (Paid Commercial Ownership / Free Tier CC BY 4.0)
+
+- **License URL:** https://www.meshy.ai/terms-of-use
+- **Terms:** Assets generated under a paid Meshy subscription belong to the creator for commercial and non-commercial use; assets generated under the Meshy Free tier are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) and require attribution to **Meshy** (`https://www.meshy.ai`).
+
+| Addon Path / Asset Group | Local Texture Stems | Notes |
+|---|---|---|
+| **Legacy Gate Prototype** (`Assets/Structures/Gate`) | `gate_BC`, `gate_MAC`, `gate_N` | UV-baked texture atlas exported directly from Meshy AI alongside `gate_collider_manual.fbx` (superseded by `Prefabs/Structures/FarewellGate_01`). |
+
+---
+
+## 4. In-House Creations, Blender Bakes & AI-Generated Artwork
+
+All files below were authored or baked in-house for this project (All Rights Reserved by Gruppe Adler / authors until a repository license is chosen; any underlying PBR scans used in composite bakes are the CC0 Poly Haven scans listed in Section 1).
+
+| Addon Path | Local Texture Stems | Origin & License Notes |
+|---|---|---|
+| `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Cairn_Marker_{BCR,NMO}`, `Bamiyan_CookingPot_StoneFire_{BCR,NMO}`, `Bamiyan_Field_WaterTrough_Stone_{BCR,NMO}`, `Bamiyan_Field_WovenBaskets_{BCR,NMO}`, `Bamiyan_Food_*_{BCR,NMO}` (`Ashak_Bowl`, `Bolani_Platter`, `DriedFruit_Nuts_Bowls`, `Kabuli_Pulao_Platter`, `Kebab_Skewers_Grill` + `_EM`, `Mantu_Steamer`, `Melons_And_Pomegranates`, `Naan_Stack`, `Tea_And_Sweets_Tray`, `Yogurt_And_Lassi_Jars`), `Bamiyan_Kiln_Lime_Dome_{BCR,NMO}`, `Bamiyan_Kiln_Pottery_Beehive_{BCR,NMO}`, `Bamiyan_Tandoor_Oven_{BCR,NMO}`, `Bamiyan_Ziyarat_{BCR,NMO}` | Baked in Blender 4.5 Cycles (`Docs/blender/props/`) from in-house sculpted high-poly meshes, procedural Cycles shaders, and the CC0 Poly Haven scans in `Assets/Props/Bamiyan/Textures` and `Assets/Tunnels/Cave/Textures` (`Cave_Sandstone`). |
+| `Assets/Props/Bamiyan/Textures` | `Bamiyan_Dirt_{BCR,NMO}` | Procedurally generated in-house in Blender 4.5 as a seamless 2K loess-dust heightfield + DirectX normal map (predates rule 2 in [AGENTS.md](AGENTS.md); used only as subtle secondary dust blend in baked props). |
+| `Assets/Tunnels/Cave`, `Assets/Structures/Castle3/{Data,Textures}`, `Prefabs/Rocks/{Cliffs,Debris,StairStones}`, `Prefabs/Structures/{CitadelTower_01,FarewellGate_01,Mosque_01,ZohakCastle_01}` | All `*_MASK`, `*_DirtMASK`, per-asset global `*_NMO`, `*_AO`, `*_Dirt_BCR`, `*_Flat_VFX`, `clay_multimat_MASK*`, `GZ_StairStones_NMO`, `GateLayer_DarkInterior_{BCR,NMO}` | Geometry masks, ambient occlusion, cavity, and surface-normal maps baked directly from our own 3D models in Blender (`Docs/blender/`). |
+| `Prefabs/Structures/FarewellGate_01` | `FarewellGate_01_Plaques_{BCR,NMO}` | 4K relief and calligraphy atlas rendered and composited in Blender (`Docs/blender/farewell_gate/make_textures.py`) over CC0 Poly Haven scans (`cracked_red_ground`, `beige_wall_001`) plus `MosqueLayer_Marble` (see Section 6). Persian and English text was drafted with Gemini. |
+| `Assets/Structures/Castle3/Textures`, `worlds/raw_textures`, `Prefabs/Rocks/StairStones/Earth/Data` | `lehm_albedo`, `lehm_normal`, `lehm3_albedo`, `lehm3_normal`, `lehm3_{albedo_co,normal_nml,roughness,AO,depth}`, `GZ_StairEarth_Ground_{BCR,NMO}` | Clay PBR textures generated in-house with Google Gemini (`GZ_StairEarth_Ground_*` is graded from `lehm3` and unused in the final `MatTerrainObject` blend). |
+| `Assets/Props/Commercial/SignPub_01/Data`, `Assets/ME_Sign/Billboard` | `shashpul_pubsigns`, `GZ_billboard` | Chalkboard menu sign and AfghanConnect billboard artwork generated in-house with Google Gemini. |
+| `Assets/Clutter/Rocks/Data` | `c_stones_sharp_small_01_red_{BCR,NMO}` | Red stone clutter PBR textures generated in-house. |
+| `.`, `worlds`, `worlds/Terrain/{.Data,.EditorData}` | `thumbnail`, `bamiyanhighway`, `gradzuhak`, `Terrain_*_{layer,normal,supertexture}` | In-house world overview maps, addon thumbnail, and Enfusion Workbench-baked terrain tile maps. |
+
+---
+
+## 5. Bohemia Interactive Base Game & Addon Dependencies — Arma Reforger Tools EULA
+
+- **License URL:** https://www.bohemia.net/community/game-content-usage-rules
+- **Terms:** Permitted exclusively for non-commercial content within the Arma Reforger ecosystem (Arma Reforger Workshop). May not be extracted or redistributed for standalone or non-Arma projects.
+
+| Where Used | Files / References | Source |
+|---|---|---|
+| `Assets/Structures/Walls/Stone/Data` | `StoneWall_01_MLOD_sand_BCR`, `StoneWall_02_MLOD_sand_BCR` | Neutral sand-tinted distant-LOD (`MLOD`) retextures created for vanilla Bohemia Interactive `StoneWall_01` and `StoneWall_02` wall prefabs. |
+| `Assets/Props/Bamiyan/Data`, `Terrains/Common/Surfaces`, `Prefabs/**` | Base-game `.edds` / `.emat` GUID references (e.g. `Assets/_SharedData/Foliage/Hay_01_*`, `Hay_02_*`, `Assets/_SharedData/Dirt/ST_*`, `Terrains/Common/Surfaces/Data/Crop_Field_*`) | Referenced by GUID from the Arma Reforger base game (`58D0FB3206B6F859`); no base-game texture binaries are copied into this repository. |
+| `worlds/gradzuhak_Layers`, `Terrains/Common` | External Workshop addon GUID references listed in `addon.gproj` (`60B524F7A5AE96A8`, `61F0D506562D9BC9`, `61F2B96F0D3F27D4`, `698515F5892B7E51`, `615EEBD9BDFEEE9B` Takistan, `662D4D48EBB10146`) | Referenced by GUID only, not redistributed here (see [Docs/Takistan_Dependency.txt](Docs/Takistan_Dependency.txt)). |
+
+---
+
+## 6. Unknown Upstream Scan IDs (To Be Filled In)
+
+The following pre-existing sets were imported into the repository before source tracking was added, so their exact upstream scan slugs are not recorded in the repository or conversation logs:
+
+| Addon Path | Local Texture Stems | Notes |
+|---|---|---|
+| `Prefabs/Structures/Mosque_01/_Layers` | `MosqueLayer_Marble_{BCR,NMO}` | Shared 2K marble PBR layer retained for `FarewellGate_01_Plinth` and `FarewellGate_01_Plaques`. |
+| `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_StoneDark_{BCR,NMO}` | 4K stone layers used on `CitadelTower_01` base and `GZ_StairStone_*`, imported prior to `Prefabs/Rocks/Cliffs/_Layers/layers.json`. |
+| `Assets/Structures/Irrigation/Graben/Data` | `Graben_Lehm_{BCR,NMO}` | Repacked by `Docs/blender/graben_export.py` from external `GRABEN_Lehm_{diff,rough,nor_dx,ao}_2k.jpg` files (Poly Haven filename convention, likely CC0, exact slug unrecorded). |
+| `Prefabs/Structures/Infrastructure/Power/Powerlines/GZ_Connector` | `metal_bc`, `metal_n`, `porcelain_bc`, `porcelain_n` | Imported alongside `old_electrical_connector2.fbx` (`WroughtIron.emat` uses `metal_bc`/`metal_n`; `porcelain_*` is unused by `Porcelain.emat`). |

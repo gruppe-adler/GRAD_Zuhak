@@ -642,9 +642,6 @@ build_pbr_multi_shader(bpy.data.materials["FG_PLINTH"], "Plinth")
 build_pbr_basic_shader(bpy.data.materials["FG_WOOD"],
                        os.path.join(OWN_L, "GateLayer_WoodYellow_BCR.tif"),
                        os.path.join(OWN_L, "GateLayer_WoodYellow_NMO.tif"))
-build_pbr_basic_shader(bpy.data.materials["FG_GLASS"],
-                       os.path.join(MOS_L, "MosqueLayer_Glass_BCR.tif"),
-                       os.path.join(MOS_L, "MosqueLayer_Glass_NMO.tif"), alpha_blend=True)
 build_pbr_basic_shader(bpy.data.materials["FG_METAL"],
                        os.path.join(OWN_L, "GateLayer_MetalGalv_BCR.tif"),
                        os.path.join(OWN_L, "GateLayer_MetalGalv_NMO.tif"), metal_scale=1.0)

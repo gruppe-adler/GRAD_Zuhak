@@ -13,10 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.path.normpath(os.path.join(HERE, "..", ".."))
 REL = "Prefabs/Structures/Mosque_01"
 STONE = "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
-TEMPLATES = {"colour": REL + "/_Layers/MosqueLayer_PlasterBase_BCR.edds.meta",
-             "normal": REL + "/Mosque_01_NMO.edds.meta",
-             "layer_normal": REL + "/_Layers/MosqueLayer_PlasterBase_NMO.edds.meta",
-             "mask": REL + "/Mosque_01_MASK.edds.meta"}
+TEMPLATES = {"colour": REL + "/_Layers/MosqueV5Layer_Plaster_BCR.edds.meta",
+             "normal": REL + "/Mosque_01_v5_Plaster_NMO.edds.meta",
+             "layer_normal": REL + "/_Layers/MosqueV5Layer_Plaster_NMO.edds.meta",
+             "mask": REL + "/Mosque_01_v5_Plaster_MASK.edds.meta"}
 EMAT_META = REL + "/Data/Mosque_01_Plaster.emat.meta"
 SHARP_BANDS = ("Plaster", "Trim", "Interior")          # mask red is a painted course with a hard edge there
 NO_DIRT = ("Interior", "Floor")
