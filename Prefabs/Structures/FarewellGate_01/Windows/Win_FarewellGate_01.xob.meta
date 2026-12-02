@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{7609AEE06CBDDEBE}Prefabs/Structures/FarewellGate_01/Windows/Win_FarewellGate_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4DE6FD635BC685FA}" {
+     SourceMaterial "FarewellGate_01_WoodYellow"
+     AssignedMaterial "{A57087D9A9090FDD}Prefabs/Structures/FarewellGate_01/Data/FarewellGate_01_WoodYellow.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Win_FarewellGate_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Win_FarewellGate_01 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{43EC418C1DFDFE0D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{5E681208CEBCF60D}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{D76F524DA4BA4C38}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{5143821979816DA1}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{3932773E008FFD07}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{21A10837E109B250}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{9E874479A41F065C}" {
+   }
+  }
+ }
+}

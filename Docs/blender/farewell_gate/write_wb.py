@@ -178,6 +178,98 @@ def build_basic_emat(bcr_edds, nmo_edds, surf=STONE, metal_scale=0.0, cavity=Tru
     return "\n".join(lines)
 
 
+WIN_REL = f"{REL}/Windows"
+GLASS_EMAT = "{0A11BCBCE1D63AB2}Assets/Structures/BuildingsParts/Windows/Data/window_glass_uneven_EXT.emat"   # vanilla window glass, as on the mosque
+GLASS_GAMEMAT = "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+WIN_GLASS_BASE = "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Base.et"
+FROM_SOURCE = {"Mosque_01_PaneFrame": f"{NAME}_WoodYellow", "Mosque_01_Glass": f"{NAME}_WinGlass"}   # material names inside the window FBXs
+# the four arched windows: Blender (x, y, z) of the pivot -> Enfusion (x, z, y), see export_windows.py
+WINDOW_SPOTS = [(sx * 8.21, 4.22, sy * 1.46) for sx in (-1, 1) for sy in (-1, 1)]
+
+
+def gid(key):
+    if key not in guids:
+        guids[key] = new_guid()
+    return guids[key]
+
+
+def stage_windows():
+    """xob.meta + prefabs for the breakable windows (frame, glass, shattered glass), after the mosque windows."""
+    mosque = "Prefabs/Structures/Mosque_01/Windows"
+    jobs = [  # base name, template, source material in the template, assigned material, collider layer, collider surface
+        (f"Win_{NAME}", f"{mosque}/Win_Mosque_Body.xob.meta", "Mosque_01_PaneFrame", ref_of(f"{REL}/Data/{NAME}_WoodYellow.emat"), "FireGeo", WOOD),
+        (f"Glass_{NAME}", f"{mosque}/Glass_Mosque_Body.xob.meta", "Mosque_01_Glass", GLASS_EMAT, "GlassFire", GLASS_GAMEMAT),
+        (f"Glass_{NAME}_dst", f"{mosque}/Glass_Mosque_Body.xob.meta", "Mosque_01_Glass", GLASS_EMAT, "GlassFire", GLASS_GAMEMAT),
+    ]
+    for base, tmpl_rel, src_mat, emat, layer, surf in jobs:
+        t = read_rel(tmpl_rel)
+        t = re.sub(r'Name "\{[0-9A-F]+\}[^"]*"', lambda _: 'Name "%s"' % ref_of(f"{WIN_REL}/{base}.xob"), t, count=1)
+        t = re.sub(r'MaterialAssignClass "\{[0-9A-F]+\}"', lambda _: 'MaterialAssignClass "{%s}"' % gid(base + ".ma"), t)
+        t = t.replace(src_mat, FROM_SOURCE[src_mat])
+        t = re.sub(r'AssignedMaterial "[^"]*"', lambda _: 'AssignedMaterial "%s"' % emat, t)
+        t = re.sub(r"MeshParam \w+", "MeshParam " + base, t)
+        t = re.sub(r"GeometryParam UTM_\w+", "GeometryParam UTM_" + base, t)
+        t = re.sub(r'LayerPreset "[^"]*"', 'LayerPreset "%s"' % layer, t)
+        t = re.sub(r'"\{[0-9A-F]+\}Common/Materials/Game/\w+\.gamemat"', lambda _: '"%s"' % surf, t)
+        for n, m in enumerate(re.findall(r'TXOCommonClass "\{([0-9A-F]+)\}"', t)):
+            t = t.replace('TXOCommonClass "{%s}"' % m, 'TXOCommonClass "{%s}"' % gid(f"{base}.tx{n}"))
+        write_rel(f"{WIN_REL}/{base}.xob.meta", t, keep=False)
+
+    glass_rel, frame_rel = f"{WIN_REL}/Glass_{NAME}.et", f"{WIN_REL}/Win_{NAME}.et"
+    glass_et = "\n".join([
+        f'GenericEntity : "{WIN_GLASS_BASE}" {{',
+        f' ID "{gid("win_glass_id")}"',
+        " components {",
+        '  MeshObject "{51C4DA208DB0E200}" {',
+        f'   Object "{ref_of(f"{WIN_REL}/Glass_{NAME}.xob")}"',
+        "  }",
+        '  RigidBody "{51C4DA2091875CD5}" {',
+        '   ResponseIndex "TinyDestructible"',
+        "  }",
+        '  SCR_DestructionMultiPhaseComponent "{51C4DA20F6C21A24}" {',
+        "   m_aDamagePhases {",
+        '    SCR_DamagePhaseData "{52B6E4A66D596523}" {',
+        f'     m_PhaseModel "{ref_of(f"{WIN_REL}/Glass_{NAME}_dst.xob")}"',
+        "    }",
+        "   }",
+        "  }",
+        " }",
+        "}",
+    ])
+    write_rel(glass_rel, glass_et, keep=False)
+    write_meta(glass_rel, "et")
+    frame_et = "\n".join([
+        "Building {",
+        f' ID "{gid("win_frame_id")}"',
+        " components {",
+        f'  MeshObject "{{{gid("win_frame_mo")}}}" {{',
+        f'   Object "{ref_of(f"{WIN_REL}/Win_{NAME}.xob")}"',
+        "  }",
+        f'  RigidBody "{{{gid("win_frame_rb")}}}" {{',
+        "   ModelGeometry 1",
+        "   Static 1",
+        "  }",
+        " }",
+        " {",
+        f'  GenericEntity : "{ref_of(glass_rel)}" {{',
+        f'   ID "{gid("win_frame_child")}"',
+        "  }",
+        " }",
+        "}",
+    ])
+    write_rel(frame_rel, frame_et, keep=False)
+    write_meta(frame_rel, "et")
+
+
+def window_children():
+    """the four window instances, as children of the gate prefab (after its ' coords' line)"""
+    frame = ref_of(f"{WIN_REL}/Win_{NAME}.et")
+    out = [" {"]
+    for n, (x, y, z) in enumerate(WINDOW_SPOTS):
+        out += [f'  Building : "{frame}" {{', f'   ID "{gid("win_inst_%d" % n)}"', f"   coords {num(x)} {num(y)} {num(z)}", "  }"]
+    return "\n".join(out + [" }"]) + "\n"
+
+
 def stage_materials():
     bake_rep = json.load(open(os.path.join(DEST, f"{NAME}_bake_report.json")))
     exp_rep = json.load(open(os.path.join(DEST, f"{NAME}_export_report.json")))
@@ -266,6 +358,7 @@ def stage_materials():
         f'  }}\n'
         f' }}\n'
         f' coords 0 0 0\n'
+        + window_children() +
         f'}}\n'
     )
     write_rel(et_rel, et_body, keep=False)
@@ -286,6 +379,7 @@ def stage_materials():
         '   ModelGeometry 1\n'
         '  }\n'
         ' }\n'
+        + window_children() +
         '}\n'
     )
     write_rel("Assets/Structures/Gate/gate.et", legacy_et_body, keep=False)
@@ -298,5 +392,7 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
     if mode in ("textures", "all"):
         stage_textures()
+    if mode in ("windows", "materials", "all"):
+        stage_windows()
     if mode in ("materials", "all"):
         stage_materials()

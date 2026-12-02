@@ -13,7 +13,7 @@ run() {
     echo "ok: $* $(date +%H:%M:%S)"
 }
 mkdir -p _scratch/tex_out _scratch/export previews
-rm -f _scratch/tex_out/*.tif _scratch/export/*.fbx
+rm -f _scratch/tex_out/*.tif _scratch/export/*.fbx _scratch/export/Windows/*.fbx
 export GATE_TEX_OUT="$(pwd -W)/_scratch/tex_out"
 export GATE_FBX_OUT="$(pwd -W)/_scratch/export"
 run --python make_textures.py
@@ -33,5 +33,6 @@ PYEOF
 [ $? -eq 0 ] || exit 1
 run _scratch/gate_geo.blend --python bake_masks_ao.py
 run FarewellGate_01.blend --python export_engine.py
+run FarewellGate_01.blend --python export_windows.py
 run FarewellGate_01.blend --python render_verification.py
 echo "done $(date +%H:%M:%S)"

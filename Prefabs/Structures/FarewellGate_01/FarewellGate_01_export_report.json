@@ -1,10 +1,10 @@
 {
   "lods": {
-    "FarewellGate_01_LOD0": 108844,
-    "FarewellGate_01_LOD1": 56598,
-    "FarewellGate_01_LOD2": 27210,
-    "FarewellGate_01_LOD3": 13060,
-    "FarewellGate_01_LOD4": 5441
+    "FarewellGate_01_LOD0": 107656,
+    "FarewellGate_01_LOD1": 55980,
+    "FarewellGate_01_LOD2": 26914,
+    "FarewellGate_01_LOD3": 12918,
+    "FarewellGate_01_LOD4": 5381
   },
   "lod0_sections": {
     "FarewellGate_01_Brick": [
@@ -23,21 +23,13 @@
       26788,
       50823
     ],
-    "FarewellGate_01_WoodYellow": [
-      1056,
-      2112
-    ],
-    "FarewellGate_01_Glass": [
-      136,
-      152
-    ],
     "FarewellGate_01_Metal": [
       768,
       1544
     ],
     "FarewellGate_01_Plaques": [
-      38704,
-      20210
+      38708,
+      20214
     ]
   },
   "extra_slots": {
@@ -47,18 +39,12 @@
     "FarewellGate_01_Brick",
     "FarewellGate_01_Plinth",
     "FarewellGate_01_Trim",
-    "FarewellGate_01_WoodYellow",
-    "FarewellGate_01_Glass",
     "FarewellGate_01_Metal",
     "FarewellGate_01_Plaques",
     "FarewellGate_01_TrimB"
   ],
   "colliders": {
-    "UTM_FarewellGate_01_Masonry": 8086,
-    "UCX_FarewellGate_01_Win01": 12,
-    "UCX_FarewellGate_01_Win02": 12,
-    "UCX_FarewellGate_01_Win03": 12,
-    "UCX_FarewellGate_01_Win04": 12
+    "UTM_FarewellGate_01_Masonry": 8086
   },
   "dimensions_m": [
     24.55,

@@ -1,0 +1,17 @@
+Building {
+ ID "00748F0C96E2D696"
+ components {
+  MeshObject "{493C0F3D49054AEF}" {
+   Object "{7609AEE06CBDDEBE}Prefabs/Structures/FarewellGate_01/Windows/Win_FarewellGate_01.xob"
+  }
+  RigidBody "{AF6582966F1C094B}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ {
+  GenericEntity : "{31EC705D460F1C5E}Prefabs/Structures/FarewellGate_01/Windows/Glass_FarewellGate_01.et" {
+   ID "AFFD599C59BAC572"
+  }
+ }
+}

@@ -1052,6 +1052,7 @@ def add_uv_quad(bm, uv_layer, p_bl, p_br, p_tr, p_tl, rect):
 # Segments are equal in ARC length (radial cuts), so letters are not skewed towards the ends; each strip is cut into
 # three atlas pieces (text | crest | text) of equal texel density. k runs along the viewer's left -> right.
 n_aseg = PL.N_SEG
+ARCH_STRIP_CLIP_X = 5.12          # inner face of the pilasters / end of the moulding
 for sy, tag in ((-1.0, "farewell"), (1.0, "welcome")):
     # 8 cm off the wall: the Trim arch band's front face is only 2.5 mm behind 5.8 cm (z-fighting bars in game), so 2.5 cm clear of it
     yp = -Y_WALL - 0.080 if sy < 0 else Y_WALL + 0.080
@@ -1072,11 +1073,28 @@ for sy, tag in ((-1.0, "farewell"), (1.0, "welcome")):
         u0, v0, u1, v1 = UV_RECTS["arch_%s_%s" % (tag, piece)]
         ua = u0 + (u1 - u0) * (j / n_p)
         ub = u0 + (u1 - u0) * ((j + 1) / n_p)
-        add_uv_quad(
-            bm_plaque, uv_plaque,
-            rpt(th_a, ARCH_R_PANEL_LO), rpt(th_b, ARCH_R_PANEL_LO), rpt(th_b, ARCH_R_PANEL_HI), rpt(th_a, ARCH_R_PANEL_HI),
-            (ua, v0, ub, v1)
-        )
+        # The radial end cut of the first/last segment reaches x = R_HI * sin(THETA_MAX) = 5.27 m at its outer corner, but the
+        # arch moulding behind it ends at 5.14 m (the strip used to poke out beside the pilaster): clip every segment to
+        # |x| <= ARCH_STRIP_CLIP_X, carrying the UV along the straight edges so the lettering does not move.
+        quad = [(rpt(th_a, ARCH_R_PANEL_LO), (ua, v0)), (rpt(th_b, ARCH_R_PANEL_LO), (ub, v0)),
+                (rpt(th_b, ARCH_R_PANEL_HI), (ub, v1)), (rpt(th_a, ARCH_R_PANEL_HI), (ua, v1))]
+        for sgn in (1.0, -1.0):
+            clipped = []
+            for i in range(len(quad)):
+                (p, uvp), (q, uvq) = quad[i], quad[(i + 1) % len(quad)]
+                fp, fq = sgn * p[0] - ARCH_STRIP_CLIP_X, sgn * q[0] - ARCH_STRIP_CLIP_X
+                if fp <= 0.0:
+                    clipped.append((p, uvp))
+                if (fp < 0.0 < fq) or (fq < 0.0 < fp):
+                    t = fp / (fp - fq)
+                    clipped.append((tuple(p[a] + t * (q[a] - p[a]) for a in range(3)),
+                                    (uvp[0] + t * (uvq[0] - uvp[0]), uvp[1] + t * (uvq[1] - uvp[1]))))
+            quad = clipped
+        if len(quad) < 3:
+            continue
+        f_strip = bm_plaque.faces.new([bm_plaque.verts.new(p) for p, _ in quad])
+        for loop, (_, uv_co) in zip(f_strip.loops, quad):
+            loop[uv_plaque].uv = uv_co
 
 # 2. Farewell (-Y) Left & Right White Marble Poem Tablets (viewer facing +Y: left=-10.17, right=+10.17)
 yp_f = -Y_WALL - 0.022

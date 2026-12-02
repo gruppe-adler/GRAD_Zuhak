@@ -56,7 +56,9 @@ def tris_of(o):
 
 
 # 1. Join all visual Gate_* parts into FarewellGate_01_LOD0 with clean engine material names
-src_names = ("Gate_Brick", "Gate_Plinth", "Gate_Trim", "Gate_Wood", "Gate_Glass", "Gate_Metal", "Gate_Plaque")
+# Gate_Wood / Gate_Glass (the four arched windows) are NOT part of the gate model any more: they are separate breakable window
+# prefabs (export_windows.py), placed four times by the gate prefab
+src_names = ("Gate_Brick", "Gate_Plinth", "Gate_Trim", "Gate_Metal", "Gate_Plaque")
 copies = []
 for sname in src_names:
     src = bpy.data.objects[sname]
@@ -285,23 +287,7 @@ def make_clean_gate_collider():
 col_masonry = make_clean_gate_collider()
 colliders = [col_masonry]
 
-# Window glass/frame solid fire-blocking plates so bullets/grenades hit the recessed windows cleanly
-for idx, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1)), 1):
-    bm_w = bmesh.new()
-    res = bmesh.ops.create_cube(bm_w, size=1.0)
-    wy = -1.70 + 0.18 if sy < 0 else 1.70 - 0.18
-    for v in res["verts"]:
-        v.co = Vector((sx * 8.21 + v.co.x * 0.84, wy + v.co.y * 0.08, 5.02 + v.co.z * 1.56))
-    bmesh.ops.triangulate(bm_w, faces=bm_w.faces[:])
-    cname = f"UCX_{NAME}_Win{idx:02d}"
-    me_w = bpy.data.meshes.new(cname)
-    bm_w.to_mesh(me_w)
-    bm_w.free()
-    me_w.materials.append(bpy.data.materials.get("Wood") or bpy.data.materials.new("Wood"))
-    ow = bpy.data.objects.new(cname, me_w)
-    ow["usage"] = USAGE
-    coll.objects.link(ow)
-    colliders.append(ow)
+# (the windows have their own colliders now: frame bars and a glass slab that breaks; the old solid UCX_Win plates are gone)
 
 
 # 4. Automated Clearance Check (Highway Vehicles + Side Pedestrian Passages)
