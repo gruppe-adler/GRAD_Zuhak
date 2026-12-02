@@ -272,7 +272,7 @@ def stage_materials():
     write_meta(et_rel, "et")
 
     # Also update Assets/Structures/Gate/gate.et (preserving existing entity/component IDs & gate.et.meta GUID!)
-    # so the gate placed on the highway in worlds/sashpul_Layers/fields.layer upgrades seamlessly in-place!
+    # so the gate placed on the highway in worlds/gradzuhak_Layers/fields.layer upgrades seamlessly in-place!
     legacy_et_body = (
         'GenericEntity {\n'
         ' ID "6A773DCA8B5D7F53"\n'

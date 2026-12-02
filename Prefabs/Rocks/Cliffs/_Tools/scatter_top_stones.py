@@ -19,7 +19,7 @@ DEBRIS = os.path.join(os.path.dirname(CLIFFS), 'Debris')
 # height in metres at scale 1 (Docs/Rocks_Debris.md); all are 0.15 m long
 ROCKS = {'DesertMonolith_A': .08, 'DesertMonolith_B': .09, 'DesertMonolith_C': .06, 'DesertMonolith_D': .10,
          'DesertSlab': .03, 'DesertStone': .06, 'WeatheredSandstoneBoulder': .10, 'WeatheredStoneChunk': .09}
-SCALE_MIN, SCALE_MAX = 0.8, 3.0     # range of the SP_FG_RockClutter generators
+SCALE_MIN, SCALE_MAX = 0.8, 3.0     # range of the GZ_FG_RockClutter generators
 MAX_SLOPE = 30.0                    # degrees
 RIM_WIDTH = 2.5                     # metres from the edge of the top slot
 RIM_SHARE = 0.55                    # share of clusters placed in that band

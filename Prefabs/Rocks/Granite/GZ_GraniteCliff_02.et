@@ -1,0 +1,23 @@
+SCR_IndestructibleEnvironmentalEntity : "{B94DDC61F0B7F9D7}Prefabs/Rocks/Rock_Base.et" {
+ ID "1133272B892A2239"
+ components {
+  MeshObject "{6A711DAB0C36C3DB}" {
+   Object "{EFF7EEDA722D6326}Assets/Rocks/Granite/GraniteCliff_02.xob"
+   Materials {
+    MaterialAssignClass "{6A8CF17A9214BAF9}" {
+     SourceMaterial "GraniteCliff_02"
+     AssignedMaterial "{1C2A598515F5A15D}Assets/Rocks/Granite/Data/GZ_GraniteCliff_02.emat"
+    }
+   }
+   LODFactors {
+    100 40 20 10 5 2 1
+   }
+  }
+  RigidBody "{6A711DAB0C36C3C3}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ Flags 0x10503 0x80000
+ coords -52.439 -172.735 -27.862
+}

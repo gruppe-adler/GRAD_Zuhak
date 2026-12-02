@@ -29,7 +29,7 @@ if os.path.exists(xob_path):
                 print(f"  candidate bbox @{off}: min=({vals[0]:.3f},{vals[1]:.3f},{vals[2]:.3f}) max=({vals[3]:.3f},{vals[4]:.3f},{vals[5]:.3f}) span=({dx:.3f},{dy:.3f},{dz:.3f})")
 
 # 2. Check roads.layer near gate entity (1393.538, -32.392, 1226.223)
-roads_path = os.path.join(ADDON, "worlds", "sashpul_Layers", "roads.layer")
+roads_path = os.path.join(ADDON, "worlds", "gradzuhak_Layers", "roads.layer")
 if os.path.exists(roads_path):
     txt = open(roads_path, encoding="utf-8", errors="ignore").read()
     # Find SplineShapeEntity / PolylineShapeEntity blocks and check world coords near (1393.5, 1226.2)

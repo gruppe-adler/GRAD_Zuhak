@@ -2,7 +2,7 @@
 
     python markers.py          (plain Python; prints one block per marker)
 
-Reads worlds/sashpul_Layers/castle.layer and volumes.json.
+Reads worlds/gradzuhak_Layers/castle.layer and volumes.json.
 """
 import json, math, os, re
 
@@ -14,7 +14,7 @@ plan = {}
 exec(open(os.path.join(HERE, "tunnel_plan.py")).read(), plan)
 NODES, EDGES = plan["NODES"], plan["EDGES"]
 
-layer = open(os.path.join(ADDON, "worlds", "sashpul_Layers", "castle.layer")).read()
+layer = open(os.path.join(ADDON, "worlds", "gradzuhak_Layers", "castle.layer")).read()
 head = layer[:layer.index("$grp")]
 ox, oy, oz = map(float, re.search(r"coords (\S+) (\S+) (\S+)", head).groups())
 yaw = math.radians(float(re.search(r"angles \S+ (\S+)", head).group(1)))

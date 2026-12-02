@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{6FCB20C894942703}Prefabs/Rocks/StairStones/Earth/Data/GZ_StairEarth_Mid_04.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C3FAE1502B5B1F21}" {
+     SourceMaterial "SP_StairEarth_Top"
+     AssignedMaterial "{951161DB51E8E3F8}Prefabs/Rocks/StairStones/Earth/Data/GZ_StairEarth_Top.emat"
+    }
+    MaterialAssignClass "{08E0DAD541865136}" {
+     SourceMaterial "SP_StairEarth_Face"
+     AssignedMaterial "{12DCF2CD67B8C8A5}Prefabs/Rocks/StairStones/Earth/Data/GZ_StairEarth_Face.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SP_StairEarth_Mid_04 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SP_StairEarth_Mid_04 {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{DC76190DCA1936DA}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{89A935CD8AC27736}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{7CFF8BE589835186}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{FE58436341A56707}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{03151625E9A8E477}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{AC1EECC2B155BF6E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{FC397D67AA47AEB2}" {
+   }
+  }
+ }
+}

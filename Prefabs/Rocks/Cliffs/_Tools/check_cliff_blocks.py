@@ -2,7 +2,7 @@
 
 python check_cliff_blocks.py            cliffs whose _terrain slot is MatTerrainObject now
 python check_cliff_blocks.py --all      every placed cliff that has a _terrain slot
-python check_cliff_blocks.py --world sashpul
+python check_cliff_blocks.py --world gradzuhak
 
 MatTerrainObject takes the surface list of the 32 m terrain block under the cliff's pivot and
 applies it by slot to the ground around. With one surface in that block, the whole top shows it.
@@ -17,7 +17,7 @@ BLOCK, PER_ROW = 32, 64          # 2048 m terrain: 64 x 64 blocks, 4 x 4 per til
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--all', action='store_true')
-ap.add_argument('--world', default='sashpul')
+ap.add_argument('--world', default='gradzuhak')
 args = ap.parse_args()
 
 

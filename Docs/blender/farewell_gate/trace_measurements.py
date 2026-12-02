@@ -19,7 +19,7 @@ print(f"Gate world=({gx}, {gy}, {gz}), yaw={yaw_deg} deg")
 print(f"  Enfusion +Z axis in world XZ: ({fwd_xz[0]:.3f}, {fwd_xz[1]:.3f})")
 print(f"  Enfusion +X axis in world XZ: ({right_xz[0]:.3f}, {right_xz[1]:.3f})")
 
-layers_dir = os.path.join(ADDON, "worlds", "sashpul_Layers")
+layers_dir = os.path.join(ADDON, "worlds", "gradzuhak_Layers")
 for fname in ["checkpoint.layer", "village_central.layer", "village.layer", "Town_east.layer", "castle.layer", "roads.layer"]:
     fpath = os.path.join(layers_dir, fname)
     if not os.path.exists(fpath):

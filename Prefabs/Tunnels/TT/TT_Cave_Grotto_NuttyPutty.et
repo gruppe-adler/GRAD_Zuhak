@@ -9,14 +9,14 @@ Building {
    SimState Collision
    ModelGeometry 1
   }
-  SP_NuttyPuttyTrapComponent "{A7E2B194C380D512}" {
+  GZ_NuttyPuttyTrapComponent "{A7E2B194C380D512}" {
    m_vTrapLocalOffset -11.2 -5.5 11.9
    m_fTrapRadius 3.8
    m_iKillDelayMs 30000
    m_iCheckIntervalMs 1000
    m_sDiagramTexture "{3DB6E44E3C125E67}Assets/Tunnels/Cave/Textures/TT_NuttyPutty_Diagram.edds"
   }
-  SP_TunnelExposureComponent "{13103740A3C25675}" {
+  GZ_TunnelExposureComponent "{13103740A3C25675}" {
    m_bKeepRendered 1
    m_bExposureControl 0
   }

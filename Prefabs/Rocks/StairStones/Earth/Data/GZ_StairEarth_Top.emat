@@ -1,0 +1,13 @@
+MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
+ Color 1 1 1 1
+ BCRMap "{FEACC2FB1AD592C0}Prefabs/Rocks/StairStones/Earth/Data/GZ_StairEarth_Ground_BCR.edds"
+ NMOMap "{AC4165321491C177}Prefabs/Rocks/StairStones/Earth/Data/GZ_StairEarth_Ground_NMO.edds"
+ ClutterThresholdAngle 20
+ UseOnTerrainHeightmapShadows 0
+ MaterialBlendUseVertexColor R
+ MaterialBlendUseTerrainDistance 0
+ GlobalMapsUVTransform MatUVTransform {
+  TilingU 0.5
+  TilingV 0.5
+ }
+}

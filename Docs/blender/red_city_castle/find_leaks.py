@@ -17,7 +17,7 @@ L = {"__file__": os.path.join(HERE, "lighting.py"), "__name__": "lib"}
 exec(compile(src, "lighting", "exec"), L)
 PIVOT, weight = L["PIVOT"], L["weight"]
 
-layer = open(os.path.join(ADDON, "worlds", "sashpul_Layers", "castle.layer"), encoding="utf-8").read()
+layer = open(os.path.join(ADDON, "worlds", "gradzuhak_Layers", "castle.layer"), encoding="utf-8").read()
 head = layer[:layer.index("$grp")]
 ox, oy, oz = map(float, re.search(r"coords (\S+) (\S+) (\S+)", head).groups())
 yaw = math.radians(float(re.search(r"angles \S+ (\S+)", head).group(1)))

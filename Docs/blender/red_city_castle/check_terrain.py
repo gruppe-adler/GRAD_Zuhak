@@ -2,7 +2,7 @@
 
     python check_terrain.py
 
-Reads the placement from worlds/sashpul_Layers/castle.layer, samples the terrain
+Reads the placement from worlds/gradzuhak_Layers/castle.layer, samples the terrain
 along every passage through the running Workbench and compares it with the floor.
 """
 import json, math, os, re, socket, struct
@@ -15,7 +15,7 @@ plan = {}
 exec(open(os.path.join(HERE, "tunnel_plan.py")).read(), plan)
 NODES, EDGES = plan["NODES"], plan["EDGES"]
 
-layer = open(os.path.join(ADDON, "worlds", "sashpul_Layers", "castle.layer")).read()
+layer = open(os.path.join(ADDON, "worlds", "gradzuhak_Layers", "castle.layer")).read()
 ox, oy, oz = map(float, re.search(r"coords (\S+) (\S+) (\S+)", layer).groups())
 yaw = math.radians(float(re.search(r"angles \S+ (\S+)", layer).group(1)))
 
