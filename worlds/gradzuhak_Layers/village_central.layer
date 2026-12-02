@@ -2384,10 +2384,6 @@ GenericEntity : "{518CE3793C15C5F2}PrefabLibrary/DefaultLibrary/Props/Agricultur
  coords 1595.303 -42.014 1153.394
  angles -0.653 -130.312 0.554
 }
-GenericEntity : "{520CC573CA9FBC4F}Prefabs/Structures/Wreck/uh60.et" {
- coords 1811.423 -48.424 1675.754
- angles -0.495 54.682 -0.698
-}
 GenericEntity : "{5452BDA9DEFBA5E6}PrefabLibrary/DefaultLibrary/Props/Garbage/TirePile_01_small.et" {
  coords 1537.206 -41.028 1120.207
  angles 0.119 -159.993 1.348
@@ -2476,7 +2472,7 @@ $grp DecalEntity : "{A98D90FCA8DFB543}PrefabLibrary/DefaultLibrary/Decals/Stains
   scale 1.694
  }
  {
-  coords 1542.139 -0 1123.83
+  coords 1542.139 0 1123.83
   angles -90 113.981 -180
   scale 2.165
  }
