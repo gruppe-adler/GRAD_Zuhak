@@ -1,4 +1,7 @@
 MatPBRMulti {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
  MaskMap "{19FBEAB1B7D26949}Assets/Tunnels/Cave/TT_Cave_Chamber_Bubble_MASK.edds"

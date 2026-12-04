@@ -22,7 +22,7 @@ Building {
   }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "9B43C481B31BD430"
-   coords 0.079 1.25 -0.012
+   coords 0.079 1.214 -0.012
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
@@ -33,7 +33,7 @@ Building {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "85D2A37EB79A311D"
      Box BoundingVolume "{421988718D51313C}" {
-      Size 16.84 13.87 28.38
+      Size 18.24 15.19 29.78
      }
     }
    }

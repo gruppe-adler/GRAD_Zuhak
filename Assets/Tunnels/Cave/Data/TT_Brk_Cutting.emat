@@ -1,4 +1,7 @@
 MatPBRMulti {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
  MaskMap "{298B772896647F7C}Assets/Tunnels/Cave/TT_Brk_Cutting_MASK.edds"
