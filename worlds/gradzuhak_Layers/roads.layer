@@ -5420,15 +5420,24 @@ $grp SplineShapeEntity {
     Position 445.47 -10.092 536.161
    }
    ShapePoint "{6A907782C535719C}" {
-    Position 476.488 -10.092 568.644
+    Position 492.864 -10.286 585.49
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 53.223 -0.65 56.694
+      OutTangent 56.076 -0.65 55.51
+     }
+    }
    }
    ShapePoint "{6A907782C59D3F28}" {
-    Position 519.393 -11.392 597.25
+    Position 501.272 -11.392 670.574
    }
   }
   {
    RoadGeneratorEntity : "{02AF8C5A31EC3A53}PrefabLibrary/DefaultLibrary/Generators/Roads/Asphalt/RG_Road_Asphalt_E_01.et" {
     coords 0 0 0
+    RoadClearance 10
+    FalloffStartWidth 4
+    RoadFalloffWidth 6
     {
      RoadEntity {
       ID "556C655491CDCD64"
@@ -5464,10 +5473,16 @@ $grp SplineShapeEntity {
         Position 445.47 -10.092 536.161
        }
        ShapePoint "{6A94D4F8B3FDC184}" {
-        Position 476.488 -10.092 568.644
+        Position 492.864 -10.285 585.49
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent 53.223 -0.65 56.694
+          OutTangent 56.076 -0.65 55.509
+         }
+        }
        }
        ShapePoint "{6A94D4F8B3FDC144}" {
-        Position 519.393 -11.392 597.25
+        Position 501.272 -11.392 670.574
        }
       }
       IsClosedSpline 0
