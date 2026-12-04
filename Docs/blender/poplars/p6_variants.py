@@ -1,4 +1,4 @@
-"""Poplar 6: bent and long-stem source trees, made from the pack's trees.
+"""Poplar 6: bent, long-stem and clump-rim source trees, made from the pack's trees.
 
 Run inside Blender with the working copy of the source blend open; optional driver_namespace['p6_variants'] = list of
 names to make. The results have the same layout as the pack's trees, so the other p6 scripts treat them like any
@@ -8,6 +8,9 @@ Long stem: same total height, the crown starts higher. The trunk below the crown
 (and narrowed a little) and loses whole branches to match.
 Bent: the whole tree follows a smooth curve. The curve is stored on the object (custom property 'bend') because
 p6_build.py measures the crown outline around the bent axis.
+Soft: the straight trees get a very slight single curve (never an S).
+Out: for the rim of a clump. The foot stands upright and the upper part leans outwards, towards the light; the side
+facing the clump has fewer and shorter branches. Outwards is +x for all of them; the forest generator turns them accordingly.
 """
 import bpy
 import contextlib
@@ -21,19 +24,31 @@ ROOT = "c:/Users/nomisum/Documents/my games/ArmaReforgerWorkbench/addons/Shashpu
 # bend kinds: value = largest offset as a share of the height, then the direction (degrees from +x)
 VARIANTS = {
     # sizes are matched so that no trunk is stretched more than about 1.7 x (the 8.6 m tree starts lowest)
-    'Poplar Stem35_9m': ('Poplar V6_8.6m', 'stem', 0.35),
-    'Poplar Stem40_6m': ('Poplar V6_6.6m', 'stem', 0.40),
-    'Poplar Stem45_7m': ('Poplar V6_7.3m', 'stem', 0.45),
-    'Poplar Stem50_8m': ('Poplar V6_8m', 'stem', 0.50),
+    'Poplar Stem35_9m': ('Poplar V6_8.6m', 'stem', 0.35, 0, ('lean', 0.010, 240)),
+    'Poplar Stem40_6m': ('Poplar V6_6.6m', 'stem', 0.40, 0, ('lean', 0.013, 355)),
+    'Poplar Stem45_7m': ('Poplar V6_7.3m', 'stem', 0.45, 0, ('lean', 0.012, 45)),
+    'Poplar Stem50_8m': ('Poplar V6_8m', 'stem', 0.50, 0, ('lean', 0.011, 270)),
     'Poplar Bent_6m': ('Poplar V6_6.6m', 'bow', 0.050, 0),      # bows out, the top comes back
     'Poplar Bent_7m': ('Poplar V6_7.3m', 'lean', 0.085, 100),   # straight foot, the top drifts away
     'Poplar Bent_8m': ('Poplar V6_8m', 'sweep', 0.065, 200),    # curved foot, upright higher up
     'Poplar Bent_9m': ('Poplar V6_8.6m', 'bow', 0.035, 290),    # a slighter bow (the user rejected an S shape)
-    # small trees: value = factor on height and girth
-    'Poplar Small_2m': ('Poplar V6_6.6m', 'small', 0.30),
-    'Poplar Small_3m': ('Poplar V6_7.3m', 'small', 0.41),
-    'Poplar Small_4m': ('Poplar V6_8m', 'small', 0.50),
-    'Poplar Small_5m': ('Poplar V6_8.6m', 'small', 0.575),
+    # slightly curved versions of the straight trees: upright foot, the top drifts. The curve follows the way the source trunk already wanders (against
+    # it, it would cancel out or turn into an S). The generator tables hold the same directions
+    'Poplar Soft_6m': ('Poplar V6_6.6m', 'lean', 0.012, 355),
+    'Poplar Soft_7m': ('Poplar V6_7.3m', 'lean', 0.011, 45),
+    'Poplar Soft_8m': ('Poplar V6_8m', 'lean', 0.012, 270),
+    'Poplar Soft_9m': ('Poplar V6_8.6m', 'lean', 0.010, 240),
+    'Poplar Soft_12m': ('Poplar Grown_12m', 'lean', 0.010, 45),
+    'Poplar Soft_15m': ('Poplar Grown_15m', 'lean', 0.009, 270),
+    # small trees: value = factor on height and girth; then the slight curve
+    'Poplar Small_2m': ('Poplar V6_6.6m', 'small', 0.30, 0, ('lean', 0.014, 355)),
+    'Poplar Small_3m': ('Poplar V6_7.3m', 'small', 0.41, 0, ('lean', 0.013, 45)),
+    'Poplar Small_4m': ('Poplar V6_8m', 'small', 0.50, 0, ('lean', 0.014, 270)),
+    'Poplar Small_5m': ('Poplar V6_8.6m', 'small', 0.575, 0, ('lean', 0.012, 240)),
+    # clump rim (azimuth 0 = outwards); the last value is the share of twigs left on the side facing the clump
+    'Poplar Out40_8m': ('Poplar V6_8m', 'stem', 0.40, 0, ('lean', 0.115, 0), 1.0, 0.18),
+    'Poplar Out50_12m': ('Poplar Tall_12m', 'stem', 0.50, 0, ('lean', 0.105, 0), 1.0, 0.18),
+    'Poplar Out55_14m': ('Poplar Tall_14m', 'stem', 0.55, 0, ('lean', 0.095, 0), 1.0, 0.18),
     # large trees with a very long stem, from the sources p6_grow.py makes for them; slightly bent (kind, offset share,
     # direction), and the largest with a wider branch spread
     'Poplar Stem55_12m': ('Poplar Tall_12m', 'stem', 0.55, 0, ('bow', 0.035, 40)),
@@ -44,6 +59,7 @@ VARIANTS = {
 STEM_DENSITY = 1.5   # share of the twigs kept = (crown shortening) ** this
 LONG_DENSITY = 0.8   # the same on the long-stem large trees: their short crowns looked see-through at 1.5
 SMALL_DENSITY = 1.6  # small trees: share of the twigs kept = factor ** this (as p6_grow.py in reverse)
+RIM_REACH = 0.6      # clump-rim trees: how far the branches facing the clump reach, compared with the others
 # full-size leaves look coarse on a tree of a few metres: leaves, stalks and twigs of the small ones are scaled
 SMALL_LEAF = {'Poplar Small_2m': 0.70, 'Poplar Small_3m': 0.75, 'Poplar Small_4m': 0.82, 'Poplar Small_5m': 0.88}
 # a trunk stretched more than this would smear the bark photo: only the foot keeps it, the rest gets the tiling bark
@@ -83,6 +99,41 @@ def drop_branches(d, comp_mat, share, protect, seed):
         dropped.update(by_branch[b])
         count -= len(by_branch[b])
     return gone, [r for r in twigs if r not in dropped]
+
+
+def thin_side(d, comp_mat, local, twig_ids, inner, seed):
+    """Thin the side facing the clump (-x of the stem): all twigs stay on the outer half, towards the inner side the
+    share falls to `inner`. Spread along each branch; a branch left without twigs goes too."""
+    trunk = d['comp'] == d['comp'][int(np.argmin(d['co'][:, 2]))]
+    p = local[trunk]
+    levels, centres = [], []
+    for z in np.arange(0.0, local[:, 2].max(), 0.5):
+        near = p[np.abs(p[:, 2] - z) < 0.2]
+        if len(near):
+            levels.append(z); centres.append(np.median(near[:, :2], axis=0))
+    centres = np.array(centres)
+    foot_z = d['co'][:, 2].min()
+    by_branch = {}
+    for r in twig_ids:
+        by_branch.setdefault(d['parent'][r], []).append(r)
+    rng = np.random.default_rng(seed)
+    gone, keep = set(), []
+    for b, members in by_branch.items():
+        members = sorted(members, key=lambda r: float(d['base'][r][2]))
+        owed, kept = rng.random(), 0
+        for r in members:
+            leaves = np.concatenate([local[d['verts_of'](c)] for c in d['twigs'][r]['leaves']]).mean(0)
+            z = float(d['base'][r][2] - foot_z)
+            rel = leaves[:2] - np.array((np.interp(z, levels, centres[:, 0]), np.interp(z, levels, centres[:, 1])))
+            towards_outside = rel[0] / max(float(np.hypot(*rel)), 1e-6)  # 1 = outwards, -1 = into the clump
+            owed += inner + (1.0 - inner) * float(np.clip((towards_outside + 0.3) / 0.8, 0.0, 1.0))
+            if owed >= 1.0:
+                owed -= 1.0
+                keep.append(r)
+                kept += 1
+        if not kept and comp_mat[b] in (2, 3):
+            gone.add(int(b))
+    return gone, keep
 
 
 def tiling_trunk(obj, foot, low, high):
@@ -165,7 +216,7 @@ def bending(kind, share, azimuth, height):
     return place, turn_of, [kind, float(reach), float(azimuth), height]
 
 
-def make(name, source_name, kind, value, azimuth=0.0, curve=None, spread=1.0):
+def make(name, source_name, kind, value, azimuth=0.0, curve=None, spread=1.0, inner=None):
     space['p6_tree'] = source_name
     with contextlib.redirect_stdout(io.StringIO()):
         exec(compile(open(ROOT + "p6_analyze.py", encoding="utf-8").read(), "p6_analyze.py", "exec"), {})
@@ -202,17 +253,23 @@ def make(name, source_name, kind, value, azimuth=0.0, curve=None, spread=1.0):
             narrow = 1.0 - above * (1.0 - math.sqrt(shrink) * spread)
             p[:, 0] = axis[0] + (p[:, 0] - axis[0]) * narrow
             p[:, 1] = axis[1] + (p[:, 1] - axis[1]) * narrow
+            if inner is not None:  # the branches facing the clump are shorter
+                p[:, 0] = np.where(p[:, 0] < axis[0], axis[0] + (p[:, 0] - axis[0]) * (1.0 - above * (1.0 - RIM_REACH)),
+                                   p[:, 0])
             stretched = keep_z + (z - keep_z) * (new_base - keep_z) / (base_z - keep_z)
             p[:, 2] = np.where(z < keep_z, z, np.where(z < base_z, stretched, new_base + (z - base_z) * shrink))
             return p
 
         turn_of = None
-        if long_stem:
+        if long_stem or inner is not None:
             # a wider crown gets some more twigs, or it would turn see-through
             gone, keep_twigs = shared['thin_evenly'](d, comp_mat, shrink ** LONG_DENSITY * math.sqrt(spread), int(value * 100))
         else:
             gone, keep_twigs = drop_branches(d, comp_mat, shrink ** STEM_DENSITY, zmin + 0.82 * height, int(value * 100))
         keep_wood -= gone
+        if inner is not None:
+            gone, keep_twigs = thin_side(d, comp_mat, local, keep_twigs, inner, int(value * 1000))
+            keep_wood -= gone
         note = 'crown base %.2f -> %.2f m (trunk stretched %.2f x, crown %.2f x)' % (
             base_z, new_base, (new_base - keep_z) / (base_z - keep_z), shrink)
         if long_stem:
@@ -234,7 +291,8 @@ def make(name, source_name, kind, value, azimuth=0.0, curve=None, spread=1.0):
 
     if curve:  # bend the lengthened tree: first the stem mapping, then the curve
         straight = place
-        curved, curved_turn, bend = bending(curve[0], curve[1], curve[2], height)
+        top = float(straight(np.array((0.0, 0.0, height)))[0, 2])  # the small trees are lower than their source
+        curved, curved_turn, bend = bending(curve[0], curve[1], curve[2], top)
 
         def place(p):
             return curved(straight(p))

@@ -11,6 +11,7 @@ import json
 import os
 import numpy as np
 from PIL import Image
+from p6_mips import solid
 
 WORK = "C:/Users/nomisum/Documents/GZ_Poplar_work"
 ATLAS, STAGE = WORK + "/atlas", WORK + "/stage"
@@ -20,14 +21,18 @@ TREES = ('GZ_Poplar_6m', 'GZ_Poplar_7m', 'GZ_Poplar_8m', 'GZ_Poplar_9m', 'GZ_Pop
          'GZ_Poplar_9m_Stem35', 'GZ_Poplar_6m_Stem40', 'GZ_Poplar_7m_Stem45', 'GZ_Poplar_8m_Stem50',
          'GZ_Poplar_2m', 'GZ_Poplar_3m', 'GZ_Poplar_4m', 'GZ_Poplar_5m',
          'GZ_Poplar_12m_Stem55', 'GZ_Poplar_14m_Stem60', 'GZ_Poplar_16m_Stem65', 'GZ_Poplar_18m_Stem70',
-         'GZ_Poplar_Forked', 'GZ_Poplar_Pollard')  # the atlas is full now
-# the impostor atlas holds 48 views (two per tree) at half the baked size
-FAR_W, FAR_H, FAR_COLS = 256, 341, 8
+         'GZ_Poplar_Forked', 'GZ_Poplar_Pollard',
+         'GZ_Poplar_8m_Out40', 'GZ_Poplar_12m_Out50', 'GZ_Poplar_14m_Out55')  # the atlas is full now
+# the impostor atlas holds 54 views (two per tree): half the baked height, a little narrower than half
+FAR_W, FAR_H, FAR_COLS = 227, 341, 9
 # sRGB factors on the source leaves, which look too fresh in game. They bring the leaf albedo to that of the vanilla
 # poplar crown (mean about 58 69 36 in its source sheet), with the same material values as vanilla
 LEAF_TONE = (0.65, 0.63, 0.74)
 LEAF_AO = (0.30, 0.55)  # NTC alpha = base + share * baked occlusion; mean near vanilla's 0.72
 BARK_GREY, BARK_GAIN, BARK_LIFT = 0.55, 1.1, 0.21  # towards grey, then lifted (vanilla poplar bark: mean 87 sRGB)
+# billboards: the light trunk darkens over FAR_FADE (share of its height, at least FAR_FADE_MIN m) up to where it forks
+FAR_FADE, FAR_FADE_MIN = 0.15, 0.5
+FORK_SPAN = 1.8  # a row this many times as wide as the lower trunk is where the limbs part
 os.makedirs(STAGE, exist_ok=True)
 info = json.load(open(ATLAS + "/cells.json"))
 cw, ch = info['cell_w'], info['cell_h']
@@ -69,6 +74,25 @@ def u8(x):
     return (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
+def light_bark(cell, alpha, metres):
+    """Per row of a billboard cell, 0..1: how much of the light trunk colour the wood keeps.
+
+    The limbs that part under the crown are closed into a solid wedge on the billboard; in light bark it shows as a
+    white triangle between stem and leaves. So the light colour ends where the picture gets wider than the trunk.
+    """
+    top = cell.get('crown_base', 0.3 * cell['y1'])
+    mask = np.asarray(solid(Image.fromarray(u8(alpha), "L"))) > 127
+    span = np.array([np.ptp(np.nonzero(row)[0]) + 1 if row.any() else 0 for row in mask])
+    height = metres[:, 0]
+    trunk = span[(height > 0.3) & (height < 0.6 * top) & (span > 0)]
+    if cell['tree'] != 'GZ_Poplar_Forked' and len(trunk):  # its two stems are wide apart from low down
+        width = np.median(trunk)
+        wide = (span > max(FORK_SPAN * width, width + 2)) & (height > 0.6 * top)
+        if wide.any():
+            top = min(top, float(height[wide].min()))
+    return np.clip((top - metres) / max(FAR_FADE * top, FAR_FADE_MIN), 0, 1)
+
+
 def atlas(prefix, cells, cw, ch, rows):
     """Pack cells (each with 'folder', 'index', 'col', 'row') into one BCR / NTC / opacity set."""
     bcr = np.zeros((SIZE, SIZE, 4), np.float32)
@@ -88,8 +112,8 @@ def atlas(prefix, cells, cw, ch, rows):
         if cell['role'] == 'impostor':  # only the bare trunk below the crown is bark; whitened twigs would speckle it
             lines = np.arange(ch)[:, None]
             metres = cell['y1'] - (lines - cell['py0']) / (cell['py1'] - cell['py0']) * (cell['y1'] - cell['y0'])
-            bare = (thick > 0.5) & (metres < cell.get('crown_base', 0.3 * cell['y1']))
-            colour = np.where(bare[..., None], whiten(albedo[..., :3]), colour).astype(np.float32)
+            light = (light_bark(cell, a, metres) * (thick > 0.5))[..., None]
+            colour = (colour + (whiten(albedo[..., :3]) - colour) * light).astype(np.float32)
         colour = dilate(colour, have)
         packed = np.dstack([n[..., 0] * 0.5 + 0.5, 0.5 - n[..., 1] * 0.5, thick, LEAF_AO[0] + LEAF_AO[1] * ao])
         packed = dilate(packed, have)
@@ -158,9 +182,43 @@ def bark(key, diff, normal, size):
     return np.dstack([whiten(colour), rough]).astype(np.float32), nmo.astype(np.float32)
 
 
+def lookup(photo, uvs):
+    """Bilinear samples of a photo (rows top-down) at UVs (v up)."""
+    h, w = photo.shape[:2]
+    x = np.clip(np.nan_to_num(uvs[..., 0]) * w - 0.5, 0, w - 1.001)
+    y = np.clip((1.0 - np.nan_to_num(uvs[..., 1])) * h - 0.5, 0, h - 1.001)
+    x0, y0 = x.astype(int), y.astype(int)
+    fx, fy = (x - x0)[..., None], (y - y0)[..., None]
+    top = photo[y0, x0] * (1 - fx) + photo[y0, x0 + 1] * fx
+    low = photo[y0 + 1, x0] * (1 - fx) + photo[y0 + 1, x0 + 1] * fx
+    return top * (1 - fy) + low * fy
+
+
+def columns(photo, uv_map, tile, layout):
+    """The two cylindrical trunk columns (p6_bark.py), v up: the foot, which fades into the repeating stem."""
+    rows = layout['sheet']
+    tile = np.dstack([np.asarray(Image.fromarray(tile[..., i], "F").resize((layout['width'], rows // 2), Image.LANCZOS))
+                      for i in range(tile.shape[2])])
+    stem = np.vstack([tile, tile])[::-1]
+    foot = lookup(photo, uv_map['foot'])
+    z = (np.arange(rows) + 0.5) / rows * layout['foot_m']
+    # the foot's top becomes the stem column exactly as it continues there (stem v = 0 at z = foot_m)
+    into = np.clip((z - (layout['foot_m'] - layout['fade_m'])) / layout['fade_m'], 0, 1)[:, None, None]
+    index = np.floor(((z - layout['foot_m']) / layout['stem_m']) % 1.0 * rows).astype(int) % rows
+    foot = foot * (1 - into) + stem[index] * into
+    return foot, stem
+
+
+layout = json.load(open(ATLAS + "/bark_layout.json"))
+uv_map = np.load(ATLAS + "/bark_map.npz")
 sheet = bark('trunk', "Poplar_V6_trunk_diff.jpg", "Poplar_V6_trunk_normal.jpg", (SIZE_B, SIZE_B))
+photo = bark('trunk', "Poplar_V6_trunk_diff.jpg", "Poplar_V6_trunk_normal.jpg", (2 * SIZE_B, 2 * SIZE_B))
 strip = bark('branch', "Poplar_V6_bark1 diff.jpg", "Poplar_V6_bark1 normal.jpg", (SIZE_B - STRIP, SIZE_B // 2))
-for target, part, tag in zip(sheet, strip, ("BCR", "NMO")):
+for target, source, part, tag in zip(sheet, photo, strip, ("BCR", "NMO")):
+    for column, start in zip(columns(source, uv_map, part, layout), (layout['foot_px'], layout['stem_px'])):
+        wide = np.pad(column, ((0, 0), (layout['pad'], layout['pad']), (0, 0)), mode='wrap')
+        left = start - layout['pad']
+        target[:, left:left + wide.shape[1]] = wide[::-1]  # image rows run downwards
     tall = np.vstack([part, part])
     target[:, STRIP:] = tall
     pad = int(0.67 * SIZE_B)

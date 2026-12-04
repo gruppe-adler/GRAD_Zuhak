@@ -29,7 +29,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_Trunk_C_GZ_Poplar_2m {
+    GeometryParam UCX_Trunk_C_GZ_Poplar_2m_1 {
      LayerPreset "Tree"
      SurfaceProperties {
       "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
@@ -37,7 +37,39 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_Trunk_F_GZ_Poplar_2m {
+    GeometryParam UCX_Trunk_C_GZ_Poplar_2m_2 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_2m_3 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_2m_1 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_2m_2 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_2m_3 {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"

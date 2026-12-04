@@ -1,0 +1,15 @@
+SCR_TreeDebrisSmallEntity : "{A4FE86D58CCB42AF}Prefabs/Vegetation/Tree/Dst/TreeDebris_Leafy_Large_base.et" {
+ ID "7654ADDD7944A645"
+ components {
+  MeshObject "{6308EB1589E945A6}" {
+   Object "{A112C0BBB564F71A}Prefabs/Vegetation/Tree/GZ_Poplar/Dst/GZ_Poplar_14m_Out55_top.xob"
+   LODFactors {
+    14.196 3.188 2.27 2.764 3.71 5.02 6.89 0.25
+   }
+  }
+  RigidBody "{6308EB15B2E60CA7}" {
+   Mass 596
+  }
+ }
+ coords 0 0 0
+}

@@ -177,7 +177,7 @@ def geometry(name, preset, surface):
 # one per LOD: multiplies its triangle count to decide how long THAT LOD stays (higher = the next one comes sooner; BI
 # wiki "Level Of Detail"). So the 7th (LOD6) sets when the billboard takes over. triangles x factor must fall from LOD to LOD,
 # or a LOD is skipped and another overstays: the earlier 44 4.4 0.5 1.25 kept the 3000-tri LOD2 very far out.
-LOD_FACTORS = "7 3.2 2.3 2.9 4.1 6.3 9.9 0.25"  # 8 LODs: LOD0..6 end at .15 .31 .52 .66 .78 .89 1 of the billboard distance
+LOD_FACTORS = "14 3.2 2.3 2.9 4.1 6.3 9.9 0.25"  # 8 LODs: LOD0..6 end at .11 .31 .52 .66 .78 .89 1 of the billboard distance
 
 PREFAB = """Tree : "{8146D5DE15931232}Prefabs/Vegetation/Tree/Tree_Leafy_Base.et" {
  ID "%s"
@@ -223,20 +223,31 @@ EMAT_META = "Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Data/Stairs_DesertStone_
 
 
 def xob_meta(xob_rel, model, materials, colliders):
-    """Model import settings: material per FBX slot, layer and surface per collider. Written only when missing."""
-    x = renamed("Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01.xob.meta", xob_rel)
-    assigns = "".join('    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n'
-                      % (new_guid(), source, emat) for source, emat in materials)
+    """Model import settings: material per FBX slot, layer and surface per collider. Written when missing. Of an existing
+    one only the collider block is replaced, and only when it no longer fits the model: a trunk that becomes bent gets
+    three pieces, and Workbench fills the new names with a surface that does not exist."""
     kinds = (("UCX_Fol_", "Foliage", FOLIAGE), ("UCX_Trunk_C_", "Tree", TREEMAT), ("UCX_Trunk_F_", "FireGeo", TREEMAT),
              ("UCX_TreePart_", "TreePart", TREEMAT))
     shapes = "".join(geometry(name, preset, surface) for name in colliders
                      for start, preset, surface in kinds if name.startswith(start))
+    block = "   GeometryParams {\n" + shapes + "   }\n"
+    if os.path.exists(path_of(xob_rel + ".meta")):
+        old = read(xob_rel + ".meta")
+        if sorted(re.findall(r"GeometryParam (\S+) \{", old)) == sorted(colliders) and "Wood.gamemat" not in old:
+            return
+        new, count = re.subn(r"(?ms)^   GeometryParams \{\n.*?^   \}\n", lambda m: block, old, count=1)
+        assert count == 1, xob_rel
+        write(xob_rel + ".meta", new)
+        return
+    x = renamed("Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01.xob.meta", xob_rel)
+    assigns = "".join('    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n'
+                      % (new_guid(), source, emat) for source, emat in materials)
     a, b = x.index("   MaterialAssigns {"), x.index("   Common TXOCommonClass")
     x = (x[:a] + "   MaterialAssigns {\n" + assigns + "   }\n   MeshParams {\n    MeshParam %s {\n    }\n   }\n" % model
-         + "   GeometryParams {\n" + shapes + "   }\n" + x[b:])
+         + block + x[b:])
     x = re.sub(r'(TXOCommonClass )"\{[0-9A-F]+\}"', lambda m: '%s"{%s}"' % (m.group(1), new_guid()), x)
     assert "Stairs" not in x
-    write(xob_rel + ".meta", x, keep=True)
+    write(xob_rel + ".meta", x)
 
 
 # ------------------------------------------------------------------ destruction: stump and felled top (p6_destruct.py)
@@ -280,10 +291,15 @@ def destruction(name, emats):
     parts = [m.split("_")[-1] for m in dst["top_materials"]] + ["Impostor"]
     xob_meta(top, name + "_top", [("GZ_Poplar_" + p, broken[p]) for p in parts], dst["top_colliders"])
     et = "%s/Dst/%s_top.et" % (REL, name)
-    height = json.load(open("%s/%s.json" % (STAGE, name)))["height"]
-    old = os.path.exists(path_of(et)) and re.search(r'^ ID "([0-9A-F]+)"', read(et), re.M)
+    tree = json.load(open("%s/%s.json" % (STAGE, name)))
+    height = tree["height"]
+    # the top has more triangles per LOD (the broken wood), so the tree's factors would not fall from LOD to LOD; its
+    # own ones keep triangles x factor, and so the switch distances, equal to the standing tree's
+    factors = [float(f) for f in LOD_FACTORS.split()]
+    own = [f * a / b for f, a, b in zip(factors[:-1], tree["lods"], dst["top_lods"])] + factors[-1:]
+    old =os.path.exists(path_of(et)) and re.search(r'^ ID "([0-9A-F]+)"', read(et), re.M)
     mass = max(25, int(1800 * 3.1416 * dst["radius"] ** 2 * height * 0.6))
-    write(et, DEBRIS % (old.group(1) if old else new_guid(), ref(top), LOD_FACTORS, mass))
+    write(et, DEBRIS % (old.group(1) if old else new_guid(), ref(top), " ".join(map(fmt, own)), mass))
     write(et + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", et), keep=True)
     return ref(et), ref(stump)
 

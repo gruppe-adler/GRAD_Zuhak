@@ -4,7 +4,7 @@ Tree : "{8146D5DE15931232}Prefabs/Vegetation/Tree/Tree_Leafy_Base.et" {
   MeshObject "{66A2B262FF2447EF}" {
    Object "{E2F3E4DFBE3A52E4}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_6m_Stem40.xob"
    LODFactors {
-    7 3.2 2.3 2.9 4.1 6.3 9.9 0.25
+    14 3.2 2.3 2.9 4.1 6.3 9.9 0.25
    }
    CastFarShadow 1
   }
@@ -14,7 +14,7 @@ Tree : "{8146D5DE15931232}Prefabs/Vegetation/Tree/Tree_Leafy_Base.et" {
    Static 1
   }
  }
- MaxHealth 540
+ MaxHealth 532
  "Collision multiplier" 4
  "Melee multiplier" 0.3
  "Fragmentation multiplier" 0.04

@@ -19,14 +19,14 @@ import zlib
 NAME = bpy.app.driver_namespace.get('p6_name', 'GZ_Poplar_8m')
 WORK = "C:/Users/nomisum/Documents/GZ_Poplar_work"
 SCRIPTS = "c:/Users/nomisum/Documents/my games/ArmaReforgerWorkbench/addons/Shashpul/Docs/blender/poplars"
-# total tris, branch segment (m, 0 = none), leaf cards per spray, card scale, joint fan, lock UV seams
-LODS = ((12000, 0.20, 2.00, 1.00, True, True),
-        (6000, 0.45, 1.25, 1.05, True, False),
-        (3000, 0.0, 1.00, 1.12, True, False),
-        (1500, 0.0, 0.80, 1.30, False, False),
-        (750, 0.0, 0.40, 2.20, False, False),    # the far steps: few, large cards, held inside the LOD0 outline
-        (375, 0.0, 0.20, 3.20, False, False),
-        (190, 0.0, 0.10, 4.60, False, False))    # LOD7 is the impostor
+# total tris, branch segment (m, 0 = none), leaf cards per spray, card scale, joint fan
+LODS = ((12000, 0.20, 2.00, 1.00, True),
+        (6000, 0.45, 1.25, 1.05, True),
+        (3000, 0.0, 1.00, 1.12, True),
+        (1500, 0.0, 0.80, 1.30, False),
+        (750, 0.0, 0.40, 2.20, False),    # the far steps: few, large cards, held inside the LOD0 outline
+        (375, 0.0, 0.20, 3.20, False),
+        (190, 0.0, 0.10, 4.60, False))    # LOD7 is the impostor
 # grown trees carry two to three times the twigs of the 8 m one at the same leaf size, so they get more triangles
 BUDGET = {'GZ_Poplar_12m': 1.25, 'GZ_Poplar_15m': 1.5, 'GZ_Poplar_Pollard': 0.8,  # and the small ones need far fewer
           'GZ_Poplar_2m': 0.35, 'GZ_Poplar_3m': 0.5, 'GZ_Poplar_4m': 0.65, 'GZ_Poplar_5m': 0.8}.get(NAME, 1.0)
@@ -34,9 +34,8 @@ LODS = tuple((int(lod[0] * BUDGET),) + lod[1:] for lod in LODS)
 CARD_FILL = 1.08  # card size relative to real size
 # thinning: drop second cards where the crown has this much more leaf area than the source tree has there
 DENSE_LIMIT, DENSE_MAX_SHARE = 1.25, 0.30
-TRUNK_MAX = 4700  # triangles freed by thinning are not spent on the trunk
-TRUNK_MIN = (3300, 900, 700, 300, 220, 120, 60)  # per LOD, kept free for trunk and limbs
-TRUNK_MAX, TRUNK_MIN = int(TRUNK_MAX * BUDGET), tuple(int(v * BUDGET) for v in TRUNK_MIN)
+TRUNK_MIN = (3300, 900, 700, 300, 220, 120, 60)  # per LOD, the cards leave this much for stem and branches
+TRUNK_MIN = tuple(int(v * BUDGET) for v in TRUNK_MIN)
 BRANCH_U0, BRANCH_UW = 0.69, 0.31  # the branch strip in the bark sheet (p6_textures.py)
 BARK, CROWN, IMPOSTOR = 0, 1, 2
 
@@ -136,54 +135,6 @@ class Mesh:
         self.col.extend(other.col)
 
 
-# ---------------------------------------------------------------- trunk and limbs: the source mesh, decimated
-def trunk_mesh(target, lock_seams, limbs=True):
-    faces = np.where(np.isin(face_mat, [0, 1] if limbs else [0]))[0]
-    loops = np.concatenate([np.arange(loop_start[f], loop_start[f] + loop_total[f]) for f in faces])
-    verts, local = np.unique(loop_vert[loops], return_inverse=True)
-    polys, k = [], 0
-    for f in faces:
-        polys.append(local[k:k + loop_total[f]].tolist())
-        k += loop_total[f]
-    me = bpy.data.meshes.new('p6_trunk')
-    me.from_pydata((co[verts] - offset).tolist(), [], polys)
-    me.uv_layers.new(name='UVMap')
-    me.uv_layers[0].data.foreach_set('uv', uv[loops].ravel())
-    # two slots while reducing, so that trunk and limbs stay apart: their UVs are treated differently afterwards
-    me.materials.append(mat_bark); me.materials.append(mat_crown)
-    me.polygons.foreach_set('material_index', face_mat[faces].astype(np.int32))
-    ob = bpy.data.objects.new('p6_trunk', me)
-    scene.collection.objects.link(ob)
-    # vertices on a UV seam get weight 0, so the reduction leaves the seams (and with them the bark mapping) alone
-    first = np.full((len(verts), 2), np.nan)
-    seam = np.zeros(len(verts), bool)
-    for vi, w in zip(local, uv[loops]):
-        if np.isnan(first[vi, 0]):
-            first[vi] = w
-        elif np.abs(first[vi] - w).max() > 1e-4:
-            seam[vi] = True
-    group = ob.vertex_groups.new(name='free')
-    group.add(np.where(~seam)[0].tolist(), 1.0, 'REPLACE')
-    mod = ob.modifiers.new('dec', 'DECIMATE')
-    if lock_seams:
-        mod.vertex_group = 'free'
-        mod.vertex_group_factor = 20.0
-    mod.ratio = target / float((loop_total[faces] - 2).sum())
-    mod.use_collapse_triangulate = True
-    dg = bpy.context.evaluated_depsgraph_get()
-    out = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
-    bpy.data.objects.remove(ob)
-    layer = out.uv_layers[0].data
-    for poly in out.polygons:
-        if poly.material_index == 1:  # limbs: tiling bark -> the strip of the bark sheet
-            base_u = math.floor(min(layer[i].uv.x for i in poly.loop_indices))
-            for i in poly.loop_indices:
-                w = layer[i].uv
-                layer[i].uv = (BRANCH_U0 + BRANCH_UW * min(max(w.x - base_u, 0.0), 1.0), w.y * 0.5)
-    out.polygons.foreach_set('material_index', np.zeros(len(out.polygons), np.int32))
-    return out
-
-
 # ---------------------------------------------------------------- branches: thin tubes rebuilt on the source rings
 def strip(u, v):
     return (BRANCH_U0 + BRANCH_UW * u, v * 0.5)
@@ -220,48 +171,315 @@ def branch_tubes(mesh, segment):
                        strip((k + 0.5) / 3, (along[last] + 0.02) / tile)], BARK)
 
 
-# ---------------------------------------------------------------- surface roots: part of the tree and of its stump
-def root_tubes(mesh, sides):
-    """Four to six uneven roots in the tiling bark: a flare off the trunk's foot, half buried, then underground."""
-    low_trunk = co[(comp == comp[int(np.argmin(co[:, 2]))]) & (np.abs(co[:, 2] - zmin - 0.08) < 0.06)] - offset
-    centre = (low_trunk[:, :2].max(0) + low_trunk[:, :2].min(0)) / 2
-    r0 = float(np.median(np.linalg.norm(low_trunk[:, :2] - centre, axis=1)))
+# ---------------------------------------------------------------- stems: regular rings sampled from the source
+# The source's wood is one welded skin per stem, with side limbs further up. Up to the first limb each stem is rebuilt
+# from horizontal slices: the same number of sides all the way, rings where the shape asks for them, a plain
+# cylindrical bark mapping (the columns of p6_bark.py). The surface roots are lobes of the lowest rings, so they are one
+# skin with the trunk and share its bark. What lies above is the source mesh, reduced (limb_mesh).
+LAYOUT = json.load(open(WORK + "/atlas/bark_layout.json"))
+# per LOD: sides, how far the stem may be off the source before another ring goes in (m), longest ring spacing (m)
+STEM_LODS = ((16, 0.004, 0.30), (9, 0.008, 0.60), (7, 0.014, 1.2), (5, 0.025, 2.5), (4, 0.04, 4.0), (3, 0.07, 8.0),
+             (3, 0.12, 20.0))
+# the rings of the foot, in trunk radii above ground (below 0: buried)
+FOOT_RINGS = ((-2.2, -0.8, -0.15, 0.3, 0.7, 1.25, 2.0, 3.0), (-2.2, -0.15, 0.7, 3.0), (-1.5, 0.0, 3.0))
+WRAP_M = 0.34  # about this much girth per repeat of the bark around a stem
+LIMB_TRIS = (3000, 900, 550, 280, 140)  # per LOD for limbs and leader; the last mesh levels have only a pole there
+OVERLAP = 0.15  # m the reduced upper part reaches down over the ring stem, so that no gap opens between them
+
+
+def wood_tubes():
+    """(points, edges) of every wood tube of the source, relative to the tree's foot."""
+    face_comp = comp[loop_vert[loop_start]]
+    wood = np.isin(face_mat, [0, 1])
+    tubes = []
+    for c in np.unique(face_comp[wood]):
+        edges = []
+        for f in np.where(wood & (face_comp == c))[0]:
+            v = loop_vert[loop_start[f]:loop_start[f] + loop_total[f]]
+            edges.append(np.stack((v, np.roll(v, -1)), 1))
+        edges = np.unique(np.sort(np.concatenate(edges), 1), axis=0)
+        used, local = np.unique(edges, return_inverse=True)
+        tubes.append((co[used] - offset, local.reshape(-1, 2)))
+    return tubes
+
+
+TUBES = wood_tubes()
+
+
+def cross_section(tube, z):
+    """The slice of a tube at height z: centre, and the surface's distance from it by angle (sorted)."""
+    points, edges = tube
+    a, b = points[edges[:, 0]], points[edges[:, 1]]
+    hit = ((a[:, 2] - z) * (b[:, 2] - z) <= 0) & (a[:, 2] != b[:, 2])
+    if hit.sum() < 5:
+        return None
+    a, b = a[hit], b[hit]
+    p = (a + (b - a) * ((z - a[:, 2]) / (b[:, 2] - a[:, 2]))[:, None])[:, :2]
+    centre = (p.max(0) + p.min(0)) / 2
+    angle = np.arctan2(p[:, 1] - centre[1], p[:, 0] - centre[0])
+    order = np.argsort(angle)
+    return centre, angle[order], np.linalg.norm(p - centre, axis=1)[order]
+
+
+def profile(tube):
+    """Heights, centres and mean radius every 2 cm, up to where the slice stops being one round stem; and whether
+    that is the tube's own end."""
+    points = tube[0]
+    z_low, z_high = float(points[:, 2].min()), float(points[:, 2].max())
+    rows, whole = [], True
+    for z in np.arange(z_low + 0.012, z_high - 0.004, 0.02):
+        s = cross_section(tube, z)
+        if not s:
+            continue
+        centre, angle, r = s
+        if rows and z > z_low + 0.5 and np.any(face_mat == 1):  # the pollard has no limbs, only its head
+            last_centre = rows[-1][1:3]
+            below = float(np.median([row[3] for row in rows[-20:-6] or rows[:1]]))  # girth 10 - 40 cm further down
+            p = centre + np.stack((np.cos(angle), np.sin(angle)), 1) * r[:, None]
+            wide = np.linalg.norm(p - last_centre, axis=1).max() > 1.5 * below + 0.012
+            if wide or r.mean() > 1.18 * below + 0.004:  # a limb is leaving
+                whole = False
+                break
+        rows.append((z, centre[0], centre[1], float(r.mean())))
+    if not whole:
+        rows = rows[:-4]
+    return np.array(rows), whole
+
+
+PROFILES = [profile(t) for t in TUBES]
+
+
+def ring_radii(tube, prof, z, angles):
+    """Centre and radius by angle for a ring at z: averaged over a short stretch, and no corner sticking far out."""
+    centre = cross_section(tube, float(np.clip(z, prof[0, 0], prof[-1, 0])))[0]
+    found = []
+    for dz in (-0.04, -0.02, 0.0, 0.02, 0.04):
+        s = cross_section(tube, float(np.clip(z + dz, prof[0, 0], prof[-1, 0])))
+        if s:
+            found.append(np.interp(angles, s[1], s[2], period=math.tau))
+    radius = np.mean(found, axis=0)
+    return centre, np.clip(radius, 0.004, 1.2 * np.median(radius) + 0.004)
+
+
+def ring_heights(prof, tolerance, spacing):
+    """The fewest slices that keep axis and girth within the tolerance, none further apart than the spacing
+    (twice that above head height)."""
+    keep = {0, len(prof) - 1}
+    todo = [(0, len(prof) - 1)]
+    while todo:
+        i, j = todo.pop()
+        if j - i < 2:
+            continue
+        t = (prof[i + 1:j, 0] - prof[i, 0]) / (prof[j, 0] - prof[i, 0])
+        straight = prof[i, 1:] + t[:, None] * (prof[j, 1:] - prof[i, 1:])
+        error = np.abs(prof[i + 1:j, 1:] - straight).max(1)
+        k = i + 1 + int(np.argmax(error))
+        limit = spacing if prof[i, 0] < 3.0 else 2 * spacing
+        if error.max() <= tolerance:
+            if prof[j, 0] - prof[i, 0] <= limit:
+                continue
+            k = (i + j) // 2
+        keep.add(k)
+        todo += [(i, k), (k, j)]
+    return [float(prof[i, 0]) for i in sorted(keep)]
+
+
+def root_lobes(sides, phase):
+    """Four to six uneven roots: (direction, strength, half width), directions on ring corners of LOD0."""
     pick = np.random.default_rng(zlib.crc32((NAME + 'roots').encode()))  # its own generator: the crown stays as it was
-    start = pick.uniform(0, math.tau)
-    count = int(pick.integers(4, 7))
+    start, count = pick.uniform(0, math.tau), int(pick.integers(4, 6))
+    lobes = []
     for n in range(count):
-        angle = start + n * math.tau / count + pick.uniform(-0.45, 0.45)
-        out = np.array((math.cos(angle), math.sin(angle), 0.0))
-        side = np.array((-out[1], out[0], 0.0))
-        reach, thick, wander = pick.uniform(2.6, 4.6), pick.uniform(0.6, 1.3), pick.uniform(-0.9, 0.9)
-        # distance from the axis, height, radius, sideways drift: all in trunk radii
-        path = ((0.30, min(2.2, 0.30 / r0) * thick, 0.55, 0.0), (0.92, 0.42, 0.55, 0.0),
-                (1.45, -0.14, 0.40, 0.35 * wander), (0.55 * reach + 0.9, -0.40, 0.27, wander),
-                (reach + 0.8, -0.85, 0.0, 0.4 * wander))
-        points = [np.array((*centre, 0.0)) + out * d * r0 + side * s * r0 + np.array((0.0, 0.0, z * r0)) for d, z, _, s in path]
-        along, tile = 0.0, 4 * math.pi * 0.45 * r0
+        angle = start + n * math.tau / count + pick.uniform(-0.35, 0.35)
+        angle = phase + round((angle - phase) / (math.tau / sides)) * math.tau / sides
+        lobes.append((angle, pick.uniform(0.35, 1.0), pick.uniform(0.48, 0.65)))
+    return lobes
+
+
+def flare(angles, h, lobes):
+    """Factor on the radius at h trunk radii above ground: nothing from 3 up; below, rounded toes that run out
+    along the ground and dive back in."""
+    g = np.zeros(len(angles))
+    for direction, strength, width in lobes:
+        off = np.angle(np.exp(1j * (angles - direction)))
+        g = np.maximum(g, strength * np.exp(-(off / width) ** 2))
+    if h >= 0:
+        return 1.0 + g * 1.4 * max(1.0 - h / 3.0, 0.0) ** 3.0
+    return 1.0 + g * float(np.interp(-h, (0.0, 0.15, 0.8, 2.2), (1.4, 2.0, 2.3, 0.8)))
+
+
+def stems(mesh, index):
+    base_sides, tolerance, spacing = STEM_LODS[index]
+    main = min(range(len(TUBES)), key=lambda i: PROFILES[i][0][0, 0])
+    prof = PROFILES[main][0]
+    girth = math.tau * float(np.interp(min(0.5, prof[-1, 0] / 2), prof[:, 0], prof[:, 3]))
+    wraps = max(1, int(round(girth / WRAP_M)))  # the same for every LOD and every tube of the tree
+    scale = float(np.clip(girth / wraps / 0.32, 0.35, 1.3))  # bark features follow the trunk's size
+    foot_m, stem_m = LAYOUT['foot_m'] * scale, LAYOUT['stem_m'] * scale
+    per_wrap = max(int(round(base_sides / wraps)), int(math.ceil(3 / wraps)))
+    sides = wraps * per_wrap
+    pick = np.random.default_rng(zlib.crc32((NAME + 'bark').encode()))
+    phase = pick.uniform(0, math.tau)  # which side of the photo faces where differs from tree to tree
+    lod0_sides = wraps * max(int(round(STEM_LODS[0][0] / wraps)), 1)
+    lobes = root_lobes(lod0_sides, phase) if index < 2 else []
+    angles = phase + np.arange(sides) * math.tau / sides
+    fill = math.pi / sides / math.sin(math.pi / sides)  # a coarse ring keeps the girth of the round stem
+    fill = 1.0 + (fill - 1.0) * 0.8
+    everything, tops = [], []
+    for tube, (prof, whole) in zip(TUBES, PROFILES):
+        zs = ring_heights(prof, tolerance, spacing)
+        rooted = prof[0, 0] < 0.05
+        foot = []
+        if rooted:
+            radius = float(np.interp(min(0.35, prof[-1, 0] / 3), prof[:, 0], prof[:, 3]))
+            foot = [(h * radius, h) for h in FOOT_RINGS[min(index, 2)]]
+            foot[0] = (min(foot[0][0], -0.1 if radius > 0.03 else -0.04), foot[0][1])  # deep enough for a slope
+            zs = [z for z in zs if z > foot[-1][0] + 0.5 * radius]
+        if prof[0, 0] + 0.1 < foot_m < prof[-1, 0] - 0.1:  # a ring where the two bark columns meet
+            zs = sorted([z for z in zs if abs(z - foot_m) > 0.06] + [foot_m])
         rings = []
-        for i, p in enumerate(points[:-1]):
-            tangent = points[i + 1] - points[max(i - 1, 0)]
-            tangent /= np.linalg.norm(tangent)
-            right = np.cross((0.0, 0.0, 1.0), tangent)
-            right = right / np.linalg.norm(right) if np.linalg.norm(right) > 1e-6 else side
-            up = np.cross(tangent, right)
-            radius = path[i][2] * r0 * thick
-            rings.append([p + radius * (1.15 * math.cos(k * math.tau / sides) * right + 0.9 * math.sin(k * math.tau / sides) * up)
-                          for k in range(sides)])
+        for z, h in foot + [(z, None) for z in zs]:
+            centre, radii_ = ring_radii(tube, prof, z, angles)
+            radii_ = radii_ * fill
+            if h is not None and lobes:
+                radii_ = radii_ * flare(angles, h, lobes)
+            rings.append(np.stack((centre[0] + np.cos(angles) * radii_, centre[1] + np.sin(angles) * radii_,
+                                   np.full(sides, z)), 1))
+        z_of = np.array([ring[0, 2] for ring in rings])
+        # length along the surface, so that the bark does not stretch over the roots
+        along = np.tile(z_of[:, None], (1, sides))
+        for i in range(len(foot) - 2, -1, -1):
+            along[i] = along[i + 1] - np.linalg.norm(rings[i + 1] - rings[i], axis=1)
+
+        def column(first, f, z):
+            u = (first + f * LAYOUT['width']) / LAYOUT['sheet']
+            if first == LAYOUT['foot_px']:
+                return (u, max(abs(z) / foot_m, 0.004))  # mirrored under ground
+            return (u, (z - foot_m) / stem_m)
+
         for i in range(len(rings) - 1):
-            step = float(np.linalg.norm(points[i + 1] - points[i]))
+            first = LAYOUT['foot_px'] if (z_of[i] + z_of[i + 1]) / 2 < foot_m else LAYOUT['stem_px']
             for k in range(sides):
                 j = (k + 1) % sides
+                f0, f1 = (k % per_wrap) / per_wrap, (k % per_wrap + 1) / per_wrap
                 mesh.face([rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]],
-                          [strip(k / sides, along / tile), strip((k + 1) / sides, along / tile),
-                           strip((k + 1) / sides, (along + step) / tile), strip(k / sides, (along + step) / tile)], BARK)
-            along += step
-        for k in range(sides):
-            mesh.face([rings[-1][k], rings[-1][(k + 1) % sides], points[-1]],
-                      [strip(k / sides, along / tile), strip((k + 1) / sides, along / tile),
-                       strip((k + 0.5) / sides, (along + 0.05) / tile)], BARK)
+                          [column(first, f0, along[i, k]), column(first, f1, along[i, j]),
+                           column(first, f1, along[i + 1, j]), column(first, f0, along[i + 1, k])], BARK)
+        if whole:
+            centre = cross_section(tube, float(prof[-1, 0]))[0]
+            tip = np.array((centre[0], centre[1], float(tube[0][:, 2].max())))
+            first = LAYOUT['foot_px'] if z_of[-1] < foot_m else LAYOUT['stem_px']
+            for k in range(sides):
+                j = (k + 1) % sides
+                f0, f1 = (k % per_wrap) / per_wrap, (k % per_wrap + 1) / per_wrap
+                mesh.face([rings[-1][k], rings[-1][j], tip],
+                          [column(first, f0, z_of[-1]), column(first, f1, z_of[-1]),
+                           column(first, (f0 + f1) / 2, tip[2])], BARK)
+        else:
+            middle = rings[-1].mean(0)
+            inner = middle + (rings[-1] - middle) * 0.7 + (0.0, 0.0, 0.025)
+            # its own rim, a hair inside: shared corners would tip the shading of the whole last segment
+            rim = middle + (rings[-1] - middle) * 0.97 - (0.0, 0.0, 0.002)
+            first = LAYOUT['foot_px'] if z_of[-1] < foot_m else LAYOUT['stem_px']
+            for k in range(sides):
+                j = (k + 1) % sides
+                f0, f1 = (k % per_wrap) / per_wrap, (k % per_wrap + 1) / per_wrap
+                mesh.face([rim[k], rim[j], inner[j], inner[k]],
+                          [column(first, f0, z_of[-1]), column(first, f1, z_of[-1]),
+                           column(first, f1, z_of[-1] + 0.04), column(first, f0, z_of[-1] + 0.04)], BARK)
+        tops.append(rings[-1])
+        everything.append(len(rings))
+    print('  LOD%d stem: %d sides, rings %s up to %s m, bark %d x around'
+          % (index, sides, everything, [round(float(p[0][-1, 0]), 2) for p in PROFILES], wraps))
+    return tops
+
+
+# ---------------------------------------------------------------- limbs and leader above the ring stems: reduced source
+def limb_mesh(target):
+    chosen, placed = [], co - offset
+    face_comp = comp[loop_vert[loop_start]]
+    wood = np.isin(face_mat, [0, 1])
+    for c, (prof, whole) in zip(np.unique(face_comp[wood]), PROFILES):
+        if whole:
+            continue
+        z_to = float(prof[-1, 0])
+        for f in np.where(wood & (face_comp == c))[0]:
+            v = loop_vert[loop_start[f]:loop_start[f] + loop_total[f]]
+            if co[v, 2].max() - offset[2] > z_to - OVERLAP:
+                chosen.append(f)
+                # what reaches down over the ring stem goes inside it, so no ragged edge stands off the bark
+                for i in v[placed[v, 2] < z_to - 0.03]:
+                    centre = np.array([np.interp(placed[i, 2], prof[:, 0], prof[:, k]) for k in (1, 2)])
+                    limit = 0.8 * float(np.interp(placed[i, 2], prof[:, 0], prof[:, 3]))
+                    rel = placed[i, :2] - centre
+                    distance = float(np.linalg.norm(rel))
+                    if distance > limit:
+                        placed[i, :2] = centre + rel * (limit / distance)
+    if not chosen:
+        return None
+    faces = np.array(chosen)
+    loops = np.concatenate([np.arange(loop_start[f], loop_start[f] + loop_total[f]) for f in faces])
+    verts, local = np.unique(loop_vert[loops], return_inverse=True)
+    points = placed[verts]
+    layer_uv = uv[loops].astype(float)
+    polys, k = [], 0
+    for f in faces:
+        n = loop_total[f]
+        ids = local[k:k + n]
+        polys.append(ids.tolist())
+        w = layer_uv[k:k + n]
+        if face_mat[f] == 0:  # the trunk unwrap is not in the sheet: wrap it plainly
+            rel = points[ids, :2] - points[ids, :2].mean(0) + (points[ids, :2].mean(0) - bend_axis(points[ids, 2].mean())[0])
+            turn = np.arctan2(rel[:, 1], rel[:, 0]) / math.tau
+            turn -= np.round(turn - turn[0])
+            w = np.stack((turn - math.floor(turn.min()), turn * 0.0), 1)
+        # tiling bark -> the strip of the bark sheet. Along the limb: height plus reach from the stem stands for its
+        # length at any angle (the source v is squeezed on the long-stem variants)
+        u = np.clip(w[:, 0] - math.floor(w[:, 0].min()), 0.0, 1.0)
+        p = points[ids]
+        v_along = (p[:, 2] + np.linalg.norm(p[:, :2] - bend_axis(p[:, 2]), axis=1)) / 0.6
+        layer_uv[k:k + n] = np.stack((BRANCH_U0 + BRANCH_UW * u, v_along * 0.5), 1)
+        k += n
+    me = bpy.data.meshes.new('p6_trunk')
+    me.from_pydata(points.tolist(), [], polys)
+    me.uv_layers.new(name='UVMap')
+    me.uv_layers[0].data.foreach_set('uv', layer_uv.astype(np.float32).ravel())
+    me.materials.append(mat_bark)
+    ob = bpy.data.objects.new('p6_trunk', me)
+    scene.collection.objects.link(ob)
+    mod = ob.modifiers.new('dec', 'DECIMATE')
+    mod.ratio = min(target / float((loop_total[faces] - 2).sum()), 1.0)
+    mod.use_collapse_triangulate = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+    return out
+
+
+def pole(mesh, tops):
+    """The last mesh levels have no limbs; a three-sided pole carries the leader on into the crown."""
+    ring = max(tops, key=lambda r: r[0, 2])
+    z0 = float(ring[0, 2])
+    top = envelope['top']
+    if z0 > 0.8 * top:
+        return
+    low = ring[:, :2].mean(0)
+    radius = max(float(np.hypot(*(ring[:, :2] - low).T).mean()), 0.015)
+    z1 = z0 + 0.65 * (top - z0)
+    high = bend_axis(z1)[0]
+
+    def triangle(xy, z, r):
+        return [np.array((xy[0] + math.cos(k * math.tau / 3) * r, xy[1] + math.sin(k * math.tau / 3) * r, z)) for k in range(3)]
+
+    a, b = triangle(low, z0 - 0.05, radius), triangle(high, z1, radius * 0.35)
+    for k in range(3):
+        n = (k + 1) % 3
+        u0, u1 = BRANCH_U0 + BRANCH_UW * k / 3, BRANCH_U0 + BRANCH_UW * (k + 1) / 3
+        mesh.face([a[k], a[n], b[n], b[k]], [(u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0)], BARK)
+
+
+two_stems = bool(bpy.data.objects[d['tree']].get('stems'))  # forked, pollard: a single pole would lose a stem
 
 
 # ---------------------------------------------------------------- leaf cards
@@ -585,40 +803,14 @@ def off(covered):
     return float(np.abs(covered / density[0] - 1.0).max())
 
 
-def pole(mesh, trunk):
-    """The last mesh levels keep only the bare trunk; a three-sided pole carries it on into the crown."""
-    points = np.array([v.co[:] for v in trunk.vertices])
-    z0 = float(points[:, 2].max())
-    top = envelope['top']
-    if z0 > 0.8 * top:
-        return
-    near = points[points[:, 2] > z0 - 0.15]
-    low = np.array((near[:, 0].mean(), near[:, 1].mean()))
-    radius = max(float(np.hypot(*(near[:, :2] - low).T).mean()), 0.015)
-    z1 = z0 + 0.65 * (top - z0)
-    high = bend_axis(z1)[0]
-
-    def ring(xy, z, r):
-        return [np.array((xy[0] + math.cos(k * math.tau / 3) * r, xy[1] + math.sin(k * math.tau / 3) * r, z)) for k in range(3)]
-
-    a, b = ring(low, z0 - 0.05, radius), ring(high, z1, radius * 0.35)
-    for k in range(3):
-        n = (k + 1) % 3
-        u0, u1 = BRANCH_U0 + BRANCH_UW * k / 3, BRANCH_U0 + BRANCH_UW * (k + 1) / 3
-        mesh.face([a[k], a[n], b[n], b[k]], [(u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0)], BARK)
-
-
-two_stems = bool(bpy.data.objects[d['tree']].get('stems'))  # forked, pollard: a single pole would lose a stem
-
-
 def build_lod(index):
     mesh = Mesh()
     impostor = index == len(LODS)
-    trunk = None
+    limbs = None
     if impostor:
         impostor_cards(mesh)
     else:
-        total, segment, per_spray, scale, fan, lock = LODS[index]
+        total, segment, per_spray, scale, fan = LODS[index]
         # trees with many more sprays than the 8 m one must stay inside the same budget: first coarser branches,
         # then fewer cards
         per_card = 6 if fan else 4
@@ -684,13 +876,11 @@ def build_lod(index):
             for key, radius in zip(zip(z.tolist(), a.tolist()), radii(crown).tolist()):
                 envelope[key] = max(envelope.get(key, 0.0), radius)
             envelope['top'] = float(crown[:, 2].max())
-        used_tris = sum(len(f) - 2 for f in mesh.f)
-        trunk = trunk_mesh(max(min(total - used_tris, TRUNK_MAX), min(TRUNK_MIN[index], 700)), lock, index < 5 or two_stems)  # no limbs on the last levels: they collapse into slabs
-        if index < 2:  # beyond that they are too small to see
-            root_tubes(mesh, 6 if index == 0 else 3)
-
-    if not impostor and index >= 5 and not two_stems:
-        pole(mesh, trunk)
+        tops = stems(mesh, index)
+        if index < 5 or two_stems:  # the limbs would collapse into slabs on the last levels
+            limbs = limb_mesh(int(LIMB_TRIS[min(index, 4)] * {5: 0.4, 6: 0.2}.get(index, 1.0) * BUDGET))
+        if index >= 5 and not two_stems:
+            pole(mesh, tops)
 
     me = bpy.data.meshes.new("%s_LOD%d" % (NAME, index))
     me.from_pydata([tuple(map(float, p)) for p in mesh.v], [], mesh.f)
@@ -712,20 +902,23 @@ def build_lod(index):
     tube_verts = list({v for f in bm.faces if f.material_index == BARK for v in f.verts})
     if tube_verts:
         bmesh.ops.remove_doubles(bm, verts=tube_verts, dist=0.0005)
+    for f in bm.faces:
+        f.smooth = f.material_index == BARK
     bm.faces.ensure_lookup_table()
     start = len(bm.faces)
-    if trunk:
-        bm.from_mesh(trunk)
+    if limbs:
+        bm.from_mesh(limbs)
         bm.faces.ensure_lookup_table()
         for f in bm.faces[start:]:
+            f.material_index = BARK
             for loop in f.loops:
                 loop[layer] = (1.0, 1.0, 1.0, 1.0)
     for f in bm.faces:
         f.smooth = f.material_index == BARK
     bm.to_mesh(me)
     bm.free()
-    if trunk:
-        bpy.data.meshes.remove(trunk)
+    if limbs:
+        bpy.data.meshes.remove(limbs)
     # slots a LOD does not use are dropped, so the impostor is one material and the others two
     used = sorted({p.material_index for p in me.polygons})
     index_of = {old: new for new, old in enumerate(used)}

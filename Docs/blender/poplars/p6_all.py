@@ -5,17 +5,19 @@
     bpy.app.driver_namespace['p6_names'] = [...]    # optional, default all of TREES
     exec(open(r".../p6_all.py").read())
 
-The shared leaf sprites come from p6_analyze.py + p6_bake.py on the 8 m tree and are not redone here.
+The shared leaf sprites come from p6_analyze.py + p6_bake.py on the 8 m tree and are not redone here. Nor is the map
+for the trunk-bark column: run p6_bark.py once (before p6_textures.py) if atlas/bark_map.npz is missing.
 """
 import bpy
 import os
 
 ROOT = "c:/Users/nomisum/Documents/my games/ArmaReforgerWorkbench/addons/Shashpul/Docs/blender/poplars/"
 # game name -> object in the blend
-TREES = {'GZ_Poplar_6m': 'Poplar V6_6.6m', 'GZ_Poplar_7m': 'Poplar V6_7.3m', 'GZ_Poplar_8m': 'Poplar V6_8m',
-         'GZ_Poplar_9m': 'Poplar V6_8.6m',
-         'GZ_Poplar_12m': 'Poplar Grown_12m', 'GZ_Poplar_15m': 'Poplar Grown_15m',  # made by p6_grow.py
-         # made by p6_variants.py
+TREES = {  # made by p6_variants.py (the 12 and 15 m ones from sources of p6_grow.py)
+         'GZ_Poplar_6m': 'Poplar Soft_6m', 'GZ_Poplar_7m': 'Poplar Soft_7m', 'GZ_Poplar_8m': 'Poplar Soft_8m',
+         'GZ_Poplar_9m': 'Poplar Soft_9m', 'GZ_Poplar_12m': 'Poplar Soft_12m', 'GZ_Poplar_15m': 'Poplar Soft_15m',
+         'GZ_Poplar_8m_Out40': 'Poplar Out40_8m', 'GZ_Poplar_12m_Out50': 'Poplar Out50_12m',
+         'GZ_Poplar_14m_Out55': 'Poplar Out55_14m',
          'GZ_Poplar_6m_Bent': 'Poplar Bent_6m', 'GZ_Poplar_7m_Bent': 'Poplar Bent_7m',
          'GZ_Poplar_8m_Bent': 'Poplar Bent_8m', 'GZ_Poplar_9m_Bent': 'Poplar Bent_9m',
          'GZ_Poplar_9m_Stem35': 'Poplar Stem35_9m', 'GZ_Poplar_6m_Stem40': 'Poplar Stem40_6m',
