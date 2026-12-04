@@ -177,7 +177,7 @@ def geometry(name, preset, surface):
 # one per LOD: multiplies its triangle count to decide how long THAT LOD stays (higher = the next one comes sooner; BI
 # wiki "Level Of Detail"). So the 7th (LOD6) sets when the billboard takes over. triangles x factor must fall from LOD to LOD,
 # or a LOD is skipped and another overstays: the earlier 44 4.4 0.5 1.25 kept the 3000-tri LOD2 very far out.
-LOD_FACTORS = "14 3.2 2.3 2.9 4.1 6.3 9.9 0.25"  # 8 LODs: LOD0..6 end at .11 .31 .52 .66 .78 .89 1 of the billboard distance
+LOD_FACTORS = "33 3.2 2.3 2.9 4.1 6.3 9.9 0.25"  # 8 LODs: LOD0..6 end at .07 .31 .52 .66 .78 .89 1 of the billboard distance
 
 PREFAB = """Tree : "{8146D5DE15931232}Prefabs/Vegetation/Tree/Tree_Leafy_Base.et" {
  ID "%s"

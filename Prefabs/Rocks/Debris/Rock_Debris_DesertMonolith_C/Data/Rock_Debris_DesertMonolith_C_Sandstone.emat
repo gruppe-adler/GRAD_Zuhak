@@ -1,4 +1,5 @@
 MatPBRMulti {
+ CastShadow 0
  Color 0.397 0.352 0.279 1
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
  MaskMap "{04FDC350AD6EFD55}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C/Rock_Debris_DesertMonolith_C_MASK.edds"
@@ -15,20 +16,5 @@ MatPBRMulti {
  UVTransform_2 MatUVTransform {
   TilingU 0.113
   TilingV 0.113
- }
- Enabled_3 1
- BCR_3 "{CD36E21BA524C7F7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_ScreeCream_BCR.edds"
- NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
- UVTransform_3 MatUVTransform {
-  TilingU 0.093
-  TilingV 0.093
- }
- Enabled_4 1
- BCR_4 "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
- NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
- UVTransform_4 MatUVTransform {
-  TilingU 0.075
-  TilingV 0.075
-  Rotation 90
  }
 }
