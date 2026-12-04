@@ -1,0 +1,144 @@
+MetaFileClass {
+ Name "{DBEC26D7867BB261}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Forked.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{FD529596F08C1D56}" {
+     SourceMaterial "GZ_Poplar_Bark"
+     AssignedMaterial "{4CA3F44D5876AF4F}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_Forked_Bark.emat"
+    }
+    MaterialAssignClass "{0842664CEEF42CC4}" {
+     SourceMaterial "GZ_Poplar_Crown"
+     AssignedMaterial "{8330598035F6B1C9}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_Forked_Crown.emat"
+    }
+    MaterialAssignClass "{C19CBE9D3C74A4A9}" {
+     SourceMaterial "GZ_Poplar_Impostor"
+     AssignedMaterial "{590568300E8984EE}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_Forked_Impostor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam GZ_Poplar_Forked {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_Fol_GZ_Poplar_Forked {
+     LayerPreset "Foliage"
+     SurfaceProperties {
+      "{30CA27C8D1F3DE2D}Common/Materials/Game/foliage.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_Forked_1 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_Forked_2 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_Forked_3 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_Forked_4 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_Forked_5 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_Forked_1 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_Forked_2 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_Forked_3 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_Forked_4 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_Forked_5 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{62B017282B1B314E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{ECAE43B2B3019036}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{657FCF156E8E2C1E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{64163A6355350DD4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{A21D2E769F41C5E1}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{9E5745E1B7FE055E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{C788F8F21C79840A}" {
+   }
+  }
+ }
+}

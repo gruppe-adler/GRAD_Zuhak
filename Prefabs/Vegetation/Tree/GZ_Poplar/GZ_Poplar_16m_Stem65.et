@@ -1,0 +1,39 @@
+Tree : "{8146D5DE15931232}Prefabs/Vegetation/Tree/Tree_Leafy_Base.et" {
+ ID "2D862533B79C29A4"
+ components {
+  MeshObject "{66A2B262FF2447EF}" {
+   Object "{E00C6B153589A73D}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_16m_Stem65.xob"
+   LODFactors {
+    7 3.2 2.3 2.9 4.1 6.3 9.9 0.25
+   }
+   CastFarShadow 1
+  }
+  RigidBody "{66A2B262FB4A3A28}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ MaxHealth 3054
+ "Collision multiplier" 4
+ "Melee multiplier" 0.3
+ "Fragmentation multiplier" 0.04
+ "Explosive multiplier" 1.7
+ "Incendiary multiplier" 9
+ DamageReduction 2.36
+ DamageThreshold 51.33
+ FirstDestructionPhase SCR_BaseDestructionPhase "{5EA30A303A8696D4}" {
+  m_sPhaseModel "{E00C6B153589A73D}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_16m_Stem65.xob"
+  m_aPhaseDestroySpawnObjects {
+   SCR_PrefabSpawnable "{6308EB177862FBD3}" {
+    m_Prefabs {
+     "{311D85DD422211CF}Prefabs/Vegetation/Tree/GZ_Poplar/Dst/GZ_Poplar_16m_Stem65_top.et"
+    }
+   }
+  }
+ }
+ LastDestructionPhase SCR_BaseDestructionPhase "{5EA30A2E369EFD7F}" {
+  m_sPhaseModel "{A88E4EF8209B20C0}Prefabs/Vegetation/Tree/GZ_Poplar/Dst/GZ_Poplar_16m_Stem65_stump.xob"
+ }
+ m_iFoliageHeight 3
+}

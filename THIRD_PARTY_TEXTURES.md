@@ -121,6 +121,14 @@ All files below were authored or baked in-house for this project (All Rights Res
 
 ---
 
+## Purchased: 3DShaker "Poplar 6 - Populus nigra" (Superhive)
+
+| Addon Path | Local Texture Stems | License Notes |
+|---|---|---|
+| `Prefabs/Vegetation/Tree/GZ_Poplar` | `GZ_Poplar_Bark_{BCR,NMO}`, `GZ_Poplar_Crown_{BCR,NTC,A}`, `GZ_Poplar_Impostor_{BCR,NTC,A}` | Bark repacked, leaf sprays and distant views rendered from the purchased model (`Docs/blender/poplars/`). Vendor licence: no resale of the model or its textures (textures by Magomed). The game FBX is derived from the model and is not committed (`.gitignore`); the model itself is not in the repository. |
+
+---
+
 ## 6. Unknown Upstream Scan IDs (To Be Filled In)
 
 The following pre-existing sets were imported into the repository before source tracking was added, so their exact upstream scan slugs are not recorded in the repository or conversation logs:

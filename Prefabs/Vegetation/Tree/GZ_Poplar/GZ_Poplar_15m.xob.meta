@@ -1,0 +1,80 @@
+MetaFileClass {
+ Name "{5FA05B8F03AF3A68}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_15m.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EA265223D182E4EA}" {
+     SourceMaterial "GZ_Poplar_Bark"
+     AssignedMaterial "{A81FC86BE401904A}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_15m_Bark.emat"
+    }
+    MaterialAssignClass "{238C6C16CD52C97E}" {
+     SourceMaterial "GZ_Poplar_Crown"
+     AssignedMaterial "{B9AD010B2D5106DC}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_15m_Crown.emat"
+    }
+    MaterialAssignClass "{F2CCF18F82290723}" {
+     SourceMaterial "GZ_Poplar_Impostor"
+     AssignedMaterial "{04363299D48F7903}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_15m_Impostor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam GZ_Poplar_15m {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_Fol_GZ_Poplar_15m {
+     LayerPreset "Foliage"
+     SurfaceProperties {
+      "{30CA27C8D1F3DE2D}Common/Materials/Game/foliage.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_15m {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_15m {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{9D69A8080FEE78F1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{64B5E4DCE27B50F9}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{C08F66C47002284D}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{026B90F64BEF0DBB}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{A2FBFB6BF9A7E651}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{367658C7DE6334C3}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{821FC06193609FBE}" {
+   }
+  }
+ }
+}

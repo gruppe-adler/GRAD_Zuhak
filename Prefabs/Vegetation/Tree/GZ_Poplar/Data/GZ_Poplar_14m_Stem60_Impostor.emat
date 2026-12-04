@@ -1,0 +1,24 @@
+MatPBRTreeCrown {
+ SpecularIBL 0.196 0.196 0.196 1
+ CastShadow 1
+ ReceiveShadow 1
+ SpecularMul 0
+ WetnessScale 0
+ PorosityScale 0.3
+ AOScale 0.75
+ DielectricReflectance 0.02
+ GlobalAOPower 0.7
+ BCRMap "{CCE8B7193A846B6C}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Impostor_BCR.edds"
+ OpacityMap "{E6A760025A7DDAD4}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Impostor_A.edds"
+ NTCMap "{E8BC5B9C0E641B50}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Impostor_NTC.edds"
+ MacroMapLV 0.6
+ WindSmoothness 1
+ WindObjectScale 0.8
+ GeometryAOIntensity 0
+ NormalsToCamera 1
+ FarLODDistanceOffset 40
+ ThicknessScale 0.4
+ SSSBackScattering 0.05
+ SSSColor 0.137 0.137 0.137 1
+ SSSColorMultiply 1
+}

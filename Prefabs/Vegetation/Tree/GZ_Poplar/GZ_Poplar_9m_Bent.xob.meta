@@ -1,0 +1,112 @@
+MetaFileClass {
+ Name "{69F49FCFC69F9902}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_9m_Bent.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8CE1A4160CCE927E}" {
+     SourceMaterial "GZ_Poplar_Bark"
+     AssignedMaterial "{92861AC5F49AF854}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_9m_Bent_Bark.emat"
+    }
+    MaterialAssignClass "{2FF679C9EAC4CB6D}" {
+     SourceMaterial "GZ_Poplar_Crown"
+     AssignedMaterial "{60BCD5F38CAD127E}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_9m_Bent_Crown.emat"
+    }
+    MaterialAssignClass "{DE0A9A9E9FA05897}" {
+     SourceMaterial "GZ_Poplar_Impostor"
+     AssignedMaterial "{7FC9B483131672D1}Prefabs/Vegetation/Tree/GZ_Poplar/Data/GZ_Poplar_9m_Bent_Impostor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam GZ_Poplar_9m_Bent {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_Fol_GZ_Poplar_9m_Bent {
+     LayerPreset "Foliage"
+     SurfaceProperties {
+      "{30CA27C8D1F3DE2D}Common/Materials/Game/foliage.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_9m_Bent_1 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_9m_Bent_2 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_C_GZ_Poplar_9m_Bent_3 {
+     LayerPreset "Tree"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_9m_Bent_1 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_9m_Bent_2 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Trunk_F_GZ_Poplar_9m_Bent_3 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{E9C9247A11FB9ED0}Common/Materials/Game/Tree/tree_populus_nigra.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{0E3A2FD541843E5A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{BF3E294920451740}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{51C527E6D8AF900E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{EAFB91862BA9A16A}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{507CF634C92F0A21}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{CD293F84B87925CE}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{69B801749225E172}" {
+   }
+  }
+ }
+}

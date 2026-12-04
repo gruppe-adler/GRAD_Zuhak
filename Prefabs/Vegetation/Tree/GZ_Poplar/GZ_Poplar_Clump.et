@@ -1,0 +1,72 @@
+GenericEntity {
+ ID "0C9C1C847384F54F"
+ components {
+  Hierarchy "{23412C19A791BA34}" {
+  }
+ }
+ {
+  Tree : "{3F073385D7BD65A5}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_6m_Stem40.et" {
+   ID "31E9D34ED679B6DB"
+   components {
+    Hierarchy "{0A9E801AB4B9639D}" {
+    }
+   }
+   coords -3.6 -0.05 -0.6
+   angles 0 20 0
+  }
+  Tree : "{72348FDDF06D1CB8}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_5m.et" {
+   ID "36145750052D2BC3"
+   components {
+    Hierarchy "{F028D5A35DCADEF8}" {
+    }
+   }
+   coords -2.5 -0.05 0.7
+   angles 0 145 0
+  }
+  Tree : "{886DB51B503808E8}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_8m_Stem50.et" {
+   ID "D081553F2F33A438"
+   components {
+    Hierarchy "{0C918A31EB42F551}" {
+    }
+   }
+   coords -1.2 -0.05 -0.5
+   angles 0 260 0
+  }
+  Tree : "{2010CAE30294B0F0}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_4m.et" {
+   ID "9E8023636BE40963"
+   components {
+    Hierarchy "{79496A190C8DB6F7}" {
+    }
+   }
+   coords -0.1 -0.05 0.8
+   angles 0 75 0
+  }
+  Tree : "{672501BCA5FA0D92}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m_Stem45.et" {
+   ID "A7B9CB3950DC4767"
+   components {
+    Hierarchy "{B1CE71C2E6B471D1}" {
+    }
+   }
+   coords 1.1 -0.05 -0.7
+   angles 0 310 0
+  }
+  Tree : "{B13A31380E72EE15}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_6m_Bent.et" {
+   ID "3E0EB684476FA7C8"
+   components {
+    Hierarchy "{D669A9835F4185AD}" {
+    }
+   }
+   coords 2.4 -0.05 0.6
+   angles 0 200 0
+  }
+  Tree : "{9ED307EC561D75F1}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m.et" {
+   ID "125D486D3A6DDE44"
+   components {
+    Hierarchy "{DBEE27AF87C8E10B}" {
+    }
+   }
+   coords 3.5 -0.05 -0.4
+   angles 0 100 0
+  }
+ }
+}

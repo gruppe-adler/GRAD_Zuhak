@@ -1,0 +1,40 @@
+Tree : "{F3DDDAD4BF622065}Prefabs/Vegetation/Tree/t_populus_nigra/t_populus_nigra_base.et" {
+ ID "0F2AA6B42CA78628"
+ components {
+  MeshObject "{66A2B262FF2447EF}" {
+   Object "{8914B08EB9542807}Assets/Vegetation/Tree/Populus_Nigra/T_Populus_nigra_3s.xob"
+   LODFactors {
+    350 35 4 10
+   }
+   CastFarShadow 1
+  }
+  RigidBody "{66A2B262FB4A3A28}" {
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ scale 0.898
+ MaxHealth 7451
+ "Collision multiplier" 4
+ "Melee multiplier" 0.3
+ "Fragmentation multiplier" 0.04
+ "Explosive multiplier" 1.7
+ "Incendiary multiplier" 9
+ DamageReduction 2.36
+ DamageThreshold 51.33
+ FirstDestructionPhase SCR_BaseDestructionPhase "{5EA30A303A8696D4}" {
+  m_sPhaseModel "{8914B08EB9542807}Assets/Vegetation/Tree/Populus_Nigra/T_Populus_nigra_3s.xob"
+  m_aPhaseDestroySpawnObjects {
+   SCR_PrefabSpawnable "{6308EB177862FBD3}" {
+    m_Prefabs {
+     "{6C337C789DD1C9DC}Prefabs/Vegetation/Tree/Dst/t_populus_nigra/T_Populus_nigra_3s_dst_top01.et"
+    }
+   }
+  }
+ }
+ LastDestructionPhase SCR_BaseDestructionPhase "{5EA30A2E369EFD7F}" {
+  m_sPhaseModel "{440443EBFC0DC468}Assets/Vegetation/Tree/Populus_Nigra/Dst/T_Populus_nigra_3s_dst_base.xob"
+ }
+ m_iFoliageHeight 3
+}

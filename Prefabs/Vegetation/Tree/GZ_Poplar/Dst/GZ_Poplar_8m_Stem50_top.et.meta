@@ -1,0 +1,19 @@
+MetaFileClass {
+ Name "{6E94B01D6ACE5E2A}Prefabs/Vegetation/Tree/GZ_Poplar/Dst/GZ_Poplar_8m_Stem50_top.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass Xbox : PC {
+  }
+ }
+}

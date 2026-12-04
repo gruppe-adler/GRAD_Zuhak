@@ -24,3 +24,6 @@ Assets/Tunnels/Cave/*_info.json
 
 # Workbench text model files (source for the .xob, generated from the .fbx on import; not distributed, some are over 100 MB)
 *.txo
+
+# Purchased poplar (3DShaker, no resale): its FBX stays local, everything built from it may be committed
+Prefabs/Vegetation/Tree/GZ_Poplar/**/*.fbx

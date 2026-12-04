@@ -40,142 +40,186 @@ $grp SplineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   ForestGeneratorEntity : "{6A1223EBFEA6BC84}PrefabLibrary/DefaultLibrary/Generators/Forests/FG_Forest_Birch2.et" {
+   GZ_PoplarForestGeneratorEntity : "{6B1C4E2A9D7F3501}Prefabs/Generators/GZ_PoplarForestGenerator.et" {
     Flags 0x100003 0
     coords 0 0 0
+    m_iSeed 20393
+    m_bAvoidObjects 1
+    m_bAvoidRoads 1
+    m_bAvoidRivers 1
+    m_bAvoidPowerLines 1
+    m_bAvoidTracks 1
+    m_bAvoidLakes 1
+    m_fBushesPerTree 0.3
     {
-     $grp Tree : "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" {
+     Tree : "{2010CAE30294B0F0}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_4m.et" {
+      coords -15.086 0.549 5.307
+      angles 1.42 251.177 -0.645
+     }
+     $grp Tree : "{3E7F6BA16AE171A1}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_9m_Stem35.et" {
       {
-       coords -19.017 1.035 -4.122
-       angles 2.165 174.292 -0.549
-       scale 1.192
+       coords -3.953 0.335 -5.972
+       angles -0.744 161.856 -0.466
       }
       {
-       coords -8.235 0.285 5.581
-       angles 1.31 5.285 1.279
-       scale 0.93
+       coords -8.118 0.492 -1.876
+       angles -1.203 169.931 -0.452
       }
      }
-     $grp Tree : "{70692C116A6B4177}Prefabs/Vegetation/Tree/t_betula_pendula/t_betula_pendula_1sw.et" {
+     $grp Tree : "{3F073385D7BD65A5}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_6m_Stem40.et" {
       {
-       coords -8.17 0.518 -9.461
-       angles 0 -163.086 0
-       scale 1.059
+       coords -1.954 0.137 -8.208
+       angles -0.018 162.427 -1.332
       }
       {
-       coords -4.387 0.373 -7.622
-       angles 0 -78.884 0
-       scale 0.814
+       coords -21.06 1 -2.854
+       angles 1.457 79.049 1.391
       }
       {
-       coords -3.401 0.334 -3.616
-       angles 0 1.252 0
-       scale 0.85
+       coords -7.406 0.352 -10.707
+       angles 1.472 236.499 0.847
+      }
+      {
+       coords -8.4 0.169 7.154
+       angles 0.183 19.754 -0.987
+      }
+      {
+       coords -21.735 0.937 -0.056
+       angles 1.016 102.813 -0.928
       }
      }
-     $grp Tree : "{AC43B039B67361F6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3s.et" {
+     $grp Tree : "{672501BCA5FA0D92}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m_Stem45.et" {
       {
-       coords -16.158 0.804 1.177
-       angles -0.325 139.783 1.681
-       scale 0.759
+       coords -4.419 0.261 -0.899
+       angles -0.366 116.459 -1.122
       }
       {
-       coords -9.694 0.58 -0.683
-       angles 3.921 -71.886 0.783
-       scale 0.758
+       coords -9.964 0.542 -10.558
+       angles -0.187 10.943 1.484
       }
+      {
+       coords -11.463 0.667 -2.313
+       angles 0.183 278.369 0.432
+      }
+      {
+       coords -6.984 0.499 -7.49
+       angles -1.252 47.078 0.329
+      }
+      {
+       coords -10.088 0.691 -6.223
+       angles 0.332 161.877 0.786
+      }
+     }
+     $grp Tree : "{833C99EF1779C135}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_12m_Stem55.et" {
+      {
+       coords -12.707 0.805 -6.391
+       angles -1.413 198.76 -0.315
+      }
+      {
+       coords -17.888 0.969 -5.135
+       angles -0.154 246.848 -0.355
+      }
+      {
+       coords -18.729 0.909 -1.359
+       angles 0.931 64.327 1.229
+      }
+      {
+       coords -11.071 0.708 -8.469
+       angles -0.761 84.202 0.097
+      }
+     }
+     $grp Tree : "{886DB51B503808E8}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_8m_Stem50.et" {
+      {
+       coords -14.102 0.811 -3.61
+       angles -1.243 84.389 0.969
+      }
+      {
+       coords -18.639 0.796 1.895
+       angles -0.023 229.094 0.219
+      }
+      {
+       coords -15.129 0.924 -8.148
+       angles -0.822 138.047 -1.098
+      }
+      {
+       coords -16.514 0.889 -3.085
+       angles -0.238 347.574 -0.604
+      }
+      {
+       coords -3.949 0.119 -11.045
+       angles -0.34 287.005 1.24
+      }
+      {
+       coords -13.098 0.826 -8.853
+       angles 1.127 242.695 -1.386
+      }
+     }
+     Tree : "{9ED307EC561D75F1}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m.et" {
+      coords -11.317 0.523 2.094
+      angles -1.346 209.263 1.257
      }
      $grp Tree : "{AD7EFA7B1214DD21}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0l.et" {
       {
-       coords -0.985 0.184 -3.752
-       angles 1.756 -71.655 -0.11
-       scale 1.092
+       coords -13.204 0.63 2.695
+       angles 0 93.716 0
       }
       {
-       coords -7.964 0.444 0.968
-       angles -1.045 -160.35 1.604
-       scale 1.176
+       coords -2.389 0.179 -9.09
+       angles 0 88.421 0
       }
+      {
+       coords -15.314 0.97 -7.513
+       angles 0 115.953 0
+      }
+      {
+       coords -7.322 0.586 -6.639
+       angles 0 46.056 0
+      }
+     }
+     Tree : "{AF1A5BBB0A8AFF07}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_8m.et" {
+      coords -3.855 0.061 3.459
+      angles 0.136 352.254 0.141
      }
      $grp Tree : "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et" {
       {
-       coords -5.669 0.482 -6.829
-       angles 0 57.504 0
-       scale 1
+       coords -17.64 0.773 2.985
+       angles 0 91.662 0
       }
       {
-       coords -18.641 0.652 6.46
-       angles 0 -143.771 0
-       scale 1.157
+       coords -5.536 0.29 1.361
+       angles 0 160.186 0
       }
       {
-       coords -15.988 0.892 -1.984
-       angles 0 16.909 0
-       scale 0.976
+       coords -8.773 0.545 -1.036
+       angles 0 37.168 0
       }
      }
-     Tree : "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et" {
-      coords -14.217 0.377 8.463
-      angles 0.582 -10.58 -1.235
-      scale 0.829
+     Tree : "{C22A31B8E78FD024}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_15m.et" {
+      coords -1.15 0.134 -3.29
+      angles 0.017 244.761 -0.27
      }
-     Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
-      coords -3.146 0.219 -0.47
-      angles -0.472 -0.516 -1.132
-      scale 1.112
-     }
-     $grp Tree : "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et" {
+     $grp Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
       {
-       coords -4.706 0.385 -2.952
-       angles 2.615 -41.431 0.545
-       scale 0.668
+       coords -3.087 0.325 -6.178
+       angles 0 14.118 0
       }
       {
-       coords -11.945 0.832 -7.103
-       angles 0.645 -98.869 -0.141
-       scale 0.722
-      }
-      {
-       coords -15.034 0.641 4.311
-       angles 1.174 86.905 -1.057
-       scale 0.683
-      }
-      {
-       coords -10.594 0.458 4.256
-       angles -2.28 -178.292 2.152
-       scale 0.772
+       coords -10.847 0.244 8.78
+       angles 0 353.298 0
       }
      }
-     $grp Tree : "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1f.et" {
+     $grp Tree : "{E0E9B5E5DE7C8291}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_6m.et" {
       {
-       coords -2.166 0.25 -6.778
-       angles 2.586 87.619 -3.985
-       scale 0.698
+       coords -16.774 0.212 11.794
+       angles 1.334 112.119 -0.688
       }
       {
-       coords -4.434 0.406 -6.612
-       angles 1.009 112.932 -2.665
-       scale 0.853
+       coords -15.065 0.75 0.007
+       angles 0.824 317.042 -0.164
       }
       {
-       coords -2.834 0.195 -9.39
-       angles 2.102 -61.833 -0.579
-       scale 1.049
-      }
-      {
-       coords -18.56 0.423 10.108
-       angles -1.132 137.289 3.126
-       scale 0.667
-      }
-      {
-       coords -16.766 0.615 5.59
-       angles -0.875 -97.166 -3.262
-       scale 1.159
-      }
-      {
-       coords -2.067 0.066 1.5
-       angles 1.082 -110.163 3.242
-       scale 0.703
+       coords -21.071 0.691 5.713
+       angles -1.432 204.077 0.93
       }
      }
     }
@@ -294,7 +338,7 @@ $grp SplineShapeEntity {
     }
    }
    ShapePoint "{6AB12589039E9CBE}" {
-    Position 48.672 -0 44.678
+    Position 48.672 0 44.678
     Data {
      ForestGeneratorPointData "{000000002C57B0BA}" {
      }
@@ -331,252 +375,6 @@ $grp SplineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   ForestGeneratorEntity : "{1D22FF068E5369BD}PrefabLibrary/DefaultLibrary/Generators/Forests/FG_Forest_Birch.et" {
-    Flags 0x100003 0
-    coords 0 0 0
-    {
-     $grp Tree : "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et" {
-      {
-       coords 26.001 -3.438 23.739
-       angles -2.638 -79.906 -0.758
-       scale 1.142
-      }
-      {
-       coords 18.212 -1.966 11.998
-       angles -1.325 -34.388 -2.396
-       scale 0.666
-      }
-      {
-       coords 10.012 -1.112 6.154
-       angles -2.188 -97.594 2.937
-       scale 1.07
-      }
-     }
-     $grp Tree : "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" {
-      {
-       coords 7.16 -1.279 5.378
-       angles -1.023 -140.64 -1.694
-       scale 0.815
-      }
-      {
-       coords 36.622 -4.035 32.623
-       angles 1.989 -92.475 -2.894
-       scale 1.072
-      }
-      {
-       coords 39.815 -3.573 32.122
-       angles -1.472 145.925 -2.427
-       scale 1.181
-      }
-      {
-       coords 38.943 -4.071 34.031
-       angles 2.881 -77.478 2.348
-       scale 1.129
-      }
-      {
-       coords 53.889 -3.627 41.3
-       angles -0.119 27.434 2.284
-       scale 0.783
-      }
-      {
-       coords 16.844 0.427 6.463
-       angles -1.341 -4.428 -2.979
-       scale 0.976
-      }
-     }
-     $grp Tree : "{70692C116A6B4177}Prefabs/Vegetation/Tree/t_betula_pendula/t_betula_pendula_1sw.et" {
-      {
-       coords 35.55 -0.808 21.338
-       angles 0 13.536 0
-       scale 1.046
-      }
-      {
-       coords 21.589 -2.521 16.014
-       angles 0 -177.358 0
-       scale 0.879
-      }
-      {
-       coords 13.184 -0.395 6.397
-       angles 0 27.61 0
-       scale 1.055
-      }
-     }
-     $grp Tree : "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" {
-      {
-       coords 24.189 -2.492 17.413
-       angles 0.717 -12.624 1.289
-       scale 1.115
-      }
-      {
-       coords 12.751 -1.943 9.597
-       angles 0.461 -42.705 -0.3
-       scale 1.035
-      }
-      {
-       coords 48.568 -3.581 38.503
-       angles 0.276 172.985 -1.655
-       scale 0.822
-      }
-     }
-     $grp Tree : "{AC43B039B67361F6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3s.et" {
-      {
-       coords 18.341 -2.7 14.447
-       angles 1.691 -7.24 -2.696
-       scale 0.872
-      }
-      {
-       coords 34.722 -2.309 24.379
-       angles -0.159 -18.556 -1.312
-       scale 1.073
-      }
-      {
-       coords 48.681 -4.601 43.556
-       angles 2.136 -106.911 1.636
-       scale 0.808
-      }
-      {
-       coords 38.325 -3.88 32.665
-       angles -2.149 116.195 3.485
-       scale 0.981
-      }
-     }
-     $grp Tree : "{AD7EFA7B1214DD21}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0l.et" {
-      {
-       coords 14.334 -1.902 10.301
-       angles -1.348 -56.395 0.056
-       scale 0.859
-      }
-      {
-       coords 36.635 -4.299 33.843
-       angles -1.835 -116.59 -0.41
-       scale 0.879
-      }
-      {
-       coords 48.899 -3.988 39.863
-       angles -0.535 170.139 -0.267
-       scale 1.155
-      }
-      {
-       coords 45.733 -4.114 38.345
-       angles -0.903 -143.123 0.489
-       scale 1.025
-      }
-      {
-       coords 56.817 -3.302 43.399
-       angles 1.905 167.832 -1.757
-       scale 1.124
-      }
-      {
-       coords 47.951 -1.676 32.473
-       angles -0.12 53.516 -1.308
-       scale 0.948
-      }
-      {
-       coords 36.689 -2.512 26.388
-       angles 1.439 12.767 -0.407
-       scale 0.892
-      }
-      {
-       coords 41.44 -2.957 31.318
-       angles -1.707 4.032 -0.164
-       scale 0.964
-      }
-      {
-       coords 5.886 -1.876 6.894
-       angles 0.92 111.614 0.778
-       scale 1.032
-      }
-     }
-     $grp Tree : "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et" {
-      {
-       coords 37.748 -2.957 28.388
-       angles 0 -113.855 0
-       scale 1.072
-      }
-      {
-       coords 41.061 -4.493 37.349
-       angles 0 46.397 0
-       scale 1.186
-      }
-      {
-       coords 34.102 -4.167 31.632
-       angles 0 159.911 0
-       scale 1.068
-      }
-      {
-       coords 23.629 -1.029 13.65
-       angles 0 10.415 0
-       scale 0.829
-      }
-     }
-     $grp Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
-      {
-       coords 8.893 -1.776 7.413
-       angles -0.41 -107.043 0.065
-       scale 0.808
-      }
-      {
-       coords 14.456 -2.838 14.327
-       angles 1.583 82.279 -1.063
-       scale 1.096
-      }
-      {
-       coords 45.667 -3.697 36.698
-       angles 0.039 152.517 1.075
-       scale 0.827
-      }
-      {
-       coords 51.361 -4.092 42.683
-       angles 0.009 34.597 -1.841
-       scale 1.153
-      }
-      {
-       coords 30.154 -1.909 19.829
-       angles 1.365 -175.864 -1.191
-       scale 0.906
-      }
-      {
-       coords 0.763 -0.109 0.618
-       angles 1.825 161.943 0.398
-       scale 0.878
-      }
-     }
-     $grp Tree : "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et" {
-      {
-       coords 26.391 -2.143 17.955
-       angles 0.5 -38.53 1.119
-       scale 0.964
-      }
-      {
-       coords 44.194 -3.38 34.711
-       angles -0.473 -16.128 2.711
-       scale 0.772
-      }
-      {
-       coords 52.326 -2.317 38.173
-       angles -2.095 168.173 1.381
-       scale 1.046
-      }
-      {
-       coords 9.272 -2.743 11.855
-       angles 2.081 -47.451 -0.072
-       scale 1.004
-      }
-     }
-     $grp Tree : "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1f.et" {
-      {
-       coords 47.271 -3.288 36.802
-       angles -2.947 -93.573 -3.381
-       scale 0.923
-      }
-      {
-       coords 36.787 -0.979 22.788
-       angles 0.252 -147.837 1.337
-       scale 1.15
-      }
-     }
-    }
-   }
    ForestGeneratorEntity : "{58C767955469CA83}PrefabLibrary/DefaultLibrary/Generators/Forests/FG_Forest_Pioneer_BirchSpruce1.et" {
     Flags 0x100003 0
     coords 0 0 0
@@ -632,7 +430,6 @@ $grp SplineShapeEntity {
       {
        coords 23.513 -2.389 16.758
        angles 1.511 1.022 -2.312
-       scale 1
       }
       {
        coords 25.733 -0.753 14.974
@@ -800,6 +597,102 @@ $grp SplineShapeEntity {
        angles -1.842 144.442 0.521
        scale 0.832
       }
+     }
+    }
+   }
+   GZ_PoplarForestGeneratorEntity : "{6B1C4E2A9D7F3501}Prefabs/Generators/GZ_PoplarForestGenerator.et" {
+    Flags 0x100003 0
+    coords 0 0 0
+    m_iSeed 24729
+    m_bAvoidObjects 1
+    m_bAvoidRoads 1
+    m_bAvoidRivers 1
+    m_bAvoidPowerLines 1
+    m_bAvoidTracks 1
+    m_bAvoidLakes 1
+    m_fBushesPerTree 0.3
+    {
+     $grp Tree : "{2010CAE30294B0F0}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_4m.et" {
+      {
+       coords -0.838 -1.559 2.762
+       angles 1.451 245.574 -0.594
+      }
+      {
+       coords 6.642 -2.677 10.448
+       angles 1.274 248.145 0.991
+      }
+     }
+     Tree : "{4AE46BE339FFB27A}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_9m.et" {
+      coords 11.027 -2.867 12.403
+      angles -0.338 25.379 0.189
+     }
+     Tree : "{668A030ADF0AF900}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_12m.et" {
+      coords 53.724 -4.506 44.874
+      angles -0.256 126.533 0.675
+     }
+     $grp Tree : "{72348FDDF06D1CB8}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_5m.et" {
+      {
+       coords 47.626 -2.809 35.746
+       angles -0.443 325.04 -0.144
+      }
+      {
+       coords 24.857 -2.6 18.127
+       angles 1.027 151.462 1.07
+      }
+      {
+       coords 2.944 -0.029 1.2
+       angles 0.037 57.317 1.201
+      }
+     }
+     $grp Tree : "{9ED307EC561D75F1}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m.et" {
+      {
+       coords 17.218 -2.091 11.949
+       angles 0.857 174.084 1.309
+      }
+      {
+       coords 2.436 -2.085 6.25
+       angles 1.163 264.779 0.806
+      }
+      {
+       coords 9.609 0.482 2.576
+       angles 0.479 96.408 -0.26
+      }
+      {
+       coords 43.369 -1.22 27.083
+       angles 0.706 122.326 0.321
+      }
+     }
+     $grp Tree : "{AD7EFA7B1214DD21}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0l.et" {
+      {
+       coords 14.631 -1.728 9.768
+       angles 0 47.495 0
+      }
+      {
+       coords 44.466 -3.378 34.938
+       angles 0 213.768 0
+      }
+      {
+       coords 49.043 -4.623 44.373
+       angles 0 51.396 0
+      }
+     }
+     $grp Tree : "{AF1A5BBB0A8AFF07}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_8m.et" {
+      {
+       coords 35.225 -1.382 22.477
+       angles -0.616 306.44 -0.023
+      }
+      {
+       coords 35.518 -4.049 31.908
+       angles -1.422 202.792 0.972
+      }
+     }
+     Tree : "{C81926042EC53DA4}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_7m_Bent.et" {
+      coords 15.385 0.401 5.546
+      angles -1.316 324.041 -0.934
+     }
+     Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
+      coords 0.851 0.005 0.332
+      angles 0 133.312 0
      }
     }
    }

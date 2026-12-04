@@ -1,0 +1,17 @@
+MatPBRTreeTrunk : "{A68AAB1ACF2741E8}Assets/Vegetation/_Data/trunk_base.emat" {
+ DielectricReflectance 0.02
+ CavityFromAO 0.3
+ GlobalAOPower 0.7
+ BCRMap "{185992A09382AA2B}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Bark_BCR.edds"
+ NTCMap "{D7FA2C1E001C6C08}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Bark_NMO.edds"
+ WindSmoothness 1
+ WindObjectScale 0.8
+ GeometryAOCenter 0 0.539 0
+ GeometryAOWidth 1.158
+ GeometryAODistance 6
+ GeometryAOIntensity 0
+ EllipsoidAOCenter 0 4.813 0
+ EllipsoidAOHeight 2.316
+ EllipsoidAOWidth 1.715
+ EllipsoidAOIntensity 0.04
+}

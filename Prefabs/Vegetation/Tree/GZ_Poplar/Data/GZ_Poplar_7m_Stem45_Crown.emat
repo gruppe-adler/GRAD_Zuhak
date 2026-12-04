@@ -1,0 +1,29 @@
+MatPBRTreeCrown : "{43AE18CB72CB7084}Assets/Vegetation/_Data/crown_base.emat" {
+ SpecularIBL 0.433 0.456 0.346 1
+ SpecularMul 0.5
+ GlobalAOPower 0
+ BCRMap "{8B6CE87E1AFF6939}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Crown_BCR.edds"
+ OpacityMap "{CCD86806FD94E3F8}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Crown_A.edds"
+ NormalPower 1.5
+ NTCMap "{81FF6A162522A016}Prefabs/Vegetation/Tree/GZ_Poplar/GZ_Poplar_Crown_NTC.edds"
+ WindSmoothness 1
+ WindLocalBranchLength 0.05
+ WindObjectScale 0.8
+ GeometryAOCenter 0 5.405 0
+ GeometryAOHeight 2.478
+ GeometryAOWidth 0.6
+ GeometryAODistance 0.1
+ GeometryAOOffset 0.7
+ GeometryAOIntensity 1
+ EllipsoidAOCenter 0 5.405 0
+ EllipsoidAOHeight 1.776
+ EllipsoidAOWidth 0.6
+ EllipsoidAOBottomScale -0.18
+ EllipsoidAOIntensity 0.15
+ EllipsoidAOPower 0.2
+ FadeFaces 0.3
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.471 0.471 0.471 1
+ SSSColorMultiply 1
+}
