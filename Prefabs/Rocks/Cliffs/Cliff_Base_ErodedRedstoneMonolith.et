@@ -3,6 +3,9 @@ GenericEntity {
  components {
   MeshObject "{B1933498A0C8D34C}" {
    Object "{44631C65D2E72A73}Prefabs/Rocks/Cliffs/Cliff_ErodedRedstoneMonolith/Cliff_ErodedRedstoneMonolith.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
   }
   RigidBody "{B7314E5FB5BDADC8}" {
    LayerPreset "BuildingFireView"

@@ -9,6 +9,9 @@ GenericEntity {
      AssignedMaterial "{D30E46D0CF7D156F}Prefabs/Rocks/Cliffs/Cliff_WeatheredSandstone/Data/Cliff_WeatheredSandstone.emat"
     }
    }
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
   }
   RigidBody "{74D5502E201F907C}" {
    LayerPreset "BuildingFireView"

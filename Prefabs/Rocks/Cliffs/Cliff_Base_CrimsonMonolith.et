@@ -3,6 +3,9 @@ GenericEntity {
  components {
   MeshObject "{BFFB985EEDDD1E77}" {
    Object "{D7C514759BC18EA3}Prefabs/Rocks/Cliffs/Cliff_CrimsonMonolith/Cliff_CrimsonMonolith.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
   }
   RigidBody "{D4151A65AAC5657C}" {
    LayerPreset "BuildingFireView"

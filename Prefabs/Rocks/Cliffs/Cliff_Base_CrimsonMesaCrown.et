@@ -3,6 +3,9 @@ GenericEntity {
  components {
   MeshObject "{15B1D744104FA947}" {
    Object "{352D368499C116EF}Prefabs/Rocks/Cliffs/Cliff_CrimsonMesaCrown/Cliff_CrimsonMesaCrown.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
   }
   RigidBody "{E5DF5AD2E5A266CC}" {
    LayerPreset "BuildingFireView"
