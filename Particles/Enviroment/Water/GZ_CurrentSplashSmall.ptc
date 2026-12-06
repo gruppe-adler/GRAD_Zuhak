@@ -1,0 +1,34 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef Hydrant_Base {
+   ShapeType Box
+   ShapeSize 1 0 0
+   MaxNum 4
+   BirthRate 3
+   BirthRateRND 1
+   Angles 90 0 0
+   Material "{1592E04C0600AF89}Particles/_Materials/Water_Splash_01.emat"
+   SizeMultiplier 0.25
+   SizeRND 0.25
+   Velocity 0.5
+   CollisionDistThresh 0.05
+   AnimOnce 1
+   AnimFPS 60
+   LifetimeByAnim 1
+   Lifetime 1
+   Alpha {
+    0 0 0.144 0.642 0.62 0.149 1 0
+   }
+   Size {
+    0 0.608 1 1
+   }
+   AlphaMast {
+    0 0.358
+   }
+   BRateMast {
+    0 0 0.019 0.959 0.74 1 1 0
+   }
+  }
+ }
+}

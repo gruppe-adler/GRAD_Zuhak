@@ -1,13 +1,20 @@
 Particle {
- AlbedoMap "{6DA2678FF7B55B0E}Particles/_Textures/Water/Water_Foam_BCA.edds"
- NormalMap "{5A67EEB7E9758F16}Particles/_Textures/1x1_blank_N.edds"
+ Color 1 1 1 1
+ AlbedoMap "{131F673780A372FE}Particles/_Materials/Fluid/T_RiverCurrent_FoamRipples_8x8_4096_BCR.edds" clampu clampv
  Ambient 1 1 1 1
  EmissiveAbsoluteLV 0
  AlphaToEmissiveLV FromAlphaCurves
  ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
  TileU 8
  TileV 8
- SphereSizeMultiplier 1
- Softness 0.5
- DepthScale 0.12
+ SphereSizeMultiplier 0.15
+ Backlight 0.35
+ BacklightStretching 0.25
+ OverdrawWater 1
+ Softness 0.35
+ DepthScale 0.1
+ CameraBlendNear 0.15
+ CameraBlendFar 0.4
 }

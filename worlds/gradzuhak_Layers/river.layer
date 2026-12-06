@@ -2826,14 +2826,14 @@ $grp SplineShapeEntity {
 }
 $grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_steam_fumarole.et" {
  {
-  coords 1746.049 -45.815 1171.534
-  angles 0 -164.732 0
-  scale 0.01
+  coords 1745.885 -45.843 1170.665
+  angles 0 144.695 0
+  scale 0.02
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
  }
  {
-  coords 1746.69 -45.098 1166.33
-  angles 0 -164.732 0
+  coords 1746.43 -45.098 1166.181
+  angles 0 119.521 0
   scale 0.01
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
  }
@@ -2851,7 +2851,7 @@ $grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_ste
  }
  {
   coords 1743.088 -46.825 1175.471
-  angles 0 128.438 0
+  angles 0 146.037 0
   scale 0.01
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
  }
@@ -2862,16 +2862,88 @@ $grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_ste
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
  }
  {
-  coords 1755.203 -43.875 1162.977
+  coords 1754.565 -43.875 1163.483
   angles 0 128.438 0
   scale 0.01
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
  }
  {
-  coords 1752.975 -43.875 1159.379
-  angles 0 128.438 0
+  coords 1752.776 -44.27 1160.527
+  angles 5.41 128.438 0
   scale 0.01
   EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1768.28 -42.738 1143.02
+  angles 14.869 147.471 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1753.431 -43.506 1158.702
+  angles 0 128.438 3.276
+  scale 0.01
+  EffectPath "{6A4B81C2E9062002}Particles/Enviroment/Water/GZ_RiverRiffle_Wide_2K.ptc"
+ }
+ splashes {
+  coords 1754.883 -43.802 1163.202
+  angles -27.932 134.047 0
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes2 {
+  coords 1752.01 -43.948 1160.463
+  angles -27.932 134.047 0
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes3 {
+  coords 1753.339 -43.864 1162.019
+  angles -27.932 134.047 0
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes4 {
+  coords 1753.185 -43.474 1158.641
+  angles -27.932 134.047 0
+  scale 0.01
+  EffectPath "{C4F51BB9618A535D}Particles/Enviroment/Water/GZ_CurrentSplashSmall.ptc"
+ }
+ splashes5 {
+  coords 1745.752 -45.781 1170.73
+  angles -27.289 120.709 6.204
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes6 {
+  coords 1744.831 -45.942 1169.342
+  angles -27.289 120.709 6.204
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes7 {
+  coords 1746.752 -44.651 1166.343
+  angles -27.289 120.709 6.204
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes8 {
+  coords 1746.422 -45.03 1166.172
+  angles -27.289 120.709 6.204
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes9 {
+  coords 1743.737 -46.696 1175.528
+  angles -27.931 134.63 -0.273
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ splashes10 {
+  coords 1742.356 -46.634 1174.266
+  angles -27.282 120.642 6.234
+  scale 0.01
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
  }
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{0D51E91E4EA4162A}Prefabs/Rocks/Desert/Desert_Cluster_05.et" {
@@ -2995,6 +3067,10 @@ $grp StaticModelEntity : "{5E7DCD0C74688ADE}PrefabLibrary/DefaultLibrary/Terrain
   coords 1636.913 -43.201 1088.431
   angles 0 -73.883 0
  }
+}
+GenericEntity : "{64E50CAD66237A04}Prefabs/Rocks/Debris/Rock_DesertMonolith_A_SandstoneGrey.et" {
+ coords 1752.723 -44.546 1161.337
+ scale 1.93
 }
 GenericEntity : "{75F1550A245FBB10}Prefabs/Rocks/Debris/Rock_DesertMonolith_G_Sandstone.et" {
  coords 1746.929 -46.355 1172.001

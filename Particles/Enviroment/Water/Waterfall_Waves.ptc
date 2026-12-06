@@ -13,7 +13,7 @@ EffectDef {
    LodMin 0
    LodMax 0
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 5
+   SizeMultiplier 2
    SizeRND 0.5
    RotMultiplier 10
    RotRND 15
@@ -22,7 +22,6 @@ EffectDef {
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   FlipU Random
    Velocity 1
    VelocityRND 0
    AirResistance 0
