@@ -7,12 +7,12 @@ EffectDef {
    ConeAngle 0 0 0
    ConeAngleRndRange 0
    MaxNum 20
-   BirthRate 31.4
+   BirthRate 5
    BirthRateRND 0.5
    Angles 90 0 0
    LodMin 0
    LodMax 2
-   Material "{EB5D0C6C3FC17310}Particles/_Materials/Fluid/Water_Base_Splash_02.emat"
+   Material "{B187125F2BB4CD43}Particles/_Materials/Fluid/Water_Ring_Anim.emat"
    Prefab "{7E8F4D1906873519}Particles/prefabs/Water_Drop.et"
    SizeMultiplier 5
    SizeRND 0.5
@@ -24,16 +24,15 @@ EffectDef {
    AngularFadeOutEnd 0
    VelAngle 0
    FlipU Random
-   Velocity 1
+   Velocity 0.5
    VelocityRND 0
    AirResistance 0
    AirResistanceRND 1
    GravityMultiply 0
    GravityMultiplyRND 0
    AnimOnce 1
-   AnimFPS 25
-   LifetimeByAnim 1
-   Lifetime 0.5
+   AnimFPS 40
+   Lifetime 2
    LifetimeRND 1.2
    Alpha {
     0 0 0.7223 0.9 1 0

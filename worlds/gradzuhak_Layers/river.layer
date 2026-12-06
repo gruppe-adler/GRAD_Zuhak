@@ -543,11 +543,20 @@ $grp SplineShapeEntity {
     }
    }
    ShapePoint "{6A8C785036E0FDC8}" {
-    Position 27.244 1.258 -20.368
+    Position 26.893 1.258 -20.691
     Data {
      SplinePointData SplinePointData {
       InTangent 2.386 0.194 -2.562
       OutTangent 0.035 0.003 -0.038
+     }
+    }
+   }
+   ShapePoint "{6A8C7850378F8348}" {
+    Position 27.846 1.6 -21.773
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 2.701 0.254 -2.717
+      OutTangent 0.079 0.007 -0.08
      }
     }
    }
