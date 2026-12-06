@@ -1,0 +1,18 @@
+GZ_PrefabGeneratorEntity {
+ ID "6349E96A49C2D218"
+ Flags 0x100003 0
+ GeneratorType GeneratorTypeVegetation "{544784003826A2D8}" {
+ }
+ m_PrefabNames {
+  "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et" "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et" "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et" "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et" "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et" "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et"
+ }
+ m_Weights {
+  2 3 2 3 3 5 4
+ }
+ m_fDistance 2
+ m_fOffsetVariance 1
+ m_fGap 3
+ m_fRandomSpacing 1
+ m_bPerlinDens 1
+ m_fPerlinFrequency 20
+}

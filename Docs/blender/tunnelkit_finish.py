@@ -24,15 +24,15 @@ EARTH_EMAT = "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShado
 
 # The inside: dark mud, no sky light (IBL and ambient 0), the one thing that keeps the tunnel dark
 EARTH = """MatPBRBasic {
- Color 0.46 0.35 0.24 1
+ Color 0.8 0.68 0.54 1
  MetalnessScale 0
  Cull none
  DisableFog 1
- BCRMap "{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds"
- NMOMap "{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds"
+ BCRMap "{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds"
+ NMOMap "{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds"
  GlobalMapsUVTransform MatUVTransform "{6AED1700A1000001}" {
-  TilingU 16
-  TilingV 16
+  TilingU 24
+  TilingV 24
  }
 }
 """

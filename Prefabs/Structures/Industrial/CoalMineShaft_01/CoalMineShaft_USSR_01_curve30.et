@@ -1,0 +1,54 @@
+Building {
+ ID "BD9D81FCDB6D4D99"
+ components {
+  GZ_TunnelExposureComponent "{DF714184BF24B195}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+  MeshObject "{20E7BF3B76E11A30}" {
+   Object "{61507B414DA3D1B5}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_Curve30_01.xob"
+  }
+  RigidBody "{177F3F670C41C6D4}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ UndergroundStructure 1
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "98BD3D8F4968793A"
+   coords 2.5 1.6 9.5
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentWhite 55
+   VisiblePercentBlack 90
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "4ECC6095D9CA997E"
+     Box BoundingVolume "{E489071EE7A3F878}" {
+      Size 10.5 4.4 14.5
+     }
+    }
+   }
+  }
+  ParticleEffectEntity : "{F783C1D09963E530}Prefabs/Particles/Water/Water_Drip_Small.et" {
+   ID "420EB42E20E5AD42"
+   coords -0.4 2.95 5.1
+  }
+  $grp GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   {
+    ID "55B7191AC8FD422E"
+    coords -2.239 2.18 2.6
+    angles 0 90 0
+   }
+   {
+    ID "F2AE0BC314AAD841"
+    coords 0.021 2.775 7.656
+    angles 0 105 0
+   }
+  }
+ }
+}

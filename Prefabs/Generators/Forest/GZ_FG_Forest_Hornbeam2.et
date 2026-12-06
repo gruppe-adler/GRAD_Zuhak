@@ -1,0 +1,30 @@
+GZ_ForestGeneratorEntity : "{B4E6722D71322A29}Prefabs/Generators/Forest/GZ_FG_Forest_Hornbeam.et" {
+ ID "17E780A5B49F0FBC"
+ GeneratorType GeneratorTypeForest "{58ACC07B205BBA26}" {
+ }
+ m_aLevels {
+  ForestGeneratorTopLevel Top_level {
+  }
+  ForestGeneratorBottomLevel intermediate {
+   m_aTreeGroups {
+    TreeGroupClass Carpinus {
+     m_aTrees {
+      ForestGeneratorTreeMiddle Carpinus_Betulus_1f {
+       m_fMinScale 0.6
+      }
+     }
+    }
+   }
+  }
+ }
+ m_aClusters {
+  ForestGeneratorCircleCluster Betula {
+   m_fMinCDENSHA 5
+   m_fMaxCDENSHA 10
+  }
+  ForestGeneratorCircleCluster Carpinus_small {
+   m_fMinCDENSHA 15
+   m_fMaxCDENSHA 25
+  }
+ }
+}

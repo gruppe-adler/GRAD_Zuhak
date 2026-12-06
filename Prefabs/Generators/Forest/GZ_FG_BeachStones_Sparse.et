@@ -1,0 +1,82 @@
+GZ_ForestGeneratorEntity : "{5621B92A32AD2EF8}Prefabs/Generators/Forest/GZ_FG_Brushland_Sorbus_Dense.et" {
+ ID "7E4132FBD80F9ED1"
+ GeneratorType GeneratorType "{58B894C714C5D946}" {
+ }
+ m_aLevels {
+  ForestGeneratorBottomLevel intermediate {
+   m_bGenerate 0
+  }
+ }
+ m_aClusters {
+  ForestGeneratorCircleCluster Sorbus {
+   m_bGenerate 0
+  }
+  ForestGeneratorCircleCluster Corylus {
+   m_bGenerate 0
+  }
+  ForestGeneratorCircleCluster Betula {
+   m_bGenerate 0
+  }
+  ForestGeneratorStripCluster Rosa {
+   m_bGenerate 0
+  }
+  ForestGeneratorStripCluster Rubus_Idaeus {
+   m_bGenerate 0
+  }
+  ForestGeneratorCircleCluster Stones {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Stone_01 {
+     m_Prefab "{FC2FFB6EB18CBA53}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_BeachStone_01.et"
+     m_fRandomPitchAngle 5
+     m_fRandomRollAngle 5
+     m_fMinRadius 8
+     m_fMaxRadius 10
+    }
+    SmallForestGeneratorClusterObject Stone_02 {
+     m_Prefab "{907BCF8E0D48357D}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_02/Granite_BeachStone_02.et"
+     m_fRandomPitchAngle 5
+     m_fRandomRollAngle 5
+     m_fMinRadius 7
+     m_fMaxRadius 7
+    }
+    SmallForestGeneratorClusterObject Stone_03 {
+     m_Prefab "{75E7837701ADA216}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_03/Granite_BeachStone_03.et"
+     m_fRandomPitchAngle 5
+     m_fRandomRollAngle 5
+     m_fMinRadius 5
+     m_fMaxRadius 5
+    }
+    SmallForestGeneratorClusterObject Stone_small {
+     m_Prefab "{FC2FFB6EB18CBA53}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_BeachStone_01.et"
+     m_fRandomPitchAngle 5
+     m_fRandomRollAngle 5
+     m_fMinRadius 7
+     m_fMaxRadius 7
+    }
+   }
+   m_fMinCDENSHA 5
+   m_fMaxCDENSHA 5
+  }
+  ForestGeneratorCircleCluster Stones2 {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Stone_01 {
+     m_Prefab "{2A841F5C64F4BCE2}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_02/Granite_BeachCluster_02.et"
+     m_fMinRadius 5
+    }
+    SmallForestGeneratorClusterObject Stone_02 {
+     m_Prefab "{46D02BBCD83033CC}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_01/Granite_BeachCluster_01.et"
+     m_fMinRadius 5
+    }
+    SmallForestGeneratorClusterObject Stone_03 {
+     m_Prefab "{2A841F5C64F4BCE2}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_02/Granite_BeachCluster_02.et"
+    }
+    SmallForestGeneratorClusterObject Stone_small {
+     m_Prefab "{2A841F5C64F4BCE2}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_02/Granite_BeachCluster_02.et"
+     m_fMinRadius 5
+    }
+   }
+   m_fMinCDENSHA 10
+   m_fMaxCDENSHA 10
+  }
+ }
+}

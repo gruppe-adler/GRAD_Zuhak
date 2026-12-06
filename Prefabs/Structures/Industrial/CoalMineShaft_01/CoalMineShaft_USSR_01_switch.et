@@ -1,0 +1,53 @@
+Building {
+ ID "C45CC5A3F92830D8"
+ UndergroundStructure 1
+ components {
+  MeshObject "{2CF8E633F33097A6}" {
+   Object "{FE9ED9E632239B1E}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_TrackSwitch_01.xob"
+  }
+  RigidBody "{55722D75C2BC7908}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{C7EDFE87C81A8074}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "0DD9E9C02BCDDC14"
+   coords 0 1.6 0
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "BB95FB0801962F49"
+     Box BoundingVolume "{00DDFB92BCF71AAF}" {
+      Size 6.8 4.4 11.2
+     }
+    }
+   }
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "80879CEA598A649C"
+   coords -2.15 2.18 -2.50
+   angles 0 90 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "31B8667F5AFB1277"
+   coords -2.15 2.18 2.50
+   angles 0 90 0
+  }
+  ParticleEffectEntity : "{7208B70C20155076}Prefabs/Particles/Dust/Dust_Motes_Short.et" {
+   ID "3EB65B725753E8DA"
+   coords 0.0 1.70 0.0
+   angles 0 0 0
+  }
+ }
+}

@@ -1,0 +1,237 @@
+GZ_ForestGeneratorEntity : "{A172A8B53A3912CC}Prefabs/Generators/Forest/GZ_FG_Forest_base.et" {
+ ID "273EA9A71889EF45"
+ Flags 0x100003 0
+ GeneratorType GeneratorTypeForest "{58ACC07B205BBA26}" {
+ }
+ m_iSeed 15
+ m_bPrintArea 1
+ m_bPrintEntitiesCount 1
+ m_aLevels {
+  ForestGeneratorTopLevel Top_level {
+   m_aTreeGroups {
+    TreeGroupClass Picea_abies {
+     m_aTrees {
+      ForestGeneratorTreeTall Picea_abies_3f {
+       m_Prefab "{59EDDDB5D3B5241F}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_piceaabies_3f.et"
+       m_fRandomPitchAngle 2
+       m_fRandomRollAngle 2
+       m_fMidDistance 1
+       m_fTopDistance 3
+      }
+      ForestGeneratorTreeTall Picea_abies_3d {
+       m_fMinScale 0.801
+       m_Prefab "{D8C5DFD6ECA5F0DC}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_3d.et"
+       m_fRandomPitchAngle 3
+       m_fRandomRollAngle 3
+       m_fWeight 0.2
+       m_fMidDistance 1
+       m_fTopDistance 1
+      }
+      ForestGeneratorTreeTall Picea_abies_2d {
+       m_fMaxScale 0.9
+       m_Prefab "{AFCFB75E18071FAC}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_2d.et"
+       m_fRandomPitchAngle 3
+       m_fRandomRollAngle 3
+       m_fWeight 0.2
+       m_fMidDistance 1
+       m_fTopDistance 1
+      }
+     }
+    }
+   }
+   m_fDensity 1.3
+   m_fClusterRadius 10
+  }
+  ForestGeneratorBottomLevel Bottom_level {
+   m_aTreeGroups {
+    TreeGroupClass Spruces {
+     m_fWeight 0.7
+     m_aTrees {
+      ForestGeneratorTreeShort picea_abies_0 {
+       m_fMinScale 0.75
+       m_Prefab "{053196EF2505964A}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_0.et"
+      }
+      ForestGeneratorTreeShort picea_abies_1s {
+       m_fMinScale 0.6
+       m_Prefab "{CED0732AEAD82213}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_1s.et"
+      }
+      ForestGeneratorTreeShort picea_abies_1f {
+       m_Prefab "{7D5C8883A0DF9D96}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_1f.et"
+       m_fWeight 0.025
+      }
+     }
+    }
+    TreeGroupClass Stubs {
+     m_aTrees {
+      ForestGeneratorTreeShort Picea_abies_stump {
+       m_fMinScale 0.7
+       m_Prefab "{779DF03FAB7A131E}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_stump_01.et"
+       m_fBotDistance 2
+       m_fRandomPitchAngle 10
+       m_fRandomRollAngle 10
+       m_fWeight 1.5
+      }
+      ForestGeneratorTreeShort Picea_abies_stump_02 {
+       m_fMinScale 0.5
+       m_Prefab "{5CA1D12C1B27CAE2}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_stump_02.et"
+       m_fRandomPitchAngle 4
+       m_fRandomRollAngle 4
+       m_fWeight 0.2
+      }
+      FallenTree Picea_abies_fallen {
+       m_fMinScale 0.4
+       m_Prefab "{AA14F25DFBDF4945}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_3d_fallen.et"
+       m_fWeight 0.1
+       m_CapsuleStartInEditor 0 0 12
+       m_CapsuleEndInEditor 0 0 -12
+       m_bAlignToNormal 0
+      }
+      ForestGeneratorTreeShort Picea_abies_stump_03 {
+       m_fMinScale 0.5
+       m_Prefab "{FE5588261B5B0B5B}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_stump_03.et"
+       m_fRandomPitchAngle 4
+       m_fRandomRollAngle 4
+       m_fWeight 0.05
+      }
+     }
+    }
+   }
+   m_fDensity 225
+  }
+  ForestGeneratorBottomLevel Rocks {
+   m_aTreeGroups {
+    TreeGroupClass Boulders {
+     m_aTrees {
+      ForestGeneratorTreeShort GraniteStone_01 {
+       m_fMinScale 0.6
+       m_Prefab "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+       m_fRandomPitchAngle 6
+       m_fRandomRollAngle 6
+      }
+      ForestGeneratorTreeShort GranitStone_022 {
+       m_fMinScale 0.6
+       m_Prefab "{FE383DD7E1E92563}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_02.et"
+       m_fRandomPitchAngle 6
+       m_fRandomRollAngle 6
+      }
+      ForestGeneratorTreeShort GranitStone_03 {
+       m_fMinScale 0.6
+       m_Prefab "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+       m_fRandomPitchAngle 6
+       m_fRandomRollAngle 6
+      }
+     }
+    }
+   }
+   m_fDensity 14
+  }
+ }
+ m_aClusters {
+  ForestGeneratorCircleCluster Betula {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Betula_Pendula_2sw {
+     m_fMinScale 0.6
+     m_Prefab "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et"
+     m_fBotDistance 1.5
+     m_fRandomPitchAngle 2
+     m_fRandomRollAngle 2
+     m_iMinCount 0
+     m_fMinRadius 0
+     m_fMaxRadius 7
+    }
+    SmallForestGeneratorClusterObject corylus_avellana_1s {
+     m_fMinScale 0.6
+     m_fMaxScale 1
+     m_Prefab "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et"
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 0
+     m_fMaxRadius 6
+    }
+    SmallForestGeneratorClusterObject Betula_pendula_1s {
+     m_Prefab "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et"
+     m_fRandomPitchAngle 2
+     m_fRandomRollAngle 2
+     m_iMinCount 1
+     m_iMaxCount 2
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+    SmallForestGeneratorClusterObject Corylus_avellana_1l {
+     m_Prefab "{AD7EFA7B1214DD21}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0l.et"
+     m_iMinCount 1
+     m_iMaxCount 5
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+    SmallForestGeneratorClusterObject Betula_Pendula_1sw {
+     m_Prefab "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et"
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMinCount 1
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+   }
+   m_fMinCDENSHA 0
+   m_fMaxCDENSHA 3
+  }
+  ForestGeneratorCircleCluster BushesStones {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Stone_01 {
+     m_fMinScale 0.5
+     m_Prefab "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+     m_fBotDistance 0.65
+     m_iMaxCount 4
+     m_fMinRadius 0
+     m_fMaxRadius 3
+    }
+    SmallForestGeneratorClusterObject Stone_02 {
+     m_fMinScale 0.5
+     m_Prefab "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+     m_fBotDistance 0.65
+     m_iMinCount 0
+     m_iMaxCount 4
+     m_fMinRadius 0
+     m_fMaxRadius 5
+    }
+    SmallForestGeneratorClusterObject Stone_03 {
+     m_fMinScale 0.5
+     m_fMaxScale 1.2
+     m_Prefab "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et"
+     m_fBotDistance 0.65
+     m_iMaxCount 3
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+    SmallForestGeneratorClusterObject Stone_small {
+     m_fMinScale 0.2
+     m_fMaxScale 0.6
+     m_Prefab "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et"
+     m_iMinCount 0
+     m_iMaxCount 5
+     m_fMinRadius 2
+     m_fMaxRadius 6
+    }
+    SmallForestGeneratorClusterObject betula_pendula_1s {
+     m_fMinScale 0.5
+     m_fMaxScale 0.9
+     m_Prefab "{F1DB9A8115310093}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1f.et"
+     m_fBotDistance 0.3
+     m_iMinCount 0
+     m_fMinRadius 0
+     m_fMaxRadius 3
+    }
+    SmallForestGeneratorClusterObject corylus_avellana_1s {
+     m_Prefab "{B48B7DD4E1C5FE40}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_0.et"
+     m_iMinCount 0
+     m_iMaxCount 3
+     m_fMinRadius 0
+     m_fMaxRadius 3
+    }
+   }
+   m_fMinCDENSHA 0
+   m_fMaxCDENSHA 2
+  }
+ }
+}

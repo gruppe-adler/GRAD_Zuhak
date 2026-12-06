@@ -1,0 +1,104 @@
+Building {
+ ID "2B6560A3CC4A60C8"
+ UndergroundStructure 1
+ components {
+  SignalsManagerComponent "{E59D082F9E246A6A}" {
+  }
+  SCR_BuildingSoundComponent "{61817E5E4814A301}" {
+   Filenames {
+    "{2D22FFF694E4914F}Sounds/Structures/Industrial/CoalMineShaft_01/Structures_CoalMineShaft_01.acp" "{D3F695C98C85D1B1}Sounds/Structures/Industrial/CoalMineShaft_01/Structures_CoalMineShaft_01_WaterDrop.acp"
+   }
+   IncludeInactive 1
+   m_eSpawnType POINTS
+   m_iTimeIntervalMin 2
+   m_iTimeIntervalMax 5
+   m_aSpawnPoints {
+    PointInfo "{B7B324FDC6814535}" {
+     Offset 0 0.5 5.4
+    }
+   }
+  }
+  MeshObject "{4BE23F9008924640}" {
+   Object "{12CD68701FAB0C92}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_BlindShaftTop_01.xob"
+  }
+  RigidBody "{1FBF706A7A15262C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{4529BDBE5C81FCB6}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "C11FF495337B8E6C"
+   coords 0.8 2.4 2.5
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "8DE6B9465BC69C46"
+     Box BoundingVolume "{0268160435B784B3}" {
+      Size 14.5 10.5 13.0
+     }
+    }
+   }
+  }
+  GameEntity : "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et" {
+   ID "F3E15294ACAA7CB4"
+   coords -2.95 0.153 6.74
+   angles 0 180 0
+  }
+  GenericEntity : "{A99A323CB706AF22}Prefabs/Structures/BuildingParts/Eletrical/ElectricCabinetInterior_01.et" {
+   ID "45CE765868AE6CF6"
+   coords 5.56 0.153 3.15
+   angles 0 -90 0
+  }
+  GenericEntity : "{D6EA45FE51108ADC}Prefabs/Structures/BuildingParts/Eletrical/ElectricCabinetInterior_02.et" {
+   ID "2B12AB204288045C"
+   coords 5.56 0.153 4.35
+   angles 0 -90 0
+  }
+  GenericEntity : "{00E174830EAAA1A1}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_Electricity.et" {
+   ID "B31DD48C13B062EA"
+   coords 5.52 1.50 3.15
+   angles 0 -90 0
+  }
+  GenericEntity : "{B34C1D2BE84A8001}Prefabs/Props/Signs/Industrial/SignIndustrial_50x70_1_NoClimbing.et" {
+   ID "B88CDAC1CB5C6083"
+   coords -2.10 1.85 3.70
+   angles 0 180 0
+  }
+  GenericEntity : "{53B76331BB3E6024}Prefabs/Props/Industrial/Mine/MiningLantern_01/MiningLantern_01.et" {
+   ID "3B98C8968D8E04A1"
+   coords 3.60 1.14 2.70
+   angles 0 15 0
+  }
+  GenericEntity : "{47E258BBC8968F11}Prefabs/Props/Industrial/GasTank_01_rusty.et" {
+   ID "F217D64D574F11F7"
+   coords 5.25 0.153 7.20
+   angles 0 -45 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "23D4537BD18B6AD1"
+   coords -3.85 2.40 1.80
+   angles 0 90 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "8EF199EC6ADAD9AE"
+   coords 5.55 2.75 5.40
+   angles 0 -90 0
+  }
+  ParticleEffectEntity : "{7208B70C20155076}Prefabs/Particles/Dust/Dust_Motes_Short.et" {
+   ID "3146FC952B8F8222"
+   coords 1.20 2.60 3.20
+   angles 0 0 0
+  }
+ }
+}

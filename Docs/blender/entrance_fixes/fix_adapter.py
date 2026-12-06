@@ -22,8 +22,8 @@ SIZE = 2048
 
 
 def soil_layer():
-    return ('{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds',
-            '{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds', '0.46 0.35 0.24', 16.0, '1')
+    return ('{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds',
+            '{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds', '0.8 0.68 0.54', 24.0, '1')
 
 
 def room_layers():

@@ -851,1357 +851,1213 @@ $grp SplineShapeEntity {
   IsClosed 1
   LineColor 0 0 0 0
   {
-   ForestGeneratorEntity : "{34930D81E90FC1A9}PrefabLibrary/DefaultLibrary/Generators/Brushlands/FG_Pioneer_Birch2.et" {
+   GZ_ForestGeneratorEntity : "{1879BA96ED6A8C6F}Prefabs/Generators/Forest/GZ_FG_Pioneer_Birch1.et" {
     Flags 0x100003 0
     coords 0 0 0
-    m_iSeed 15340
+    m_iSeed 10349
     {
      $grp SCR_IndestructibleEnvironmentalEntity : "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et" {
       {
-       coords -6.277 -1.827 100.409
-       angles 8.443 88.827 24.187
-       scale 0.786
+       coords -40.964 -1.753 102.913
+       angles -12.25 -7.619 -24.478
+       scale 0.94
       }
       {
-       coords -5.582 -1.856 98.619
-       angles 80.823 133.73 96.622
-       scale 1.148
+       coords -36.226 -1.955 107.428
+       angles 27.983 84.581 -53.999
+       scale 1.187
       }
       {
-       coords -5.243 -1.852 96.263
-       angles -52.961 -146.529 130.428
-       scale 1.166
-      }
-      {
-       coords -1.513 -1.894 99.858
-       angles -7.833 60.388 158.318
-       scale 0.725
-      }
-      {
-       coords -19.154 -1.434 83.76
-       angles -77.451 158.461 9.872
-       scale 1.081
-      }
-      {
-       coords -27.049 -0.516 85.374
-       angles 88.844 99.451 -41.997
-       scale 1.034
-      }
-      {
-       coords -57.642 0.389 87.554
-       angles -21.1 165.141 -127.616
-       scale 1.033
-      }
-      {
-       coords -53.093 -0.035 91.019
-       angles 14.887 133.406 -63.657
-       scale 0.658
-      }
-      {
-       coords -53.178 0.015 89.431
-       angles 4.917 -164.459 -146.007
-       scale 1.074
-      }
-      {
-       coords -57.672 0.329 91.515
-       angles 88.767 109.239 116.727
-       scale 0.688
-      }
-     }
-     $grp Tree : "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et" {
-      {
-       coords -41.948 -0.734 76.438
-       angles -1.326 -52.582 -0.639
-       scale 0.634
-      }
-      {
-       coords -38.169 -0.907 101.745
-       angles 1.809 8.141 0.165
-       scale 0.724
-      }
-      {
-       coords -47.735 -0.516 85.183
-       angles -0.355 -91.914 -2.163
-       scale 0.609
-      }
-      {
-       coords -47.922 -0.641 76.658
-       angles -1.502 38.047 1.468
-       scale 0.61
-      }
-      {
-       coords -60.587 0.575 72.724
-       angles -1.743 -58.141 0.506
-       scale 0.8
-      }
-      {
-       coords -50.244 -0.41 79.932
-       angles -2.85 -157.109 2.518
-       scale 0.64
-      }
-      {
-       coords -7.831 0.188 110.079
-       angles -2.792 82.817 -1.305
-       scale 0.907
-      }
-      {
-       coords -29.251 -0.879 43.615
-       angles -2.094 118.041 2.444
-       scale 0.837
-      }
-      {
-       coords 13.227 -1.508 37.883
-       angles -2.211 93.958 -2.51
-       scale 0.844
-      }
-      {
-       coords -0.839 -1.632 39.935
-       angles 0.379 -26.577 1.345
-       scale 0.592
-      }
-      {
-       coords -9.982 0.205 115.514
-       angles 1.125 67.865 -2.554
-       scale 0.864
-      }
-     }
-     $grp Tree : "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" {
-      {
-       coords -26.363 0.256 19.756
-       angles 1.351 -79.84 -2.807
-       scale 0.901
-      }
-      {
-       coords -25.818 -0.075 24.434
-       angles -0.346 13.36 1.94
-       scale 0.725
-      }
-      {
-       coords -27.212 0.424 18.195
-       angles -0.301 -8.899 -1.774
-       scale 0.835
-      }
-      {
-       coords -24.211 0.112 19.277
-       angles 0.905 86.586 -0.738
-       scale 0.894
-      }
-      {
-       coords -39.545 -0.801 79.488
-       angles -1.441 157.922 -2.123
-       scale 0.73
-      }
-      {
-       coords -39.605 -0.825 82.068
-       angles -1.129 -140.212 2.562
-       scale 0.873
-      }
-      {
-       coords -42.705 -0.827 82.039
-       angles -2.866 -20.117 -1.996
-       scale 0.932
-      }
-      {
-       coords -43.946 -0.659 98.013
-       angles -1.453 98.429 1.97
-       scale 0.936
-      }
-      {
-       coords -36.337 -0.886 96.941
-       angles -1.411 -156.406 2.243
-       scale 0.913
-      }
-      {
-       coords -42.06 -0.721 100.907
-       angles -2.68 -179.5 -1.304
-       scale 0.886
-      }
-      {
-       coords -42.648 -0.749 96.388
-       angles 2.129 -3.977 -0.08
-       scale 0.738
-      }
-      {
-       coords -47.02 -0.675 73.631
-       angles 1.121 -124.732 -1.556
-       scale 0.868
-      }
-      {
-       coords -58.585 0.361 71.313
-       angles 1.402 55.801 2.341
-       scale 0.766
-      }
-      {
-       coords -55.617 0.223 89.258
-       angles 1.001 18.161 1.298
-       scale 0.846
-      }
-      {
-       coords -50.715 -0.469 75.029
-       angles 1.274 32.839 -2.727
-       scale 0.888
-      }
-      {
-       coords -2.572 -1.82 104.296
-       angles -0.926 -65.283 2.576
-       scale 0.771
-      }
-      {
-       coords -6.705 0.02 117.511
-       angles -1.756 -161.218 -2.508
-       scale 0.683
-      }
-      {
-       coords -10.841 0.287 114.632
-       angles 2.24 131.796 1.799
-       scale 0.714
-      }
-      {
-       coords -7.882 0.116 116.278
-       angles 2.435 -157.043 1.928
-       scale 0.825
-      }
-      {
-       coords 16.249 -1.376 22.797
-       angles -2.796 -27.906 -2.662
-       scale 0.718
-      }
-      {
-       coords -25.402 -1.237 49.765
-       angles 2.984 -89.86 -1.414
-       scale 0.814
-      }
-      {
-       coords -37.021 -0.55 43.186
-       angles -1.483 126.72 0.033
-       scale 0.773
-      }
-      {
-       coords -36.12 -1.057 52.81
-       angles 2.579 76.885 2.797
-       scale 0.893
-      }
-      {
-       coords -24.435 -1.237 50.636
-       angles -1.41 -35.443 -1.941
-       scale 0.83
-      }
-      {
-       coords -34.99 -0.89 98.499
-       angles -0.34 -131.466 -0.107
-       scale 0.837
-      }
-      {
-       coords 9.977 -1.451 26.632
-       angles 0.493 -5.856 2.303
-       scale 0.782
-      }
-      {
-       coords 0.835 -0.902 120.953
-       angles -2.031 -155.055 -2.652
-       scale 0.989
-      }
-     }
-     $grp SCR_IndestructibleEnvironmentalEntity : "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et" {
-      {
-       coords -4.529 -1.881 99.855
-       angles -71.062 118.409 -154.824
-       scale 1.006
-      }
-      {
-       coords -4.304 -1.885 97.584
-       angles -79.829 -106.873 -89.058
-       scale 0.982
-      }
-      {
-       coords -3.478 -1.843 103.299
-       angles -78.044 33.531 -137.361
-       scale 0.387
-      }
-      {
-       coords -0.812 -1.9 94.887
-       angles -37.025 110.949 -144.508
-       scale 0.219
-      }
-      {
-       coords -32.165 -0.587 85.803
-       angles -15.705 53.461 55.038
-       scale 0.877
-      }
-      {
-       coords -26.24 -0.607 84.426
-       angles -40.453 118.222 33.905
-       scale 0.831
-      }
-      {
-       coords -32.268 -0.541 87.664
-       angles 52.643 146.595 59.861
-       scale 0.398
-      }
-      {
-       coords -27.441 -0.745 81.734
-       angles 53.835 125.308 -6.548
-       scale 0.597
-      }
-      {
-       coords -28.814 -0.636 82.227
-       angles 35.959 -31.999 -111.976
-       scale 0.385
-      }
-      {
-       coords -52.124 -0.118 87.226
-       angles 37.08 98.556 159.955
-       scale 0.605
-      }
-      {
-       coords -54.99 0.16 88.1
-       angles -9.113 27.719 64.871
-       scale 0.786
-      }
-      {
-       coords -55.963 0.256 88.572
-       angles 29.51 8.224 -12.503
-       scale 0.293
-      }
-     }
-     $grp Tree : "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et" {
-      {
-       coords -40.776 -0.827 81.7
-       angles 1.128 110.57 1.31
-       scale 0.717
-      }
-      {
-       coords -41.81 -0.743 101.553
-       angles -1.903 -162.68 1.355
-       scale 0.772
-      }
-      {
-       coords -56.011 0.011 69.523
-       angles -1.792 -92.65 -1.221
-       scale 0.974
-      }
-      {
-       coords -52.196 -0.258 76.286
-       angles 0.773 51.967 -1.495
-       scale 1.006
-      }
-      {
-       coords 18.498 -1.42 24.944
-       angles 1.936 -74.072 1.107
-       scale 0.839
-      }
-      {
-       coords 6.073 -1.451 25.621
-       angles -1.264 137.147 1.165
-       scale 0.888
-      }
-      {
-       coords -29.461 -1.193 53.139
-       angles -0.28 146.848 0.384
-       scale 1.197
-      }
-      {
-       coords -19.314 -1.338 48.864
-       angles -0.643 120.106 -1.798
-       scale 0.824
-      }
-     }
-     $grp Tree : "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" {
-      {
-       coords -16.577 -1.284 39.722
-       angles -0.046 152.154 1.688
-       scale 0.75
-      }
-      {
-       coords -25.021 -0.793 36.88
-       angles 0.911 -97.979 1.253
-       scale 0.702
-      }
-      {
-       coords -30.634 -0.586 39.113
-       angles 1.946 137.641 -1.406
-       scale 0.703
-      }
-      {
-       coords -24.611 -1.007 41.852
-       angles -1.408 -100.484 -0.878
-       scale 0.767
-      }
-      {
-       coords -24.559 -1.014 81.754
-       angles 1.019 -6.229 -0.993
-       scale 0.669
-      }
-      {
-       coords -29.731 -0.597 84.121
-       angles -1.259 48.122 0.812
-       scale 0.714
-      }
-      {
-       coords -49.042 -0.6 74.16
-       angles 1.618 -125.676 0.398
-       scale 0.797
-      }
-      {
-       coords -52.476 -0.451 68.907
-       angles -1.773 115.679 -0.097
-       scale 0.875
-      }
-      {
-       coords -60.975 0.587 71.286
-       angles 0.655 -57.043 0.433
-       scale 0.77
-      }
-      {
-       coords -54.082 -0.309 68.746
-       angles 0.5 -170.601 0.947
-       scale 0.686
-      }
-      {
-       coords -25.277 -0.047 103.776
-       angles 0.399 -147.946 -1.141
-       scale 0.752
-      }
-      {
-       coords -30.876 -0.508 99.398
-       angles -1.688 -72.479 0.334
-       scale 0.829
-      }
-     }
-     $grp Tree : "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et" {
-      {
-       coords -45.038 -0.762 79.144
-       angles -3.723 -157.109 -3.268
-       scale 0.703
-      }
-      {
-       coords -39.992 -0.833 102.577
-       angles 3.179 45.529 0.477
-       scale 0.97
-      }
-      {
-       coords -41.326 -0.847 95.737
-       angles 3.587 -25.017 -0.327
-       scale 0.912
-      }
-      {
-       coords -54.37 0.062 80.811
-       angles -3.478 -35.871 -1.516
-       scale 0.905
-      }
-      {
-       coords -28.193 -1.302 54.65
-       angles -0.696 21.171 1.46
-       scale 0.215
-      }
-      {
-       coords -26.28 -1.292 55.698
-       angles 0.753 139.025 -1.551
-       scale 0.919
-      }
-     }
-     $grp Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
-      {
-       coords -26.424 -1.016 44.131
-       angles -1.028 -179.698 0.668
-       scale 0.881
-      }
-      {
-       coords -29.061 -0.448 88.701
-       angles -1.67 -67.996 1.573
-       scale 0.886
-      }
-      {
-       coords -16.724 -1.522 85.505
-       angles 1.73 -68.985 -0.869
-       scale 0.812
-      }
-      {
-       coords -55.778 0.112 72.538
-       angles -0.01 -47.726 -0.888
-       scale 0.883
-      }
-      {
-       coords -46.411 -0.666 69.597
-       angles 1.137 122.699 0.77
-       scale 0.747
-      }
-      {
-       coords -20.173 0.052 101.025
-       angles -1.965 -10.393 0.19
-       scale 0.735
-      }
-      {
-       coords -16.819 -0.987 92.12
-       angles -0.579 -13.459 0.342
-       scale 0.626
-      }
-      {
-       coords -24.918 -0.026 101.446
-       angles 1.715 -44.518 1.216
+       coords -40.255 -1.82 104.717
+       angles -33.355 50.39 38.992
        scale 0.845
       }
       {
-       coords -30.558 -0.334 96.172
-       angles 0.604 36.97 1.776
-       scale 0.803
+       coords -38.176 -1.815 104.395
+       angles -36.849 96.084 -175.116
+       scale 0.809
       }
       {
-       coords -22.228 -0.223 92.884
-       angles 0.009 -22.94 -1.294
-       scale 0.886
+       coords -1.238 -1.082 111.953
+       angles -48.215 -25.368 -38.272
+       scale 1.16
       }
       {
-       coords -16.892 -0.495 95.947
-       angles -0.276 -157.571 1.845
-       scale 0.868
+       coords 4.353 -1.271 114.453
+       angles 10.888 -14.222 -132.719
+       scale 0.697
       }
       {
-       coords -24.373 -0.055 99.97
-       angles 0.777 -100.385 0.36
-       scale 0.699
+       coords -3.809 -1.485 106.538
+       angles -47.523 -135.026 -20.715
+       scale 1.185
       }
       {
-       coords -20.288 0.004 99.234
-       angles 0.862 35.201 1.732
-       scale 0.721
+       coords 3.885 -1.556 108.299
+       angles -88.13 -154.824 33.471
+       scale 0.673
       }
       {
-       coords -25.605 0.054 22.026
-       angles -0.687 122.468 1.272
-       scale 0.784
-      }
-      {
-       coords -41.165 -0.805 80.166
-       angles -1.271 132.214 0.675
-       scale 0.978
-      }
-      {
-       coords -40.477 -0.846 98.621
-       angles -1.835 -176.973 -1.506
+       coords 6.422 -1.669 102.194
+       angles 13.997 169.925 -148.265
        scale 0.611
       }
       {
-       coords -57.38 0.384 77.635
-       angles -1.518 18.436 -0.895
-       scale 0.732
+       coords 6.633 -1.41 114.201
+       angles -71.825 -165.305 -117.508
+       scale 0.699
       }
       {
-       coords -1.21 -1.178 111.573
-       angles 0.695 78.148 1.558
-       scale 0.804
+       coords -21.347 -0.936 103.115
+       angles 1.258 147.024 5.741
+       scale 0.765
       }
       {
-       coords -3.063 -0.646 111.912
-       angles -0.132 21.545 0.841
-       scale 0.753
+       coords -28.867 -0.859 98.829
+       angles 31.922 -35.465 -147.842
+       scale 0.68
       }
       {
-       coords -0.027 -0.906 114.334
-       angles 1.652 -7.537 -0.866
-       scale 0.824
+       coords -32.562 -1.95 106.929
+       angles 20.941 89.657 71.996
+       scale 0.821
       }
       {
-       coords 12.849 -1.3 18.933
-       angles -0.874 -54.725 -0.758
-       scale 0.817
-      }
-      {
-       coords 12.419 -1.363 22.335
-       angles 1.207 -35.146 -0.43
-       scale 0.776
-      }
-      {
-       coords -29.369 -1.09 50.374
-       angles -0.402 -100.869 0.898
-       scale 0.685
-      }
-      {
-       coords -30.331 -1.052 47.404
-       angles -0.299 55.878 0.616
-       scale 0.703
-      }
-      {
-       coords -31.031 -0.982 48.984
-       angles 0.503 -73.347 -0.331
-       scale 0.862
-      }
-     }
-    }
-   }
-   ForestGeneratorEntity : "{58C7396155CB4E87}PrefabLibrary/DefaultLibrary/Generators/Brushlands/FG_Pioneer_Birch1.et" {
-    Flags 0x100003 0
-    coords 0 0 0
-    m_iSeed 22399
-    {
-     $grp SCR_IndestructibleEnvironmentalEntity : "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et" {
-      {
-       coords -40.679 -0.801 102.264
-       angles -77.632 138.053 170.15
-       scale 0.829
-      }
-      {
-       coords -39.251 -0.874 102.162
-       angles 27.835 -70.875 64.64
-       scale 0.834
-      }
-      {
-       coords -40.809 -0.715 106.289
-       angles -78.813 141.53 144.7
-       scale 1.163
-      }
-      {
-       coords -45.609 -0.455 104.868
-       angles 75.143 -66.381 54.95
-       scale 0.633
-      }
-      {
-       coords -43.356 -0.645 100.324
-       angles -67.771 -142.003 76.231
-       scale 0.844
-      }
-      {
-       coords -25.249 -1.258 77.947
-       angles 0.939 -85.279 -47.83
-       scale 0.853
-      }
-      {
-       coords -26.565 -0.481 86.265
-       angles 10.586 -81.62 18.947
-       scale 0.726
-      }
-      {
-       coords -17.931 -1.416 86.354
-       angles 32.136 -21.957 -93.299
-       scale 1.142
-      }
-      {
-       coords -28.461 0.116 24.782
-       angles -41.173 69.831 118.629
-       scale 1.169
-      }
-      {
-       coords -28.576 -0.061 27.322
-       angles -57.735 -71.155 -73.962
-       scale 0.946
-      }
-      {
-       coords -28.984 -0.141 29.124
-       angles 6.142 -59.608 114.789
-       scale 0.881
+       coords -23.613 -1.567 107.161
+       angles 73.699 -168.167 80.829
+       scale 0.687
       }
      }
      $grp Tree : "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et" {
       {
-       coords -34.38 -0.247 36.667
-       angles 2.193 -82.752 0.008
-       scale 0.677
+       coords -56.456 0.272 75.904
+       angles 0.009 -18.271 2.676
+       scale 0.669
       }
       {
-       coords -52.1 -0.154 91.438
-       angles -2.632 -75.973 -2.729
-       scale 0.915
+       coords -52.285 -0.334 73.256
+       angles 2.242 -9.185 2.639
+       scale 0.819
       }
       {
-       coords 4.846 -1.527 108.026
-       angles -0.524 19.271 -1.362
-       scale 1.011
+       coords -58.483 -0.082 47.961
+       angles -0.044 -102.879 2.579
+       scale 0.736
       }
       {
-       coords 7.986 -1.77 118.491
-       angles -2.126 157.856 2.634
-       scale 0.678
+       coords -63.311 -0.032 47.209
+       angles -0.516 87.97 1.323
+       scale 0.831
       }
       {
-       coords 2.068 -1.55 109.976
-       angles -1.476 179.533 -2.529
-       scale 0.629
+       coords -48.995 -0.525 78.264
+       angles -1.952 149.572 0.299
+       scale 0.906
       }
       {
-       coords 6.517 -1.609 36.853
-       angles 1.468 78.434 2.733
+       coords -50.206 -0.416 79.986
+       angles 2.126 -174.875 -2.889
+       scale 0.874
+      }
+      {
+       coords -14.07 -1.45 50.197
+       angles -0.282 140.421 0.5
+       scale 0.729
+      }
+      {
+       coords -39.012 0.105 34.178
+       angles 2.269 113.273 -0.516
+       scale 0.777
+      }
+      {
+       coords -34.862 -0.92 49.416
+       angles -1.383 129.983 0.472
        scale 0.837
       }
       {
-       coords 5.567 -1.639 41.333
-       angles 2.868 150.221 -0.894
-       scale 0.852
+       coords -26.872 -1.134 49.744
+       angles -2.622 50.846 1.474
+       scale 0.97
       }
       {
-       coords 0.175 -1.644 39.906
-       angles -2.992 152.484 0.579
-       scale 0.628
+       coords -24.005 -1.284 51.203
+       angles 1.204 -64.107 0.907
+       scale 0.69
       }
       {
-       coords -1.475 -1.429 27.971
-       angles 1.981 -58.097 1.978
-       scale 0.756
+       coords 13.257 -1.487 28.355
+       angles -2.195 -150.309 -1.706
+       scale 1.009
       }
       {
-       coords -33.717 -1.324 61.972
-       angles -2.262 55.01 -1.947
-       scale 0.764
+       coords 7.98 -1.2 16.093
+       angles -0.226 164.503 -2.351
+       scale 0.892
       }
       {
-       coords -41.481 -0.819 54.878
-       angles 0.159 -161.064 -1.094
-       scale 0.911
+       coords 7.747 -1.061 12.712
+       angles 1.097 154.846 -1.128
+       scale 0.775
       }
       {
-       coords -28.687 -1.33 60.717
-       angles 0.875 60.361 -1.224
-       scale 0.823
+       coords 5.963 -1.496 28.372
+       angles 1.012 9.987 -2.561
+       scale 1.063
       }
       {
-       coords -42.161 -0.809 53.569
-       angles 1.356 71.029 -0.099
-       scale 1.037
+       coords 4.996 -1.071 14.167
+       angles 2.028 168.766 -0.505
+       scale 0.896
       }
       {
-       coords -38.124 -0.852 63.391
-       angles -1.953 -0.945 -2.929
-       scale 1.087
+       coords -41.517 -0.593 60.74
+       angles 0.501 41.299 -2.346
+       scale 1.097
       }
       {
-       coords -48.918 -0.294 47.528
-       angles 1.443 -115.734 0.112
-       scale 1.033
+       coords -43.987 -0.57 58.563
+       angles 0.964 -3.933 -0.457
+       scale 1.091
       }
       {
-       coords -51.486 -0.33 55.227
-       angles 2.767 -168.03 -2.127
-       scale 1.017
+       coords -0.705 -0.537 8.364
+       angles 0.835 55.406 -1.67
+       scale 0.687
       }
       {
-       coords -49.052 -0.242 49.669
-       angles 2.627 -118.337 0.554
-       scale 0.715
+       coords -0.178 -0.749 11.118
+       angles 1.229 -46.32 0.776
+       scale 0.984
       }
       {
-       coords -61.772 -0.104 51.423
-       angles 1.641 10.119 1.065
-       scale 1.069
+       coords 2.186 -0.8 10.232
+       angles -2.195 -46.1 0.206
+       scale 0.636
       }
       {
-       coords -52.577 -0.122 46.865
-       angles 0.464 155.253 1.782
-       scale 0.77
+       coords 2.214 -0.518 6.603
+       angles 2.468 -77.599 1.981
+       scale 0.613
       }
       {
-       coords -46.278 -0.447 57.447
-       angles -1.915 -107.131 -1.68
-       scale 0.975
+       coords -32.259 0.646 20.705
+       angles 1.264 65.129 -2.471
+       scale 0.752
       }
       {
-       coords -30.87 -1.335 66.45
-       angles -1.381 9.778 -2.551
-       scale 0.905
+       coords -62.892 0.536 65.206
+       angles 1.868 96.683 0.703
+       scale 0.757
       }
       {
-       coords -23.392 -1.406 67.948
-       angles -2.54 63.074 1.724
-       scale 0.877
+       coords -24.313 -1.374 65.351
+       angles -2.447 157.966 -2.403
+       scale 0.754
       }
       {
-       coords -21.02 -1.416 76.103
-       angles -0.751 -144.42 1.872
-       scale 0.875
+       coords -38.874 -0.992 94.075
+       angles -1.423 -33.619 -1.96
+       scale 0.71
       }
       {
-       coords 5.018 -1.389 116
-       angles -2.093 137.289 -0.446
-       scale 0.96
+       coords -35.657 -0.642 86.389
+       angles 2.36 41.222 -2.344
+       scale 0.942
       }
       {
-       coords -25.716 -0.726 36.328
-       angles -0.476 23.929 -0.421
-       scale 0.902
+       coords 5.856 -0.786 8.547
+       angles -1.263 -121.095 0.041
+       scale 0.848
       }
       {
-       coords -46.8 -0.51 93.141
-       angles 2.206 -65.305 0.808
-       scale 0.897
+       coords 17.913 -1.401 32.662
+       angles -0.955 -168.008 1.288
+       scale 0.872
       }
       {
-       coords -22.608 -1.085 41.61
-       angles -2.732 -38.86 0.21
-       scale 0.662
+       coords -20.514 -0.907 33.108
+       angles 1.428 167.876 -1.178
+       scale 0.922
       }
       {
-       coords -0.569 -1.899 94.415
-       angles 2.107 23.599 0.464
-       scale 0.901
-      }
-      {
-       coords -13.235 -0.229 102.623
-       angles 0.525 -62.02 -1.014
-       scale 0.768
+       coords -14.915 -1.392 65.621
+       angles -0.753 116.711 2.526
+       scale 0.706
       }
      }
      $grp Tree : "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" {
       {
-       coords -55.557 -0.058 45.328
-       angles 1.154 -129.005 1.274
-       scale 0.61
+       coords -53.835 -0.31 70.177
+       angles 2.696 88.662 2.329
+       scale 0.654
       }
       {
-       coords -54.032 -0.006 41.856
-       angles 0.12 -76.379 -2.295
-       scale 0.628
+       coords -53.638 0.006 78.374
+       angles -1.043 166.811 1.115
+       scale 0.959
       }
       {
-       coords -55.523 -0.011 43.192
-       angles 2.841 129.961 0.575
+       coords -58.935 0.434 72.94
+       angles -1.012 -111.504 0.273
+       scale 0.915
+      }
+      {
+       coords -58.466 -0.209 52.643
+       angles 0.127 174.875 -0.654
+       scale 0.86
+      }
+      {
+       coords -62.962 -0.066 49.738
+       angles -1.038 29.719 -2.048
+       scale 0.96
+      }
+      {
+       coords -64.364 -0.004 51.182
+       angles -1.37 -107.515 2.945
+       scale 0.691
+      }
+      {
+       coords -56.686 -0.151 49.696
+       angles -0.098 -47.792 1.777
+       scale 0.949
+      }
+      {
+       coords -50.309 -0.314 81.332
+       angles -0.083 146.771 -0.19
+       scale 0.903
+      }
+      {
+       coords -46.19 -0.719 77.782
+       angles -0.19 -160.834 -0.069
+       scale 0.601
+      }
+      {
+       coords -53.597 -0.023 80.464
+       angles -1.815 81.73 1.95
        scale 0.782
       }
       {
-       coords -35.725 0.05 33.368
-       angles -0.579 61.075 2.081
-       scale 0.765
+       coords -30.225 -0.186 31.724
+       angles -0.535 -118.634 1.572
+       scale 0.912
       }
       {
-       coords 2.686 -1.434 111.743
-       angles -2.768 -12.547 -1.663
-       scale 0.896
-      }
-      {
-       coords 7.593 -1.578 34.411
-       angles 0.941 -87.355 1.307
-       scale 0.818
-      }
-      {
-       coords 13.502 -1.487 35.552
-       angles 0.312 35.817 2.459
-       scale 0.828
-      }
-      {
-       coords -3.093 -1.545 33.877
-       angles -0.654 36.069 0.463
-       scale 0.869
-      }
-      {
-       coords -61.627 -0.053 47.062
-       angles -1.813 27.752 1.533
-       scale 0.925
-      }
-      {
-       coords -24.317 -1.411 63.329
-       angles -0.906 -162.844 2.264
-       scale 0.976
-      }
-      {
-       coords 3.19 -1.848 99.655
-       angles -2.698 119.216 -2.568
-       scale 1.017
-      }
-      {
-       coords 2.868 -1.711 105.481
-       angles 1.4 108.274 1.591
-       scale 0.809
-      }
-      {
-       coords -38.131 -0.755 88.693
-       angles 1.568 -148.979 -0.697
+       coords -37.28 -0.469 42.178
+       angles -0.303 -101.242 -2.663
        scale 0.88
       }
       {
-       coords -38.572 -0.916 99.306
-       angles -2.302 -77.588 2.136
-       scale 0.913
+       coords -18.616 -1.407 56.318
+       angles -2.466 109.943 -0.931
+       scale 1.048
       }
       {
-       coords -34.679 -1.08 54.413
-       angles -2.18 -49.385 1.575
-       scale 0.738
+       coords -16.207 -1.461 58.257
+       angles -2.764 -137.223 -0.016
+       scale 1.049
       }
       {
-       coords -3.802 -0.404 8.983
-       angles 2.174 -64.536 -0.252
-       scale 0.977
+       coords -22.396 -1.346 52.816
+       angles 2.828 57.702 0.55
+       scale 0.866
       }
       {
-       coords -9.877 -1.45 74.532
-       angles -2.675 -38.321 0.074
-       scale 0.717
+       coords -22.998 -1.341 53.802
+       angles -2.523 -157.384 -1.536
+       scale 0.944
       }
       {
-       coords -22.057 -1.42 66.431
-       angles 2.35 16.205 -2.765
-       scale 0.993
+       coords -36.028 -0.94 50.754
+       angles 0.923 -8.13 -0.875
+       scale 0.871
+      }
+      {
+       coords -32.094 -1.405 60.429
+       angles 2.1 7.812 2.902
+       scale 1.022
+      }
+      {
+       coords 7.589 -1.466 27.237
+       angles 0.371 123.963 0.473
+       scale 0.79
+      }
+      {
+       coords 1.563 -1.021 14.758
+       angles 1.319 -176.666 -1.077
+       scale 0.794
+      }
+      {
+       coords 6.108 -1.431 24.712
+       angles 1.385 -114.481 -2.691
+       scale 0.988
+      }
+      {
+       coords 10.368 -1.264 17.841
+       angles -2.884 -53.703 0.261
+       scale 1.015
+      }
+      {
+       coords -50.474 -0.327 58.858
+       angles 1.912 -71.435 -2.084
+       scale 0.968
+      }
+      {
+       coords -36.77 -1.141 60.902
+       angles 2.784 -51.945 -0.888
+       scale 0.835
+      }
+      {
+       coords -42.637 -0.735 69.269
+       angles -1.745 173.315 -0.108
+       scale 0.906
+      }
+      {
+       coords -45.854 -0.65 68.95
+       angles 1.88 12.041 -2.23
+       scale 0.923
+      }
+      {
+       coords -48.072 -0.553 68.142
+       angles -2.474 -162.603 -0.563
+       scale 1.043
+      }
+      {
+       coords -46.113 -0.445 49.768
+       angles -1.774 -167.635 -1.735
+       scale 0.756
+      }
+      {
+       coords -30.144 -1.363 61.168
+       angles -2.274 176.369 1.578
+       scale 0.781
+      }
+      {
+       coords 14.607 -1.465 28.771
+       angles -2.604 -111.416 -0.385
+       scale 0.998
+      }
+      {
+       coords -16.756 -1.431 62.92
+       angles -1.601 -34.223 2.708
+       scale 0.746
+      }
+      {
+       coords -22.002 -0.528 89.216
+       angles 0.928 74.457 0.7
+       scale 0.895
+      }
+      {
+       coords -19.389 -1.412 63.004
+       angles -2.057 65.459 0.244
+       scale 0.72
+      }
+      {
+       coords 5.692 -1.58 105.797
+       angles -2.398 -75.577 -2.377
+       scale 0.905
       }
      }
      $grp SCR_IndestructibleEnvironmentalEntity : "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et" {
       {
-       coords -43.926 -0.564 104.477
-       angles -66.843 24.385 145.156
-       scale 1.043
+       coords -37.716 -1.904 106.581
+       angles -21.556 -75.242 145.848
+       scale 1.031
       }
       {
-       coords -42.36 -0.699 103.574
-       angles 4.834 49.445 -175.732
-       scale 0.779
+       coords -39.012 -1.892 107.07
+       angles 38.223 -62.849 56.779
+       scale 0.643
       }
       {
-       coords -43.963 -0.59 103.06
-       angles 84.718 -110.498 26.071
-       scale 1.043
+       coords -39.469 -1.667 101.793
+       angles -43.353 159.741 63.371
+       scale 0.577
       }
       {
-       coords -40.703 -0.843 98.138
-       angles -62.256 -176.38 -56.378
-       scale 0.293
+       coords -33.209 -1.742 104.085
+       angles 19.985 170.255 -71.04
+       scale 0.513
       }
       {
-       coords -2.504 -0.19 5.116
-       angles -54.274 -159.565 168.634
-       scale 0.965
+       coords 0.873 -1.656 108.39
+       angles -55.972 73.38 57.696
+       scale 0.605
       }
       {
-       coords -24.634 -0.465 87.533
-       angles -16.59 -97.457 -10.251
-       scale 0.674
+       coords 1.458 -1.801 103.66
+       angles 21.221 -160.625 -48.16
+       scale 0.905
       }
       {
-       coords -14.734 -1.594 88.619
-       angles -37.173 151.045 130.23
-       scale 0.582
+       coords -0.265 -1.711 107.75
+       angles 81.329 114.789 -42.128
+       scale 0.328
       }
       {
-       coords -27.204 -0.522 85.327
-       angles -57.889 30.856 -13.316
-       scale 0.22
+       coords -0.202 -1.898 98.583
+       angles 49.176 72.572 -13.733
+       scale 0.581
       }
       {
-       coords -32.978 0.346 26.425
-       angles 38.052 121.556 -5.433
-       scale 0.736
+       coords 4.002 -1.287 115.659
+       angles 81.104 71.507 72.71
+       scale 0.579
       }
       {
-       coords -35.847 0.335 29.239
-       angles 71.77 169.008 18.167
-       scale 0.885
+       coords -1.312 -1.744 106.911
+       angles -25.604 -126.05 -138.284
+       scale 0.329
       }
       {
-       coords -24.666 -0.404 28.48
-       angles 50.149 -129.588 -22.605
-       scale 0.755
+       coords -3.063 -1.033 110.51
+       angles 80.582 -73.226 -72.99
+       scale 0.543
+      }
+      {
+       coords -30.564 -1.344 101.619
+       angles 32.141 7.768 20.836
+       scale 0.821
+      }
+      {
+       coords -23.83 -1.032 102.486
+       angles -17.441 87.608 84.976
+       scale 0.758
+      }
+      {
+       coords -25.111 -1.562 106.005
+       angles -19.732 178.33 -34.256
+       scale 1.037
+      }
+      {
+       coords -29.096 -1.558 103.892
+       angles -18.172 75.846 144.87
+       scale 1.065
+      }
+      {
+       coords -21.653 -1.292 105.996
+       angles 70.309 -132.433 -124.627
+       scale 0.344
       }
      }
      $grp Tree : "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et" {
       {
-       coords -39.824 0.065 35.398
-       angles -1.146 -48.737 1.121
-       scale 0.915
+       coords -51.786 -0.295 75.146
+       angles -1.755 114.866 0.55
+       scale 0.941
       }
       {
-       coords 5.953 -1.299 111.318
-       angles -1.194 -119.777 0.987
-       scale 0.866
+       coords -60.268 -0.029 45.548
+       angles -1.047 71.743 -1.172
+       scale 0.93
       }
       {
-       coords 2.154 -1.443 26.397
-       angles -0.171 119.403 -1.157
-       scale 0.914
+       coords -16.183 -1.274 37.803
+       angles -1.919 -121.425 -0.256
+       scale 1.109
       }
       {
-       coords -2.067 -1.584 35.531
-       angles -1.934 29.214 1.585
-       scale 1.085
+       coords -17.546 -1.398 52.635
+       angles 0.885 -155.307 -1.312
+       scale 0.864
       }
       {
-       coords -34.489 -1.088 51.832
-       angles -0.349 109.702 0.313
-       scale 0.893
-      }
-      {
-       coords -31.697 -1.335 61.942
-       angles 0.707 63.986 0.059
+       coords -7.444 -1.576 46.379
+       angles -1.487 52.505 -1.969
        scale 1.007
       }
       {
-       coords -51.034 -0.204 48.674
-       angles -1.766 142.112 1.298
-       scale 1.1
+       coords -14.211 -1.44 48.565
+       angles 0.83 -57.263 0.219
+       scale 0.832
       }
       {
-       coords -57.563 0.036 41.701
-       angles 1.835 155.461 -1.844
-       scale 1.122
+       coords -41.223 -0.279 40.841
+       angles 1.028 -106.714 -1.437
+       scale 0.887
       }
       {
-       coords -48.102 -0.312 51.814
-       angles -1.107 36.3 0.508
-       scale 1.062
+       coords -29.572 -1.124 49.607
+       angles -1.762 34.498 -1.487
+       scale 0.817
       }
       {
-       coords -28.201 -1.295 71.232
-       angles -1.251 -86.212 1.428
-       scale 1.151
+       coords -32.46 -1.213 55.366
+       angles -1.495 76.951 -0.608
+       scale 1.163
+      }
+      {
+       coords -37.333 -1.064 58.063
+       angles -1.889 -152.484 1.356
+       scale 1.057
+      }
+      {
+       coords 5.496 -1.374 22.307
+       angles 1.321 -79.686 -1.517
+       scale 1.048
+      }
+      {
+       coords -43.287 -0.557 62.303
+       angles 1.415 44.002 -0.382
+       scale 1.14
       }
      }
      $grp Tree : "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" {
       {
-       coords 9.554 -1.388 23.445
-       angles -1.933 149.045 -0.584
-       scale 1.002
+       coords -18.658 -0.737 102.847
+       angles 1.197 109.559 0.164
+       scale 0.785
       }
       {
-       coords 12.61 -1.459 26.765
-       angles -0.629 58.251 -0.205
-       scale 1.008
+       coords -10.223 -0.756 116.205
+       angles 0.272 71.172 0.57
+       scale 0.774
       }
       {
-       coords 12.976 -1.351 21.711
-       angles -1.314 51.044 -0.919
-       scale 0.991
+       coords -12.082 -0.748 104.295
+       angles 0.089 -32.29 -1.823
+       scale 1.026
       }
       {
-       coords -12.018 -1.045 24.334
-       angles -0.419 -144.552 -1.303
-       scale 1.031
+       coords -18.663 -1.161 88.213
+       angles -0.463 -73.171 -0.531
+       scale 0.965
       }
       {
-       coords -2.946 -1.349 25.804
-       angles 0.882 -96.782 -1.12
-       scale 0.985
+       coords -28.948 -1.335 61.558
+       angles -1.468 -72.292 1.947
+       scale 0.878
       }
       {
-       coords -15.707 -1.164 33.405
-       angles 1.054 -170.381 0.603
-       scale 0.766
+       coords -20.344 -0.753 89.313
+       angles 1.62 -32.817 1.612
+       scale 0.705
       }
       {
-       coords -9.134 -0.377 11.651
-       angles 0.202 1.648 -0.378
-       scale 0.781
+       coords -9.918 -1.597 83.763
+       angles -0.522 1.198 1.401
+       scale 1.04
       }
       {
-       coords -20.38 -0.038 16.344
-       angles 1.64 76.226 0.771
-       scale 0.897
+       coords -8.171 -1.508 76.201
+       angles -0.967 -39.003 1.587
+       scale 0.99
       }
       {
-       coords -14.596 -1.252 34.826
-       angles 0.871 51.593 -1.962
-       scale 0.739
+       coords -3.093 -1.848 89.157
+       angles -0.663 124.655 -1.292
+       scale 1.023
       }
       {
-       coords -6.416 -1.233 24.511
-       angles -1.762 -120.029 0.025
-       scale 0.835
+       coords -14.734 -0.054 11.999
+       angles -1.748 -109.284 0.542
+       scale 0.841
       }
       {
-       coords -13.058 -0.052 10.728
-       angles -1.469 24.182 0.601
-       scale 0.893
+       coords 2.154 -0.893 11.715
+       angles 0.725 -111.998 1.778
+       scale 0.903
       }
       {
-       coords -7.88 -0.268 9.603
-       angles -1.291 14.261 1.256
-       scale 0.919
-      }
-      {
-       coords -44.608 -0.77 85.936
-       angles 0.353 120.194 -0.131
-       scale 0.962
-      }
-      {
-       coords -56.621 0.304 79.594
-       angles 0.893 -67.524 1.869
-       scale 0.934
-      }
-      {
-       coords -60.453 0.357 67.241
-       angles -1.983 150.265 1.3
-       scale 0.807
-      }
-      {
-       coords -58.036 0.449 81.746
-       angles 0.107 161.35 -0.663
-       scale 0.812
-      }
-      {
-       coords 1.359 -0.992 119.84
-       angles -1.231 -47.111 -1.163
-       scale 0.865
-      }
-      {
-       coords 3.298 -1.554 108.843
-       angles 0.759 -146.595 -0.559
-       scale 0.943
-      }
-      {
-       coords -1.66 -0.506 120.087
-       angles 1.76 -42.332 0.529
-       scale 0.977
-      }
-     }
-     $grp Tree : "{B2865E0C5A335E76}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_stem_01.et" {
-      {
-       coords 3.387 -1.555 32.241
-       angles -0.894 5.599 0.343
-       scale 0.626
-      }
-      {
-       coords -29.277 -1.277 73.08
-       angles -5.61 148.077 1.482
+       coords -18.999 -0.139 15.516
+       angles 0.018 51.264 1.835
        scale 0.748
       }
+      {
+       coords -51.204 -1.221 98.368
+       angles 1.203 -111.207 1.574
+       scale 0.876
+      }
+      {
+       coords -49.131 -0.367 87.983
+       angles -0.801 130.489 -0.623
+       scale 0.856
+      }
+     }
+     Tree : "{B2CF1BEA5DA54CAB}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3sw.et" {
+      coords -0.384 -0.084 2.115
+      angles 0.067 17.919 0.281
+      scale 1.162
      }
      $grp Tree : "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et" {
       {
-       coords -39.149 0.165 33.557
-       angles -1.14 -129.291 2.777
-       scale 0.862
+       coords -64.821 -0.007 46.128
+       angles 3.081 -46.078 -2.703
+       scale 1
       }
       {
-       coords 8.998 -1.513 29.548
-       angles -3.512 -177.149 2.587
-       scale 1.092
+       coords -1.263 -1.651 44.198
+       angles -1.179 -146.661 -1.102
+       scale 1.132
       }
       {
-       coords -53.03 -0.211 50.787
-       angles 3.218 -74.028 1.186
-       scale 1.181
+       coords -34.407 -0.165 35.438
+       angles 2.88 44.804 0.163
+       scale 1.113
       }
       {
-       coords -56.646 -0.236 53.396
-       angles 0.407 77.071 2.8
-       scale 1.049
+       coords -30.617 -1.148 52.252
+       angles -2.274 11.415 1.425
+       scale 0.888
       }
       {
-       coords -33.216 -1.026 75.417
-       angles -3.686 111.438 -3.19
-       scale 0.877
+       coords -29.208 -1.306 56.055
+       angles -2.173 -105.769 -2.54
+       scale 0.84
+      }
+      {
+       coords 10.871 -1.52 29.717
+       angles 0.704 22.16 2.005
+       scale 1.142
+      }
+      {
+       coords 2.878 -0.464 5.421
+       angles -0.768 24.819 0.793
+       scale 1.012
+      }
+      {
+       coords -2.9 -0.688 12.055
+       angles -1.116 93.683 -2.155
+       scale 0.948
       }
      }
      $grp Tree : "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et" {
       {
-       coords 18.857 -1.386 29.966
-       angles -0.887 163.712 1.508
-       scale 0.741
-      }
-      {
-       coords 0.521 -1.464 28.22
-       angles 0.383 116.799 -1.805
-       scale 0.798
-      }
-      {
-       coords -4.434 -1.383 27.686
-       angles -1.862 -155.725 0.634
-       scale 0.844
-      }
-      {
-       coords -20.155 -0.437 22.924
-       angles 0.676 -52.813 1.836
-       scale 0.886
-      }
-      {
-       coords -16.406 -0.539 19.588
-       angles 0.583 -49.945 0.916
-       scale 0.967
-      }
-      {
-       coords -9.698 -0.742 17.375
-       angles -0.888 94.837 0.363
+       coords -14.09 -1.05 114.263
+       angles 1.424 153.209 -0.342
        scale 0.769
       }
       {
-       coords -48.231 -0.613 78.531
-       angles 0.467 -16.238 -1.671
-       scale 0.781
+       coords -16.839 -1.197 110.753
+       angles 1.792 154.538 -0.485
+       scale 0.793
+      }
+      {
+       coords -25.504 -1.234 77.984
+       angles 1.842 -4.922 0.821
+       scale 0.86
+      }
+      {
+       coords -22.072 -1.39 71.285
+       angles -1.39 173.644 1.926
+       scale 0.851
+      }
+      {
+       coords -11.34 -1.487 79.766
+       angles 0.192 84.015 0.775
+       scale 0.726
+      }
+      {
+       coords -8.44 -0.291 10.236
+       angles 0.016 -13.799 1.255
+       scale 0.909
+      }
+      {
+       coords -9.985 -0.096 8.977
+       angles 1.321 65.59 -1.813
+       scale 0.913
+      }
+      {
+       coords -11.183 -0.146 10.41
+       angles -0.486 -17.018 -0.443
+       scale 0.837
+      }
+      {
+       coords -54.82 -0.983 99.081
+       angles 0.348 113.262 -1.334
+       scale 0.719
       }
      }
      $grp Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
       {
-       coords 10.981 -1.48 27.919
-       angles -0.484 129.95 -1.22
-       scale 0.868
+       coords -11.742 -0.734 108.54
+       angles 1.515 82.07 1.709
+       scale 0.922
       }
       {
-       coords 14.698 -1.418 25.029
-       angles 0.226 81.532 0.187
-       scale 0.876
+       coords -10.616 -0.708 112.368
+       angles -0.47 -172.249 0.534
+       scale 0.94
       }
       {
-       coords 18.932 -1.393 26.74
-       angles -0.132 16.678 -0.592
-       scale 1.033
+       coords -23.943 -1.369 63.884
+       angles -0.887 -164.185 -0.787
+       scale 0.887
       }
       {
-       coords 7.691 -1.437 25.592
-       angles 0.272 100.594 0.724
-       scale 1.003
+       coords -21.117 -1.416 80.391
+       angles -1.027 139.926 0.183
+       scale 0.855
       }
       {
-       coords 18.417 -1.394 31.764
-       angles -0.487 159.713 0.781
-       scale 0.774
+       coords -23.835 -1.064 82.179
+       angles -0.734 104.593 0.537
+       scale 1.09
       }
       {
-       coords 9.543 -1.301 19.414
-       angles -0.772 93.332 -1.727
-       scale 0.829
+       coords -24.906 -0.728 84.26
+       angles -0.426 -172.787 0.941
+       scale 0.724
       }
       {
-       coords -0.904 -1.512 31.649
-       angles 0.42 -55.098 0.568
-       scale 0.847
+       coords -26.745 -1.369 64.323
+       angles -1.584 -20.325 -1.462
+       scale 0.969
       }
       {
-       coords -10.615 -0.938 20.612
-       angles 0.207 47.473 1.025
-       scale 0.726
+       coords -23.165 -1.409 67.366
+       angles -0.978 56.801 0.753
+       scale 0.757
       }
       {
-       coords 3.309 -1.531 30.148
-       angles -1.368 172.139 1.687
+       coords -28.589 -1.308 71.668
+       angles -0.127 -95.749 0.741
+       scale 0.915
+      }
+      {
+       coords -28.802 -1.258 74.324
+       angles 1.243 -114.701 0.154
        scale 1.049
       }
       {
-       coords -8.472 -1.228 24.776
-       angles -1.394 13.612 -1.348
-       scale 1.052
+       coords -5.734 -1.789 88.502
+       angles 0.112 -42.529 0.802
+       scale 0.724
       }
       {
-       coords -9.306 -1.321 30.161
-       angles 1.039 151.122 -1.35
-       scale 0.904
-      }
-      {
-       coords 2.072 -1.61 37.544
-       angles -1.358 70.963 1.42
-       scale 1.084
-      }
-      {
-       coords -25.521 -0.229 26.597
-       angles 0.82 -24.621 -0.424
-       scale 0.95
-      }
-      {
-       coords -11.364 -1.167 27.476
-       angles -0.506 -162.68 -1.969
-       scale 0.971
-      }
-      {
-       coords -12.288 -0.894 20.577
-       angles 1.775 37.069 0.153
-       scale 0.91
-      }
-      {
-       coords -23.857 -0.122 22.646
-       angles -0.971 -84.356 -1.142
-       scale 0.796
-      }
-      {
-       coords -18.122 -0.61 23.582
-       angles -1.609 70.996 0.586
-       scale 0.971
-      }
-      {
-       coords -4.429 -1.118 20.359
-       angles -0.961 161.043 -0.662
-       scale 0.959
-      }
-      {
-       coords -6.637 -0.982 19.079
-       angles 1.423 128.072 1.459
-       scale 0.981
-      }
-      {
-       coords -5.578 -0.827 15.674
-       angles -1.925 40.156 -0.211
-       scale 0.73
-      }
-      {
-       coords -40.957 -0.829 82.444
-       angles -1.313 -119.7 0.58
-       scale 1.089
-      }
-      {
-       coords -48.24 -0.626 76.457
-       angles -0.495 172.864 0.193
-       scale 0.92
-      }
-      {
-       coords -50.493 -0.385 77.271
-       angles -1.303 -141.981 -1.024
-       scale 1.061
-      }
-      {
-       coords -53.153 -0.062 79.561
-       angles -0.989 74.742 -0.952
-       scale 0.992
-      }
-      {
-       coords -48.603 -0.519 80.365
-       angles 0.908 75.764 -0.04
-       scale 0.962
-      }
-      {
-       coords -38.181 -0.844 78.321
-       angles -0.234 79.423 0.543
-       scale 1.052
-      }
-      {
-       coords 0.18 -0.932 114.44
-       angles -1.791 -30.719 -1.795
+       coords -12.642 -0.621 17.691
+       angles 1.584 109.405 1.839
        scale 0.81
       }
       {
-       coords -5.871 0.145 113.817
-       angles 0.497 0.89 0.361
-       scale 0.852
+       coords -6.59 -0.674 13.891
+       angles -1.288 2.955 -1.368
+       scale 1.069
       }
       {
-       coords -6.582 0.16 111.661
-       angles -1.184 -33.883 -1.975
-       scale 0.793
+       coords -11.82 -0.433 14.823
+       angles -0.818 -33.202 -1.123
+       scale 0.911
       }
       {
-       coords -52.786 -0.031 94.499
-       angles -0.696 -106.626 1.829
-       scale 0.879
+       coords -4.343 -0.745 13.97
+       angles -0.579 110.746 -1.773
+       scale 0.981
       }
       {
-       coords -50.695 -0.201 93.306
-       angles -0.469 -4.505 0.029
-       scale 0.616
+       coords -52.756 -0.038 88.09
+       angles -0.424 -88.541 0.61
+       scale 1.058
       }
       {
-       coords 4.714 -1.258 113.5
-       angles -0.767 -23.632 -0.538
-       scale 0.896
+       coords -56.678 0.332 85.334
+       angles -1.413 -78.818 0.991
+       scale 0.709
       }
       {
-       coords 2.995 -1.579 34.073
-       angles -0.986 129.709 -1.543
-       scale 0.888
+       coords -55.23 -0.494 94.912
+       angles -1.216 -156.186 -0.353
+       scale 0.711
       }
       {
-       coords 7.456 -1.547 31.649
-       angles 0.623 -14.876 0.548
-       scale 0.801
+       coords -54.748 0.006 73.753
+       angles -1.684 1.593 -0.096
+       scale 0.62
       }
       {
-       coords -32.361 -1.107 53.679
-       angles 1.281 -150.924 -0.797
-       scale 0.905
+       coords -35.208 -0.535 41.587
+       angles 0.254 -42.705 -1.999
+       scale 0.954
       }
       {
-       coords -32.943 -1.192 57.984
-       angles -1.489 -75.544 1.36
-       scale 0.758
+       coords -27.027 -1.303 54.358
+       angles 0.334 -27.225 1.214
+       scale 0.72
       }
       {
-       coords 1.528 -1.468 111.421
-       angles 0.937 125.38 1.792
-       scale 0.731
+       coords 8.322 -1.341 21.299
+       angles 1.426 -139.619 -1.97
+       scale 0.708
       }
       {
-       coords 1.765 -1.191 114.09
-       angles 1.38 178.731 1.441
-       scale 0.776
+       coords -1.975 -0.16 4.034
+       angles 1.626 -6.625 0.943
+       scale 0.703
+      }
+      {
+       coords -3.654 -0.219 6.508
+       angles -1.171 -26.588 0.697
+       scale 0.816
+      }
+     }
+    }
+   }
+   GZ_ForestGeneratorEntity : "{95A69CA1797F39D4}Prefabs/Generators/Forest/GZ_FG_Pioneer_Birch2.et" {
+    Flags 0x100003 0
+    coords 0 0 0
+    m_iSeed 22015
+    {
+     $grp SCR_IndestructibleEnvironmentalEntity : "{1BA4712EED0CB208}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_03.et" {
+      {
+       coords -14.123 -0.896 96.555
+       angles 77.868 73.699 -122.716
+       scale 0.648
+      }
+      {
+       coords -34.229 -0.478 40.202
+       angles -35.487 -5.136 -150.726
+       scale 0.797
+      }
+      {
+       coords -39.774 0.189 33.415
+       angles -7.746 -9.498 -76.775
+       scale 1.146
+      }
+      {
+       coords -40.158 -0.129 38.41
+       angles -26.45 177.149 169.848
+       scale 0.805
+      }
+      {
+       coords -37.897 -0.789 90.507
+       angles -63.767 132.406 -152.671
+       scale 1.056
+      }
+     }
+     $grp Tree : "{425761285F36BF16}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1s.et" {
+      {
+       coords -23.346 -1.375 56.356
+       angles -0.329 -31.268 2.173
+       scale 0.938
+      }
+      {
+       coords -28.308 -1.32 56.395
+       angles -1.943 148.067 2.778
+       scale 0.64
+      }
+      {
+       coords 3.238 -0.504 5.781
+       angles 0.23 67.941 0.841
+       scale 0.657
+      }
+      {
+       coords 1.518 -0.267 3.391
+       angles 0.596 100.902 2.146
+       scale 0.717
+      }
+      {
+       coords -32.375 -2.114 111.063
+       angles 2.567 105.362 0.065
+       scale 1.09
+      }
+      {
+       coords -55.281 0.177 78.211
+       angles 0.548 153.835 -1.22
+       scale 0.552
+      }
+      {
+       coords 3.69 -1.253 115.435
+       angles -1.397 44.386 -2.822
+       scale 0.844
+      }
+     }
+     $grp Tree : "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" {
+      {
+       coords 5.145 -0.339 1.348
+       angles -0.009 157.087 -0.462
+       scale 0.672
+      }
+      {
+       coords -51.7 -0.23 51.76
+       angles -2.402 -173.941 1.851
+       scale 0.943
+      }
+      {
+       coords -49.492 -0.329 54.37
+       angles -1.275 -121.985 0.963
+       scale 0.647
+      }
+      {
+       coords -30.609 -1.775 105.292
+       angles 2.306 128.401 -2.251
+       scale 0.618
+      }
+      {
+       coords -52.951 -0.269 53.214
+       angles -1.786 177.27 -1.449
+       scale 0.976
+      }
+      {
+       coords -51.026 -0.295 51.874
+       angles -1.176 44.166 1.284
+       scale 0.93
+      }
+      {
+       coords -8.995 -1.454 35.475
+       angles 2.878 -7.768 -0.709
+       scale 0.726
+      }
+      {
+       coords 1.766 -0.19 1.724
+       angles -1.009 -151.352 1.482
+       scale 0.954
+      }
+     }
+     $grp SCR_IndestructibleEnvironmentalEntity : "{926C09375D2DAA4D}PrefabLibrary/DefaultLibrary/Rocks/Granite/GraniteStone_01.et" {
+      {
+       coords -15.585 -0.723 95.679
+       angles -19.392 -152.204 88.575
+       scale 0.797
+      }
+      {
+       coords -17.252 -0.401 97.225
+       angles 20.023 169.063 82.197
+       scale 0.354
+      }
+      {
+       coords -18.565 -0.424 99.341
+       angles -27.483 -1.011 -118.244
+       scale 0.416
+      }
+      {
+       coords -13.607 -1.511 92.373
+       angles 86.866 28.4 131.23
+       scale 0.273
+      }
+      {
+       coords -41.801 -0.379 42.566
+       angles 48.918 48.253 178.55
+       scale 0.656
+      }
+      {
+       coords -37.715 -0.313 39.53
+       angles -76.593 -159.603 -120.958
+       scale 0.947
+      }
+      {
+       coords -37.324 -0.118 36.508
+       angles 63.14 -153.676 -15.898
+       scale 0.499
+      }
+      {
+       coords -44.44 0.077 36.901
+       angles -33.053 -105.922 116.695
+       scale 0.511
+      }
+      {
+       coords -38.742 -0.604 45.052
+       angles -29.647 -124.138 -119.452
+       scale 0.343
+      }
+      {
+       coords -30.208 -0.729 41.383
+       angles -71.688 124.045 -6.317
+       scale 0.525
+      }
+      {
+       coords -41.512 -0.778 78.147
+       angles -41.7 -43.265 115.3
+       scale 1.021
+      }
+      {
+       coords -38.799 -0.773 84.179
+       angles -72.045 104.824 63.508
+       scale 0.99
+      }
+      {
+       coords -44.623 -0.791 80.36
+       angles -8.213 142.376 -103.313
+       scale 0.976
+      }
+      {
+       coords -49.266 -0.423 81.571
+       angles -84.724 72.534 150.336
+       scale 0.522
+      }
+      {
+       coords -47.567 -0.649 78.62
+       angles -59.213 -160.295 -14.892
+       scale 0.227
+      }
+     }
+     $grp Tree : "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et" {
+      {
+       coords -29.209 -1.28 55.679
+       angles -0.082 -32.07 -1.801
+       scale 0.736
+      }
+      {
+       coords 4.453 -0.557 5.642
+       angles 1.864 173.765 -0.378
+       scale 0.743
+      }
+      {
+       coords -46.731 -0.368 51.874
+       angles -0.94 -57.548 0.659
+       scale 0.814
+      }
+      {
+       coords 4.11 -1.646 105.949
+       angles -1.621 -35.871 -0.814
+       scale 1.065
+      }
+     }
+     $grp Tree : "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" {
+      {
+       coords -20.619 -1.258 106.607
+       angles 1.823 -88.333 -1.955
+       scale 0.717
+      }
+      {
+       coords -22.928 -1.566 107.719
+       angles 1.064 9.174 0.162
+       scale 0.693
+      }
+      {
+       coords -29.207 -0.586 83.99
+       angles -0.496 -106.648 -0.045
+       scale 0.691
+      }
+      {
+       coords -37.997 -0.801 80.253
+       angles 1.013 62.558 -0.67
+       scale 0.687
+      }
+      {
+       coords -40.17 -0.761 76.526
+       angles -1.336 172.216 0.578
+       scale 0.664
+      }
+      {
+       coords -37.964 -0.855 77.803
+       angles 1.72 19.996 -0.85
+       scale 0.876
+      }
+      {
+       coords -40.53 -0.827 81.62
+       angles 0.404 133.664 -1.381
+       scale 0.826
+      }
+      {
+       coords -33.262 -1.234 64.903
+       angles 1.785 -171.831 1.301
+       scale 0.823
+      }
+      {
+       coords -28.312 -1.351 68.142
+       angles 1.755 114.888 -1.819
+       scale 0.875
+      }
+      {
+       coords -40.784 -0.738 71.567
+       angles -0.931 -85.806 0.687
+       scale 0.875
+      }
+      {
+       coords -37.163 -0.917 75.274
+       angles -1.587 71.842 0.686
+       scale 0.772
+      }
+     }
+     Tree : "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et" {
+      coords 7.13 -1.563 104.422
+      angles 3.523 -83.971 -0.874
+      scale 0.303
+     }
+     $grp Tree : "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" {
+      {
+       coords -10.819 -0.702 109.929
+       angles 1.767 28.653 -0.013
+       scale 0.625
+      }
+      {
+       coords -23.229 -1.101 103.354
+       angles 0.201 150.254 1.146
+       scale 0.673
+      }
+      {
+       coords -20.596 -1.546 110.13
+       angles -1.455 -39.211 1.632
+       scale 0.832
+      }
+      {
+       coords -13.179 -0.89 111.957
+       angles 0.044 91.662 -0.889
+       scale 0.754
+      }
+      {
+       coords -31.912 -0.689 81.768
+       angles 0.835 -96.727 0.266
+       scale 0.63
+      }
+      {
+       coords -30.159 -0.681 81.194
+       angles -0.764 10.58 -0.283
+       scale 0.894
+      }
+      {
+       coords -32.938 -0.673 83.248
+       angles 1.561 1.989 0.91
+       scale 0.662
+      }
+      {
+       coords -9.209 -1.505 77.949
+       angles -0.523 -175.666 1.205
+       scale 0.626
+      }
+      {
+       coords -32.607 -1.08 74.701
+       angles -1.336 108.702 -0.761
+       scale 0.676
+      }
+      {
+       coords -42.054 -0.695 66.883
+       angles 0.724 14.799 -0.331
+       scale 0.69
+      }
+      {
+       coords -42.073 -0.735 76
+       angles 1.416 -133.005 1.132
+       scale 0.846
+      }
+      {
+       coords -45.894 -0.731 78.376
+       angles 0.879 104.45 1.372
+       scale 0.666
+      }
+      {
+       coords -29.824 -1.244 72.28
+       angles -1.535 62.459 1.842
+       scale 0.623
+      }
+      {
+       coords -38.784 -0.795 72.4
+       angles 0.801 89.618 -1.183
+       scale 0.77
+      }
+      {
+       coords -26.464 -1.303 56.641
+       angles -0.878 -174.259 1.428
+       scale 0.847
+      }
+      {
+       coords 4.132 -0.391 2.826
+       angles -0.741 62.382 -0.248
+       scale 0.68
+      }
+      {
+       coords -48.038 -0.343 52.637
+       angles 1.783 68.985 -1.359
+       scale 0.662
+      }
+      {
+       coords -47.011 -0.405 54.257
+       angles -0.004 -56.175 -1.623
+       scale 0.902
+      }
+      {
+       coords 3.721 -1.745 103.26
+       angles 1.388 30.872 -0.975
+       scale 0.735
       }
      }
     }

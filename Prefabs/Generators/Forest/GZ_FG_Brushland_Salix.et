@@ -1,0 +1,109 @@
+GZ_ForestGeneratorEntity {
+ ID "8ABBD9470A5B9BD3"
+ m_bAvoidObjects 1
+ m_bAvoidRoads 1
+ m_bAvoidRivers 1
+ m_bAvoidPowerLines 1
+ m_bAvoidTracks 1
+ m_bAvoidLakes 1
+ m_bRegenerateByObstacleChanges 1
+ Flags 0x100003 0
+ GeneratorType GeneratorTypeVegetation "{58B894C6903CA750}" {
+ }
+ m_iSeed 65
+ m_aClusters {
+  ForestGeneratorCircleCluster Salix {
+   m_aObjects {
+    SmallForestGeneratorClusterObject b_salix_cinerea_1 {
+     m_Prefab "{9CC816FDA9E08938}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1.et"
+     m_fBotDistance 0.75
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMaxCount 5
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+    SmallForestGeneratorClusterObject b_salix_cinerea_1w {
+     m_Prefab "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et"
+     m_fBotDistance 0.5
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMaxCount 5
+     m_fMaxRadius 12
+    }
+   }
+   m_fMinCDENSHA 4
+   m_fMaxCDENSHA 12
+  }
+  ForestGeneratorCircleCluster Salix2 {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Salix_cinerea_1 {
+     m_fMinScale 0.75
+     m_fMaxScale 1
+     m_Prefab "{9CC816FDA9E08938}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1.et"
+     m_fBotDistance 1.2
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMinCount 0
+     m_iMaxCount 5
+     m_fMinRadius 0
+     m_fMaxRadius 4
+    }
+    SmallForestGeneratorClusterObject salix_cinerea_1w {
+     m_fMinScale 0.75
+     m_fMaxScale 1
+     m_Prefab "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et"
+     m_fBotDistance 1.25
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMinCount 0
+     m_iMaxCount 7
+     m_fMinRadius 2
+     m_fMaxRadius 6
+    }
+    SmallForestGeneratorClusterObject Salix_cinerea_1wSmall {
+     m_fMinScale 0.6
+     m_fMaxScale 0.8
+     m_Prefab "{932E56F57F6F0C9A}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_salix_cinerea_1w.et"
+     m_fRandomPitchAngle 1
+     m_fRandomRollAngle 1
+     m_iMinCount 0
+     m_iMaxCount 6
+     m_fMinRadius 4
+     m_fMaxRadius 8
+    }
+   }
+   m_fMinCDENSHA 2
+   m_fMaxCDENSHA 7
+  }
+  ForestGeneratorCircleCluster Salix_tree {
+   m_aObjects {
+    MiddleForestGeneratorClusterObject Salix_Fragilis_2s {
+     m_fMinScale 0.6
+     m_Prefab "{5D765B912A33A615}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_salix_fragilis_2s.et"
+     m_fRandomPitchAngle 2
+     m_fRandomRollAngle 2
+     m_iMaxCount 5
+     m_fMinRadius 2
+     m_fMaxRadius 7
+     m_fMidDistance 3
+    }
+    BigForestGeneratorClusterObject Salix_Fragilis_3s {
+     m_fMinScale 0.7
+     m_fMaxScale 1.1
+     m_Prefab "{2A7C3319DE914965}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_salix_fragilis_3s.et"
+     m_fRandomPitchAngle 1.5
+     m_fRandomRollAngle 1.5
+     m_iMinCount 0
+     m_iMaxCount 3
+     m_fMinRadius 0
+     m_fMaxRadius 4
+     m_fMidDistance 2
+     m_fTopDistance 1.5
+    }
+   }
+   m_fMinCDENSHA 0
+   m_fMaxCDENSHA 4
+  }
+ }
+}

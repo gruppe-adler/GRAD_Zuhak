@@ -1,0 +1,20 @@
+GZ_PrefabGeneratorEntity {
+ ID "01F75B2820F32A85"
+ Flags 0x100003 0
+ GeneratorType GeneratorTypeVegetation "{754C5B2FB2784DD4}" {
+ }
+ m_PrefabNames {
+  "{960EA50FD57CD7D5}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_1sw.et" "{531BB93086610CA1}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_0.et" "{C8E68C4C6AF159DA}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2sw.et" "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et" "{AC43B039B67361F6}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3s.et" "{DB49D8B142D18E86}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_2s.et" "{B2CF1BEA5DA54CAB}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_betula_pendula_3sw.et"
+ }
+ m_Weights {
+  0.5 0.3 0.3 0.5 1 1 0.1 0.1 0.1
+ }
+ m_fDistance 2.8
+ m_fOffsetVariance 4
+ m_bPerlinDens 1
+ m_bPerlinSize 1
+ m_fPerlinFrequency 50
+ m_fPerlinSeed 0
+ m_fPerlinAmplitude 10
+ m_fPerlinThrowAway 1
+}

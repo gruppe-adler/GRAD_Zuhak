@@ -1,0 +1,48 @@
+Building {
+ ID "7C921C2C8A3DC465"
+ UndergroundStructure 1
+ components {
+  MeshObject "{C0AD6D61B1BEBD99}" {
+   Object "{932FC53AC11C71C9}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_ShaftTube_4m.xob"
+  }
+  RigidBody "{320813388EFBC6E5}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{1ACFFCD087395D59}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "686FC507B453D09B"
+   coords -0.8 2.0 5.4
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "389BBCCC8D71ECCB"
+     Box BoundingVolume "{24D0C905C0B45125}" {
+      Size 6.8 4.4 4.4
+     }
+    }
+   }
+  }
+  GameEntity : "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et" {
+   ID "CDE0D7748362C7A5"
+   coords -2.95 4.153 6.74
+   angles 0 180 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "D9F5AFEB1EE0CD47"
+   coords -3.55 2.20 5.40
+   angles 0 90 0
+  }
+ }
+}

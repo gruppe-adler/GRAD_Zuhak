@@ -1,8 +1,12 @@
 """Cables and a few lamps for every room and cave: a cable from each opening through the piece, close to its walls and
 roof, clipped on, with lamps on small wall brackets.
+Every opening carries the cable to the same two spots, one per wall, on the joint plane: CABLE_Z (1.68 m) above the floor
+and CABLE_X (72.5 cm) either side of the middle, which is where the tunnel segments' cable (right or left handed) starts and
+ends. Each spot has a small junction box, and a loop over the arch feeds both, so either neighbour connects.
   python ts_rooms.py                 Blender: routes and models into staging/rooms (+ rooms.json with checks)
   python ts_rooms.py install         models, lamp prefab and the child entities in the piece prefabs
   python ts_rooms.py build           the running Workbench builds the new models
+  python ts_rooms.py check           Blender: every opening of every piece with a cable ends on those spots
 TS_ONLY=a,b limits to pieces whose name contains one of these. The piece models are only read."""
 import glob, hashlib, heapq, json, math, os, re, shutil, subprocess, sys
 
@@ -17,6 +21,7 @@ LAMP_ET = 'Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et'
 BOXES = ('TT_Room_Commander',)             # pieces that get the grid's power box
 BOX_ET = '{D1B244AD4699DBAB}Prefabs/Tunnels/TT/Power/TT_PowerBox.et'
 CLIPS = 2.0                                   # metres of cable between clips
+BOX_LEN = 0.095                               # a junction box: from the joint plane this far into the piece
 BASE_LAMP = '{A55DF4C7A3F4DC1D}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp.et'
 
 
@@ -38,14 +43,174 @@ def pieces():
 # ---------------------------------------------------------------------------------------------------------------------
 # Blender
 
-def blender_main():
-    import bpy, bmesh, importlib.util
+def sockets_of(objs):
+    """([(name, position)], {name: the way out}) of the numbered empties: an empty's own Z axis points out of the piece"""
     from mathutils import Vector
-    from mathutils.bvhtree import BVHTree
+    found = [o for o in objs if o.type == 'EMPTY' and o.name.split('.')[0].isdigit()]
+    out = {}
+    for o in found:
+        d = o.matrix_world.to_3x3() @ Vector((0, 0, 1))
+        d.z = 0
+        out[o.name] = d.normalized()
+    return [(o.name, o.matrix_world.translation.copy()) for o in found], out
 
+
+def cable_spot(lib, s, d, side):
+    """The cable's fixed end at socket s (d: into the piece): side 1 = the right wall walking in, -1 = the left"""
+    from mathutils import Vector
+    return Vector((s.x, s.y, s.z - 1.0 + lib.CABLE_Z)) + d.cross(Vector((0, 0, 1))) * (side * lib.CABLE_X)
+
+
+def load_lib():
+    import importlib.util
     spec = importlib.util.spec_from_file_location('ts_lib', os.path.join(HERE, 'ts_lib.py'))
     lib = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(lib)
+    return lib
+
+
+def check_main():
+    """Rooms and caves: both spots of every opening carry cable and all of them hang together. Tunnel wire pieces: the cable
+    starts and ends on a spot. Reads the models that are installed in the addon"""
+    import bpy, bmesh
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    lib = load_lib()
+    UP = Vector((0, 0, 1))
+
+    def load(path):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.fbx(filepath=path)
+        bpy.context.view_layer.update()
+        return list(bpy.context.scene.objects)
+
+    def mesh_of(objs):
+        o = next(o for o in objs if o.type == 'MESH' and o.name.split('.')[0].endswith('LOD0'))
+        return o, [o.matrix_world @ v.co for v in o.data.vertices], [list(p.vertices) for p in o.data.polygons]
+
+    def parts(verts, faces):
+        """the mesh's loose parts: [(vertex ids, faces)]"""
+        root = list(range(len(verts)))
+
+        def find(i):
+            while root[i] != i:
+                root[i] = root[root[i]]
+                i = root[i]
+            return i
+
+        for f in faces:
+            for v in f[1:]:
+                root[find(v)] = find(f[0])
+        # the FBX splits vertices at UV and hard-edge seams: weld by position
+        seen = {}
+        for i, p in enumerate(verts):
+            key = (round(p.x, 4), round(p.y, 4), round(p.z, 4))
+            if key in seen:
+                root[find(i)] = find(seen[key])
+            else:
+                seen[key] = i
+        out = {}
+        for i in range(len(verts)):
+            out.setdefault(find(i), ([], []))[0].append(i)
+        for f in faces:
+            out[find(f[0])][1].append(f)
+        return list(out.values())
+
+    def networks(verts, faces, reach=0.015):
+        """label per vertex: parts count as joined if a vertex of one lies within reach of the surface of the other"""
+        ps = parts(verts, faces)
+        trees = [BVHTree.FromPolygons(verts, fs) if fs else None for _, fs in ps]
+        boxes = [([min(verts[i][k] for i in ids) - reach for k in range(3)], [max(verts[i][k] for i in ids) + reach for k in range(3)])
+                 for ids, _ in ps]
+        root = list(range(len(ps)))
+
+        def find(i):
+            while root[i] != i:
+                root[i] = root[root[i]]
+                i = root[i]
+            return i
+
+        order = sorted(range(len(ps)), key=lambda i: boxes[i][0][0])
+        for n, a in enumerate(order):
+            for b in order[n + 1:]:
+                if boxes[b][0][0] > boxes[a][1][0]:
+                    break
+                if find(a) == find(b) or any(boxes[a][0][k] > boxes[b][1][k] or boxes[b][0][k] > boxes[a][1][k] for k in (1, 2)):
+                    continue
+                for x, y in ((a, b), (b, a)):
+                    if trees[y] and any(trees[y].find_nearest(verts[i], reach)[0] is not None for i in ps[x][0]):
+                        root[find(a)] = find(b)
+                        break
+        label = [0] * len(verts)
+        for n, (ids, _) in enumerate(ps):
+            for i in ids:
+                label[i] = find(n)
+        return label
+
+    def at_spot(verts, target, d, within):
+        """the vertex on the joint plane nearest to a spot, if within reach of it"""
+        best = None
+        for i, v in enumerate(verts):
+            r = v - target
+            if abs(r.dot(d)) < 0.004 and r.length <= within and (best is None or r.length < best[0]):
+                best = (r.length, i)
+        return best
+
+    bad = []
+    rooms = pieces()
+    for name, path in rooms:
+        socks, out = sockets_of(load(path))
+        folder = os.environ.get('TS_CHECK_DIR') or os.path.join(ADDON, *ASSET_REL.split('/'))      # TS_CHECK_DIR: before installing
+        wire = os.path.join(folder, 'TT_Pow_%s.fbx' % name[3:])
+        if not os.path.exists(wire):
+            bad.append((name, 'no cable model'))
+            continue
+        _, verts, faces = mesh_of(load(wire))
+        label = networks(verts, faces)
+        nets, missing = set(), []
+        for sname, s in sorted(socks):
+            d = -out[sname]
+            for side in (1, -1):
+                hit = at_spot(verts, cable_spot(lib, s, d, side), d, 0.013)
+                if hit is None:
+                    missing.append('%s%s' % (sname, 'R' if side > 0 else 'L'))
+                else:
+                    nets.add(label[hit[1]])
+        if missing or len(nets) > 1:
+            bad.append((name, 'missing %s' % missing if missing else '', '%d separate nets' % len(nets) if len(nets) > 1 else ''))
+        print('CHECK %-30s openings %d %s' % (name, len(socks), 'ok' if not missing and len(nets) == 1 else bad[-1][1:]), flush=True)
+    print('CHECK rooms and caves: %d pieces, %d with faults' % (len(rooms), len(bad)), flush=True)
+
+    faults, count = [], 0
+    folder = os.path.join(ADDON, 'Assets', 'Tunnels', 'TT')
+    for wire in sorted(glob.glob(os.path.join(folder, 'Support', 'TT_Sup_Wire*.fbx'))):
+        hand, base = re.match(r'TT_Sup_Wire(L?)_(.+)\.fbx$', os.path.basename(wire)).groups()
+        wanted = -1 if hand else 1                    # right and left handed segments each keep to their own wall
+        piece = os.path.join(folder, 'TT_%s.fbx' % base)
+        if not os.path.exists(piece):
+            faults.append((os.path.basename(wire), 'no piece model'))
+            continue
+        socks, out = sockets_of(load(piece))
+        _, verts, _ = mesh_of(load(wire))
+        count += 1
+        ends = []
+        for sname, s in sorted(socks):
+            d = -out[sname]
+            side = wanted if sname == sorted(socks)[0][0] else -wanted        # walking out, the same wall is on the other hand
+            if not at_spot(verts, cable_spot(lib, s, d, side), d, 0.014):
+                near = min((v - cable_spot(lib, s, d, side)).length for v in verts)
+                ends.append('%s: %.0f mm off' % (sname, near * 1000))
+        if ends:
+            faults.append((os.path.basename(wire), ends))
+    print('CHECK tunnel wire pieces: %d, %d with faults' % (count, len(faults)), faults, flush=True)
+
+
+def blender_main():
+    import bpy, bmesh
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    lib = load_lib()
     UP, DOWN = Vector((0, 0, 1)), Vector((0, 0, -1))
     SIDES = [Vector((math.cos(math.tau * i / 12), math.sin(math.tau * i / 12), 0)) for i in range(12)]
     os.makedirs(STAGE, exist_ok=True)
@@ -81,7 +246,7 @@ def blender_main():
             W = vis.matrix_world
             self.verts = [W @ v.co for v in vis.data.vertices]
             self.tree = BVHTree.FromPolygons(self.verts, [list(p.vertices) for p in vis.data.polygons])
-            self.sockets = [(o.name, o.matrix_world.translation.copy()) for o in objs if o.type == 'EMPTY' and o.name.split('.')[0].isdigit()]
+            self.sockets, self.out = sockets_of(objs)
             self.lo = Vector([min(v[k] for v in self.verts) for k in range(3)])
             self.hi = Vector([max(v[k] for v in self.verts) for k in range(3)])
 
@@ -92,51 +257,82 @@ def blender_main():
             hit = self.tree.find_nearest(p, 3.0)
             return hit if hit[0] is not None else (None, None, None, 3.0)
 
-        def outward(self, s):
-            """The way out of the piece at a socket: the axis with the least of the model beyond it"""
-            best = None
-            for d in (Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0))):
-                side = d.cross(UP)
-                n = 0
-                for v in self.verts[::7]:
-                    r = v - s
-                    if r.dot(d) > 0.6 and abs(r.dot(side)) < 1.5 and -1.8 < r.z < 2.0:
-                        n += 1
-                clear = self.ray(s - d * 0.4, d, 3.0)[0] is None
-                key = (not clear, n)
-                if best is None or key < best[0]:
-                    best = (key, d)
-            return best[1]
-
-        def start(self, s):
-            """Where the cable comes in at a socket: on the right wall seen walking in, at the tunnel cable's height or just
-            under a low roof. Returns (point on the joint plane, point inside, clear point the route search starts from)"""
-            d = -self.outward(s)
-            right = d.cross(UP)
+        def start(self, name, s):
+            """The cable's way in at a socket, from the inward face of one wall's junction box (the right one seen walking in,
+            the left one if that is walled off). Returns (point on the box, point inside, clear point the route starts from)"""
+            d = -self.out[name]
             floor = self.ray(s + d * 0.15, DOWN, 3.0)[0]
-            fz = floor.z if floor is not None else s.z - 1.0
-            height = lib.CABLE_Z
-            for t in (0.05, 0.15, 0.3):
-                q = s + d * t
-                roof = self.ray(Vector((q.x, q.y, fz + 0.4)), UP, 6.0)[0]
-                if roof is not None:
-                    height = min(height, max(0.5, roof.z - fz - 0.1))
-            off = lib.CABLE_X
-            for t in (0.05, 0.15, 0.3, 0.4):
-                at = s + d * t
-                hit = self.ray(Vector((at.x, at.y, fz + height)), right, 2.5)[0]
-                if hit is not None:
-                    off = min(off, (hit - Vector((at.x, at.y, fz + height))).length - 0.045)
-            base = Vector((s.x, s.y, fz + height)) + right * max(off, 0.0)
-            p, q = base, base + d * 0.4
-            tries = [(t + u + v, t, u, v) for t in (0.0, 0.2, 0.4, 0.7, 1.0) for u in (0.0, 0.15, 0.3, 0.5, 0.7)
-                     for v in (0.0, 0.15, 0.35, 0.6)]
-            for least in (0.12, 0.08):
-                for _, t, u, v in sorted(tries):
-                    a = q + d * t - right * u - UP * v
-                    if self.near(a)[3] >= least and clear(self, q, a) and self.ray(a, DOWN)[0] is not None and self.ray(a, UP)[0] is not None:
-                        return p, q, a
-            return p, q, q
+            if floor is None or abs(floor.z - (s.z - 1.0)) > 0.12:
+                print('FLOOR', name, 'is', None if floor is None else round(floor.z - s.z, 2), 'below the socket, expected -1.00')
+            fallback = None
+            for side in (1, -1):
+                right = d.cross(UP) * side
+                p = cable_spot(lib, s, d, side) + d * (BOX_LEN - 0.004)
+                q = p + d * 0.3
+                if not clear(self, p, q):
+                    continue
+                fallback = fallback or (p, q, q)
+                tries = [(t + u + v, t, u, v) for t in (0.0, 0.2, 0.4, 0.7, 1.0) for u in (0.0, 0.15, 0.3, 0.5, 0.7)
+                         for v in (0.0, 0.15, 0.35, 0.6)]
+                for least in (0.12, 0.08):
+                    for _, t, u, v in sorted(tries):
+                        a = q + d * t - right * u - UP * v
+                        if self.near(a)[3] >= least and clear(self, q, a) and self.ray(a, DOWN)[0] is not None and self.ray(a, UP)[0] is not None:
+                            return p, q, a
+            if fallback is None:
+                print('BLOCKED', name, 'no straight way off either junction box')
+                p = cable_spot(lib, s, d, 1) + d * (BOX_LEN - 0.004)
+                return p, p + d * 0.3, p + d * 0.3
+            return fallback
+
+    def junction(m, space, name, s):
+        """Both junction boxes of an opening and the loop over the arch between them"""
+        d = -space.out[name]
+        tops = []
+        for side in (-1, 1):
+            at = cable_spot(lib, s, d, side)                          # where the neighbour's cable ends
+            wall = d.cross(UP) * side                           # towards this wall
+            across = UP.cross(d)                                # (across, UP, d) right-handed
+            centre = at + wall * 0.011                          # the box reaches 2.8 cm inwards, 5 cm into the wall
+
+            def ring(along, grow):
+                return [centre + d * along + across * x + UP * y for x, y in lib.rounded_rect(0.039 + grow, 0.055 + grow, 0.009)]
+
+            lib.loft(m, [ring(a, g) for a, g in ((0.004, -0.004), (0.008, 0.0), (BOX_LEN - 0.012, 0.0), (BOX_LEN - 0.008, -0.004))], lib.IRON)
+            face = centre - wall * 0.039                        # the lid, towards the middle of the tunnel
+            lib.turned(m, face + d * 0.048, -wall, [(-0.002, 1.0), (0.0035, 1.0), (0.005, 0.9)],
+                       [(x, y) for x, y in lib.rounded_rect(0.033, 0.033, 0.006)], lib.IRON)
+            for a, b in ((1, 1), (-1, -1)):
+                lib.turned(m, face + d * (0.048 + 0.022 * a) + UP * 0.022 * b, -wall,
+                           [(0.003, 0.0052), (0.0075, 0.0048), (0.0085, 0.003)], lib.circle(10), lib.IRON)
+            # cable glands: towards the neighbour, towards this piece, and up for the loop
+            lib.tube(m, [at, at + d * 0.006], 0.0115, 12, lib.IRON, caps=True)
+            lib.tube(m, [at + d * (BOX_LEN - 0.01), at + d * (BOX_LEN + 0.004)], 0.0115, 12, lib.IRON, caps=True)
+            top = at + d * 0.05 + UP * 0.052
+            lib.tube(m, [top - UP * 0.004, top + UP * 0.014], 0.0115, 12, lib.IRON, caps=True)
+            tops.append(top + UP * 0.012)
+
+        right = d.cross(UP)
+        hub = Vector((s.x, s.y, s.z - 1.0 + 1.2)) + d * 0.05
+        ends = [math.atan2((p - hub).z, (p - hub).dot(right)) for p in tops]        # left box, right box
+        loop, steps = [tops[0]], 28
+        for i in range(1, steps):
+            angle = ends[0] + (ends[1] - ends[0]) * i / steps
+            way = right * math.cos(angle) + UP * math.sin(angle)
+            hit = space.ray(hub, way, 2.0)[0]
+            if hit is None:                                     # a ray exactly along a seam of the mesh can slip through
+                way = right * math.cos(angle + 0.004) + UP * math.sin(angle + 0.004)
+                hit = space.ray(hub, way, 2.0)[0]
+            if hit is None:
+                print('ARCH', name, 'no surface at', round(math.degrees(angle)))
+                continue
+            loop.append(hit - way * 0.024)
+        loop.append(tops[1])
+        lib.tube(m, loop, 0.007, 6, lib.CABLE, caps=True)
+        lib.tube(m, [loop[0] + d * 0.014] + [p + d * 0.014 for p in loop[1:-1]] + [loop[-1] + d * 0.014], 0.0045, 4, lib.CABLE, caps=True)
+        for i in (len(loop) // 4, len(loop) // 2, 3 * len(loop) // 4):
+            inward = (hub - loop[i]).normalized()
+            lib.insulator(m, loop[i], inward, 0.07)
 
     def route(space, start, goals, step):
         """A* through the air of the piece from start to any of goals (points). Walls and a good height are cheap.
@@ -281,6 +477,17 @@ def blender_main():
                     move(i, q)
         return divide(thin(space, pts, head, max(tail, 1)), 0.34)
 
+    def onto(drawn, p):
+        """the nearest point to p on cable as drawn (with its sag)"""
+        best = None
+        for line in drawn:
+            for a, b in zip(line, line[1:]):
+                d = b - a
+                q = a + d * max(0.0, min(1.0, (p - a).dot(d) / max(d.length_squared, 1e-12)))
+                if best is None or (q - p).length < best[0]:
+                    best = ((q - p).length, q)
+        return best[1] if best else p
+
     def lamp_spot(space, run, i):
         """A lamp on a bracket beside point i of a run: (hook, wall point) or None"""
         p = run[i]
@@ -318,6 +525,16 @@ def blender_main():
         out.append(b)
         return out
 
+    def box_before(name, runs):
+        """The power box stays where an earlier run put it; only its feed is routed again"""
+        b = before.get(name, {}).get('box')
+        if not b:
+            return None
+        origin = Vector((b[0], b[2], b[1]))
+        n = Vector((math.sin(math.radians(b[3])), math.cos(math.radians(b[3])), 0))
+        tap = min((p for run in runs for p in run), key=lambda q: (q - origin - UP * 1.4).length)
+        return origin, n, 0.0, tap, [0.0, 0.0]
+
     def box_spot(space, runs):
         """The best bit of wall of the room itself for the power box (0.75 x 1.42 m, 13 cm deep): flat, away from the
         openings, not far from the cable. (origin, normal, unevenness, nearest cable point, depths of the wall)"""
@@ -352,10 +569,11 @@ def blender_main():
                     best = (score, start + n * (deep[len(deep) // 6]), n, rough, tap, deep)
         return best[1:] if best else None
 
-    plan = json.load(open(PLAN)) if os.environ.get('TS_ONLY') and os.path.exists(PLAN) else {}
+    before = json.load(open(PLAN)) if os.path.exists(PLAN) else {}
+    plan = dict(before) if os.environ.get('TS_ONLY') else {}
     for name, path in pieces():
         space = Space(path)
-        ends = [space.start(s) for _, s in sorted(space.sockets)]
+        ends = [space.start(n, s) for n, s in sorted(space.sockets)]
         if not ends:
             print('ROOM', name, 'NO SOCKETS', flush=True)
             continue
@@ -368,13 +586,20 @@ def blender_main():
                 way = route(space, a, goals, step)
                 if way:
                     break
+            if not way:                           # the search is greedy: some ways are only found from the other end
+                other = min(tree_pts, key=lambda t: (t - a).length) if tree_pts else ends[0][2]
+                for step in (0.25, 0.14):
+                    back = route(space, other, [a], step)
+                    if back:
+                        way = back[::-1]
+                        break
             if not way:
                 failed.append(k + 1)
                 continue
             if tree_pts:
-                run = hug(space, [p, q] + way, 1, 0)
+                run = hug(space, [p, q] + way, 2, 0)
             else:
-                run = hug(space, [p, q] + way + [ends[0][1], ends[0][0]], 1, 1)
+                run = hug(space, [p, q] + way + [ends[0][1], ends[0][0]], 2, 2)
             runs.append(run)
             tree_pts += run
         if len(ends) == 1:                       # a dead end: on to its deepest point, ending on the wall there
@@ -386,7 +611,7 @@ def blender_main():
                 end = to_wall(space, way[-1])
                 if clear(space, way[-1], end):
                     way.append(end)
-                runs.append(hug(space, [p, q] + way, 1, 0))
+                runs.append(hug(space, [p, q] + way, 2, 0))
         if failed:
             for k in failed:
                 print('NOROUTE', name, k, [round(c, 2) for c in ends[k - 1][2]], 'near %.2f' % space.near(ends[k - 1][2])[3], flush=True)
@@ -415,7 +640,8 @@ def blender_main():
 
         m = lib.Mesh()
         crossing = floating = points = 0
-        for pts in runs:
+        drawn = []
+        for number, pts in enumerate(runs):
             along = [0.0]
             for a, b in zip(pts, pts[1:]):
                 along.append(along[-1] + (b - a).length)
@@ -425,11 +651,21 @@ def blender_main():
                 q = pts[i] - UP * (0.035 * 4 * u * (1 - u))
                 if space.near(q)[3] > 0.02 and clear(space, pts[i], q):
                     tube_pts[i] = q
+            if number:                                # a branch: its far end onto the cable it tees off, as that one hangs
+                shift = onto(drawn, tube_pts[-1]) - tube_pts[-1]
+                if shift.length < 0.1:
+                    for i in range(len(pts)):
+                        w = 1.0 - (along[-1] - along[i]) / 0.4
+                        if w > 0:
+                            tube_pts[i] = tube_pts[i] + shift * w
+                    end, back = tube_pts[-1], (tube_pts[-2] - tube_pts[-1]).normalized()
+                    lib.sleeve(m, end - back * 0.012, end + back * 0.045, 0.007, 0.0125, 10)     # taped joint
+            drawn.append(tube_pts)
             lib.tube(m, tube_pts, 0.007, 6, lib.CABLE, caps=True)
             lib.tube(m, [p - UP * 0.014 for p in tube_pts], 0.0045, 4, lib.CABLE, caps=True)
-            held = 0.0
+            held = 0.35                               # none on a junction box
             for i in range(len(pts)):                 # clips where a wall is at hand
-                if along[i] < held:
+                if along[i] < held or along[-1] - along[i] < 0.2:
                     continue
                 held = (math.floor(along[i] / CLIPS) + 1) * CLIPS
                 hit, _, _, dist = space.near(pts[i])
@@ -445,18 +681,22 @@ def blender_main():
         for hook, wall, n, tap in lamps:              # iron arm from the wall, and the feed from the cable to the hook
             lib.tube(m, [wall - n * 0.03 + UP * 0.012, hook + UP * 0.012], 0.008, 6, lib.IRON, caps=True)
             lib.tube(m, [wall - n * 0.02 - UP * 0.1, hook - n * 0.07 + UP * 0.006], 0.006, 6, lib.IRON, caps=True)
-            feed = on_wall(space, tap, wall + n * 0.022 + UP * 0.02, n) + [hook + UP * 0.026, hook + UP * 0.002]
+            feed = on_wall(space, onto(drawn, tap), wall + n * 0.022 + UP * 0.02, n) + [hook + UP * 0.026, hook + UP * 0.002]
             lib.tube(m, feed, 0.0055, 6, lib.CABLE, caps=True)
+
+        for sname, s in sorted(space.sockets):
+            junction(m, space, sname, s)
 
         box = None
         if name in BOXES:
-            spot = box_spot(space, runs)
-            if spot:
-                origin, n, rough, tap, deep = spot
+            found = box_before(name, runs) or box_spot(space, runs)
+            if found:
+                origin, n, rough, tap, deep = found
                 top = origin + UP * 1.34 + n * 0.07
                 above = top + UP * 0.12 + n * 0.08
                 way = route(space, above, [tap], 0.14) if (tap - top).length > 0.3 else None
                 branch = hug(space, [top, above] + way, 2, 0) if way else [top, top + UP * 0.08, tap]
+                branch[-1] = onto(drawn, branch[-1])
                 lib.tube(m, [top - UP * 0.01] + branch, 0.007, 6, lib.CABLE, caps=True)
                 yaw = math.degrees(math.atan2(n.x, n.y))
                 box = [round(origin.x, 3), round(origin.z, 3), round(origin.y, 3), round(yaw, 1)]
@@ -469,6 +709,7 @@ def blender_main():
         info.update({'box': box, 'lamps': [[round(h.x, 3), round(h.z, 3), round(h.y, 3)] for h, _, _, _ in lamps],
                      'length': round(total, 1), 'openings': len(space.sockets), 'failed': failed,
                      'crossing': crossing, 'floating': floating, 'points': points,
+                     'tees': [[round(c, 4) for c in line[-1]] for line in drawn[1:]],
                      'runs': [[[round(c, 3) for c in p] for p in r] for r in runs]})
         plan[name] = info
         json.dump(plan, open(PLAN, 'w'))
@@ -577,10 +818,12 @@ def build():
 
 
 if 'bpy' in sys.modules:
-    blender_main()
+    check_main() if 'check' in sys.argv else blender_main()
 elif sys.argv[1:2] == ['install']:
     install()
 elif sys.argv[1:2] == ['build']:
     build()
+elif sys.argv[1:2] == ['check']:
+    sys.exit(subprocess.run([BLENDER, '--factory-startup', '-b', '--python', os.path.abspath(__file__), '--', 'check']).returncode)
 else:
     sys.exit(subprocess.run([BLENDER, '--factory-startup', '-b', '--python', os.path.abspath(__file__)]).returncode)

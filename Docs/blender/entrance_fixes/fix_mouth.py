@@ -14,13 +14,13 @@ RAMP = 0.45
 NAMES = ['TT_Entry_Horizontal', 'TT_C_Entry_Horizontal', 'TT_P_Entry_Horizontal']
 EMAT = 'Assets/Tunnels/TT/Data/TT_Ground_Mouth.emat'
 TEXT = '''MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
- Color 0.46 0.35 0.24 1
- BCRMap "{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds"
- NMOMap "{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds"
+ Color 0.8 0.68 0.54 1
+ BCRMap "{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds"
+ NMOMap "{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds"
  MetalnessScale 0
  GlobalMapsUVTransform MatUVTransform "{%s}" {
-  TilingU 16
-  TilingV 16
+  TilingU 24
+  TilingV 24
  }
  ClutterThresholdAngle 0
  MaterialBlendUseVertexColor R

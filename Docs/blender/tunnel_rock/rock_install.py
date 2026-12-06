@@ -12,8 +12,6 @@ PREFAB_REL = 'Prefabs/Tunnels/TT'
 PLATFORMS = ['PC', 'XBOX_ONE', 'XBOX_SERIES', 'PS4', 'PS5', 'HEADLESS']
 MASK_CONFS = ['2231C67ACC4BB0AC', '3B78A666261DD8B4', '9A79E1F659B378E7', '5CB64ED6EEBDE368', '64796311C22F7B3C', '0B025DFAF55852CD']
 exec(open(os.path.join(HERE, 'rock_layers.py'), encoding='utf-8').read())
-SOIL = ('{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds',
-        '{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds')
 DIRT = '{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat'
 STONE = '{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat'
 
@@ -84,7 +82,7 @@ def emats(name, atlas, mask_ref):
                  ' MaskMap "%s"' % mask_ref]
         for i, (key, repeat, tint) in enumerate(ROCK_LAYERS, 1):
             src = LAYER_SOURCES[key]
-            bcr, nmo = SOIL if src.startswith('van:') else (ref(src + '_BCR.edds'), ref(src + '_NMO.edds'))
+            bcr, nmo = ref(src + '_BCR.edds'), ref(src + '_NMO.edds')
             if i > 1:
                 lines.append(' Enabled_%d 1' % i)
             lines += [' BCR_%d "%s"' % (i, bcr), ' NMO_%d "%s"' % (i, nmo), ' Color_%d %g %g %g 1' % ((i,) + tuple(tint)),

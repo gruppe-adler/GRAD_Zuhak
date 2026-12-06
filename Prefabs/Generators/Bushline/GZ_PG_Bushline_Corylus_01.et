@@ -1,0 +1,19 @@
+GZ_PrefabGeneratorEntity {
+ ID "74F4708F08AEA00A"
+ Flags 0x100003 0
+ GeneratorType GeneratorTypeVegetation "{E37D1F055E56E933}" {
+ }
+ m_PrefabNames {
+  "{6602D9CC7BFE340D}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_1.et" "{0A56ED2CC73ABB23}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_sambucus_nigra_2.et" "{5D51E831072581F3}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0s.et" "{79BC4FC331405E37}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_carpinus_betulus_0.et" "{A35E15EBC6033C07}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1.et" "{DA7492F3E6B63251}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_1l.et" "{CF0A210B7AC7B329}PrefabLibrary/DefaultLibrary/Vegetation/Bushes/b_corylus_avellana_2.et"
+ }
+ m_Weights {
+  1 1 1 1 1 1 1
+ }
+ m_fDistance 2
+ m_fOffsetVariance 2.5
+ m_bPerlinDens 1
+ m_bPerlinSize 1
+ m_fPerlinFrequency 50
+ m_fPerlinAmplitude 10
+ m_fPerlinThrowAway 1
+}
