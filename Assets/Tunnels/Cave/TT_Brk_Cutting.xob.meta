@@ -20,6 +20,10 @@ MetaFileClass {
      SourceMaterial "TT_CalciteGlow"
      AssignedMaterial "{18A330C49E33B215}Assets/Tunnels/Cave/Data/TT_Brk_Cutting.emat"
     }
+    MaterialAssignClass "{ED4CCECA6DD1473B}" {
+     SourceMaterial "TT_Earth2"
+     AssignedMaterial "{7D305D8F509CD84C}Assets/Tunnels/Cave/Data/TT_Brk_Cutting_B.emat"
+    }
    }
    MeshParams {
     MeshParam TT_Brk_Cutting {

@@ -43,5 +43,25 @@ Building {
    coords 0 -1 0
    scale 15.77
   }
+  GenericEntity {
+   ID "AEC1A2904A316544"
+   components {
+    MeshObject "{BD448B8DA0DEF741}" {
+     Object "{F061579D14A01FAA}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Room_SwimThrough.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "94F5682294EB1E06"
+   coords -5.824 2.581 9.988
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "C59D337321DDF93E"
+   coords 0.819 -3.099 0.139
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "6FB253D9A762BBCB"
+   coords 5.85 2.6 -10.732
+  }
  }
 }

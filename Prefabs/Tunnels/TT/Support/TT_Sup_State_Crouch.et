@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "0AF71E1B72DA6DC2"
+ components {
+  MeshObject "{7BD6C27369918D30}" {
+   Object "{FD7E8C85FA9A2BDA}Assets/Tunnels/TT/Support/TT_Sup_Collapse_Crouch.xob"
+  }
+  RigidBody "{D80B684F5907D636}" {
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -34,5 +34,21 @@ Building {
     }
    }
   }
+  GenericEntity {
+   ID "30A1AF3AAA9DED8A"
+   components {
+    MeshObject "{02D42B5D2831DC2D}" {
+     Object "{9D15A7353B138F58}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Pass_Meander.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "1E18D1C8456B9C02"
+   coords -0.224 2.15 4.64
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "F261F2C1C27908FD"
+   coords -1.28 2.386 -7.014
+  }
  }
 }

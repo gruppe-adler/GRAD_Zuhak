@@ -20,6 +20,10 @@ MetaFileClass {
      SourceMaterial "TT_CalciteGlow"
      AssignedMaterial "{56F0351E40924CDC}Assets/Tunnels/Cave/Data/TT_Brk_Breakthrough.emat"
     }
+    MaterialAssignClass "{DABCB77C78F011EE}" {
+     SourceMaterial "TT_Earth2"
+     AssignedMaterial "{64D8A767C2ABEE0C}Assets/Tunnels/Cave/Data/TT_Brk_Breakthrough_B.emat"
+    }
    }
    MeshParams {
     MeshParam TT_Brk_Breakthrough {

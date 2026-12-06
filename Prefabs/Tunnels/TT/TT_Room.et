@@ -16,9 +16,39 @@ Building {
   }
  }
  {
-  GameEnvironmentProbeEntity : "{DCB788BCD0E04851}Prefabs/Tunnels/TT/TT_TunnelProbe_Hub.et" {
-   ID "C8116C6320397510"
-   coords 0.425 1.15 0
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "8B54A82ADC514F50"
+   coords 1.2 1.15 0.0
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "69617F78FC30F25E"
+     Box BoundingVolume "{C04F51BF9ED22803}" {
+      Size 9.6 4.2 12.0
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "2A08125D91C35C3F"
+   components {
+    MeshObject "{0AD90C5E85E03323}" {
+     Object "{503A902B1CC430BF}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Room.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "43DF48E847C65818"
+   coords 2.835 2.377 -0.438
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "559B775A33829410"
+   coords 1.395 2.133 3.719
   }
  }
 }

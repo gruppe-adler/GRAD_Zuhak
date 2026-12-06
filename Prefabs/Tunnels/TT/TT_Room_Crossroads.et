@@ -1,0 +1,54 @@
+Building {
+ ID "F25A3A8B1BAF3BA1"
+ UndergroundStructure 1
+ components {
+  MeshObject "{15E44A450F9B5EE2}" {
+   Object "{031FF79A9D47D273}Assets/Tunnels/TT/TT_Room_Crossroads.xob"
+  }
+  RigidBody "{8A3C28805EC5DB7E}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{CAF29921EBC302B2}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "632C8BED2630F192"
+   coords 0.513 1.15 -0.13
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "F1EBAF6B26A8E31F"
+     Box BoundingVolume "{FED3B25E5A338B96}" {
+      Size 10.41 4.2 11.81
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "AA8360C18706969D"
+   components {
+    MeshObject "{412CD9A5B2B6700F}" {
+     Object "{FA05A47B45755407}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Room_Crossroads.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "16E9B5F72F9F1D98"
+   coords 2.561 2.111 -1.435
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "5D206D5906066DDB"
+   coords -1.965 2.145 -2.924
+  }
+ }
+}

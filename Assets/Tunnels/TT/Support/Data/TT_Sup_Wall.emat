@@ -1,0 +1,16 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 0.8 0.68 0.54 1
+ MetalnessScale 0
+ Cull none
+ BCRMap "{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds"
+ NMOMap "{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{25D152B1853A4D31}" {
+  TilingU 24
+  TilingV 24
+ }
+}

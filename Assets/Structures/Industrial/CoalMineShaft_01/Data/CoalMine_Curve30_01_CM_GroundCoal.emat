@@ -1,0 +1,43 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ GlobalMCRMap "{98A15B42D2B814E3}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_Curve30_01_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{60A8B5B7E01A0C59}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_Curve30_01_GLOBAL_MASK.edds"
+ Enabled_3 1
+ Color_3 0.28 0.27 0.26 1
+ BCR_3 "{A63E46947BDE99D5}Terrains/Common/Surfaces/Data/Debris_Rock_01_BCR.edds"
+ NMO_3 "{81090DD07898DFC2}Terrains/Common/Surfaces/Data/Debris_Rock_01_NHO.edds"
+ MaskSharpness_3 1.05
+ MaskOffset_3 0.32
+ Mask_3 "{AB46D26F5C81B5A4}Assets/_SharedData/DetailMask/ST_Noise_01_Mask1.edds"
+ DetNormal_3 1.25
+ Roughness_3 1.05
+ Metalness_3 0
+ UVTransform_3 MatUVTransform "{B1546A18B92534F4}" {
+  TilingU 1.8
+  TilingV 1.8
+ }
+ Enabled_2 1
+ Color_2 0.24 0.21 0.18 1
+ BCR_2 "{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"
+ NMO_2 "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ MaskSharpness_2 1.0
+ MaskOffset_2 0.22
+ Mask_2 "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DetNormal_2 1.25
+ Roughness_2 0.65
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{79DC51E93829209A}" {
+  TilingU 1.6
+  TilingV 1.6
+ }
+ Color_1 0.46 0.45 0.44 1
+ BCR_1 "{44316D34D8321BC8}Terrains/Common/Surfaces/Data/Debris_Coal_02_BCR.edds"
+ NMO_1 "{63062670DB745DDF}Terrains/Common/Surfaces/Data/Debris_Coal_02_NHO.edds"
+ Roughness_1 0.95
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{5F28012433EB1B1D}" {
+  TilingU 1.35
+  TilingV 1.35
+ }
+}

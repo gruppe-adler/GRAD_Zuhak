@@ -1,0 +1,19 @@
+MetaFileClass {
+ Name "{DA6D25AF4D797BE1}Assets/Tunnels/Cave/TT_Cave_Grotto_Sump_info.json"
+ Configurations {
+  JSONResourceClass PC {
+  }
+  JSONResourceClass XBOX_ONE : PC {
+  }
+  JSONResourceClass XBOX_SERIES : PC {
+  }
+  JSONResourceClass PS4 : PC {
+  }
+  JSONResourceClass PS5 : PC {
+  }
+  JSONResourceClass HEADLESS : PC {
+  }
+  JSONResourceClass Xbox : PC {
+  }
+ }
+}

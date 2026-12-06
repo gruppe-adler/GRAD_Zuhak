@@ -1,0 +1,45 @@
+Building : "{15B34B44A4B7F84D}Prefabs/Tunnels/TT/TT_Dogleg_L_A.et" {
+ ID "DDB7194AFE1B7E61"
+ components {
+  MeshObject "{0A8620ECB1F7BFAF}" {
+   Materials {
+    MaterialAssignClass "{6387382BFBA9130E}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{D745A0BB0BEBA01A}Assets/Tunnels/TT/Support/Data/TT_Sup_Wall.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "C145269E30172E29"
+   components {
+    MeshObject "{78AD80F6EB8B1A71}" {
+     Object "{DA5169B23DDFF0F2}Assets/Tunnels/TT/Support/TT_Sup_WireL_Dogleg_L_A.xob"
+    }
+    Hierarchy "{65BE878115ED7C9F}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "6D97401C3BFAA2E1"
+   components {
+    MeshObject "{6205C3438C74C263}" {
+     Object "{D2E81A4E1AC2097D}Assets/Tunnels/TT/Support/TT_Sup_Detail_Dogleg_L_A.xob"
+    }
+    Hierarchy "{65A18DB62FAE0AFE}" {
+    }
+   }
+  }
+  GenericEntity : "{8DE9B5DA057734EF}Prefabs/Tunnels/TT/Support/TT_Sup_Frame_A.et" {
+   ID "5B4F26C619EC2F59"
+   coords -0.099 0 0.589
+   angleY 160.89
+  }
+  GenericEntity : "{185872F8B9D7ED0C}Prefabs/Tunnels/TT/Support/TT_Sup_Frame_A_Lamp.et" {
+   ID "82FD41FBE6AED65D"
+   coords -4.501 0 3.011
+   angleY 160.89
+  }
+ }
+}

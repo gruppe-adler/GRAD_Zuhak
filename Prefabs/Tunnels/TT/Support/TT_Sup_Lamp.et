@@ -1,0 +1,71 @@
+GenericEntity {
+ ID "85A4E4FD7DC80456"
+ components {
+  MeshObject "{EF4A5A486AF59588}" {
+   Object "{15643A7EE3CDEC29}Assets/Tunnels/TT/Support/TT_Sup_Lamp.xob"
+  }
+  RigidBody "{91CA5D1A0B7F132D}" {
+   ModelGeometry 1
+   Static 1
+   ResponseIndex "SmallDestructible"
+  }
+  SCR_DestructionMultiPhaseComponent "{5E0E9BF953CA58A4}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     "Kinetic multiplier" 3
+    }
+   }
+   m_fBaseHealth 50
+   m_fDamageThresholdMaximum 10000
+   m_bDestroyChildrenWhenDestroyed 1
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{FF550315C8F515B0}" {
+     m_fPhaseHealth 500
+     m_PhaseModel "{A50F4315345C63EF}Assets/Tunnels/TT/Support/TT_Sup_Lamp_Dst.xob"
+    }
+   }
+   m_eMaterialSoundType BREAK_GLASS
+  }
+  RplComponent "{1A3977A03F33B2DD}" {
+   Enabled 1
+  }
+  GZ_PowerLampComponent "{B2CC0488DE5523C2}" {
+   m_sGlassOn "{C0CDA4024B068C7E}Assets/Tunnels/TT/Support/Data/TT_Sup_Glass.emat"
+   m_sGlassOff "{560C62F731DA5FF2}Assets/Tunnels/TT/Support/Data/TT_Sup_GlassOff.emat"
+  }
+  Hierarchy "{853327138C7AE230}" {
+  }
+ }
+ {
+  LightEntity : "{CAB55CDEA845363D}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp_light_point.et" {
+   ID "98A35DBCD857B53E"
+   components {
+    SCR_DestructionMultiPhaseComponent "{55AAFED3CA70E245}" {
+     Enabled 1
+    }
+   }
+   coords 0 -0.215 0
+  }
+  LightEntity : "{00A87B2F1DCBC9FD}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp_light_spot.et" {
+   ID "A80C401E55148287"
+   components {
+    SCR_DestructionMultiPhaseComponent "{55AAFED3CA70E245}" {
+     Enabled 1
+    }
+   }
+   coords 0 -0.25 0
+   angles -90 0 0
+  }
+  LightEntity : "{B897DD1A838522C3}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp_light_fill.et" {
+   ID "81683BC61D34D763"
+   components {
+    SCR_DestructionMultiPhaseComponent "{55AAFED3CA70E245}" {
+     Enabled 1
+    }
+   }
+   coords 0 -0.215 0
+  }
+ }
+}

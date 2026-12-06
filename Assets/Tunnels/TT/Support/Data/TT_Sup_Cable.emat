@@ -1,0 +1,11 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 0.06 0.055 0.05 1
+ MetalnessScale 0
+ BCRMap "{85592BE11024C47C}Assets/Props/Bamiyan/Textures/Bamiyan_Rubber_BCR.edds"
+ NMOMap "{BD819073C95396E2}Assets/Props/Bamiyan/Textures/Bamiyan_Rubber_NMO.edds"
+}

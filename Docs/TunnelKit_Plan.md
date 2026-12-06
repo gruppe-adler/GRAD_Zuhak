@@ -68,3 +68,34 @@ Next:
    Generate. Check light at noon and at a low sun; walk the longest runs.
 3. Rebuild the kit after changing numbers: in Blender `TT_EXPORT=True; exec(open(...tunnelkit_build.py).read())`, then
    ExportFBXResource for each FBX, then `python Docs/blender/tunnelkit_finish.py`.
+
+## Joints and mujahideen rooms (5 Dec 2026)
+
+The installed kit is built by `Docs/blender/tunnelkit_build_asym.py` (which loads `tunnelkit_build_clear.py`).
+
+**Joints** (a light arch line at the joints on slight bends):
+- The asym corridor's ends were not the shared ring (up to 3.5 cm off): it now blends back to the ring towards each opening.
+- Placed joints are not exact (world measured: 193 of 391 off by more than 2 cm or 1 degree). Every opening now has a
+  *tongue*: the wall carries on 0.3 m past the joint, curving away into the neighbour (`TONGUE_LEN`, `TONGUE_DEEP`).
+- Texture UVs run along and round the tunnel with a whole number of 2 m repeats per piece, mirrored left/right, so no
+  jump at a joint in either direction.
+- Not changed: cave pieces, `TT_Adapter_Cave`.
+
+**Rooms** (`Docs/blender/tunnelkit_build_rooms.py`, structure only): TT_Room_Sleeping, _Armory (one door), _Shura,
+_Prayer (turn so the mihrab faces about west-south-west), _Kitchen, _Cells, _Guardpost. Prefabs carry the hub dark probe.
+
+Rebuild: run either builder headless with `CL_OUT_DIR=<staging>`, then copy the FBX into `Assets/Tunnels/TT`.
+`CL_install.py` copies the older `full` staging set: do not run it for this.
+
+## 2026-12-05, later round: angled rooms, mine adapter, fixes (not yet checked in game)
+
+- **Angled rooms** (`Docs/blender/tunnelkit_build_rooms_skew.py`): TT_Room_Crossroads (4 openings), _Commander, _Barracks,
+  _Ambush, _Cache, _Aid (3 each). Openings leave square to their wall, so headings are not multiples of 90.
+  `GZ_TunnelCatalog.c` takes an angled heading from the memory point's local Y axis (outward on all TT XOBs).
+- **TT_Adapter_Mine** (`Docs/blender/tunnelkit_build_mine_adapter.py`): funnel 1.5 x 2.5 to the tunnel ring, 3 m long,
+  placed by hand on the side branch of `CoalMineShaft_USSR_01_junction` (floor about 0.16 m above the junction pivot).
+- Cells: doorways 2.15 m, cells 2.25 m (were too low to walk through). Armory bays 2.2 m.
+- Room and adapter prefabs carry their own dark probe: box over the model bounds, 1.8 m past every opening.
+  Reason: suspected cause of the blue fog patch between two rooms (body outside both boxes). Unverified.
+  Known uncovered spot, not fixed: TT_Turn90_Wide to the cave lake hall, cave side.
+- Snap tool visuals are cleared when play starts (`Scripts/Game/EoHTunnelGen/GZ_TunnelPlayHook.c`).

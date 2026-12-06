@@ -1,0 +1,34 @@
+MatPBRMulti {
+ DisableFog 1
+ GlobalMCRMap "{D7DF40F94720763F}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{981BA811C7B37D54}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_GLOBAL_MASK.edds"
+ NormalPower 1.688
+ GlobalNMOUVTransform MatUVTransform "{656C6842C55D3C1F}" {
+ }
+ Enabled_3 1
+ Color_3 0.056 0.037 0.024 1
+ BCR_3 "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ NMO_3 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_3 0.565
+ MaskOffset_3 0.194
+ Mask_3 "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ Enabled_2 1
+ Color_2 0.523 0.436 0.356 1
+ BCR_2 "{881354997C629FF8}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_BCR.edds"
+ NMO_2 "{9A7F2E83372EFA33}Assets/_SharedData/Concrete/ST_Concrete_Wood_01_NMO.edds"
+ MaskSharpness_2 1.263
+ MaskOffset_2 0.223
+ Mask_2 "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ MaskUVScale_2 0.5
+ UVTransform_2 MatUVTransform "{656039C8D0D3426E}" {
+  OffsetV -0.8
+ }
+ Color_1 0.183 0.183 0.183 1
+ BCR_1 "{A2A79511EE59A8AD}Assets/_SharedData/Concrete/ST_Concrete_Wood_01_BCR.edds"
+ NMO_1 "{9A7F2E83372EFA33}Assets/_SharedData/Concrete/ST_Concrete_Wood_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{656C68751FB803CF}" {
+  TilingU 0.7
+  TilingV 0.7
+ }
+}

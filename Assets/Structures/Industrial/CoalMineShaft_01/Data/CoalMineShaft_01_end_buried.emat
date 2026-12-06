@@ -1,0 +1,32 @@
+MatPBRMulti {
+ DisableFog 1
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CFF2E8AB43672929}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_end_GLOBAL_MASK.edds"
+ Enabled_4 1
+ Color_4 0.202 0.202 0.202 1
+ BCR_4 "{C1B825901DFF5ACA}Assets/Rocks/Granite/Data/Granite_08_BCR.edds"
+ NMO_4 "{F9609E02C4880854}Assets/Rocks/Granite/Data/Granite_08_NMO.edds"
+ MaskSharpness_4 5.645
+ MaskOffset_4 0.059
+ Mask_4 "{AB46D26F5C81B5A4}Assets/_SharedData/DetailMask/ST_Noise_01_Mask1.edds"
+ UVTransform_4 MatUVTransform "{656C21322D0E5458}" {
+  TilingU 3
+  TilingV 3
+ }
+ Enabled_3 1
+ Color_3 0.509 0.509 0.509 1
+ BCR_3 "{A63E46947BDE99D5}Terrains/Common/Surfaces/Data/Debris_Rock_01_BCR.edds"
+ NMO_3 "{81090DD07898DFC2}Terrains/Common/Surfaces/Data/Debris_Rock_01_NHO.edds"
+ MaskSharpness_3 3.578
+ Mask_3 "{AB46D26F5C81B5A4}Assets/_SharedData/DetailMask/ST_Noise_01_Mask1.edds"
+ MaskUVScale_3 0.5
+ Enabled_2 1
+ Color_2 0.651 0.651 0.651 1
+ BCR_2 "{44316D34D8321BC8}Terrains/Common/Surfaces/Data/Debris_Coal_02_BCR.edds"
+ NMO_2 "{63062670DB745DDF}Terrains/Common/Surfaces/Data/Debris_Coal_02_NHO.edds"
+ MaskSharpness_2 1.586
+ Mask_2 "{CBD042945A4747A5}Assets/_SharedData/DetailMask/ST_Concrete_03_Mask1.edds"
+ MaskUVScale_2 0.5
+ BCR_1 "{F6ED8898CB7C920E}Terrains/Common/Surfaces/Data/Debris_Coal_01_BCR.edds"
+ NMO_1 "{D1DAC3DCC83AD419}Terrains/Common/Surfaces/Data/Debris_Coal_01_NHO.edds"
+}

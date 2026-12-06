@@ -1,0 +1,17 @@
+MatPBRBasic {
+ DisableFog 1
+ Color 0.202 0.202 0.202 1
+ ReceiveShadow 1
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ BCRMap "{C1B825901DFF5ACA}Assets/Rocks/Granite/Data/Granite_08_BCR.edds"
+ NormalPower 1.5
+ NMOMap "{F9609E02C4880854}Assets/Rocks/Granite/Data/Granite_08_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{525293CBFFD6851D}" {
+  TilingU 3
+  TilingV 3
+ }
+ DetailNormalPower 2
+ DetailNormalMap "{9C3D173545B5CABA}Assets/Rocks/Granite/Data/GraniteCluster_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{506E96B474AFF8C4}" {
+ }
+}

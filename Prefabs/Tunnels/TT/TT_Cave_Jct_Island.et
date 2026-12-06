@@ -34,5 +34,29 @@ Building {
     }
    }
   }
+  GenericEntity {
+   ID "A463E8CD787A1610"
+   components {
+    MeshObject "{69D83DF5B446CE8B}" {
+     Object "{528A0ABA4FF815B6}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Jct_Island.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "91CFF74FFC0B5598"
+   coords 2.43 2.575 6.465
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "B97DE96A03BC8FAE"
+   coords 9.152 2.83 -3.014
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "C630B875BA67BAA0"
+   coords 0.446 2.128 -9.092
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "72196334EDF94EB7"
+   coords -4.935 2.622 -4.961
+  }
  }
 }

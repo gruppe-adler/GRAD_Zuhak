@@ -1,0 +1,79 @@
+GenericEntity {
+ ID "EBC72B69F076265C"
+ components {
+  MeshObject "{A1391F8A287F37A3}" {
+   Object "{82CFAE62340A13BF}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/ElectricityBox_03.xob"
+  }
+  RigidBody "{504B3C34057AB9E1}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  GZ_PowerBoxDestructionComponent "{4BAE38AA96D5A9D5}" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default : "{AF71026AA37B4DF3}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Metal_Light.conf" {
+     HZDefault 1
+    }
+   }
+   m_fBaseHealth 600
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{8DDCD7D805ADA792}" : "{C2BD61C5E05B8971}Configs/Destruction/MultiphaseDestruction/FX_Debris/FX_Debris_Metal_Light.conf" {
+     m_ModelPrefabs {
+      "{E7A80ECB681C96C6}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/dst/ElectricityBox_03_Dst_01_Dbr_01.xob" "{7EB6B75275FBA756}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/dst/ElectricityBox_03_Dst_01_Dbr_02.xob"
+     }
+    }
+    SCR_ParticleSpawnable "{26894AFE7EF4D4A8}" {
+     m_Particle "{6A57903619B5C050}Particles/Props/Dest_Prop_Metal_Small.ptc"
+    }
+   }
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{DCDF7F1BE9EF1BA5}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{6F5D35A73C7E615B}Assets/Structures/BuildingsParts/Electrical/ElectricityBox/dst/ElectricityBox_03_Dst_01.xob"
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL
+  }
+  GZ_PowerBoxComponent "{A379F922B1CD827E}" {
+  }
+  ActionsManagerComponent "{604E68C585A22FBD}" {
+   ActionContexts {
+    UserActionContext "{6EBA48950401B138}" {
+     ContextName "power"
+     Position PointInfo "{35E746D35725E132}" {
+      Offset 0 0.7 0.15
+     }
+     Radius 0.9
+    }
+   }
+   additionalActions {
+    GZ_PowerSwitchUserAction "{EACE260AC92128CD}" {
+     ParentContextList {
+      "power"
+     }
+     UIInfo UIInfo "{6C06F48B10B492EE}" {
+      Name "Switch power"
+     }
+     VisibilityRange 3
+    }
+    GZ_PowerSabotageUserAction "{4FBF741EAEEF184F}" {
+     ParentContextList {
+      "power"
+     }
+     UIInfo UIInfo "{628568CF1AB2A4D2}" {
+      Name "Destroy power box"
+     }
+     Duration 5
+     VisibilityRange 3
+    }
+   }
+  }
+  RplComponent "{FB2D371679805485}" {
+   Enabled 1
+  }
+  Hierarchy "{230A8E0118DF8736}" {
+  }
+ }
+}

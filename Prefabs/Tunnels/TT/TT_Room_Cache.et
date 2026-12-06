@@ -1,0 +1,54 @@
+Building {
+ ID "A60A7857C83FB2C5"
+ UndergroundStructure 1
+ components {
+  MeshObject "{19E3835C49809437}" {
+   Object "{F86144A77C6920CE}Assets/Tunnels/TT/TT_Room_Cache.xob"
+  }
+  RigidBody "{3C3B62929CF88C85}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{4A3CC74E164890E0}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "91EDFF9797143925"
+   coords -0.073 1.15 -0.543
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "537A9A31A8ABA844"
+     Box BoundingVolume "{DC284A6753AEFCD2}" {
+      Size 10.74 4.2 10.59
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "B590F95AE566B36F"
+   components {
+    MeshObject "{3F279DDB840B0E58}" {
+     Object "{C3E601C89BBE1450}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Room_Cache.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "2718DFC71BBEB2CA"
+   coords 2.34 2.113 -0.358
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "8298A0C8ACF802EA"
+   coords -2.429 2.111 0.07
+  }
+ }
+}

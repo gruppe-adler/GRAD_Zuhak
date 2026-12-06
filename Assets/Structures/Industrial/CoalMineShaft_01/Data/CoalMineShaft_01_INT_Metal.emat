@@ -1,0 +1,51 @@
+MatPBRMulti {
+ DisableFog 1
+ GlobalMCRMap "{D7DF40F94720763F}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{981BA811C7B37D54}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_GLOBAL_MASK.edds"
+ VFXMap "{631E7452B0CD0513}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_VFX.edds"
+ MudOpacity 0.95
+ MudColor 0.069 0.03 0.024 1
+ MudBCRMap "{EE0847E3FCCEFBDA}Assets/_SharedData/Metal/ST_Metal_Peel_01_BCR.edds"
+ MudNMOMap "{D6D0FC7125B9A944}Assets/_SharedData/Metal/ST_Metal_Peel_01_NMO.edds"
+ MudMaskMap "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ DirtOpacity 0.14
+ DirtLayerSharpness 0.998
+ DirtColor 0.425 0.34 0.261 1
+ DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{656039FF87FA932E}" {
+  TilingU 2
+  TilingV 2
+ }
+ Enabled_4 1
+ Color_4 0.032 0.018 0.012 1
+ BCR_4 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_4 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ Enabled_3 1
+ Color_3 0.087 0.079 0.076 1
+ BCR_3 "{884C38B4DD0DD84A}Assets/_SharedData/Metal/ST_Metal_Worn_01_BCR.edds"
+ NMO_3 "{0470164F98BC8DD2}Assets/_SharedData/Metal/ST_MetalBare_01_NMO.edds"
+ MaskSharpness_3 3.302
+ Mask_3 "{AF3EED70E19D46AB}Assets/_SharedData/DetailMask/ST_Scratches_02_MASK1.edds"
+ UVTransform_3 MatUVTransform "{655E938FD1B76979}" {
+  Rotation 90
+ }
+ DetNormal_3 0.726
+ Roughness_3 0.941
+ Enabled_2 1
+ Color_2 0.121 0.118 0.127 1
+ BCR_2 "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds"
+ NMO_2 "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds"
+ MaskSharpness_2 0.903
+ MaskOffset_2 0.247
+ Mask_2 "{AF3EED70E19D46AB}Assets/_SharedData/DetailMask/ST_Scratches_02_MASK1.edds"
+ DetNormal_2 1.306
+ Roughness_2 0.7
+ Metalness_2 0
+ Color_1 0.418 0.418 0.418 1
+ BCR_1 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_1 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{655E9382A53FFD8E}" {
+ }
+}

@@ -1,0 +1,19 @@
+MetaFileClass {
+ Name "{DDC87115F2B568B0}Assets/Tunnels/TT/Support/Textures"
+ Configurations {
+  FolderResourceClass PC {
+  }
+  FolderResourceClass XBOX_ONE : PC {
+  }
+  FolderResourceClass XBOX_SERIES : PC {
+  }
+  FolderResourceClass PS4 : PC {
+  }
+  FolderResourceClass PS5 : PC {
+  }
+  FolderResourceClass HEADLESS : PC {
+  }
+  FolderResourceClass Xbox : PC {
+  }
+ }
+}

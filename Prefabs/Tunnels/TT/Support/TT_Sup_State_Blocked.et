@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "C4F872198F3B8652"
+ components {
+  MeshObject "{0F9D4E296DF6CD74}" {
+   Object "{A5127E2180C16FB9}Assets/Tunnels/TT/Support/TT_Sup_Collapse_Blocked.xob"
+  }
+  RigidBody "{9DC2E9B0CCE02BCF}" {
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

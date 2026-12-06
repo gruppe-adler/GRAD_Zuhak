@@ -12,6 +12,10 @@ MetaFileClass {
      SourceMaterial "TT_Ground"
      AssignedMaterial "{21C9EDC5B7985B58}Assets/Tunnels/TT/Data/TT_Ground.emat"
     }
+    MaterialAssignClass "{3AC9F008CF43D728}" {
+     SourceMaterial "TT_Mouth"
+     AssignedMaterial "{4057902925D9D4E4}Assets/Tunnels/TT/Data/TT_Ground_Mouth.emat"
+    }
    }
    MeshParams {
     MeshParam TT_Entry_Horizontal {

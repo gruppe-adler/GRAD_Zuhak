@@ -46,5 +46,17 @@ Building {
    coords 5.8 -1.373 13.6
    angles 0 200 0
   }
+  GenericEntity {
+   ID "DA2A806526AA09FD"
+   components {
+    MeshObject "{B83B2F47F4615DC5}" {
+     Object "{BF4C83A4A90FDD4B}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Grotto_NuttyPutty.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "23E696D4FAC90414"
+   coords -1.061 2.161 -10.254
+  }
  }
 }

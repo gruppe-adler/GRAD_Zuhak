@@ -106,9 +106,16 @@ def corridor(piece, samples, variant="", bend_bias=0.0):
             inners.append(mk_asym_profile(hw_r, hw_l, H, c["r"], peak_x=peak_x, peak_boost=peak_boost,
                                           lean_r=lean_r, lean_l=lean_l, tilt=tilt))
 
+    # Towards the openings every section goes back to the shared ring, point for point. mk_asym_profile has its own crown width and
+    # shoulder heights even with all its offsets at zero: unblended, the ends were up to 3.5 cm off the ring (the light arch line)
+    for i, (hw, H, _) in enumerate(var):
+        e = min(dist[i], L - dist[i])
+        kw = smooth(clamp01((e - W_EASE) / ramp))
+        inners[i] = lerp_profile(mk_profile(hw, H, c["r"]), inners[i], kw)
+
     outers = [offset(p, SHELL) for p in inners]
-    sweep(piece.bm, samples, inners, outers, mat=MAT_EARTH, shifts=[sh for _, _, sh in var])
-    piece.socket(samples[0][0], -samples[0][1])
+    sweep(piece.bm, samples, inners, outers, mat=MAT_EARTH, shifts=[sh for _, _, sh in var], us=tube_u(samples))
+    piece.socket(samples[0][0], -samples[0][1], u_way=-1)
     piece.socket(samples[-1][0], samples[-1][1])
     return var
 

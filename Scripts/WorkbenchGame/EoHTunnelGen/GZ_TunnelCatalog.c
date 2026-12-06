@@ -689,6 +689,7 @@ class GZ_TunnelCatalog
 			array<string> boneNames = {};
 			array<vector> bonePositions = {};
 			array<vector> boneForwards = {};
+			array<vector> boneOuts = {};	// the memory point's Y axis: the way out of the opening on our own TT models
 			Animation anim = entity.GetAnimation();
 			if (anim)
 			{
@@ -706,6 +707,7 @@ class GZ_TunnelCatalog
 					boneNames.Insert(bone);
 					bonePositions.Insert(boneMat[3]);
 					boneForwards.Insert(boneMat[2]);
+					boneOuts.Insert(boneMat[1]);
 				}
 			}
 
@@ -718,7 +720,7 @@ class GZ_TunnelCatalog
 				}
 			}
 
-			AddSockets(piece, boneNames, bonePositions, boneForwards);
+			AddSockets(piece, boneNames, bonePositions, boneForwards, boneOuts);
 			MeasureTops(piece);
 		}
 
@@ -735,7 +737,7 @@ class GZ_TunnelCatalog
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void AddSockets(GZ_TunnelPieceDef piece, array<string> names, array<vector> positions, array<vector> forwards)
+	protected void AddSockets(GZ_TunnelPieceDef piece, array<string> names, array<vector> positions, array<vector> forwards, array<vector> outs)
 	{
 		if (piece.m_iKind == GZ_TunnelKind.MASK)
 			return;
@@ -761,6 +763,20 @@ class GZ_TunnelCatalog
 			// turned wrong in the model (Room10_A's doorframe '1' sits on the -Z wall but points along X): the way that
 			// puts the doorframe against its wall wins.
 			socket.m_vDir = OutwardOf(pos, piece.m_vMin, piece.m_vMax);
+
+			// An opening set at an angle (the irregular TT rooms): OutwardOf only knows the four axes, the memory point knows
+			// the true way. Openings along an axis stay as measured
+			if (m_iKit == KIT_TT && b < outs.Count())
+			{
+				vector way = outs[b];
+				if (Math.AbsFloat(way[1]) < 0.05)
+				{
+					way[1] = 0;
+					way.Normalize();
+					if (way.Length() > 0.9 && Math.Max(Math.AbsFloat(way[0]), Math.AbsFloat(way[2])) < 0.9998)
+						socket.m_vDir = way;
+				}
+			}
 
 			// A gentle curve (TT_Curve_5, TT_Curve_10, ...): its far end faces turned right by the angle in its name, not along
 			// the nearest axis (OutwardOf would call it straight ahead, and the heading would be wrong by that angle per piece)

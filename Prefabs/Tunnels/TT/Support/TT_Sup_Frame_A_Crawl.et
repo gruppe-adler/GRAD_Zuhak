@@ -1,0 +1,53 @@
+GenericEntity {
+ ID "DB99C42EF353FBC6"
+ components {
+  MeshObject "{4DC3BFE8968408DA}" {
+   Object "{0499C5DE59756856}Assets/Tunnels/TT/Support/TT_Sup_Frame_A.xob"
+  }
+  RigidBody "{ACE804CFE6D50C77}" {
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+  GZ_TunnelCollapseComponent "{0643322537495941}" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     HZDefault 1
+     DamageThreshold 50
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 10
+     "Incendiary multiplier" 0
+    }
+   }
+   m_fBaseHealth 100000
+   m_fDamageThresholdMaximum 5000000
+   m_bDestroyChildrenWhenDestroyed 1
+   m_bDigWhenLast 0
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{E5D876BFB20FA42C}" {
+     m_Particle "{3648A5EB119BD17C}Particles/Props/Dest_Prop_Wood_Large.ptc"
+    }
+    SCR_ParticleSpawnable "{708C24DA833FB994}" {
+     m_Particle "{59420DC7DC55F76C}Particles/Props/Dest_Prop_Default_Medium.ptc"
+    }
+   }
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{1CD7706FED471801}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{327722B4DD68CEED}Assets/Tunnels/TT/Support/TT_Sup_Collapse_Prone.xob"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{68F74C738555DA81}" {
+   Enabled 1
+  }
+  Hierarchy "{AB3BA72D23934B73}" {
+  }
+ }
+}

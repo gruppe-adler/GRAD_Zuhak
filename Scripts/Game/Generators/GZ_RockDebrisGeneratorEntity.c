@@ -58,6 +58,7 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	protected static const float ZONE_NOISE_SIZE = 30;				//!< [m] size of the loose accumulation zones
 	protected static const float ZONE_NOISE_FLOOR = 0.4;			//!< cluster acceptance outside accumulation zones
 	protected static const int ZONE_ATTEMPTS = 12;					//!< cluster centres tried before falling back to a random one
+	protected static const float EROSION_CELL_SIZE = 4;				//!< [m] the erosion score is worked out once per square of this size
 	protected static const float EROSION_RUNOUT = 22;				//!< [m] how far uphill a steeper slope still feeds a spot
 	protected static const float EROSION_MIN_DELTA = 8;				//!< [deg] slope difference where erosion starts
 	protected static const float EROSION_FULL_DELTA = 25;			//!< [deg] slope difference for the full effect
@@ -142,6 +143,8 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	protected float m_fArea;
 
 	protected ref map<IEntitySource, float> m_mEntitySourceATLHeights;
+
+	protected ref map<int, float> m_mErosionScores;					//!< erosion score per square, only filled while the grid is populated
 
 	protected static ref array<float> s_aPreviousPoints2D;
 	protected static ref SCR_TimeMeasurementHelper s_Benchmark;
@@ -725,6 +728,14 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		if (worldEditorAPI.UndoOrRedoIsRestoring() || !worldEditorAPI.AreGeneratorEventsEnabled())
 			return;
 
+		// a partial regeneration with no previous shape changes nothing: do not fill the whole grid for that
+		// (an empty generator still generates everything, so it is not skipped)
+		if (!forceRegeneration && !s_aPreviousPoints2D && m_bAllowPartialRegeneration && m_Source.GetNumChildren() > 0)
+		{
+			Print("No previous points, nothing to regenerate", LogLevel.DEBUG);
+			return;
+		}
+
 		SetSeed();
 
 		// clear everything
@@ -1228,6 +1239,7 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	{
 		m_Grid.Clear();
 		m_aGridEntries.Clear();
+		m_mErosionScores = new map<int, float>(); // new each run: the terrain may have been edited
 
 		m_fArea = SCR_Math2D.GetPolygonArea(polygon2D);
 
@@ -1414,7 +1426,8 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		// clusters
 		foreach (ForestGeneratorCluster cluster : m_aClusters)
 		{
-			if (!cluster.m_bGenerate || cluster.m_fRadius <= 0)
+			// picking centres costs time: not worth it for a cluster that places nothing with these amounts
+			if (!cluster.m_bGenerate || cluster.m_fRadius <= 0 || !ClusterPlacesAnything(cluster))
 				continue;
 
 			if (cluster.m_Type == SCR_EForestGeneratorClusterType.CIRCLE)
@@ -1445,6 +1458,27 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 					break;
 			}
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether any object of the cluster can spawn with the current Rock Amount and Debris Amount
+	protected bool ClusterPlacesAnything(notnull ForestGeneratorCluster cluster)
+	{
+		if (!cluster.m_aObjects)
+			return false;
+
+		foreach (SmallForestGeneratorClusterObject clusterObject : cluster.m_aObjects)
+		{
+			string prefabPath = clusterObject.m_Prefab;
+			float amount = m_fRockAmount;
+			if (prefabPath.Contains(DEBRIS_KEYWORD))
+				amount = m_fDebrisAmount;
+
+			if (amount > 0)
+				return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1558,7 +1592,8 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	//! Looks for higher ground within the runout distance in 8 directions and compares its slope to the local one.
 	protected float GetErosionScore(vector pointWorld)
 	{
-		float height = GetWorld().GetSurfaceY(pointWorld[0], pointWorld[2]);
+		BaseWorld world = GetWorld();
+		float height = world.GetSurfaceY(pointWorld[0], pointWorld[2]);
 		float localSlope = GetSlopeAt(pointWorld[0], pointWorld[2]);
 
 		float maxSourceSlope = 0;
@@ -1571,16 +1606,39 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 				float qx = pointWorld[0] + Math.Sin(angle) * distance;
 				float qz = pointWorld[2] + Math.Cos(angle) * distance;
 
-				if (GetWorld().GetSurfaceY(qx, qz) < height + 0.3) // only ground above us can shed material onto us
+				if (world.GetSurfaceY(qx, qz) < height + 0.3) // only ground above us can shed material onto us
 					continue;
 
 				float sourceSlope = GetSlopeAt(qx, qz);
 				if (sourceSlope > maxSourceSlope)
 					maxSourceSlope = sourceSlope;
+
+				if (maxSourceSlope - localSlope >= EROSION_FULL_DELTA)
+					return 1; // already the full effect, the other samples cannot change it
 			}
 		}
 
 		return Math.Clamp((maxSourceSlope - localSlope - EROSION_MIN_DELTA) / (EROSION_FULL_DELTA - EROSION_MIN_DELTA), 0, 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! GetErosionScore at the centre of the square the position is in, remembered for the next position in it
+	protected float GetCachedErosionScore(vector pointWorld)
+	{
+		int cellX = Math.Floor(pointWorld[0] / EROSION_CELL_SIZE);
+		int cellZ = Math.Floor(pointWorld[2] / EROSION_CELL_SIZE);
+		int key = cellX * 65536 + cellZ;
+
+		float score;
+		if (m_mErosionScores.Find(key, score))
+			return score;
+
+		vector centre = pointWorld;
+		centre[0] = (cellX + 0.5) * EROSION_CELL_SIZE;
+		centre[2] = (cellZ + 0.5) * EROSION_CELL_SIZE;
+		score = GetErosionScore(centre);
+		m_mErosionScores.Insert(key, score);
+		return score;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1608,7 +1666,14 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 			float erosion;
 			if (m_fErosionFactor > 0)
 			{
-				erosion = GetErosionScore(worldCentre);
+				if (s_Benchmark)
+					s_Benchmark.BeginMeasure("erosion");
+
+				erosion = GetCachedErosionScore(worldCentre);
+
+				if (s_Benchmark)
+					s_Benchmark.EndMeasure("erosion");
+
 				keep = keep * Math.Lerp(erosionFloor, 1, erosion);
 			}
 
@@ -1643,7 +1708,15 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		{
 			bool allowInForest = cluster.m_iPlacementArea != 2;
 			bool allowInOutline = cluster.m_iPlacementArea != 1;
-			if (!GetBiasedClusterPoint(polygon2D, bbox, clusterCenter, cluster.m_fRadius, allowInForest, allowInOutline))
+			if (s_Benchmark)
+				s_Benchmark.BeginMeasure("clusterCentre");
+
+			bool found = GetBiasedClusterPoint(polygon2D, bbox, clusterCenter, cluster.m_fRadius, allowInForest, allowInOutline);
+
+			if (s_Benchmark)
+				s_Benchmark.EndMeasure("clusterCentre");
+
+			if (!found)
 				continue;
 
 			bool isPolygonCheckUseless = !SCR_Math3D.IsPointWithinSplineDistanceXZ(m_aShapePoints, clusterCenter, cluster.m_fRadius);
@@ -1671,7 +1744,15 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 
 						SetObjectScale(newClusterObject);
 
-						if (!ApplyTerrainRules(newClusterObject, point))
+						if (s_Benchmark)
+							s_Benchmark.BeginMeasure("terrainRules");
+
+						bool allowed = ApplyTerrainRules(newClusterObject, point);
+
+						if (s_Benchmark)
+							s_Benchmark.EndMeasure("terrainRules");
+
+						if (!allowed)
 							continue;
 
 						wideObject = WideForestGeneratorClusterObject.Cast(newClusterObject);
@@ -1681,7 +1762,15 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 							wideObject.Rotate();
 						}
 
-						if (m_Grid.IsColliding(point, newClusterObject))
+						if (s_Benchmark)
+							s_Benchmark.BeginMeasure("gridCollision");
+
+						bool colliding = m_Grid.IsColliding(point, newClusterObject);
+
+						if (s_Benchmark)
+							s_Benchmark.EndMeasure("gridCollision");
+
+						if (colliding)
 							continue;
 
 						newClusterObject.m_eType = SCR_ETreeType.CLUSTER;

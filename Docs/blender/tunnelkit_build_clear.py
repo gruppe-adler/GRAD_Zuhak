@@ -37,7 +37,14 @@ SLEEVE = 0.25        # sleeve reach either side of a joint
 SLEEVE_IN = 0.1      # how far the sleeve sinks into the shell
 SLEEVE_T = 0.3       # sleeve thickness
 TURN_RADIUS = 1.8    # plan geometry: unchanged (the generator's grid depends on it)
-UV_EARTH = 1 / 2.2 / 16
+REPEAT = 2.0         # metres of wall per texture repeat
+UV_EARTH = 1 / REPEAT / 16     # the emat tiles 16 times
+HALF_V = 3.9         # texture metres from the floor's middle to the crown's middle, whatever the section's size
+# Tongue: at every opening the wall carries on past the joint, curving away into the neighbour's earth. Pieces that don't meet
+# exactly (path tool, hand placement: up to ~11 cm and 1.5 degrees in the world) then show wall running into wall, not an end face
+TONGUE_LEN = {'S': 0.30, 'C': 0.30, 'P': 0.25}
+TONGUE_DEEP = {'S': 0.15, 'C': 0.12, 'P': 0.08}
+TONGUE_SET = 0.004   # starts this far behind the wall, so exactly joined pieces don't fight over the same surface
 REFINE = 0.25
 FADE_START = 0.4     # nothing moves within this of an opening, full from FADE_END
 FADE_END = 1.4
@@ -138,17 +145,86 @@ def ring(pos, right, profile):
     return [pos + right * p[0] + Z * p[1] for p in profile]
 
 
-def sweep(bm, samples, prof_a, prof_b, mat=0, shifts=None):
+def mid_edges(profile):
+    """The edges (by the index of their first point) that cross the floor's middle and the crown's middle"""
+    n = len(profile)
+    if n == 24:                              # mk_profile / mk_asym_profile: by build order (an off-centre crown has no x = 0 edge there)
+        return n - 1, n // 2 - 1
+    floor = next(i for i in range(n) if profile[i][0] < 0 <= profile[(i + 1) % n][0] and profile[i][1] < 0.5)
+    crown = next(i for i in range(n) if profile[i][0] >= 0 > profile[(i + 1) % n][0] and profile[i][1] > 0.5)
+    return floor, crown
+
+
+def with_mids(profile, edges):
+    """The profile with a point added on each of those two edges (where the texture mirrors), floor middle first.
+    Returns (points, index of the crown's middle)"""
+    n = len(profile)
+    mid = lambda i: ((profile[i][0] + profile[(i + 1) % n][0]) / 2, (profile[i][1] + profile[(i + 1) % n][1]) / 2)
+    floor, crown = edges
+    out = [mid(floor)]
+    at = None
+    for k in range(1, n + 1):
+        i = (floor + k) % n
+        out.append(profile[i])
+        if i == crown:
+            at = len(out)
+            out.append(mid(crown))
+    return out, at
+
+
+def profile_v(points, crown):
+    """Texture metres for every point: 0 at the floor's middle, HALF_V at the crown's, each side by its own length. Left and right
+    mirror each other, so a piece joins in either direction without a jump"""
+    n = len(points)
+    out = [0.0] * n
+    for chain in (list(range(0, crown + 1)), [0] + list(range(n - 1, crown - 1, -1))):
+        d = [0.0]
+        for a, b in zip(chain[:-1], chain[1:]):
+            d.append(d[-1] + math.hypot(points[b][0] - points[a][0], points[b][1] - points[a][1]))
+        for i, k in enumerate(chain):
+            out[k] = HALF_V * d[i] / max(d[-1], 1e-6)
+    return out
+
+
+def tube_u(samples):
+    """Texture metres along a path: a whole number of repeats, so every opening is at the same place in the texture"""
+    d = arc_lengths(samples)
+    total = max(1, round(d[-1] / REPEAT)) * REPEAT
+    return [x / max(d[-1], 1e-6) * total for x in d]
+
+
+def uv_layers(bm):
+    u = bm.verts.layers.float.get('tu') or bm.verts.layers.float.new('tu')
+    v = bm.verts.layers.float.get('tv') or bm.verts.layers.float.new('tv')
+    t = bm.faces.layers.int.get('tuv') or bm.faces.layers.int.new('tuv')
+    return u, v, t
+
+
+def sweep(bm, samples, prof_a, prof_b, mat=0, shifts=None, us=None, vref=None):
     """samples: [(pos, tangent)]; the solid between profile a (inside) and b (outside), ends closed. prof_a / prof_b: one profile
     (a list of points) or one per sample. shifts: sideways offset of every ring (along 'right')"""
     rings_a, rings_b = [], []
     per = isinstance(prof_a[0], list)
+    # us (texture metres along, one per sample): the faces get tunnel UVs (u along, v round the profile) instead of box projection
+    layers = uv_layers(bm) if us else None
     for i, (pos, tan) in enumerate(samples):
         p, right = frame_at(pos, tan)
         if shifts:
             p = p + right * shifts[i]
-        rings_a.append([bm.verts.new(v) for v in ring(p, right, prof_a[i] if per else prof_a)])
-        rings_b.append([bm.verts.new(v) for v in ring(p, right, prof_b[i] if per else prof_b)])
+        a, b = prof_a[i] if per else prof_a, prof_b[i] if per else prof_b
+        if us:
+            edges = mid_edges(a)
+            ref = with_mids(vref, mid_edges(vref))[0] if vref else None
+            a, crown = with_mids(a, edges)
+            b, _ = with_mids(b, edges)
+            tv = profile_v(ref or a, crown)
+        rings_a.append([bm.verts.new(v) for v in ring(p, right, a)])
+        rings_b.append([bm.verts.new(v) for v in ring(p, right, b)])
+        if us:
+            for rings in (rings_a, rings_b):
+                for k, vert in enumerate(rings[-1]):
+                    vert[layers[0]] = us[i]
+                    vert[layers[1]] = tv[k]
     n = len(rings_a[0])
     faces = []
     for i in range(len(samples) - 1):
@@ -156,6 +232,9 @@ def sweep(bm, samples, prof_a, prof_b, mat=0, shifts=None):
             for k in range(n):
                 k2 = (k + 1) % n
                 faces.append(bm.faces.new((rings[i][k], rings[i][k2], rings[i + 1][k2], rings[i + 1][k])))
+    if us:
+        for f in faces:
+            f[layers[2]] = 1
     for i in (0, len(samples) - 1):
         for k in range(n):
             k2 = (k + 1) % n
@@ -243,13 +322,24 @@ class Piece:
         self.sculpt = None     # entries: shapes the finished mesh (bm) further, after the inside's noise
         self.smooth_ground = False     # entries: the outside is smooth-shaded too
 
-    def socket(self, pos, outward, cls=None):
+    def socket(self, pos, outward, cls=None, u_way=1):
+        """u_way: which way the texture runs on past the opening (-1 at a path's start)"""
         cls = cls or self.cls
         self.sockets.append((pos.copy(), Vector((outward.x, outward.y, 0)).normalized(), cls))
         out = Vector((outward.x, outward.y, 0)).normalized()
         inner = ring_profile(cls)
         sleeve = [(pos - out * SLEEVE, out), (pos + out * SLEEVE, out)]
         sweep(self.bm, sleeve, offset(inner, SHELL - SLEEVE_IN), offset(inner, SHELL + SLEEVE_T), mat=MAT_EARTH)
+        self.tongue(pos, out, cls, u_way)
+
+    def tongue(self, pos, out, cls, u_way):
+        length, deep = TONGUE_LEN[cls], TONGUE_DEEP[cls]
+        ring_in = ring_profile(cls)
+        xs = [-0.06, 0.0] + [length * k / 6 for k in range(1, 7)]
+        inners = [offset(ring_in, TONGUE_SET + (deep - TONGUE_SET) * (max(x, 0.0) / length) ** 1.6) for x in xs]
+        outer = offset(ring_in, deep + 0.18)
+        sweep(self.bm, [(pos + out * x, out) for x in xs], inners, [outer] * len(xs), mat=MAT_EARTH,
+              us=[u_way * x for x in xs], vref=ring_in)
 
 
 def seed_of(name):
@@ -361,9 +451,9 @@ def build_end(cls='S'):
     void = 0.8 if cls == 'S' else 1.6
     ring_in = ring_profile(cls)
     samples = path_straight(void + 0.4, step=0.6 if cls == 'S' else 0.5)
-    sweep(p.bm, samples, ring_in, offset(ring_in, SHELL), mat=MAT_EARTH)
+    sweep(p.bm, samples, ring_in, offset(ring_in, SHELL), mat=MAT_EARTH, us=[s[0].y for s in samples])
     prism(p.bm, path_straight(0.6, step=0.6, start=Vector((0, void, 0))), offset(ring_in, SHELL - 0.05), mat=MAT_EARTH)
-    p.socket(samples[0][0], -samples[0][1])
+    p.socket(samples[0][0], -samples[0][1], u_way=-1)
     return p
 
 
@@ -562,8 +652,8 @@ def build_entry_horizontal(cls='S'):
         samples.append((Vector((0, y, 0)), Vector((0, 1, 0))))
         inners.append(inner)
         outers.append(outer)
-    sweep(p.bm, samples, inners, outers, mat=MAT_EARTH)
-    mark_outer(p.bm, samples, len(inners[0]), front_cap=True, inner=True)      # the front cap: the rim's flat
+    sweep(p.bm, samples, inners, outers, mat=MAT_EARTH, us=[y - 5.0 for y in stations])      # the joint (y 5) at texture 0
+    mark_outer(p.bm, samples, len(inners[0]) + 2, front_cap=True, inner=True)      # the front cap: the rim's flat (+2: the middles)
     p.sculpt = make_mouth_sculpt(size(0.0)[0] + LIP_R, mouth_h + LIP_R, seed)
     p.smooth_ground = True
     p.fades.append((Vector((0, 0, 0)), Vector((0, -1, 0))))       # the mouth gets no memory point, but its wall stays exact
@@ -676,8 +766,8 @@ def build_entry_incline():
         k = smooth(clamp01((pos.y - 0.4) / 1.2))
         profs.append(mk_profile(c['hw'] * (1 + (SHAFT_W - 1) * k), c['H'] * (1 + (SHAFT_H - 1) * k), c['r']))
     shell = bmesh.new()
-    sweep(shell, samples, profs, [offset(q, SHELL) for q in profs], mat=MAT_EARTH)
-    mark_outer(shell, samples, len(profs[0]))
+    sweep(shell, samples, profs, [offset(q, SHELL) for q in profs], mat=MAT_EARTH, us=[d for d in arc_lengths(samples)])
+    mark_outer(shell, samples, len(profs[0]) + 2, inner=True)      # the shaft's walls are inside, though the sky sees them
     stairs = bmesh.new()
     n = int(rise / 0.25) + 2
     outline = [(1.0, -0.4)]
@@ -706,8 +796,32 @@ def build_entry_incline():
         bpy.data.objects.remove(obj)
         p.bm.from_mesh(me)
         bpy.data.meshes.remove(me)
+        if label == '_tmp_shaft':        # the flat lip the cut leaves at ground level is all terrain surface: judged triangle by
+            side = p.bm.faces.layers.int.get('side')      # triangle (split_inside) it came out as a saw-tooth of soil and terrain
+            for f in p.bm.faces:
+                if all(v.co.z > rise - 0.002 for v in f.verts):
+                    f[side] = SIDE_OUTER
     bpy.data.objects.remove(cutter)
-    p.socket(samples[0][0], -samples[0][1])
+    # the cut at ground level makes vertices without tunnel UVs (stretched streaks on the shaft's walls): every shaft vertex
+    # takes them from where it is (the rings are upright, so its y is its place along the path)
+    tu, tv, tuv = uv_layers(p.bm)
+    for v in {v for f in p.bm.faces if f[tuv] for v in f.verts}:
+        y = v.co.y
+        k = smooth(clamp01((y - 0.4) / 1.2))
+        prof = mk_profile(c['hw'] * (1 + (SHAFT_W - 1) * k), c['H'] * (1 + (SHAFT_H - 1) * k), c['r'])
+        pts, crown = with_mids(prof, mid_edges(prof))
+        round_v = profile_v(pts, crown)
+        q = Vector((v.co.x, v.co.z - max(y - 1.0, 0.0)))
+        best = None
+        for i in range(len(pts)):
+            a, b = Vector(pts[i]), Vector(pts[(i + 1) % len(pts)])
+            t = clamp01((q - a).dot(b - a) / max((b - a).length_squared, 1e-9))
+            d = (a.lerp(b, t) - q).length
+            if best is None or d < best[0]:
+                best = (d, round_v[i] + (round_v[(i + 1) % len(pts)] - round_v[i]) * t)
+        v[tu] = y if y <= 1.0 else 1.0 + (y - 1.0) * math.sqrt(2.0)
+        v[tv] = best[1]
+    p.socket(samples[0][0], -samples[0][1], u_way=-1)
     hole = Vector((0, 1.0 + rise - 2.1 * SHAFT_H / 2, rise))          # as the old piece: the pivot / sockets stay where they were
     bmesh.ops.translate(p.bm, verts=p.bm.verts[:], vec=-hole)
     p.sockets = [(pos - hole, out, cl) for pos, out, cl in p.sockets]
@@ -757,7 +871,7 @@ def chamber(piece, width, depth, height, doors, round_r=0.3):
         cut_profile = [(x, max(z, 0.0)) for x, z in offset(ring_in, 0.04)]
         prism(hole, [(base - out * (round_r + 0.25), out), (base + out * (SHELL + 0.3), out)], cut_profile)
         cutters.append(to_object(hole, piece.name + '_tmp_hole'))
-        stubs.append((base + out * (SHELL - 0.1), base + out * (SHELL + 0.6), out))
+        stubs.append((base, base + out * (SHELL + 0.6), out))      # from the wall: the whole doorway has tunnel UVs
     for cu in cutters:
         m = obj.modifiers.new('cut', 'BOOLEAN')
         m.operation = 'DIFFERENCE'
@@ -772,7 +886,7 @@ def chamber(piece, width, depth, height, doors, round_r=0.3):
     bpy.data.meshes.remove(me)
     outer = offset(ring_in, SHELL)
     for a, b, out in stubs:
-        sweep(piece.bm, [(a, out), (b, out)], ring_in, outer, mat=MAT_EARTH)
+        sweep(piece.bm, [(a, out), (b, out)], ring_in, outer, mat=MAT_EARTH, us=[-(b - a).length, 0.0])
         piece.socket(b, out)
 
 
@@ -836,8 +950,8 @@ def build_trans(a, b):
         inners.append(inner)
         # a steep ramp cuts the earth's thickness by the cosine of its slope: the shell swells over the ramp's middle (0 on the plateaus)
         outers.append(offset(inner, SHELL + 0.25 * 4 * t * (1 - t)))
-    sweep(p.bm, samples, inners, outers, mat=MAT_EARTH)
-    p.socket(Vector((0, 0, 0)), Vector((0, -1, 0)), a)
+    sweep(p.bm, samples, inners, outers, mat=MAT_EARTH, us=tube_u(samples))
+    p.socket(Vector((0, 0, 0)), Vector((0, -1, 0)), a, u_way=-1)
     p.socket(Vector((0, TRANS_LEN, 0)), Vector((0, 1, 0)), b)
     return p
 
@@ -1044,7 +1158,12 @@ def finish(piece, at=Vector((0, 0, 0)), collection=None):
         if f.material_index in (MAT_HIDDEN, MAT_STEP):
             f.material_index = MAT_EARTH
     uv = bm.loops.layers.uv.verify()
+    tu, tv, tuv = uv_layers(bm)
     for f in bm.faces:
+        if f[tuv] and f.material_index == MAT_EARTH:      # tunnel UVs: along and round, the same at every opening
+            for l in f.loops:
+                l[uv].uv = (l.vert[tu] * UV_EARTH, l.vert[tv] * UV_EARTH)
+            continue
         n = f.normal
         ax = max(range(3), key=lambda i: abs(n[i]))
         u_ax, v_ax = [(1, 2), (0, 2), (0, 1)][ax]

@@ -1,0 +1,109 @@
+MetaFileClass {
+ Name "{0499C5DE59756856}Assets/Tunnels/TT/Support/TT_Sup_Frame_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{2FD3A38507DA79CE}" {
+     SourceMaterial "TT_Sup_Frame_A_WoodA"
+     AssignedMaterial "{4C0D2DD35D041FE3}Assets/Tunnels/TT/Support/Data/TT_Sup_Frame_A_WoodA.emat"
+    }
+    MaterialAssignClass "{7FEEAB0CC90A4688}" {
+     SourceMaterial "TT_Sup_Frame_A_WoodB"
+     AssignedMaterial "{3E632D50CE0FA3E3}Assets/Tunnels/TT/Support/Data/TT_Sup_Frame_A_WoodB.emat"
+    }
+    MaterialAssignClass "{132E76141823EE35}" {
+     SourceMaterial "TT_Sup_EndGrain"
+     AssignedMaterial "{697BB50813007B5F}Assets/Tunnels/TT/Support/Data/TT_Sup_EndGrain.emat"
+    }
+    MaterialAssignClass "{E1DBE7EBF5EA32EA}" {
+     SourceMaterial "TT_Sup_Iron"
+     AssignedMaterial "{FDA869C8BF86C186}Assets/Tunnels/TT/Support/Data/TT_Sup_Iron.emat"
+    }
+    MaterialAssignClass "{D3924B1C8443144A}" {
+     SourceMaterial "TT_Sup_Bark"
+     AssignedMaterial "{DD8E97BF9248D17D}Assets/Tunnels/TT/Support/Data/TT_Sup_Bark.emat"
+    }
+    MaterialAssignClass "{FFCD92AFD67B1779}" {
+     SourceMaterial "TT_Sup_Rope"
+     AssignedMaterial "{56F81085239C2056}Assets/Tunnels/TT/Support/Data/TT_Sup_Rope.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Sup_Frame_A {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_TT_Sup_Frame_A_01 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_TT_Sup_Frame_A_02 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_TT_Sup_Frame_A_03 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_TT_Sup_Frame_A_04 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_TT_Sup_Frame_A_05 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{D5C1275D7DF21893}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{1C4B48DCD46238B1}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{279DA9976E56595E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{281A302C0890FF2A}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{1D4D2729FA8BCEDF}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{D8EE10E4575A4385}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{913DBC19FCC445C5}" {
+   }
+  }
+ }
+}

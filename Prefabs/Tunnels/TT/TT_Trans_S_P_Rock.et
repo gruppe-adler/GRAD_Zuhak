@@ -1,0 +1,33 @@
+Building {
+ ID "98B067B415009F10"
+ UndergroundStructure 1
+ components {
+  MeshObject "{354170A0661972BE}" {
+   Object "{CE13972835DCAD1D}Assets/Tunnels/TT/TT_Trans_S_P_Rock.xob"
+  }
+  RigidBody "{627553FA4CE9EBD2}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{C4A14D8E79FC0B4F}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
+   ID "0E8F51DC2629C779"
+   coords 0 1.3 3.5
+   angleY 180
+  }
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
+   ID "0498509642046AE7"
+   coords 0 0.775 -0.5
+  }
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
+   ID "6221972502E43E42"
+   coords 0 1.064 1.5
+  }
+ }
+}

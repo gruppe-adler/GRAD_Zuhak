@@ -1,0 +1,51 @@
+MetaFileClass {
+ Name "{E60DE1935FB5BAFE}Assets/Tunnels/TT/Support/TT_Sup_Detail_Curve_5_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{3C81AA7090F5AD6B}" {
+     SourceMaterial "TT_Sup_Rubble"
+     AssignedMaterial "{B4FE0404234E7ECB}Assets/Tunnels/TT/Support/Data/TT_Sup_Rubble.emat"
+    }
+    MaterialAssignClass "{7FDC88841912DA37}" {
+     SourceMaterial "TT_Sup_Stone"
+     AssignedMaterial "{893283EE877D89B0}Assets/Tunnels/TT/Support/Data/TT_Sup_Stone.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Sup_Detail_Curve_5_A {
+    }
+   }
+   Common TXOCommonClass "{9C6E943A0E73C21E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{CCC52C2BC636BFD6}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{AEE94A7FB4A66FF2}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{C55467BA6E9AC3AA}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{3E968B9A6FA5A9A0}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{87A9A63A512B9A27}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{DEF41C5A3B6B8D9D}" {
+   }
+  }
+ }
+}

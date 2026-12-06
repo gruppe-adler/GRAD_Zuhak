@@ -1,0 +1,402 @@
+{
+ "TT_Sup_Frame_A": {
+  "materials": [
+   "TT_Sup_Frame_A_WoodA",
+   "TT_Sup_Frame_A_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Bark",
+   "TT_Sup_Rope"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Frame_A_01",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_A_02",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_A_03",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_A_04",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_A_05",
+    "wood"
+   ]
+  ],
+  "tris": 80648,
+  "lods": [
+   80648,
+   20668,
+   6668
+  ],
+  "mask": "Frame_A",
+  "atlas": 3.550064465011823
+ },
+ "TT_Sup_Frame_B": {
+  "materials": [
+   "TT_Sup_Frame_B_WoodA",
+   "TT_Sup_Frame_B_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Bark",
+   "TT_Sup_Rope"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Frame_B_01",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_B_02",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_B_03",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_B_04",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_B_05",
+    "wood"
+   ]
+  ],
+  "tris": 88898,
+  "lods": [
+   88898,
+   25464,
+   10100
+  ],
+  "mask": "Frame_B",
+  "atlas": 3.5897530202004178
+ },
+ "TT_Sup_Frame_C": {
+  "materials": [
+   "TT_Sup_Frame_C_WoodA",
+   "TT_Sup_Frame_C_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Bark",
+   "TT_Sup_Rope"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Frame_C_01",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_C_02",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_C_03",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_C_04",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_C_05",
+    "wood"
+   ],
+   [
+    "UCX_TT_Sup_Frame_C_06",
+    "wood"
+   ]
+  ],
+  "tris": 93288,
+  "lods": [
+   93288,
+   25336,
+   8872
+  ],
+  "mask": "Frame_C",
+  "atlas": 3.7643481594632515
+ },
+ "TT_Sup_Collapse_Crouch": {
+  "materials": [
+   "TT_Sup_Collapse_Crouch_WoodA",
+   "TT_Sup_Collapse_Crouch_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Rubble",
+   "TT_Sup_Stone",
+   "TT_Sup_Bark"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Collapse_Crouch_01",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_02",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_03",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_04",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_05",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_06",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_07",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_08",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_09",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_10",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_11",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_12",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Crouch_13",
+    "dirt"
+   ]
+  ],
+  "tris": 138754,
+  "lods": [
+   138754,
+   31806,
+   11288
+  ],
+  "mask": "Collapse_Crouch",
+  "atlas": 4.360814396297222
+ },
+ "TT_Sup_Collapse_Prone": {
+  "materials": [
+   "TT_Sup_Collapse_Prone_WoodA",
+   "TT_Sup_Collapse_Prone_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Rubble",
+   "TT_Sup_Stone",
+   "TT_Sup_Bark"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Collapse_Prone_01",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_02",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_03",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_04",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_05",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_06",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_07",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_08",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_09",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_10",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_11",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_12",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Prone_13",
+    "dirt"
+   ]
+  ],
+  "tris": 134202,
+  "lods": [
+   134202,
+   30160,
+   11476
+  ],
+  "mask": "Collapse_Prone",
+  "atlas": 4.309743831606222
+ },
+ "TT_Sup_Collapse_Blocked": {
+  "materials": [
+   "TT_Sup_Collapse_Blocked_WoodA",
+   "TT_Sup_Collapse_Blocked_WoodB",
+   "TT_Sup_EndGrain",
+   "TT_Sup_Iron",
+   "TT_Sup_Rubble",
+   "TT_Sup_Stone"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Collapse_Blocked_01",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Blocked_02",
+    "dirt"
+   ],
+   [
+    "UCX_TT_Sup_Collapse_Blocked_03",
+    "dirt"
+   ]
+  ],
+  "tris": 114570,
+  "lods": [
+   114570,
+   24172,
+   10712
+  ],
+  "mask": "Collapse_Blocked",
+  "atlas": 3.9065973017989193
+ },
+ "TT_Sup_Lamp": {
+  "materials": [
+   "TT_Sup_Iron",
+   "TT_Sup_Cable",
+   "TT_Sup_Glass"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Lamp_01",
+    "glass"
+   ],
+   [
+    "UCX_TT_Sup_Lamp_02",
+    "metal"
+   ]
+  ],
+  "tris": 5000,
+  "lods": [
+   5000
+  ],
+  "mask": null,
+  "atlas": 0
+ },
+ "TT_Sup_Lamp_Dst": {
+  "materials": [
+   "TT_Sup_Iron",
+   "TT_Sup_Cable",
+   "TT_Sup_GlassOff"
+  ],
+  "colliders": [
+   [
+    "UCX_TT_Sup_Lamp_Dst_01",
+    "glass"
+   ],
+   [
+    "UCX_TT_Sup_Lamp_Dst_02",
+    "metal"
+   ]
+  ],
+  "tris": 3722,
+  "lods": [
+   3722
+  ],
+  "mask": null,
+  "atlas": 0
+ },
+ "TT_Sup_Wire_Straight_4": {
+  "materials": [
+   "TT_Sup_Iron",
+   "TT_Sup_Cable"
+  ],
+  "colliders": [],
+  "tris": 3004,
+  "lods": [
+   3004
+  ],
+  "mask": null,
+  "atlas": 0
+ },
+ "TT_Sup_Wire_Turn90": {
+  "materials": [
+   "TT_Sup_Iron",
+   "TT_Sup_Cable"
+  ],
+  "colliders": [],
+  "tris": 1064,
+  "lods": [
+   1064
+  ],
+  "mask": null,
+  "atlas": 0
+ },
+ "TT_Sup_Detail_Straight_4": {
+  "materials": [
+   "TT_Sup_Rubble",
+   "TT_Sup_Stone"
+  ],
+  "colliders": [],
+  "tris": 9860,
+  "lods": [
+   9860
+  ],
+  "mask": null,
+  "atlas": 0
+ },
+ "TT_Sup_Detail_Turn90": {
+  "materials": [
+   "TT_Sup_Rubble",
+   "TT_Sup_Stone"
+  ],
+  "colliders": [],
+  "tris": 6980,
+  "lods": [
+   6980
+  ],
+  "mask": null,
+  "atlas": 0
+ }
+}

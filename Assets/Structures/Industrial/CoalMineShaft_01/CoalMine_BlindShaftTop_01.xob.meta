@@ -1,0 +1,81 @@
+MetaFileClass {
+ Name "{12CD68701FAB0C92}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_BlindShaftTop_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{1E05632C0AC71D7A}" {
+     SourceMaterial "CM_Concrete"
+     AssignedMaterial "{7F06913A6A838163}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_Concrete.emat"
+    }
+    MaterialAssignClass "{3FE1CA3E1E899BE7}" {
+     SourceMaterial "CM_ConcreteBlock"
+     AssignedMaterial "{9B7C75C4B6D963CC}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_ConcreteBlock.emat"
+    }
+    MaterialAssignClass "{35CB67684E5C3FEC}" {
+     SourceMaterial "CM_MetalRust"
+     AssignedMaterial "{65BEDB85F86E917D}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_MetalRust.emat"
+    }
+    MaterialAssignClass "{3405A569F0F0C0A6}" {
+     SourceMaterial "CM_MetalRail"
+     AssignedMaterial "{3F5CA75279F87E50}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_MetalRail.emat"
+    }
+    MaterialAssignClass "{FE6917E655953463}" {
+     SourceMaterial "CM_Wood"
+     AssignedMaterial "{CD1ACA09A6E2028F}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_Wood.emat"
+    }
+    MaterialAssignClass "{9A1B7F114AC3D53A}" {
+     SourceMaterial "CM_GroundCoal"
+     AssignedMaterial "{642B44C6B558BFE6}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_BlindShaftTop_01_CM_GroundCoal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam CoalMine_BlindShaftTop_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_CoalMine_BlindShaftTop_01 {
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{7B2A6A1C3EEE010A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6D30DF4F04B36B6A}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{8ACC87FCEA1A791B}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{771D26111CE1368A}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{4E9800C27EF75760}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{FC44D35BC793531E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{35288130D2C66848}" {
+   }
+  }
+ }
+}

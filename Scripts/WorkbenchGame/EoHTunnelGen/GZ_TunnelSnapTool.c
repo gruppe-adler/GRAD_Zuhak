@@ -231,6 +231,20 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		// (creating the text here crashed the Workbench). The text, the catalog and the scan come with the first mouse move.
 		m_Hud = null;
 		m_HudBold = null;
+		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
+		GZ_TunnelPlayHook.s_OnPlay.Insert(HideForPlay);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Play is starting: nothing the tool draws belongs in the game's picture. It all comes back with the next mouse move
+	protected void HideForPlay()
+	{
+		OnBeforeUnloadWorld();
+		m_iHover = -1;
+		m_sHoverKey = "";
+		m_Shapes.Clear();
+		m_Hud = null;
+		m_HudBold = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -255,6 +269,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	//------------------------------------------------------------------------------------------------
 	protected override void OnDeActivate()
 	{
+		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
 		EndDrag();
 		ForgetPath();
 		CloseMenu();

@@ -1,0 +1,15 @@
+GenericEntity : "{A55DF4C7A3F4DC1D}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp.et" {
+ ID "67A5AF6DBA7096C6"
+ components {
+  MeshObject "{EF4A5A486AF59588}" {
+   Object "{43796547ED305BA5}Assets/Tunnels/TT/Support/Rooms/TT_Pow_LampBody.xob"
+  }
+  SCR_DestructionMultiPhaseComponent "{5E0E9BF953CA58A4}" {
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{FF550315C8F515B0}" {
+     m_PhaseModel "{DF50814D1DE50534}Assets/Tunnels/TT/Support/Rooms/TT_Pow_LampBody_Dst.xob"
+    }
+   }
+  }
+ }
+}

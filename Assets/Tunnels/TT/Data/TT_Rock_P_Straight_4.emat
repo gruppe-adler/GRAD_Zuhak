@@ -1,0 +1,39 @@
+MatPBRMulti {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ MaskMap "{A3658A2C4DA754AC}Assets/Tunnels/TT/Textures/TT_P_Straight_4_Rock_MASK.edds"
+ BCR_1 "{88C99B64B7A637E7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneTan_BCR.edds"
+ NMO_1 "{B01120F66ED16579}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneTan_NMO.edds"
+ Color_1 0.52 0.42 0.31 1
+ UVTransform_1 MatUVTransform "{7DDD28044408200C}" {
+  TilingU 4.281
+  TilingV 4.281
+ }
+ Enabled_2 1
+ BCR_2 "{C739D3C45FB9D9E8}Prefabs/Structures/ZohakCastle_01/_Layers/ZohakLayer_Strata_BCR.edds"
+ NMO_2 "{9169AB7C52786457}Prefabs/Structures/ZohakCastle_01/_Layers/ZohakLayer_Strata_NMO.edds"
+ Color_2 0.5 0.4 0.31 1
+ UVTransform_2 MatUVTransform "{CDDE156809A21DD5}" {
+  TilingU 3.274
+  TilingV 3.274
+ }
+ Enabled_3 1
+ BCR_3 "{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds"
+ NMO_3 "{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds"
+ Color_3 0.46 0.35 0.24 1
+ UVTransform_3 MatUVTransform "{4DD8806C830A44E5}" {
+  TilingU 2.783
+  TilingV 2.783
+ }
+ Enabled_4 1
+ BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
+ NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ Color_4 0.66 0.52 0.37 1
+ UVTransform_4 MatUVTransform "{8C33CB5994B03F8E}" {
+  TilingU 6.184
+  TilingV 6.184
+ }
+}

@@ -1,0 +1,31 @@
+MatPBRMulti {
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ GlobalMCRMap "{D33F202E66061395}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_TrackSwitch_01_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{F96BF5C7A9B1A084}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMine_TrackSwitch_01_GLOBAL_MASK.edds"
+ Enabled_3 1
+ Color_3 0.16 0.16 0.16 1
+ BCR_3 "{44316D34D8321BC8}Terrains/Common/Surfaces/Data/Debris_Coal_02_BCR.edds"
+ NMO_3 "{63062670DB745DDF}Terrains/Common/Surfaces/Data/Debris_Coal_02_NHO.edds"
+ MaskSharpness_3 1.1
+ MaskOffset_3 0.28
+ Mask_3 "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DetNormal_3 1.1
+ Roughness_3 1.2
+ Metalness_3 0
+ Enabled_2 1
+ Color_2 0.42 0.33 0.26 1
+ BCR_2 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_2 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_2 1.2
+ MaskOffset_2 0.22
+ Mask_2 "{AF3EED70E19D46AB}Assets/_SharedData/DetailMask/ST_Scratches_02_MASK1.edds"
+ DetNormal_2 1.25
+ Roughness_2 0.92
+ Metalness_2 0.45
+ Color_1 0.44 0.43 0.42 1
+ BCR_1 "{884C38B4DD0DD84A}Assets/_SharedData/Metal/ST_Metal_Worn_01_BCR.edds"
+ NMO_1 "{0470164F98BC8DD2}Assets/_SharedData/Metal/ST_MetalBare_01_NMO.edds"
+ Roughness_1 0.48
+ Metalness_1 0.95
+}

@@ -1,0 +1,117 @@
+Building {
+ ID "304E9B3A98DEEEB3"
+ UndergroundStructure 1
+ components {
+  SignalsManagerComponent "{1B3D7F7258A69B7B}" {
+  }
+  SCR_BuildingSoundComponent "{1E4C82E71C0E5116}" {
+   Filenames {
+    "{2D22FFF694E4914F}Sounds/Structures/Industrial/CoalMineShaft_01/Structures_CoalMineShaft_01.acp" "{D3F695C98C85D1B1}Sounds/Structures/Industrial/CoalMineShaft_01/Structures_CoalMineShaft_01_WaterDrop.acp"
+   }
+   IncludeInactive 1
+   m_eSpawnType POINTS
+   m_iTimeIntervalMin 2
+   m_iTimeIntervalMax 5
+   m_aSpawnPoints {
+    PointInfo "{04536DA828F208A0}" {
+     Offset 0 0.5 5.4
+    }
+   }
+  }
+  MeshObject "{C669D3139FDB4035}" {
+   Object "{15F3A8644FBAC729}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_ShaftMidLanding_01.xob"
+  }
+  RigidBody "{18314DDD135CD12F}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{688E8396C74C3735}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "886FB25FEB2CEF07"
+   coords -0.5 1.8 1.5
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "EBAFE7DA335C9DAF"
+     Box BoundingVolume "{E42ED473895CF61A}" {
+      Size 11.5 9.0 13.5
+     }
+    }
+   }
+  }
+  GameEntity : "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et" {
+   ID "DF95D3F1B26A4D55"
+   coords -2.95 0.153 6.74
+   angles 0 180 0
+  }
+  GameEntity : "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et" {
+   ID "144AB855D0A7F9C8"
+   coords -2.95 4.153 6.74
+   angles 0 180 0
+  }
+  GenericEntity : "{A99A323CB706AF22}Prefabs/Structures/BuildingParts/Eletrical/ElectricCabinetInterior_01.et" {
+   ID "9D09E56C79E3E12E"
+   coords 3.36 0.153 2.45
+   angles 0 -90 0
+  }
+  GenericEntity : "{D6EA45FE51108ADC}Prefabs/Structures/BuildingParts/Eletrical/ElectricCabinetInterior_02.et" {
+   ID "BAAF37FE616D1FDB"
+   coords 3.36 0.153 3.75
+   angles 0 -90 0
+  }
+  GenericEntity : "{00E174830EAAA1A1}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_Electricity.et" {
+   ID "F4151889BA692077"
+   coords 3.32 1.50 2.45
+   angles 0 -90 0
+  }
+  GenericEntity : "{B34C1D2BE84A8001}Prefabs/Props/Signs/Industrial/SignIndustrial_50x70_1_NoClimbing.et" {
+   ID "4D02D2B0B451C1DB"
+   coords -2.10 1.85 3.70
+   angles 0 180 0
+  }
+  GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+   ID "03871B9BA0C01021"
+   coords 2.85 0.153 -2.85
+   angles 0 40 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "C1C3561A26CE8CF3"
+   components {
+    GZ_PowerLampComponent "{3CD495AE3BFFAA23}" {
+     m_sGlassOn "{190852FCAF269D0D}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01/Data/LampIndustrial_01_glass_on_orange_mine.emat"
+     m_sGlassOff "{ABD1948B3CFD99A4}Assets/Structures/BuildingsParts/Lights/Data/LampIndustrial_01_glass.emat"
+    }
+   }
+   coords 3.30 2.30 0.80
+   angles 0 -90 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "5A6E24487850812A"
+   components {
+    GZ_PowerLampComponent "{8DDB21803C07B3D0}" {
+     m_sGlassOn "{190852FCAF269D0D}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01/Data/LampIndustrial_01_glass_on_orange_mine.emat"
+     m_sGlassOff "{ABD1948B3CFD99A4}Assets/Structures/BuildingsParts/Lights/Data/LampIndustrial_01_glass.emat"
+    }
+   }
+   coords -5.05 2.30 2.95
+   angles 0 90 0
+  }
+  ParticleEffectEntity : "{F783C1D09963E530}Prefabs/Particles/Water/Water_Drip_Small.et" {
+   ID "64F4E68665DAF4FF"
+   coords -0.80 3.60 5.20
+   angles 0 0 0
+  }
+ }
+}

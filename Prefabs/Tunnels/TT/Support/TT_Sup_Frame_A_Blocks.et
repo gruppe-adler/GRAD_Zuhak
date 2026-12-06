@@ -1,0 +1,93 @@
+GenericEntity {
+ ID "5FF60384CA619AAA"
+ components {
+  MeshObject "{3FA006444D013B4A}" {
+   Object "{0499C5DE59756856}Assets/Tunnels/TT/Support/TT_Sup_Frame_A.xob"
+  }
+  RigidBody "{5DBCC529873956EF}" {
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+  GZ_TunnelCollapseComponent "{A3B09B62226BAEC4}" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     HZDefault 1
+     DamageThreshold 50
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 10
+     "Incendiary multiplier" 0
+    }
+   }
+   m_fBaseHealth 100000
+   m_fDamageThresholdMaximum 5000000
+   m_bDestroyChildrenWhenDestroyed 1
+   m_bDigWhenLast 1
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{A67196DED271201D}" {
+     m_Particle "{3648A5EB119BD17C}Particles/Props/Dest_Prop_Wood_Large.ptc"
+    }
+    SCR_ParticleSpawnable "{C1EE6A3D18D5A381}" {
+     m_Particle "{59420DC7DC55F76C}Particles/Props/Dest_Prop_Default_Medium.ptc"
+    }
+   }
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{B51A5C0D7C7F145A}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{A5127E2180C16FB9}Assets/Tunnels/TT/Support/TT_Sup_Collapse_Blocked.xob"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{1B1A6066A2226605}" {
+   Enabled 1
+  }
+  Hierarchy "{FA671BDF86757A81}" {
+  }
+  ActionsManagerComponent "{83CF334B3268F873}" {
+   ActionContexts {
+    UserActionContext "{BBA57634C27D1D5D}" {
+     ContextName "dig_entry"
+     Position PointInfo "{9246A3F7BB7F1976}" {
+      Offset 0 1 -1.15
+     }
+     Radius 1.3
+    }
+    UserActionContext "{02EAA98FA5FA4320}" {
+     ContextName "dig_exit"
+     Position PointInfo "{131FDCB096FF8562}" {
+      Offset 0 1 1.15
+     }
+     Radius 1.3
+    }
+   }
+   additionalActions {
+    GZ_TunnelDigUserAction "{CA0361E0ACE06FC3}" {
+     ParentContextList {
+      "dig_entry"
+     }
+     UIInfo UIInfo "{656DE6A58EE81A32}" {
+      Name "Dig out the collapse"
+     }
+     Duration 20
+     VisibilityRange 3
+    }
+    GZ_TunnelDigUserAction "{CF9CD38DCD48980D}" {
+     ParentContextList {
+      "dig_exit"
+     }
+     UIInfo UIInfo "{54531B32F19F14C3}" {
+      Name "Dig out the collapse"
+     }
+     Duration 20
+     VisibilityRange 3
+    }
+   }
+  }
+ }
+}

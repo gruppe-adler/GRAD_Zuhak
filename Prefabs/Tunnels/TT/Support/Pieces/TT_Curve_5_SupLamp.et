@@ -1,0 +1,45 @@
+Building : "{9830724EE353AEF9}Prefabs/Tunnels/TT/TT_Curve_5.et" {
+ ID "32A4DDC3A8916554"
+ components {
+  MeshObject "{81F5DAF9C5872FD5}" {
+   Materials {
+    MaterialAssignClass "{9B7567AAE620048A}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{D745A0BB0BEBA01A}Assets/Tunnels/TT/Support/Data/TT_Sup_Wall.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "6E138FF6CEF944C2"
+   components {
+    MeshObject "{79096DF94CEF0686}" {
+     Object "{42CC4D81FB4FC8CD}Assets/Tunnels/TT/Support/TT_Sup_Wire_Curve_5.xob"
+    }
+    Hierarchy "{45093ADCFEF39A12}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "ACA230C1477D9BC8"
+   components {
+    MeshObject "{8A72C72A744DD632}" {
+     Object "{31313204F2712617}Assets/Tunnels/TT/Support/TT_Sup_Detail_Curve_5.xob"
+    }
+    Hierarchy "{12B05FA5F96E37F8}" {
+    }
+   }
+  }
+  GenericEntity : "{9A413BE9101DF4D6}Prefabs/Tunnels/TT/Support/TT_Sup_Frame_B.et" {
+   ID "2895AF845D1074F0"
+   coords 0.009 0 0.9
+   angleY 1.13
+  }
+  GenericEntity : "{185872F8B9D7ED0C}Prefabs/Tunnels/TT/Support/TT_Sup_Frame_A_Lamp.et" {
+   ID "F31B3FE63FFD9FD2"
+   coords 0.105 0 3.098
+   angleY 3.87
+  }
+ }
+}

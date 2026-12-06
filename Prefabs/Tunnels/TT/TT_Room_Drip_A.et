@@ -39,5 +39,17 @@ Building {
    coords 0 -0.075 0
    scale 7.112
   }
+  GenericEntity {
+   ID "9CD695EB5E602047"
+   components {
+    MeshObject "{CF7D542EFAA210AE}" {
+     Object "{983B9D124E89FCA7}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Room_Drip_A.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "58DED75B226956D4"
+   coords -0.195 2.144 -4.094
+  }
  }
 }

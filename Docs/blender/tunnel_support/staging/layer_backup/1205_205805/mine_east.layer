@@ -1,0 +1,936 @@
+SCR_DestructibleBuildingEntity : "{02128ED43CA97BCF}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_end_buried.et" {
+ coords 2014.348 -48.979 2032.743
+ angles 0 -14.931 0
+ UndergroundStructure 1
+}
+$grp Building : "{03FED0A225487FFE}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_Sup.et" {
+ {
+  coords 1794.878 -47.851 1903.134
+  angles 0 33.332 0
+ }
+ {
+  coords 1807.932 -47.892 1918.445
+  angles 0 43.325 0
+ }
+}
+Building : "{04A38F49C4636BA1}Prefabs/Tunnels/TT/TT_Room_Drip_C.et" {
+ coords 1933.484 -48.848 1998.574
+ angles 0 -111.682 0
+}
+$grp Building : "{058B0D546C2A1C7D}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_C_SupLamp.et" {
+ {
+  coords 1823.099 -53.207 1976.396
+  angles 0 -126.677 0
+ }
+ {
+  coords 1899.387 -56.439 1971.173
+  angles 0 -126.677 0
+ }
+ {
+  coords 1773.011 -51.697 1887.654
+  angles 0 153.761 0
+ }
+ {
+  coords 1770.007 -56.126 1940.288
+  angles 0 136.852 0
+ }
+}
+Building : "{0DAD0000DBEC7CEC}Prefabs/Tunnels/TT/TT_C_Straight_4.et" {
+ coords 1915.684 -56.548 2005.532
+ angles 0 -126.677 0
+}
+GenericEntity : "{119A72D174C9DF6A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_SandstoneGrey.et" {
+ coords 2040.491 -51.669 2009.212
+}
+$grp Building : "{14A85FDD2E4E8825}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_A_SupLamp.et" {
+ {
+  coords 1884.601 -54.148 2026.868
+  angles 0 -126.677 0
+ }
+ {
+  coords 1874.977 -50.548 2019.7
+  angles 0 -126.677 0
+ }
+ {
+  coords 1865.353 -46.948 2012.533
+  angles 0 -126.677 0
+ }
+ {
+  coords 1855.728 -43.348 2005.365
+  angles 0 -126.677 0
+ }
+ {
+  coords 1771.367 -46.775 1874.682
+  angles 0 -18.41 0
+ }
+ {
+  coords 1759.379 -55.068 1954.757
+  angles 0 -34.914 0
+ }
+}
+Building : "{1532929A124B856F}Prefabs/Tunnels/TT/TT_Brk_Breakthrough.et" {
+ coords 1978.432 -48.248 2017.413
+ angles 0 -111.682 0
+}
+$grp GenericEntity : "{153E7C2A26A2C0BD}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedCanyonWall_SandstoneGrey.et" {
+ {
+  coords 2047.344 -49.769 1912.986
+  angles 0 -65.251 0
+ }
+ {
+  coords 2047.344 -49.769 1826.105
+  angles 0 -60.438 0
+ }
+}
+$grp Building : "{15800882954F2858}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_Wide_SupLamp.et" {
+ {
+  coords 1790.923 -45.409 1887.648
+  angles 0 -171.667 0
+ }
+ {
+  coords 1899.175 -55.348 2019.018
+  angles 0 143.323 0
+ }
+ {
+  coords 1755.333 -52.738 1963.912
+  angles 0 54.205 0
+ }
+ {
+  coords 1999.641 -48.248 2021.648
+  angles 0 -117.391 0
+ }
+}
+$grp Building : "{1C9DF4C8EB9D7164}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_1_Sup.et" {
+ {
+  coords 2001.808 -48.248 2025.618
+  angles 0 156.897 0
+ }
+ {
+  coords 1993.239 -48.248 2023.782
+  angles 0 -120.25 0
+ }
+}
+$grp Building : "{1CD40835570C091C}Prefabs/Tunnels/TT/TT_Cave_Ledge_Cascade.et" {
+ {
+  coords 1941.114 -53.348 1983.445
+  angles 0 -21.682 0
+ }
+ {
+  coords 1957.617 -57.198 1989.791
+  angles 0 -111.682 0
+ }
+ {
+  coords 1771.096 -51.609 1949.568
+  angles 0 143.323 0
+ }
+ {
+  coords 1756.796 -55.459 1939.167
+  angles 0 53.323 0
+ }
+}
+GenericEntity : "{230D977EE2257159}Prefabs/Rocks/Cliffs/Cliff_Base_WeatheredStone_SandstoneGrey.et" {
+ coords 2044.062 -50.659 1997.301
+ angles 0 88.232 0
+}
+$grp Building : "{25183150EBB1441E}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_Narrow_SupLamp.et" {
+ {
+  coords 1894.397 -55.348 2025.435
+  angles 0 -36.677 0
+ }
+ {
+  coords 1888.31 -41.648 1966.073
+  angles 0 -111.682 0
+ }
+ {
+  coords 1877.158 -41.648 1961.64
+  angles 0 -111.682 0
+ }
+}
+$grp Building : "{271883FD787D9AC7}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_A_Sup.et" {
+ {
+  coords 1791.53 -46.618 1891.625
+  angles 0 -171.667 0
+ }
+ {
+  coords 1826.343 -54.435 1978.816
+  angles 0 -126.677 0
+ }
+ {
+  coords 1817.3 -51.95 1974.313
+  angles 0 -36.677 0
+ }
+ {
+  coords 1941.737 -54.662 1968.922
+  angles 0 68.319 0
+ }
+ {
+  coords 1902.679 -57.675 1973.569
+  angles 0 -126.677 0
+ }
+ {
+  coords 1887.809 -55.348 2029.257
+  angles 0 -126.677 0
+ }
+ {
+  coords 1881.393 -52.948 2024.479
+  angles 0 -126.677 0
+ }
+ {
+  coords 1878.185 -51.748 2022.089
+  angles 0 -126.677 0
+ }
+ {
+  coords 1871.769 -49.348 2017.311
+  angles 0 -126.677 0
+ }
+ {
+  coords 1868.561 -48.148 2014.922
+  angles 0 -126.677 0
+ }
+ {
+  coords 1862.144 -45.748 2010.144
+  angles 0 -126.677 0
+ }
+ {
+  coords 1858.936 -44.548 2007.755
+  angles 0 -126.677 0
+ }
+ {
+  coords 1867.316 -41.791 1969.114
+  angles 0 -26.681 0
+ }
+ {
+  coords 1851.098 -42.041 1993.869
+  angles 0 143.321 0
+ }
+ {
+  coords 1760.786 -52.785 1961.68
+  angles 0 143.617 0
+ }
+}
+$grp Building : "{289B64833F8F7D49}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_Sup.et" {
+ {
+  coords 1793.113 -47.842 1899.526
+  angles 0 18.332 0
+ }
+ {
+  coords 1885.74 -53.93 1969.848
+  angles 0 128.324 0
+ }
+}
+Building : "{2930CD37E8CADA2D}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_A_Sup.et" {
+ coords 1780.262 -44.233 1877.5
+ angles 0 -9.277 0
+}
+$grp Building : "{2E5D18D3F14A2B6C}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_SupLamp.et" {
+ {
+  coords 1792.164 -47.834 1895.62
+  angles 0 8.334 0
+ }
+ {
+  coords 1927.141 -56.491 2003.376
+  angles 0 143.323 0
+ }
+}
+Building : "{2EA3F36A28A8950C}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_4_SupLamp.et" {
+ coords 1764.887 -56.197 1946.404
+ angles 0 -34.032 0
+}
+$grp Building : "{308C0DC7C8474F04}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_C_Sup.et" {
+ {
+  coords 1792.137 -47.826 1895.601
+  angles 0 -171.666 0
+ }
+ {
+  coords 1932.366 -56.034 1975.226
+  angles 0 158.32 0
+ }
+ {
+  coords 1769.127 -54.137 1894.502
+  angles 0 151.152 0
+ }
+ {
+  coords 1776.571 -49.256 1880.64
+  angles 0 156.371 0
+ }
+ {
+  coords 1757.133 -53.891 1958.069
+  angles 0 -35.208 0
+ }
+}
+Building : "{34C7DF6FE93B400A}Prefabs/Tunnels/TT/TT_Room_Prayer.et" {
+ coords 1989.087 -48.248 2036.328
+ angles 0 -111.674 0
+}
+Building : "{355115B747CA0E68}Prefabs/Tunnels/TT/TT_Cave_Ledge_Switchback.et" {
+ coords 1862.173 -56.548 1985.227
+ angles 0 -126.677 0
+}
+$grp SCR_DestructibleBuildingEntity : "{3EBE41903E204283}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_10m.et" {
+ {
+  components {
+   GZ_UndergroundFogComponent "{6B0B1A9899280009}" {
+   }
+  }
+  coords 2020.925 -48.971 2015.228
+  angles 0 -20.252 0
+  UndergroundStructure 1
+  {
+   GameEnvironmentProbeEntity : "{941A8F3A7B63D5EF}Prefabs/Structures/Industrial/CoalMineShaft_01/Complete/ProbeHouse_CoalMineShaft_01_complete.et" {
+    coords 0.43 0.02 -8.022
+    angles 0 20.252 0
+   }
+  }
+ }
+ {
+  components {
+   GZ_UndergroundFogComponent "{6B0B1A9888A87E4A}" {
+   }
+  }
+  coords 2017.637 -48.971 2024.141
+  angles 0 -20.252 0
+  UndergroundStructure 1
+  {
+   GameEnvironmentProbeEntity : "{941A8F3A7B63D5EF}Prefabs/Structures/Industrial/CoalMineShaft_01/Complete/ProbeHouse_CoalMineShaft_01_complete.et" {
+    coords 0.429 0.02 -17.522
+    angles 0 40.504 0
+   }
+  }
+ }
+}
+Building : "{3FDCD85F52855A82}Prefabs/Tunnels/TT/TT_Room_Cells.et" {
+ coords 1996.121 -48.248 2034.604
+ angles 0 68.326 0
+}
+$grp Building : "{4756CB12C6A8B924}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_5_C_SupLamp.et" {
+ {
+  coords 1799.997 -47.859 1909.312
+  angles 0 -141.673 0
+ }
+ {
+  coords 1769.508 -54.856 1930.33
+  angles 0 -132.267 0
+ }
+}
+Building : "{4908A8F35E7009E7}Prefabs/Tunnels/TT/TT_Cave_Hall_Lake.et" {
+ coords 1887.205 -56.548 2002.623
+ angles 0 -36.677 0
+}
+$grp Building : "{4CA39ADC95BABF2A}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_Narrow_Sup.et" {
+ {
+  coords 1899.175 -55.348 2019.018
+  angles 0 -36.677 0
+ }
+ {
+  coords 1896.786 -55.348 2022.227
+  angles 0 -36.677 0
+ }
+ {
+  coords 1884.593 -41.648 1964.596
+  angles 0 -111.682 0
+ }
+ {
+  coords 1880.875 -41.648 1963.118
+  angles 0 -111.682 0
+ }
+ {
+  coords 1780.327 -47.109 1940.521
+  angles 0 -36.677 0
+ }
+ {
+  coords 1770.051 -56.15 1940.32
+  angles 0 -43.442 0
+ }
+}
+$grp Building : "{50B4C165C08C7FC2}Prefabs/Tunnels/TT/TT_Junction.et" {
+ {
+  coords 1924.763 -56.548 2005.062
+  angles 0 -126.677 0
+ }
+ {
+  coords 1999.894 -48.248 2027.817
+  angles 0 -111.674 0
+ }
+}
+Building : "{50F18B046D340350}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_R_A_Sup.et" {
+ coords 1768.821 -45.393 1895.792
+ angles 0 98.332 0
+}
+$grp Building : "{5169872034B4D090}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_A_Sup.et" {
+ {
+  coords 1761.266 -45.393 1898.295
+  angles 0 -61.674 0
+ }
+ {
+  coords 1768.821 -45.393 1895.792
+  angles 0 -81.668 0
+ }
+}
+GenericEntity : "{571242425051C1CC}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCitadel_SandstoneGrey.et" {
+ coords 2001.65 -54.616 1998.519
+ angles 0 -88.823 0
+}
+Building : "{5BE840DCFD5A8912}Prefabs/Tunnels/TT/TT_Bamiyan_Pass_FaultSlot.et" {
+ coords 1754.465 -55.418 1916.65
+ angles 0 145.933 0
+}
+Building : "{656B1F6424326226}Prefabs/Tunnels/TT/TT_Room_Sleeping.et" {
+ coords 1993.929 -48.248 2042.556
+ angles 0 158.326 0
+}
+GenericEntity : "{65DC9F503F63AF83}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedSandstoneWall_SandstoneGrey.et" {
+ coords 2047.251 -53.914 1957.451
+ angles 0 -61.123 0
+}
+GenericEntity : "{66D2287672FDF202}Prefabs/Rocks/Cliffs/Cliff_Base_MesaOfStoneFaces_SandstoneGrey.et" {
+ coords 2046.431 -69.924 1867.914
+ angles 0 -85.88 0
+}
+Building : "{6AAC4A2A0D69CD77}Prefabs/Tunnels/TT/TT_Room_Shura.et" {
+ coords 1992.129 -48.248 2051.418
+ angles 0 -21.674 0
+}
+Building : "{70083C108C761CD2}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_C_SupLamp.et" {
+ coords 1805.428 -47.884 1915.293
+ angles 0 33.327 0
+}
+Building : "{707D2C8FD981D926}Prefabs/Tunnels/TT/TT_Room_Armory.et" {
+ coords 1985.729 -48.248 2045.861
+ angles 0 -111.674 0
+}
+$grp Building : "{70C042F518FAC5AF}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_C_Sup.et" {
+ {
+  coords 1800.024 -47.867 1909.331
+  angles 0 38.328 0
+ }
+ {
+  coords 1767.344 -56.173 1943.256
+  angles 0 -43.736 0
+ }
+}
+Building : "{79B6A6A4E26F9695}Prefabs/Tunnels/TT/TT_Room_Drip_E.et" {
+ coords 1808.255 -48.309 1943.202
+ angles 0 -126.677 0
+}
+$grp Building : "{7B092E7206E2ACB7}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_C_SupLamp.et" {
+ {
+  coords 1946.446 -53.405 1972.76
+  angles 0 158.319 0
+ }
+ {
+  coords 1851.122 -42.077 1993.826
+  angles 0 -36.679 0
+ }
+ {
+  coords 1780.21 -44.254 1877.399
+  angles 0 169.418 0
+ }
+}
+$grp GenericEntity : "{7E62AA0A1DF9FD78}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedRedstoneMonolith_SandstoneGrey.et" {
+ {
+  coords 2048.083 -53.284 1986.058
+ }
+ {
+  coords 2015.037 -56.227 1983.535
+ }
+}
+GenericEntity : "{7F26144B98289FCD}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_SandstoneGrey.et" {
+ coords 2016.056 -61.518 1974.38
+}
+Building : "{80DD3245B6F9F49E}Prefabs/Tunnels/TT/TT_Room.et" {
+ coords 1779.613 -44.193 1888.047
+ angles 0 98.332 0
+}
+$grp Building : "{8610E9C1DFCC8C64}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_C_Sup.et" {
+ {
+  coords 1954.425 -56.548 2002.366
+  angles 0 143.319 0
+ }
+ {
+  coords 1951.645 -56.548 2005.227
+  angles 0 128.32 0
+ }
+ {
+  coords 1944.382 -56.548 2008.358
+  angles 0 98.321 0
+ }
+ {
+  coords 1940.394 -56.548 2008.415
+  angles 0 83.322 0
+ }
+ {
+  coords 1933.044 -56.548 2005.494
+  angles 0 53.323 0
+ }
+ {
+  coords 1805.4 -47.876 1915.274
+  angles 0 -146.674 0
+ }
+ {
+  coords 1876.936 -53.821 1969.072
+  angles 0 -66.675 0
+ }
+}
+Building : "{8C111036B55F0AFD}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_L_A_SupLamp.et" {
+ coords 1939.432 -54.777 1969.885
+ angles 0 -21.68 0
+}
+$grp Building : "{8DA243F71485DB4B}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_A_Sup.et" {
+ {
+  coords 1941.753 -54.719 1968.9
+  angles 0 -111.681 0
+ }
+ {
+  coords 1851.882 -42.112 1998.821
+  angles 0 143.322 0
+ }
+ {
+  coords 1778.719 -44.274 1875.199
+  angles 0 -101.887 0
+ }
+ {
+  coords 2002.243 -48.248 2024.768
+  angles 0 155.467 0
+ }
+}
+Building : "{9513C93D185E0B1F}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_SupLamp.et" {
+ coords 1771.717 -45.393 1890.719
+ angles 0 98.332 0
+}
+Building : "{970D3C2A2ED04693}Prefabs/Tunnels/TT/TT_Cave_Grotto_NuttyPutty.et" {
+ coords 1916.95 -45.448 2032.745
+ angles 0 68.318 0
+}
+Building : "{9D4C7223E29964BD}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_5_Sup.et" {
+ coords 1858.769 -40.698 1983.614
+ angles 0 143.317 0
+}
+$grp Building : "{9F30C2AF230A3906}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_Sup.et" {
+ {
+  coords 1787.493 -45.401 1885.096
+  angles 0 -81.668 0
+ }
+ {
+  coords 1811.916 -50.665 1975.277
+  angles 0 143.323 0
+ }
+ {
+  coords 1896.094 -55.203 1968.776
+  angles 0 -126.677 0
+ }
+ {
+  coords 1761.684 -55.398 1906.152
+  angles 0 147.237 0
+ }
+ {
+  coords 1771.109 -52.917 1891.1
+  angles 0 152.456 0
+ }
+ {
+  coords 1774.832 -50.476 1884.167
+  angles 0 155.066 0
+ }
+ {
+  coords 1777.297 -48.016 1874.828
+  angles 0 -111.02 0
+ }
+ {
+  coords 1775.621 -45.494 1880.383
+  angles 0 166.809 0
+ }
+ {
+  coords 1761.608 -56.244 1951.434
+  angles 0 -34.62 0
+ }
+}
+Building : "{B2A9829BD5B71521}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_SupLamp.et" {
+ coords 1778.226 -48.036 1877.076
+ angles 0 157.675 0
+}
+Building : "{B68DA4D705D13C70}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_L_A_Sup.et" {
+ coords 1882.147 -53.857 1971.878
+ angles 0 -66.675 0
+}
+$grp Building : "{BA5B0BD81E1E74CC}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_2_SupLamp.et" {
+ {
+  coords 1814.269 -49.437 1972.038
+  angles 0 143.323 0
+ }
+ {
+  coords 1855.829 -40.769 1987.538
+  angles 0 -36.681 0
+ }
+ {
+  coords 1780.191 -44.213 1881.588
+  angles 0 7.027 0
+ }
+}
+Building : "{BDF2AFA7294AF89A}Prefabs/Tunnels/TT/TT_Cave_Jct_Tri.et" {
+ coords 1898.216 -56.548 1986.164
+ angles 0 -126.677 0
+}
+$grp Building : "{BF05AB615DF21F2B}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_Sup.et" {
+ {
+  coords 1819.855 -51.978 1973.976
+  angles 0 -126.677 0
+ }
+ {
+  coords 1903.132 -57.712 1976.095
+  angles 0 143.323 0
+ }
+ {
+  coords 1873.465 -41.684 1960.12
+  angles 0 -111.681 0
+ }
+ {
+  coords 1773.616 -46.795 1873.494
+  angles 0 -109.715 0
+ }
+}
+$grp Building : "{C0A12A54560F55BB}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_Wide_Sup.et" {
+ {
+  coords 1918.09 -56.548 2007.324
+  angles 0 53.323 0
+ }
+ {
+  coords 1757.928 -45.393 1900.49
+  angles 0 -51.676 0
+ }
+ {
+  coords 1811.558 -47.9 1925.318
+  angles 0 143.323 0
+ }
+ {
+  coords 1929.222 -56.434 1999.998
+  angles 0 153.32 0
+ }
+ {
+  coords 1892.802 -53.966 1966.38
+  angles 0 -126.677 0
+ }
+ {
+  coords 1887.809 -55.348 2029.257
+  angles 0 53.323 0
+ }
+ {
+  coords 1851.906 -42.148 1998.778
+  angles 0 -36.677 0
+ }
+ {
+  coords 1889.989 -41.648 1969.969
+  angles 0 158.318 0
+ }
+ {
+  coords 1747.215 -55.438 1927.192
+  angles 0 -35.372 0
+ }
+ {
+  coords 1766.391 -54.832 1927.74
+  angles 0 -126.971 0
+ }
+ {
+  coords 1772.7 -54.903 1937.338
+  angles 0 137.145 0
+ }
+}
+Building : "{C1474445D8EFA109}Prefabs/Tunnels/TT/TT_Cave_Chamber_Bubble.et" {
+ coords 1896.952 -45.448 2025.44
+ angles 0 -21.682 0
+}
+$grp Building : "{C1DC38064A459894}Prefabs/Tunnels/TT/TT_Bamiyan_Pass_Karez.et" {
+ {
+  coords 1860.712 -54.491 2004.421
+  angles 0 -126.677 0
+ }
+ {
+  coords 1837.802 -54.463 1987.354
+  angles 0 -126.677 0
+ }
+}
+SCR_DestructibleBuildingEntity : "{C312DEEAEA72E37F}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_entry.et" {
+ components {
+  GZ_UndergroundFogComponent "{6B0B1A9896AC4057}" {
+  }
+ }
+ coords 2024.105 -48.951 2007.851
+ angles 0 -20.861 0
+ {
+  GameEnvironmentProbeEntity : "{941A8F3A7B63D5EF}Prefabs/Structures/Industrial/CoalMineShaft_01/Complete/ProbeHouse_CoalMineShaft_01_complete.et" {
+   coords 0 0 0
+  }
+ }
+}
+$grp Building : "{C4B587BCB912C0BD}Prefabs/Tunnels/TT/TT_Trans_S_C.et" {
+ {
+  coords 1918.09 -56.548 2007.324
+  angles 0 -126.677 0
+ }
+ {
+  coords 1910.07 -56.548 2001.351
+  angles 0 53.323 0
+ }
+}
+$grp Building : "{C87EF3AABD6D1B0D}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_Wide_SupLamp.et" {
+ {
+  coords 1909.93 -56.548 1995.511
+  angles 0 -126.677 0
+ }
+ {
+  coords 1930.552 -56.148 1979.827
+  angles 0 -21.679 0
+ }
+ {
+  coords 1869.537 -41.755 1964.689
+  angles 0 -26.681 0
+ }
+ {
+  coords 1863.617 -40.662 1976.094
+  angles 0 -31.681 0
+ }
+ {
+  coords 1766.563 -54.157 1898.725
+  angles 0 149.847 0
+ }
+}
+Building : "{CE0B814FBFE7AE97}Prefabs/Tunnels/TT/TT_Cave_Pass_SqueezeP.et" {
+ coords 1903.343 -45.448 2011.531
+ angles 0 -21.682 0
+}
+SCR_DestructibleBuildingEntity : "{CF2A87ED11C1209B}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_junction.et" {
+ coords 2014.381 -48.971 2032.966
+ angles 0 -20.373 0
+ UndergroundStructure 1
+ {
+  GameEnvironmentProbeEntity : "{941A8F3A7B63D5EF}Prefabs/Structures/Industrial/CoalMineShaft_01/Complete/ProbeHouse_CoalMineShaft_01_complete.et" {
+   coords 0 0 0
+  }
+ }
+}
+$grp Building : "{D2A570C89DA0C024}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_C_SupLamp.et" {
+ {
+  coords 1948.22 -56.548 2007.27
+  angles 0 113.32 0
+ }
+ {
+  coords 1936.527 -56.548 2007.438
+  angles 0 68.323 0
+ }
+ {
+  coords 1757.434 -45.393 1904.704
+  angles 0 38.324 0
+ }
+ {
+  coords 1882.231 -53.893 1971.885
+  angles 0 113.325 0
+ }
+}
+$grp Building : "{D4EDE3CF5F6AC5B8}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_Wide_Sup.et" {
+ {
+  coords 1932.383 -56.091 1975.203
+  angles 0 -21.68 0
+ }
+ {
+  coords 1928.721 -56.205 1984.451
+  angles 0 -21.679 0
+ }
+ {
+  coords 1858.792 -40.734 1983.571
+  angles 0 -36.682 0
+ }
+ {
+  coords 1763.901 -54.178 1902.889
+  angles 0 148.542 0
+ }
+}
+Building : "{D6DBA82B5029888C}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_L_Sup.et" {
+ coords 1910.07 -56.548 2001.351
+ angles 0 -126.677 0
+}
+$grp Building : "{D8E227901065AFE1}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_5_C_Sup.et" {
+ {
+  coords 1869.513 -41.719 1964.732
+  angles 0 153.318 0
+ }
+ {
+  coords 1863.594 -40.627 1976.137
+  angles 0 148.318 0
+ }
+}
+$grp Building : "{D9196408CD2EF548}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_C_Sup.et" {
+ {
+  coords 1872.199 -54.52 2012.981
+  angles 0 53.323 0
+ }
+ {
+  coords 1811.952 -50.694 1975.308
+  angles 0 -36.677 0
+ }
+ {
+  coords 1770.156 -45.555 1878.578
+  angles 0 -17.106 0
+ }
+ {
+  coords 1754.87 -52.715 1961.369
+  angles 0 -35.502 0
+ }
+ {
+  coords 1993.196 -48.248 2023.711
+  angles 0 61.18 0
+ }
+}
+Building : "{DB6A43406E8351A4}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_4_A_Sup.et" {
+ coords 1769.551 -54.879 1930.361
+ angles 0 47.439 0
+}
+$grp Building : "{DCC37FCB5BC903A0}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_5_A_Sup.et" {
+ {
+  coords 2002.961 -48.248 2029.036
+  angles 0 68.326 0
+ }
+ {
+  coords 1925.252 -56.262 1992.723
+  angles 0 153.319 0
+ }
+}
+$grp Building : "{DCFD82F896680163}Prefabs/Tunnels/TT/TT_Cave_Room_Grotto.et" {
+ {
+  coords 1876.246 -41.648 1973.558
+  angles 0 -111.682 0
+ }
+ {
+  coords 1969.746 -57.198 1995.689
+  angles 0 68.318 0
+ }
+}
+$grp GenericEntity : "{DEB57429CD49782D}Prefabs/Props/Construction/GravelPile_01/SandPile_01.et" {
+ {
+  coords 2009.235 -50.087 2031.063
+ }
+ {
+  coords 2010.486 -45.445 2031.292
+ }
+}
+Building : "{E4180A497EB79016}Prefabs/Tunnels/TT/TT_Room_Drip_B.et" {
+ coords 1887.585 -41.648 1977.098
+ angles 0 158.318 0
+}
+$grp Building : "{E725D51314EED31D}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_A_SupLamp.et" {
+ {
+  coords 1812.356 -50.722 1977.858
+  angles 0 53.323 0
+ }
+ {
+  coords 1925.269 -56.319 1992.701
+  angles 0 -26.681 0
+ }
+ {
+  coords 1773.376 -45.514 1881.574
+  angles 0 75.504 0
+ }
+}
+$grp Building : "{EA5A862259D60D14}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_10_A_SupLamp.et" {
+ {
+  coords 1992.418 -48.248 2023.348
+  angles 0 -121.679 0
+ }
+ {
+  coords 1764.934 -45.393 1896.713
+  angles 0 -71.671 0
+ }
+}
+$grp Building : "{EB68EE7A72EA7F67}Prefabs/Tunnels/TT/TT_Adapter_Cave.et" {
+ {
+  coords 2006.738 -48.248 2030.349
+  angles 0 73.329 0
+ }
+ {
+  coords 1988.848 -48.248 2021.554
+  angles 0 -111.682 0
+ }
+ {
+  coords 1965.144 -48.848 2012.13
+  angles 0 -111.682 0
+ }
+ {
+  coords 1905.92 -56.548 1992.525
+  angles 0 -126.677 0
+ }
+ {
+  coords 1811.585 -47.909 1925.337
+  angles 0 -36.677 0
+ }
+ {
+  coords 1874.754 -54.548 2012.644
+  angles 0 143.323 0
+ }
+ {
+  coords 1815.428 -49.409 1970.402
+  angles 0 143.323 0
+ }
+ {
+  coords 1946.429 -53.348 1972.782
+  angles 0 -21.682 0
+ }
+ {
+  coords 1903.216 -57.748 1976.102
+  angles 0 -36.677 0
+ }
+ {
+  coords 1870.563 -53.748 1973.962
+  angles 0 -36.677 0
+ }
+ {
+  coords 1747.872 -55.459 1931.274
+  angles 0 53.323 0
+ }
+ {
+  coords 1762.146 -54.809 1928.301
+  angles 0 -36.677 0
+ }
+ {
+  coords 1763.203 -51.609 1958.492
+  angles 0 143.323 0
+ }
+}
+Building : "{F0F6B722697CCD42}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_R_Sup.et" {
+ coords 1933.044 -56.548 2005.494
+ angles 0 -126.677 0
+}
+Building : "{F242180A35CA0005}Prefabs/Tunnels/TT/TT_Cave_Hall_ThreeTier.et" {
+ coords 1911.272 -48.848 1988.882
+ angles 0 -111.682 0
+}
+Building : "{F512C3F5B0B9E7EF}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_SupLamp.et" {
+ coords 1873.426 -53.784 1971.109
+ angles 0 -51.676 0
+}
+Building : "{FB9F4EF9F0C3B189}Prefabs/Tunnels/TT/TT_Bamiyan_Grotto_Travertine.et" {
+ coords 1951.185 -48.848 2006.58
+ angles 0 -111.682 0
+}
+$grp Building : "{FF57563B30C3AB5E}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_2_Sup.et" {
+ {
+  coords 1926.085 -56.377 1995.095
+  angles 0 63.32 0
+ }
+ {
+  coords 1854.658 -40.805 1989.1
+  angles 0 -36.68 0
+ }
+ {
+  coords 1771.399 -45.535 1880.929
+  angles 0 74.199 0
+ }
+ {
+  coords 1762.692 -56.22 1949.75
+  angles 0 -34.326 0
+ }
+ {
+  coords 1759.565 -52.762 1963.265
+  angles 0 143.911 0
+ }
+ {
+  coords 2001.396 -48.248 2022.454
+  angles 0 -115.962 0
+ }
+}

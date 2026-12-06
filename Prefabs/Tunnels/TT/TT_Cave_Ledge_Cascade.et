@@ -34,5 +34,25 @@ Building {
     }
    }
   }
+  GenericEntity {
+   ID "4C519EF2A189325D"
+   components {
+    MeshObject "{EFAC376C6D951BAF}" {
+     Object "{A4A2B868225AAD97}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Ledge_Cascade.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "B5DFE64854561042"
+   coords -1.868 2.237 -6.603
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "EE795DD98CF8B30E"
+   coords -5.925 5.994 3.361
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "67EA2189CCA89A08"
+   coords 5.403 2.734 -4.237
+  }
  }
 }

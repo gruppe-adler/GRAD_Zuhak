@@ -1,6 +1,5 @@
-"""Builds Assets/Tunnels/Cave/TT_Cave_WaterPlane.fbx: a 1x1 m dual-plane water mesh (no collider).
-- Upper plane (z = 0.000): material slot TT_WaterSurface (assign {225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat)
-- Lower plane (z = -0.015): material slot TT_WaterTint (assign TT_Cave_WaterTint.emat)
+"""Builds Assets/Tunnels/Cave/TT_Cave_WaterPlane.fbx: a 1x1 m water mesh (no collider).
+- One plane at z = 0: material slot TT_WaterSurface (assign {225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat)
 Scale the prefab in X/Z in Workbench to fit any pool, puddle, or flooded passage.
 """
 import os
@@ -27,17 +26,14 @@ def add_quad(z, mat_idx):
     for loop, uv in zip(f.loops, uvs):
         loop[uv_layer].uv = uv
 
-add_quad(0.0, 0)      # Upper: UndergroundWater.emat
-add_quad(-0.015, 1)   # Lower: faint crystal-blueish tint
+add_quad(0.0, 0)      # UndergroundWater.emat
 
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
 me = bpy.data.meshes.new("TT_Cave_WaterPlane_LOD0")
 bm.to_mesh(me)
 bm.free()
 
-for mname in ("TT_WaterSurface", "TT_WaterTint"):
-    mat = bpy.data.materials.new(mname)
-    me.materials.append(mat)
+me.materials.append(bpy.data.materials.new("TT_WaterSurface"))
 
 obj = bpy.data.objects.new("TT_Cave_WaterPlane_LOD0", me)
 bpy.context.scene.collection.objects.link(obj)

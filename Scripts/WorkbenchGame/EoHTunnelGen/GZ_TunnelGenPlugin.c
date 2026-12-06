@@ -207,6 +207,12 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	[Attribute("0.3", UIWidgets.EditBox, "Light blockers: how far under the ground they go, in metres (lower only where the tunnel roof is closer to the surface than that)", category: "Output")]
 	protected float m_fBlockerDepth;
 
+	[Attribute("0", UIWidgets.CheckBox, "Timbered (TT test kit): corridor pieces that have timbered copies (frames, cable, wall detail) are placed as those, the cable keeping to one wall along each run", category: "Output")]
+	protected bool m_bTimber;
+
+	[Attribute("3", UIWidgets.EditBox, "Timbered: a lamp on every Nth piece along a run (0: no lamps). Each lamp casts shadows, so more of them cost frame rate", category: "Output")]
+	protected int m_iLampEvery;
+
 	[Attribute("0", UIWidgets.CheckBox, "Only plan and log, place nothing", category: "Output")]
 	protected bool m_bDryRun;
 
@@ -293,6 +299,8 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		cfg.m_fDockMove = m_fDockMove;
 		cfg.m_fDockTurn = m_fDockTurn;
 		cfg.m_fDockRise = m_fDockRise;
+		cfg.m_bTimber = m_bTimber;
+		cfg.m_iLampEvery = m_iLampEvery;
 		return cfg;
 	}
 
@@ -349,6 +357,8 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		m_fDockMove = cfg.m_fDockMove;
 		m_fDockTurn = cfg.m_fDockTurn;
 		m_fDockRise = cfg.m_fDockRise;
+		m_bTimber = cfg.m_bTimber;
+		m_iLampEvery = cfg.m_iLampEvery;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1550,6 +1560,11 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		YawProbe(api, m_Catalog.m_aPieces[startPiece].m_sPrefab, layerId, startPos + "0 50 0");
 
 		Print(string.Format("GZ_TunnelGen: step 2, placing %1 pieces into %2", layout.m_aPlaced.Count() - 1, layer));
+		array<ResourceName> timbered = {};
+		string timberText = "";
+		if (cfg.m_bTimber && m_eKit == GZ_TunnelCatalog.KIT_TT)
+			timberText = "\n\n" + GZ_TunnelTimber.Choose(m_Catalog, layout, cfg.m_iLampEvery, timbered);
+
 		api.BeginEntityAction("EoH tunnels: generate " + layout.m_iSeed);
 		int made = 0;
 		foreach (int i, GZ_TunnelPlaced placed : layout.m_aPlaced)
@@ -1559,7 +1574,11 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 				continue;
 
 			GZ_TunnelPieceDef piece = m_Catalog.m_aPieces[placed.m_iPiece];
-			if (CreatePiece(api, piece.m_sPrefab, layerId, placed.m_vPos, placed.m_fYaw, prefix + i))
+			ResourceName prefab = piece.m_sPrefab;
+			if (!timbered.IsEmpty())
+				prefab = timbered[i];
+
+			if (CreatePiece(api, prefab, layerId, placed.m_vPos, placed.m_fYaw, prefix + i))
 				made++;
 		}
 
@@ -1631,7 +1650,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		if (layout.m_iPinned > 0)
 			dockText = "\n\n" + layout.DockingText();
 
-		Workbench.Dialog("EoH Tunnel Generator", string.Format("Built into layer %1, its entities named %4*.\n\n%2\n\n%3%5\n\nNew entrances need a hole cut in the terrain: see the log for where.", layer, layout.Summary(), layout.Refusals(), prefix, dockText));
+		Workbench.Dialog("EoH Tunnel Generator", string.Format("Built into layer %1, its entities named %4*.\n\n%2\n\n%3%5\n\nNew entrances need a hole cut in the terrain: see the log for where.", layer, layout.Summary(), layout.Refusals(), prefix, dockText + timberText));
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1135,14 +1135,14 @@ $grp SplineShapeEntity {
     }
    }
    ShapePoint "{6A9102EDDF85C9C8}" {
-    Position 2018.273 -45.572 1242.272
+    Position 2023.547 -45.572 1242.272
    }
   }
   LineColor 0 0.498 0.8314 0
   {
    SCR_PowerlineGeneratorEntity : "{F7A0B898923384BA}PrefabLibrary/DefaultLibrary/Generators/Powerlines/PG_PowerLine_HV_03_Wooden.et" {
     Flags 0x100003 0
-    m_iSeed 6362
+    m_iSeed 11142
     m_fDistance 55
     m_DefaultPole "{F2441CDA323B4393}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_HV_01/PowerLine_HV_01_pole.et"
     m_StartPole "{9FF9DF431F4402CD}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_HV_01/PowerLine_HV_01_pole_end.et"
@@ -1154,17 +1154,17 @@ $grp SplineShapeEntity {
        coords 1438.724 -28.913 536.665
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F1A18C}" {
+        Cable "{6B0B352F3BB3C018}" {
          StartPoint 0.889 9.148 -1.067
-         EndPoint 33.13 3.332 44.196
+         EndPoint 32.824 3.32 43.675
         }
-        Cable "{6B08D3BC52F19CF9}" {
+        Cable "{6B0B352F3BB3BF5D}" {
          StartPoint -0.242 9.144 -0.251
-         EndPoint 32.113 3.287 45.157
+         EndPoint 31.808 3.295 44.638
         }
-        Cable "{6B08D3BC52F19C5B}" {
+        Cable "{6B0B352F3BB3BCA8}" {
          StartPoint -1.378 9.139 0.567
-         EndPoint 31.095 3.241 46.118
+         EndPoint 30.792 3.271 45.601
         }
        }
       }
@@ -1172,35 +1172,35 @@ $grp SplineShapeEntity {
        coords 1470.779 -34.764 581.358
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F19BC4}" {
-         StartPoint -0.96 9.093 1.425
-         EndPoint 41.883 9.248 35.273
+        Cable "{6B0B352F3BB3BBEA}" {
+         StartPoint -1.263 9.122 0.907
+         EndPoint 41.972 9.219 35.526
         }
-        Cable "{6B08D3BC52F19B2E}" {
-         StartPoint 0.058 9.138 0.464
-         EndPoint 42.84 9.224 34.252
+        Cable "{6B0B352F3BB3BB3E}" {
+         StartPoint -0.247 9.147 -0.055
+         EndPoint 42.93 9.214 34.504
         }
-        Cable "{6B08D3BC52F19899}" {
-         StartPoint 1.075 9.184 -0.497
-         EndPoint 43.798 9.2 33.231
+        Cable "{6B0B352F3BB3B8AB}" {
+         StartPoint 0.769 9.172 -1.018
+         EndPoint 43.887 9.209 33.483
         }
        }
       }
       {
-       coords 1513.618 -34.687 615.852
+       coords 1513.618 -34.7 615.852
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F19630}" {
-         StartPoint -0.956 9.171 0.78
-         EndPoint 36.22 7.371 41.345
+        Cable "{6B0B352F3BB3B64D}" {
+         StartPoint -0.867 9.155 1.032
+         EndPoint 36.203 7.383 41.337
         }
-        Cable "{6B08D3BC52F197A8}" {
-         StartPoint 0.001 9.147 -0.241
-         EndPoint 37.318 7.357 40.476
+        Cable "{6B0B352F3BB3B7AE}" {
+         StartPoint 0.091 9.15 0.011
+         EndPoint 37.301 7.37 40.468
         }
-        Cable "{6B08D3BC52F19700}" {
-         StartPoint 0.959 9.123 -1.262
-         EndPoint 38.415 7.342 39.607
+        Cable "{6B0B352F3BB3B706}" {
+         StartPoint 1.048 9.145 -1.011
+         EndPoint 38.398 7.357 39.599
         }
        }
       }
@@ -1208,17 +1208,17 @@ $grp SplineShapeEntity {
        coords 1550.819 -36.48 656.363
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F192C0}" {
-         StartPoint -0.98 9.164 0.834
-         EndPoint 29.809 8.023 46.632
+        Cable "{6B0B352F3BB3B2B7}" {
+         StartPoint -0.997 9.163 0.826
+         EndPoint 29.675 8.045 46.252
         }
-        Cable "{6B08D3BC52F19220}" {
-         StartPoint 0.117 9.15 -0.035
-         EndPoint 30.973 8.045 45.855
+        Cable "{6B0B352F3BB3B22D}" {
+         StartPoint 0.1 9.15 -0.043
+         EndPoint 30.839 8.052 45.474
         }
-        Cable "{6B08D3BC52F19386}" {
-         StartPoint 1.215 9.135 -0.904
-         EndPoint 32.137 8.068 45.078
+        Cable "{6B0B352F3BB3B390}" {
+         StartPoint 1.198 9.137 -0.911
+         EndPoint 32.003 8.06 44.696
         }
        }
       }
@@ -1226,17 +1226,17 @@ $grp SplineShapeEntity {
        coords 1581.711 -37.578 701.867
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F19147}" {
-         StartPoint -1.083 9.121 1.127
-         EndPoint 29.071 8.124 46.822
+        Cable "{6B0B352F3BB3B14E}" {
+         StartPoint -1.217 9.143 0.748
+         EndPoint 29.15 8.162 46.446
         }
-        Cable "{6B08D3BC52F18EBB}" {
-         StartPoint 0.081 9.143 0.35
-         EndPoint 30.243 8.133 46.057
+        Cable "{6B0B352F3BB3AEB9}" {
+         StartPoint -0.053 9.15 -0.03
+         EndPoint 30.323 8.129 45.682
         }
-        Cable "{6B08D3BC52F18E2B}" {
-         StartPoint 1.245 9.166 -0.427
-         EndPoint 31.416 8.142 45.292
+        Cable "{6B0B352F3BB3AE2B}" {
+         StartPoint 1.111 9.157 -0.808
+         EndPoint 31.495 8.096 44.918
         }
        }
       }
@@ -1244,17 +1244,17 @@ $grp SplineShapeEntity {
        coords 1611.932 -38.595 747.821
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F18DE1}" {
-         StartPoint -1.15 9.141 0.869
-         EndPoint 28.792 8.223 47.013
+        Cable "{6B0B352F3BB3ADD2}" {
+         StartPoint -1.071 9.178 0.492
+         EndPoint 28.457 8.191 46.851
         }
-        Cable "{6B08D3BC52F18D42}" {
-         StartPoint 0.022 9.15 0.104
-         EndPoint 29.996 8.221 46.298
+        Cable "{6B0B352F3BB3AD35}" {
+         StartPoint 0.102 9.146 -0.272
+         EndPoint 29.66 8.22 46.135
         }
-        Cable "{6B08D3BC52F18AB6}" {
-         StartPoint 1.195 9.159 -0.661
-         EndPoint 31.199 8.218 45.583
+        Cable "{6B0B352F3BB3AAA2}" {
+         StartPoint 1.275 9.113 -1.036
+         EndPoint 30.864 8.249 45.42
         }
        }
       }
@@ -1262,17 +1262,17 @@ $grp SplineShapeEntity {
        coords 1641.812 -39.523 793.996
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F1886F}" {
-         StartPoint -1.089 9.151 0.838
-         EndPoint 25.242 9.185 49.085
+        Cable "{6B0B352F3BB3A857}" {
+         StartPoint -1.423 9.119 0.676
+         EndPoint 25.267 9.202 48.884
         }
-        Cable "{6B08D3BC52F189C3}" {
-         StartPoint 0.115 9.149 0.123
-         EndPoint 26.485 9.163 48.44
+        Cable "{6B0B352F3BB3A9C9}" {
+         StartPoint -0.22 9.148 -0.04
+         EndPoint 26.509 9.162 48.24
         }
-        Cable "{6B08D3BC52F18936}" {
-         StartPoint 1.318 9.146 -0.592
-         EndPoint 27.727 9.141 47.795
+        Cable "{6B0B352F3BB3A925}" {
+         StartPoint 0.983 9.177 -0.755
+         EndPoint 27.751 9.123 47.596
         }
        }
       }
@@ -1280,17 +1280,17 @@ $grp SplineShapeEntity {
        coords 1668.058 -39.506 842.33
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F184F5}" {
-         StartPoint -1.003 9.169 0.751
-         EndPoint 23.117 9.312 50.342
+        Cable "{6B0B352F3BB3A4E3}" {
+         StartPoint -0.979 9.185 0.551
+         EndPoint 23.538 9.387 50.096
         }
-        Cable "{6B08D3BC52F18461}" {
-         StartPoint 0.24 9.147 0.106
-         EndPoint 24.365 9.35 49.708
+        Cable "{6B0B352F3BB3A459}" {
+         StartPoint 0.263 9.146 -0.094
+         EndPoint 24.784 9.35 49.459
         }
-        Cable "{6B08D3BC52F185D5}" {
-         StartPoint 1.482 9.125 -0.539
-         EndPoint 25.612 9.388 49.073
+        Cable "{6B0B352F3BB3A5C8}" {
+         StartPoint 1.506 9.107 -0.738
+         EndPoint 26.03 9.314 48.822
         }
        }
       }
@@ -1298,53 +1298,53 @@ $grp SplineShapeEntity {
        coords 1692.464 -39.297 891.618
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F183AF}" {
-         StartPoint -1.289 9.103 1.054
-         EndPoint 24.604 9.63 49.371
+        Cable "{6B0B352F3BB3A370}" {
+         StartPoint -0.869 9.177 0.807
+         EndPoint 24.39 9.596 49.466
         }
-        Cable "{6B08D3BC52F18306}" {
-         StartPoint -0.042 9.141 0.419
-         EndPoint 25.786 9.598 48.622
+        Cable "{6B0B352F3BB3A0D1}" {
+         StartPoint 0.377 9.141 0.171
+         EndPoint 25.573 9.599 48.717
         }
-        Cable "{6B08D3BC52F1808F}" {
-         StartPoint 1.205 9.179 -0.215
-         EndPoint 26.969 9.566 47.873
-        }
-       }
-      }
-      {
-       coords 1718.026 -38.846 940.317
-       Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
-       Cables {
-        Cable "{6B08D3BC52F27E52}" {
-         StartPoint -0.958 9.179 0.672
-         EndPoint 32.086 9.864 44.73
-        }
-        Cable "{6B08D3BC52F27FD9}" {
-         StartPoint 0.224 9.147 -0.077
-         EndPoint 33.005 9.85 43.674
-        }
-        Cable "{6B08D3BC52F27F45}" {
-         StartPoint 1.406 9.115 -0.826
-         EndPoint 33.924 9.836 42.618
+        Cable "{6B0B352F3BB3A04D}" {
+         StartPoint 1.623 9.105 -0.466
+         EndPoint 26.755 9.602 47.967
         }
        }
       }
       {
-       coords 1751.14 -38.143 984.231
+       coords 1718.026 -38.848 940.317
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F27D1D}" {
-         StartPoint -1.028 9.16 0.816
-         EndPoint 47.37 9.596 27.738
+        Cable "{6B0B352F3BB39E08}" {
+         StartPoint -1.172 9.147 0.767
+         EndPoint 32.572 9.88 44.926
         }
-        Cable "{6B08D3BC52F27A73}" {
-         StartPoint -0.109 9.147 -0.24
-         EndPoint 48.033 9.577 26.506
+        Cable "{6B0B352F3BB39F6B}" {
+         StartPoint 0.01 9.15 0.018
+         EndPoint 33.49 9.84 43.87
         }
-        Cable "{6B08D3BC52F27BE7}" {
-         StartPoint 0.81 9.133 -1.297
-         EndPoint 48.697 9.558 25.273
+        Cable "{6B0B352F3BB39CD9}" {
+         StartPoint 1.193 9.153 -0.732
+         EndPoint 34.408 9.8 42.813
+        }
+       }
+      }
+      {
+       coords 1751.14 -38.151 984.231
+       Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
+       Cables {
+        Cable "{6B0B352F3BB39A52}" {
+         StartPoint -0.541 9.182 1.012
+         EndPoint 47.855 9.62 27.819
+        }
+        Cable "{6B0B352F3BB39BBA}" {
+         StartPoint 0.376 9.142 -0.045
+         EndPoint 48.517 9.576 26.586
+        }
+        Cable "{6B0B352F3BB39B29}" {
+         StartPoint 1.294 9.103 -1.101
+         EndPoint 49.179 9.533 25.354
         }
        }
       }
@@ -1352,17 +1352,17 @@ $grp SplineShapeEntity {
        coords 1799.226 -37.714 1010.929
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F279BB}" {
-         StartPoint -0.716 9.167 1.04
-         EndPoint 47.769 9.501 26.707
+        Cable "{6B0B352F3BB396DE}" {
+         StartPoint -0.231 9.183 1.121
+         EndPoint 47.735 9.519 26.537
         }
-        Cable "{6B08D3BC52F27929}" {
-         StartPoint -0.052 9.148 -0.192
-         EndPoint 48.563 9.537 25.554
+        Cable "{6B0B352F3BB39634}" {
+         StartPoint 0.431 9.139 -0.111
+         EndPoint 48.529 9.537 25.384
         }
-        Cable "{6B08D3BC52F2769D}" {
-         StartPoint 0.612 9.129 -1.424
-         EndPoint 49.357 9.573 24.401
+        Cable "{6B0B352F3BB397A5}" {
+         StartPoint 1.093 9.096 -1.344
+         EndPoint 49.324 9.554 24.231
         }
        }
       }
@@ -1370,17 +1370,17 @@ $grp SplineShapeEntity {
        coords 1847.992 -37.325 1036.363
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F27460}" {
-         StartPoint -0.996 9.112 1.273
-         EndPoint 40.15 8.648 37.196
+        Cable "{6B0B352F3BB3957F}" {
+         StartPoint -1.031 9.13 1.103
+         EndPoint 40.171 8.591 37.766
         }
-        Cable "{6B08D3BC52F275D8}" {
-         StartPoint -0.203 9.147 0.12
-         EndPoint 41.114 8.612 36.181
+        Cable "{6B0B352F3BB392E8}" {
+         StartPoint -0.237 9.147 -0.05
+         EndPoint 41.134 8.616 36.75
         }
-        Cable "{6B08D3BC52F2754B}" {
-         StartPoint 0.591 9.183 -1.033
-         EndPoint 42.078 8.576 35.166
+        Cable "{6B0B352F3BB3925F}" {
+         StartPoint 0.558 9.164 -1.203
+         EndPoint 42.097 8.642 35.735
         }
        }
       }
@@ -1388,35 +1388,35 @@ $grp SplineShapeEntity {
        coords 1889.105 -37.856 1072.896
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F27307}" {
-         StartPoint -0.963 9.18 0.663
-         EndPoint 38.06 4.252 40.118
+        Cable "{6B0B352F3BB39015}" {
+         StartPoint -0.943 9.123 1.233
+         EndPoint 38.076 4.291 40.406
         }
-        Cable "{6B08D3BC52F27074}" {
-         StartPoint 0 9.144 -0.352
-         EndPoint 38.888 4.222 38.989
+        Cable "{6B0B352F3BB39180}" {
+         StartPoint 0.02 9.148 0.218
+         EndPoint 38.903 4.296 39.277
         }
-        Cable "{6B08D3BC52F271E6}" {
-         StartPoint 0.964 9.108 -1.367
-         EndPoint 39.715 4.192 37.86
+        Cable "{6B0B352F3BB38EF2}" {
+         StartPoint 0.984 9.173 -0.798
+         EndPoint 39.731 4.3 38.147
         }
        }
       }
       {
-       coords 1927.785 -42.781 1111.997
+       coords 1927.785 -42.706 1111.997
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F26E34}" {
-         StartPoint -0.619 9.177 1.017
-         EndPoint 40.449 6.314 22.604
+        Cable "{6B0B352F3BB38F4C}" {
+         StartPoint -0.603 9.141 1.304
+         EndPoint 41.04 6.32 22.282
         }
-        Cable "{6B08D3BC52F26FBB}" {
-         StartPoint 0.208 9.147 -0.113
-         EndPoint 41.184 6.356 21.407
+        Cable "{6B0B352F3BB38CB1}" {
+         StartPoint 0.224 9.146 0.175
+         EndPoint 41.774 6.273 21.085
         }
-        Cable "{6B08D3BC52F26F2D}" {
-         StartPoint 1.035 9.118 -1.242
-         EndPoint 41.916 6.398 20.215
+        Cable "{6B0B352F3BB38C3A}" {
+         StartPoint 1.051 9.15 -0.954
+         EndPoint 42.505 6.226 19.892
         }
        }
       }
@@ -1424,17 +1424,17 @@ $grp SplineShapeEntity {
        coords 1969.109 -45.572 1133.197
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F26AEB}" {
-         StartPoint -0.875 9.105 1.404
-         EndPoint 40.4 9.175 36.618
+        Cable "{6B0B352F3BB38BFA}" {
+         StartPoint -0.285 9.186 1.082
+         EndPoint 40.111 9.105 37.014
         }
-        Cable "{6B08D3BC52F26A4E}" {
-         StartPoint -0.141 9.147 0.207
-         EndPoint 41.633 9.148 35.956
+        Cable "{6B0B352F3BB38B68}" {
+         StartPoint 0.449 9.139 -0.115
+         EndPoint 41.32 9.146 36.309
         }
-        Cable "{6B08D3BC52F26BBF}" {
-         StartPoint 0.592 9.189 -0.985
-         EndPoint 42.866 9.121 35.294
+        Cable "{6B0B352F3BB388DF}" {
+         StartPoint 1.181 9.091 -1.308
+         EndPoint 42.529 9.188 35.604
         }
        }
       }
@@ -1442,111 +1442,111 @@ $grp SplineShapeEntity {
        coords 2010.599 -45.572 1169.302
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F26974}" {
-         StartPoint -1.09 9.175 0.513
-         EndPoint 5.508 9.097 54.559
+        Cable "{6B0B352F3BB386A8}" {
+         StartPoint -1.379 9.105 0.908
+         EndPoint 9.744 9.171 53.866
         }
-        Cable "{6B08D3BC52F266EF}" {
-         StartPoint 0.143 9.148 -0.149
-         EndPoint 6.903 9.145 54.449
+        Cable "{6B0B352F3BB38604}" {
+         StartPoint -0.17 9.146 0.203
+         EndPoint 11.128 9.146 53.655
         }
-        Cable "{6B08D3BC52F26652}" {
-         StartPoint 1.377 9.121 -0.811
-         EndPoint 8.298 9.193 54.338
+        Cable "{6B0B352F3BB38789}" {
+         StartPoint 1.039 9.188 -0.501
+         EndPoint 12.512 9.121 53.444
         }
        }
       }
       {
-       coords 2017.806 -45.572 1223.828
+       coords 2021.579 -45.572 1223.195
        Material "{DBCB509A5CEE0488}Assets/Structures/Infrastructure/Power/Powerlines/data/HV_03_powerline_wire.emat"
        Cables {
-        Cable "{6B08D3BC52F265C3}" {
-         StartPoint -1.698 9.097 0.033
-         EndPoint -0.954 9.148 18.63
+        Cable "{6B0B352F3BB382F4}" {
+         StartPoint -1.236 9.171 -0.027
+         EndPoint 0.647 9.164 18.952
         }
-        Cable "{6B08D3BC52F2653A}" {
-         StartPoint -0.304 9.145 -0.077
-         EndPoint 0.445 9.149 18.595
+        Cable "{6B0B352F3BB38261}" {
+         StartPoint 0.147 9.146 -0.238
+         EndPoint 2.04 9.146 18.809
         }
-        Cable "{6B08D3BC52F262AC}" {
-         StartPoint 1.091 9.193 -0.188
-         EndPoint 1.84 9.15 18.56
+        Cable "{6B0B352F3BB383DE}" {
+         StartPoint 1.531 9.121 -0.449
+         EndPoint 3.427 9.128 18.666
         }
        }
       }
      }
      SCR_PowerPole : "{741EAE31269CCF94}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_HV_01/PowerLine_HV_01_pole_end_step_down.et" {
-      coords 2018.273 -45.572 1242.272
-      angles 1.445 181.453 0.04
+      coords 2023.547 -45.572 1242.272
+      angles -1.123 185.888 -0.749
      }
      SCR_PowerPole : "{A7E5E19BA225DBAF}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_HV_01/PowerLine_HV_01_pole_junction.et" {
       coords 1969.109 -45.572 1133.197
-      angles 0.541 58.433 -1.724
+      angles -1.554 58.433 1.93
      }
      $grp SCR_PowerPole : "{F2441CDA323B4393}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLine_HV_01/PowerLine_HV_01_pole.et" {
       {
        coords 1470.779 -34.764 581.358
-       angles -1.89 43.425 -1.86
+       angles 1.785 43.425 -1.011
       }
       {
-       coords 1513.618 -34.687 615.852
-       angles 1.496 46.861 0.983
+       coords 1513.618 -34.7 615.852
+       angles 0.01 46.861 0.215
       }
       {
        coords 1550.819 -36.48 656.363
-       angles 0.186 38.366 0.586
+       angles 0.289 38.366 0.533
       }
       {
        coords 1581.711 -37.578 701.867
-       angles -1.636 33.751 -0.922
+       angles 0.812 33.751 -0.296
       }
       {
        coords 1611.932 -38.595 747.821
-       angles -0.151 33.119 -0.363
+       angles 1.546 33.119 1.338
       }
       {
        coords 1641.812 -39.523 793.996
-       angles -0.559 30.705 0.099
+       angles 1.389 30.705 -1.185
       }
       {
        coords 1668.058 -39.506 842.33
-       angles -0.808 27.423 0.901
+       angles 0.232 27.423 1.61
       }
       {
        coords 1692.464 -39.297 891.618
-       angles -1.751 27.019 -1.554
+       angles -1.557 27.019 1.492
       }
       {
-       coords 1718.026 -38.846 940.317
-       angles 0.123 32.356 1.317
+       coords 1718.026 -38.848 940.317
+       angles 0.341 32.356 -0.129
       }
       {
-       coords 1751.14 -38.143 984.231
-       angles 1.971 48.99 0.565
+       coords 1751.14 -38.151 984.231
+       angles -1.126 48.99 1.632
       }
       {
        coords 1799.226 -37.714 1010.929
-       angles 1.328 61.708 0.778
+       angles -1.579 61.708 1.768
       }
       {
        coords 1847.992 -37.325 1036.363
-       angles 1.088 55.416 -1.464
+       angles 1.867 55.416 -0.708
       }
       {
        coords 1889.105 -37.856 1072.896
-       angles 1.985 46.536 1.477
+       angles -0.56 46.536 -1.026
       }
       {
-       coords 1927.785 -42.781 1111.997
-       angles -0.165 53.775 1.213
+       coords 1927.785 -42.706 1111.997
+       angles -1.31 53.774 -0.181
       }
       {
        coords 2010.599 -45.572 1169.302
-       angles 0.866 28.249 1.107
+       angles -0.094 30.243 -1.685
       }
       {
-       coords 2017.806 -45.572 1223.828
-       angles 1.101 4.491 -1.984
+       coords 2021.579 -45.572 1223.195
+       angles 1.804 8.702 1.013
       }
      }
     }

@@ -66,6 +66,10 @@ class GZ_TunnelGenSettings
 	float m_fDockTurn = 20;		// turn, degrees
 	float m_fDockRise = 0.6;	// height, metres (the slope piece rises 1.2: half of that makes every height reachable)
 
+	// Timbering (chosen when placing, so it doesn't change the layout): see GZ_TunnelTimber
+	bool m_bTimber = false;
+	int m_iLampEvery = 3;
+
 	//------------------------------------------------------------------------------------------------
 	//! Everything that shapes a layout, as key=value; (the seed is kept separately)
 	string Write()
@@ -90,6 +94,7 @@ class GZ_TunnelGenSettings
 		s += "blockers=" + Bs(m_bLightBlockers) + ";maxRun=" + m_fMaxStraightRun + ";kit=" + m_iKit + ";";
 		s += "splineTol=" + m_fSplineTolerance + ";";
 		s += "dockMove=" + m_fDockMove + ";dockTurn=" + m_fDockTurn + ";dockRise=" + m_fDockRise + ";";
+		s += "timber=" + Bs(m_bTimber) + ";lampEvery=" + m_iLampEvery + ";";
 		return s;
 	}
 
@@ -176,6 +181,8 @@ class GZ_TunnelGenSettings
 				case "dockMove": m_fDockMove = f; break;
 				case "dockTurn": m_fDockTurn = f; break;
 				case "dockRise": m_fDockRise = f; break;
+				case "timber": m_bTimber = B(v); break;
+				case "lampEvery": m_iLampEvery = i; break;
 			}
 		}
 	}
@@ -1287,7 +1294,7 @@ class GZ_TunnelGrower
 
 		foreach (int i, GZ_TunnelPieceDef piece : m_Catalog.m_aPieces)
 		{
-			if (KindMatches(mark.m_iKind, piece))
+			if (KindMatches(mark.m_iKind, piece) && !IsTimbered(piece))
 				pool.Insert(i);
 		}
 
@@ -1302,6 +1309,13 @@ class GZ_TunnelGrower
 		}
 
 		return pool;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The timbered copies of the standard pieces are never planned with: GZ_TunnelTimber swaps them in when placing
+	protected bool IsTimbered(GZ_TunnelPieceDef piece)
+	{
+		return GZ_TunnelTimber.IsTimbered(piece.m_sName);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1850,10 +1864,14 @@ class GZ_TunnelGrower
 	protected float KindWeight(GZ_TunnelPieceDef piece)
 	{
 		// The neck (_A) and wide (_C) variants of a shape (TT_Straight_4_A, TT_Curve_10_C, ...) share the weight of their standard
-		// piece: a third each of the usual one would triple the shape's share
+		// piece: a third each of the usual one would triple the shape's share. The rock crawls (_Rock) count the same way
 		float variant = 1;
 		string name = piece.m_sName;
-		if (name.Length() > 3 && (name.EndsWith("_A") || name.EndsWith("_C")))
+
+		if (IsTimbered(piece))
+			return 0;
+
+		if (name.Length() > 3 && (name.EndsWith("_A") || name.EndsWith("_C") || name.EndsWith("_Rock")))
 			variant = 0.5;
 
 		return KindWeightBase(piece) * variant;

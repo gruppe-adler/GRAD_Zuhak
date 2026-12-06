@@ -1,0 +1,65 @@
+Building {
+ ID "732F6A5BA449DBA1"
+ UndergroundStructure 1
+ components {
+  MeshObject "{88A6CC2A2E2B5DA9}" {
+   Object "{9441A78B709469B1}Assets/Structures/Industrial/CoalMineShaft_01/CoalMine_Adapter_TT.xob"
+  }
+  RigidBody "{A043BE1DF362D2BE}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{CF8C2E7539B611B5}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "039006BF63847A33"
+   coords 0 1.6 3.0
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "4A1ED58DB1BA4EE0"
+     Box BoundingVolume "{1BF2A36454F38831}" {
+      Size 6.8 4.2 6.8
+     }
+    }
+   }
+  }
+  GenericEntity : "{1B9105B9ADB513CB}Prefabs/Props/Signs/Industrial/SignIndustrial_USSR_02_warnings_entryforbidden.et" {
+   ID "C5E7EC23CB186AE2"
+   coords -1.45 1.85 2.34
+   angles 0 180 0
+  }
+  GenericEntity : "{C1686BEC82BCE823}Prefabs/Props/Industrial/Mine/MiningPick_01/MiningPick_01_Pile.et" {
+   ID "F578C8FCA2DDE2F8"
+   coords 1.85 0.153 1.45
+   angles 0 20 0
+  }
+  GameEntity : "{FAE17A12E0729D56}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01_on_mine.et" {
+   ID "68506FE4E4892FB4"
+   components {
+    GZ_PowerLampComponent "{3CD495AE3BFFAA23}" {
+     m_sGlassOn "{190852FCAF269D0D}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01/Data/LampIndustrial_01_glass_on_orange_mine.emat"
+     m_sGlassOff "{ABD1948B3CFD99A4}Assets/Structures/BuildingsParts/Lights/Data/LampIndustrial_01_glass.emat"
+    }
+   }
+   coords -2.15 2.20 1.15
+   angles 0 90 0
+  }
+  ParticleEffectEntity : "{7208B70C20155076}Prefabs/Particles/Dust/Dust_Motes_Short.et" {
+   ID "F621B3EFB655BE27"
+   coords 0.0 1.60 2.00
+   angles 0 0 0
+  }
+ }
+}

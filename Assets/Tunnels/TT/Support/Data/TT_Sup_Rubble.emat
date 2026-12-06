@@ -1,0 +1,11 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 0.84 0.64 0.44 1
+ MetalnessScale 0
+ BCRMap "{A8012B53660D286F}Assets/Tunnels/TT/Support/Textures/TT_Sup_Rubble_BCR.edds"
+ NMOMap "{8B5180D1642F55D6}Assets/Tunnels/TT/Support/Textures/TT_Sup_Rubble_NMO.edds"
+}

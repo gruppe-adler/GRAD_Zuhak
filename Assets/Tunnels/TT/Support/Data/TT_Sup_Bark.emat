@@ -1,0 +1,11 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 0.72 0.62 0.5 1
+ MetalnessScale 0
+ BCRMap "{F6E3C973E0AF3334}Assets/_SharedData/Wood/ST_Wood_Bark_01_BCR.edds"
+ NMOMap "{CE3B72E139D861AA}Assets/_SharedData/Wood/ST_Wood_Bark_01_NMO.edds"
+}

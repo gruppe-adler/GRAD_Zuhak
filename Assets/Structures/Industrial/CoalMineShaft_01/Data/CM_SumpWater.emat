@@ -1,0 +1,10 @@
+MatPBRBasic {
+ Color 0.03 0.035 0.03 1
+ ReceiveShadow 1
+ RoughnessScale 0.18
+ MetalnessScale 0
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ BCRMap "{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"
+ NormalPower 0.6
+ NMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+}

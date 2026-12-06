@@ -1,0 +1,53 @@
+MatPBRMulti {
+ DisableFog 1
+ GlobalMCRMap "{31F78856FE2A244F}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_end_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CFF2E8AB43672929}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_end_GLOBAL_MASK.edds"
+ VFXMap "{8536BCFD09C75763}Assets/Structures/Industrial/CoalMineShaft_01/Data/CoalMineShaft_01_end_VFX.edds"
+ GlobalNMOUVTransform MatUVTransform "{65664C9661D0007A}" {
+  OffsetV 0.118
+ }
+ MudOpacity 0.91
+ MudColor 0.047 0.043 0.04 1
+ MudRoughness 1.962
+ MudMetalness 0
+ MudBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ MudMaskMap "{C9664A554B37B2B2}Assets/_SharedData/DetailMask/ST_Damage_01_Mask1.edds"
+ DirtOpacity 1
+ DirtLayerSharpness 0.807
+ DirtColor 0.022 0.013 0.003 1
+ DirtRoughness 2.876
+ DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ DirtMaskMap "{C9664A554B37B2B2}Assets/_SharedData/DetailMask/ST_Damage_01_Mask1.edds"
+ Enabled_4 1
+ Color_4 0.467 0.455 0.491 1
+ BCR_4 "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds"
+ NMO_4 "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds"
+ MaskSharpness_4 4.462
+ Mask_4 "{AF3EED70E19D46AB}Assets/_SharedData/DetailMask/ST_Scratches_02_MASK1.edds"
+ DetNormal_4 1.306
+ Roughness_4 0.7
+ Metalness_4 0
+ Enabled_3 1
+ Color_3 0.418 0.418 0.418 1
+ BCR_3 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_3 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ Mask_3 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ Enabled_2 1
+ Color_2 0.262 0.237 0.213 1
+ BCR_2 "{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds"
+ NMO_2 "{F9A9809047F4FDCE}Assets/_SharedData/Concrete/ST_concrete_blocks_NMO.edds"
+ MaskSharpness_2 2.043
+ MaskOffset_2 0.358
+ Mask_2 "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ MaskUVScale_2 0.5
+ UVTransform_2 MatUVTransform "{65662DDBF88D744F}" {
+ }
+ Color_1 0.379 0.342 0.298 1
+ BCR_1 "{F2B5D16765F3C932}Assets/_SharedData/Concrete/ST_Concrete_Blocks_02_BCR.edds"
+ NMO_1 "{F49963674458DCBB}Assets/_SharedData/Concrete/ST_concrete_blocks_bare_NMO.edds"
+ UVTransform_1 MatUVTransform "{65662DDAEC5AE6B7}" {
+ }
+ DetNormal_1 2.876
+}

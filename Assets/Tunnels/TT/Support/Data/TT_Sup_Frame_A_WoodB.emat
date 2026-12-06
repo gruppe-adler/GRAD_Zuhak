@@ -1,0 +1,40 @@
+MatPBRMulti {
+ DielectricReflectance 0.05
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ MaskMap "{6F6CF210B748D781}Assets/Tunnels/TT/Support/Textures/TT_Sup_Frame_A_MASK.edds"
+ BCR_1 "{9AF7D5373034A6C0}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_BCR.edds"
+ NMO_1 "{3234C791B4AE2531}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_NMO.edds"
+ Color_1 0.7 0.62 0.5 1
+ UVTransform_1 MatUVTransform "{E7E306F6787D361A}" {
+  TilingU 4.437
+  TilingV 4.437
+ }
+ Enabled_2 1
+ BCR_2 "{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds"
+ NMO_2 "{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds"
+ Color_2 0.78 0.6 0.42 1
+ UVTransform_2 MatUVTransform "{6CDCCACD90AA2784}" {
+  TilingU 3.227
+  TilingV 3.227
+ }
+ Enabled_3 1
+ BCR_3 "{040679B0D92CF05F}Assets/Vegetation/_Barks/bark_dead_BCR.edds"
+ NMO_3 "{3CDEC222005BA2C1}Assets/Vegetation/_Barks/bark_dead_NMO.edds"
+ Color_3 0.46 0.4 0.33 1
+ UVTransform_3 MatUVTransform "{18A9B4498673BBA3}" {
+  TilingU 10.143
+  TilingV 2.536
+ }
+ Enabled_4 1
+ BCR_4 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_4 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ Color_4 0.56 0.43 0.29 1
+ UVTransform_4 MatUVTransform "{756A73A87EEC07E7}" {
+  TilingU 5.917
+  TilingV 5.917
+  Rotation 90
+ }
+}

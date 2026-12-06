@@ -34,5 +34,17 @@ Building {
     }
    }
   }
+  GenericEntity {
+   ID "2E316152A1950150"
+   components {
+    MeshObject "{6D122B6150AD15FD}" {
+     Object "{C113F18FBF4816A6}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Crawl_Rubble.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "5EC2EC1442451630"
+   coords 1.48 2.121 -0.539
+  }
  }
 }

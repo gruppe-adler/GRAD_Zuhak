@@ -39,5 +39,29 @@ Building {
    coords 0 -1.400 0
    scale 16.000
   }
+  GenericEntity {
+   ID "4CC7A2B56E79479B"
+   components {
+    MeshObject "{12A2FD5F1F97C2A5}" {
+     Object "{2A8F070BA65D92CF}Assets/Tunnels/TT/Support/Rooms/TT_Pow_Cave_Hall_Lake.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "983C6B28627CAFD8"
+   coords 14.142 2.451 -2.36
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "F81A8814186BE61B"
+   coords 0.449 2.076 -11.222
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "6AE0A7E3194D0426"
+   coords 8.176 2.452 8.362
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et" {
+   ID "21DFD0E16C1D4D7F"
+   coords -11.355 4.192 6.485
+  }
  }
 }

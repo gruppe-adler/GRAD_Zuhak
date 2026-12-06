@@ -7,10 +7,6 @@ MetaFileClass {
      SourceMaterial "TT_WaterSurface"
      AssignedMaterial "{225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat"
     }
-    MaterialAssignClass "{6AF5597767628F39}" {
-     SourceMaterial "TT_WaterTint"
-     AssignedMaterial "{9A4B2E1F7C08D311}Assets/Tunnels/Cave/Data/TT_Cave_WaterTint.emat"
-    }
    }
    MeshParams {
     MeshParam TT_Cave_WaterPlane {
