@@ -1,0 +1,13 @@
+Particle {
+ AlbedoMap "{6DA2678FF7B55B0E}Particles/_Textures/Water/Water_Foam_BCA.edds"
+ NormalMap "{5A67EEB7E9758F16}Particles/_Textures/1x1_blank_N.edds"
+ Ambient 1 1 1 1
+ EmissiveAbsoluteLV 0
+ AlphaToEmissiveLV FromAlphaCurves
+ ReceiveShadow 1
+ TileU 8
+ TileV 8
+ SphereSizeMultiplier 1
+ Softness 0.5
+ DepthScale 0.12
+}

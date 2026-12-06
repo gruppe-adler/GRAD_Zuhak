@@ -468,22 +468,136 @@ $grp SplineShapeEntity {
   coords 1730.767 -45 1177.657
   Points {
    ShapePoint "{6A8C785036E0DA79}" {
-    Position -5.452 -1.917 4.308
+    Position -2.029 -2.048 6.881
+   }
+   ShapePoint "{6B0CC10C1080A7CB}" {
+    Position 10.546 -1.779 -4.784
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.482 0.034 -0.447
+      OutTangent 0.044 0.003 -0.041
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F5106583B}" {
+    Position 11.066 -1.13 -5.266
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.735 0.118 -1.609
+      OutTangent 0.492 0.034 -0.457
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F57A7A485}" {
+    Position 14.098 -0.914 -8.081
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.311 0.036 -0.289
+      OutTangent 0.053 0.006 -0.049
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F5427DA19}" {
+    Position 14.329 -0.17 -8.297
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.731 0.08 -0.679
+      OutTangent 0.068 0.007 -0.063
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F4EEC6575}" {
+    Position 16.655 0 -10.46
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.189 0.033 -0.176
+      OutTangent 0.02 0.003 -0.018
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F5A17A7E5}" {
+    Position 17.258 1 -11.02
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 2.008 0.277 -1.865
+      OutTangent 0.626 0.086 -0.582
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F4C79B2D0}" {
+    Position 22.532 1.104 -15.92
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.504 0.089 -0.469
+      OutTangent 0.082 0.015 -0.076
+     }
+    }
+   }
+   ShapePoint "{6B0CC10F4DFE304F}" {
+    Position 23.088 1.486 -16.448
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.774 0.198 -1.664
+      OutTangent 0.654 0.073 -0.612
+     }
+    }
    }
    ShapePoint "{6A8C785036E0FDC8}" {
-    Position 8.452 -0.508 -5.249
+    Position 27.244 1.258 -20.368
     Data {
      SplinePointData SplinePointData {
       InTangent 2.386 0.194 -2.562
-      OutTangent 2.386 0.194 -2.562
+      OutTangent 0.035 0.003 -0.038
      }
     }
    }
    ShapePoint "{6A8C7850378F8348}" {
-    Position 24.499 1.476 -24.174
+    Position 27.846 1.6 -21.773
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 2.701 0.254 -2.717
+      OutTangent 0.079 0.007 -0.08
+     }
+    }
+   }
+   ShapePoint "{6B0CC10EBAE4E003}" {
+    Position 30.797 1.6 -25.825
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.238 0.105 -1.72
+      OutTangent 0.033 0.003 -0.047
+     }
+    }
+   }
+   ShapePoint "{6B0CC10EBB8AF89A}" {
+    Position 31.367 2 -26.664
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.34 0.028 -1.891
+      OutTangent 3.334 0.071 -4.706
+     }
+    }
+   }
+   ShapePoint "{6B0CC10EBBFF3A8D}" {
+    Position 37.309 2 -34.529
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 3.819 0.33 -5.503
+      OutTangent 0.82 0.071 -1.182
+     }
+    }
+   }
+   ShapePoint "{6B0CC10EBB2F7EAD}" {
+    Position 37.73 2.621 -35.6
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.378 0.011 -0.614
+      OutTangent 5.326 0.161 -8.656
+     }
+    }
    }
    ShapePoint "{6A8C78503580B87F}" {
-    Position 45.66 2.321 -54.165
+    Position 47.961 2.321 -51.842
    }
    ShapePoint "{6AA944EDB581B38C}" {
     Position 54.726 2.1 -56.193
@@ -2701,6 +2815,56 @@ $grp SplineShapeEntity {
   }
  }
 }
+$grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_steam_fumarole.et" {
+ {
+  coords 1746.049 -45.815 1171.534
+  angles 0 -164.732 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1746.69 -45.098 1166.33
+  angles 0 -164.732 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1744.653 -45.865 1169.714
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1741.905 -46.825 1173.981
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1743.088 -46.825 1175.471
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1743.657 -46.723 1176.188
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1755.203 -43.875 1162.977
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+ {
+  coords 1752.975 -43.875 1159.379
+  angles 0 128.438 0
+  scale 0.01
+  EffectPath "{D76F62009A410259}Particles/Enviroment/Water/Waterfall_Waves.ptc"
+ }
+}
 $grp SCR_IndestructibleEnvironmentalEntity : "{0D51E91E4EA4162A}Prefabs/Rocks/Desert/Desert_Cluster_05.et" {
  {
   coords 1716.827 0 1253.247
@@ -2728,6 +2892,10 @@ $grp DecalEntity : "{104C79BFAFEE06A9}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   scale 2.6
  }
 }
+GenericEntity : "{119A72D174C9DF6A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_SandstoneGrey.et" {
+ coords 1747.525 -68.016 1164.57
+ angles 0 83.823 0
+}
 SCR_DestructibleBuildingEntity : "{12981279D4DB92D3}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_Base.et" {
  coords 1534.056 -38.642 1336.599
  angles 0 -50.409 0
@@ -2739,6 +2907,15 @@ SCR_IndestructibleEnvironmentalEntity : "{12FCFDEE79B4BB35}Prefabs/Rocks/Desert/
 SCR_IndestructibleEnvironmentalEntity : "{1992D09E64EA7F89}Prefabs/Rocks/Desert/DesertRock_03.et" {
  coords 1716.351 -50.717 1263.313
  angles 0 67.003 0
+}
+$grp GenericEntity : "{230D977EE2257159}Prefabs/Rocks/Cliffs/Cliff_Base_WeatheredStone_SandstoneGrey.et" {
+ {
+  coords 1747.741 -69.238 1174.99
+  angles 0 63.709 0
+ }
+ {
+  coords 1742.906 -69.095 1167.842
+ }
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{3065CC263BC89F1D}Prefabs/Rocks/Desert/Desert_Cluster_02.et" {
  {
@@ -2769,6 +2946,15 @@ SCR_IndestructibleEnvironmentalEntity : "{39412454BDA355FF}Prefabs/Rocks/Desert/
 SCR_IndestructibleEnvironmentalEntity : "{3EA83F7ADE809234}Prefabs/Rocks/Desert/Desert_Boulder_01.et" {
  coords 645.23 -1.425 851.456
  angles 0 -154.951 0
+}
+$grp GenericEntity : "{451ABD81F1D69ED6}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonSentinel_SandstoneGrey.et" {
+ {
+  coords 1750.036 -68.317 1169.134
+ }
+ {
+  coords 1732.557 -71.041 1179.48
+  angles 0 40.8 0
+ }
 }
 StaticModelEntity : "{528AB2322A646026}Prefabs/Terrain/Erosion/ErodedEmbankment_01/ErodedEmbankment_01_forest_wave.et" {
  coords 701.48 -39.153 872.818
@@ -2801,9 +2987,18 @@ $grp StaticModelEntity : "{5E7DCD0C74688ADE}PrefabLibrary/DefaultLibrary/Terrain
   angles 0 -73.883 0
  }
 }
+GenericEntity : "{75F1550A245FBB10}Prefabs/Rocks/Debris/Rock_DesertMonolith_G_Sandstone.et" {
+ coords 1746.929 -46.355 1172.001
+ scale 1.83
+}
 StaticModelEntity : "{783A0981DA761AA9}Prefabs/Structures/Airport/AirfieldPipeline_01/AirfieldPipeline_01_end.et" {
  coords 1283.524 -32.998 1108.62
  angles 0 -31.295 0
+}
+GenericEntity : "{79BC0BDE02855163}Prefabs/Rocks/Debris/Rock_DesertMonolith_E_Sandstone.et" {
+ coords 1748.148 -45.807 1172.467
+ angles 0 27.77 0
+ scale 1.81
 }
 $grp DecalEntity : "{7C184D5F132A8987}Prefabs/Decals/Asphalt/Decal_Asphalt_Crossroad_01.et" {
  {
@@ -2815,6 +3010,20 @@ $grp DecalEntity : "{7C184D5F132A8987}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   coords 1544.447 0.022 1348.954
   angles -90 0 43.955
   scale 3.5
+ }
+}
+GenericEntity : "{7E62AA0A1DF9FD78}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedRedstoneMonolith_SandstoneGrey.et" {
+ coords 1741.591 -70.496 1169.726
+ angles 0 -80.8 0
+}
+$grp GenericEntity : "{7F26144B98289FCD}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_SandstoneGrey.et" {
+ {
+  coords 1770.334 -65.797 1141.39
+  angles -9.423 -33.539 0
+ }
+ {
+  coords 1749.95 -66.649 1162.838
+  angles -14.929 95.657 14.953
  }
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{905AA887D4CB67CC}Prefabs/Rocks/Desert/DesertRock_01.et" {
@@ -2867,6 +3076,10 @@ StaticModelEntity : "{9C7477A3F066F74F}Prefabs/Terrain/Erosion/ErodedEmbankment_
 SCR_DestructibleBuildingEntity : "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et" {
  coords 1515.07 -1.074 1319.66
 }
+GenericEntity : "{A65DB21EBF6D877B}Prefabs/Rocks/Debris/Rock_RuststoneMonolith_Sandstone.et" {
+ coords 1755.988 -44.251 1164.425
+ scale 2.288
+}
 $grp StaticModelEntity : "{AFC5471AE0EB8294}PrefabLibrary/DefaultLibrary/Terrain/Erosion/ErodedEmbankment_01_forest_straight.et" {
  {
   coords 1650.988 -44.852 1130.096
@@ -2884,6 +3097,10 @@ $grp StaticModelEntity : "{AFC5471AE0EB8294}PrefabLibrary/DefaultLibrary/Terrain
   coords 1665.248 -42.919 1091.552
   angles 0 64.231 0
  }
+}
+GenericEntity : "{B84361CE05171B1B}Prefabs/Rocks/Debris/Rock_RuststoneRelic_Sandstone.et" {
+ coords 1751.377 -44.294 1158.952
+ scale 2.36
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{B861048CE61C7730}Prefabs/Rocks/Desert/Desert_Stone_01.et" {
  {
@@ -2938,6 +3155,9 @@ DecalEntity : "{E17AA67AA04985C0}PrefabLibrary/DefaultLibrary/Decals/Dirt/Decal_
 SCR_IndestructibleEnvironmentalEntity : "{E8CDA5E742418141}Prefabs/Rocks/Desert/Desert_Cluster_04.et" {
  coords 1714.658 0 1251.108
  angles 17.474 6.915 22.977
+}
+GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
+ coords 1746.14 -46.049 1171.178
 }
 SCR_IndestructibleEnvironmentalEntity : "{F760B11775512C5E}Prefabs/Rocks/Desert/DesertCliff_NS_02.et" {
  coords 1477.585 -42.337 1329.224

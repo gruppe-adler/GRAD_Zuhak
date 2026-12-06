@@ -293828,7 +293828,7 @@ $grp SplineShapeEntity {
       }
       {
        coords -23.544 0 -32.027
-       angles 24.314 -131.785 -0
+       angles 24.314 -131.785 0
        scale 0.666
       }
      }
@@ -303431,7 +303431,7 @@ $grp SplineShapeEntity {
      $grp Tree : "{9C6CE0F73E3AED80}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_1f.et" {
       {
        coords -68.868 1.185 -100.585
-       angles -0.429 24.962 -0
+       angles -0.429 24.962 0
        scale 0.828
       }
       {
@@ -303441,7 +303441,7 @@ $grp SplineShapeEntity {
       }
       {
        coords -63.007 1.056 -101.979
-       angles -1.218 95.968 -0
+       angles -1.218 95.968 0
        scale 0.853
       }
       {
@@ -303451,12 +303451,12 @@ $grp SplineShapeEntity {
       }
       {
        coords -76.423 2.105 -105.14
-       angles -1.791 -9.328 -0
+       angles -1.791 -9.328 0
        scale 0.5
       }
       {
        coords -71.67 1.409 -107.149
-       angles -0.525 -133.268 -0
+       angles -0.525 -133.268 0
        scale 0.731
       }
       {
@@ -303471,7 +303471,7 @@ $grp SplineShapeEntity {
       }
       {
        coords -273.874 4.642 -223.314
-       angles -0.875 -5.263 -0
+       angles -0.875 -5.263 0
        scale 0.831
       }
       {
@@ -303481,7 +303481,7 @@ $grp SplineShapeEntity {
       }
       {
        coords -270.452 3.669 -227.72
-       angles -0.889 -31.993 -0
+       angles -0.889 -31.993 0
        scale 1.192
       }
       {
@@ -303506,17 +303506,17 @@ $grp SplineShapeEntity {
       }
       {
        coords -266.785 3.871 -222.659
-       angles -0.565 77.906 -0
+       angles -0.565 77.906 0
        scale 0.709
       }
       {
        coords -277.036 3.9 -232.553
-       angles -0.468 177.094 -0
+       angles -0.468 177.094 0
        scale 0.818
       }
       {
        coords -80.589 0.621 -81.063
-       angles -1.082 117.129 -0
+       angles -1.082 117.129 0
        scale 1.043
       }
       {
@@ -303531,7 +303531,7 @@ $grp SplineShapeEntity {
       }
       {
        coords -80.9 0.996 -86.56
-       angles -0.189 70.37 -0
+       angles -0.189 70.37 0
        scale 1.021
       }
       {
@@ -303541,17 +303541,17 @@ $grp SplineShapeEntity {
       }
       {
        coords -72.134 0.294 -88.705
-       angles 1.972 -74.358 -0
+       angles 1.972 -74.358 0
        scale 0.806
       }
       {
        coords -69.419 0.121 -90.075
-       angles 0.098 109.823 -0
+       angles 0.098 109.823 0
        scale 0.794
       }
       {
        coords -80.269 0.999 -86.9
-       angles -0.774 -42.079 -0
+       angles -0.774 -42.079 0
        scale 0.868
       }
       {
@@ -303571,17 +303571,17 @@ $grp SplineShapeEntity {
       }
       {
        coords -251.401 0.933 -243.535
-       angles -1.153 -142.761 -0
+       angles -1.153 -142.761 0
        scale 1.159
       }
       {
        coords -254.101 1.151 -243.288
-       angles 1.186 -76.094 -0
+       angles 1.186 -76.094 0
        scale 0.654
       }
       {
        coords -253.312 1.602 -238.245
-       angles -1.245 39.112 -0
+       angles -1.245 39.112 0
        scale 0.848
       }
       {
@@ -304469,151 +304469,109 @@ $grp SplineShapeEntity {
   {
    GZ_ForestGeneratorEntity : "{0894670A5DA7CAAE}Prefabs/Generators/Forest/GZ_FG_BeachStone_Dense.et" {
     Flags 0x100003 0
-    m_iSeed 2561
+    m_iSeed 1604
     {
      $grp SCR_IndestructibleEnvironmentalEntity : "{2A841F5C64F4BCE2}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_02/Granite_BeachCluster_02.et" {
       {
-       coords 0.648 -0.218 2.556
-       angles 0 94.98 0
-       scale 0.622
+       coords -3.143 -0.966 28.614
+       angles 5.902 -61.236 19.449
+       scale 1.127
       }
       {
-       coords 3.594 -0.186 -2.496
-       angles -0.777 -80.821 -0.559
-       scale 1.078
+       coords -2.291 -1.04 29.719
+       angles 0 48.528 0
+       scale 0.974
       }
       {
-       coords -1.067 0.512 -27.233
-       angles 1.973 -67.243 0.827
-       scale 0.902
+       coords -0.724 -0.532 17.709
+       angles 3.171 -102.958 2.339
+       scale 0.755
       }
       {
-       coords 2.558 0.251 -17.591
-       angles 0.911 -17.049 1.511
-       scale 0.525
+       coords -2.789 -0.175 8.907
+       angles -0.989 139.145 -3.103
+       scale 0.294
       }
       {
-       coords 0.67 0.417 -37.927
-       angles 0.844 -54.687 -0.451
-       scale 0.511
+       coords 4.058 -0.029 -4.761
+       angles 0.553 -119.948 6.08
+       scale 0.684
       }
       {
-       coords 3.736 0.392 -22.877
-       angles 1.751 20.527 -3.452
-       scale 0.847
-      }
-      {
-       coords -3.955 0.255 -3.995
-       angles -6.692 58.211 2.137
-       scale 1.038
-      }
-      {
-       coords -1.311 -0.195 6.884
-       angles -1.315 85.187 -0.319
-       scale 0.913
-      }
-      {
-       coords -4.899 0.838 -34.157
-       angles -2.394 164.175 -6.845
-       scale 0.44
-      }
-      {
-       coords 5.832 -0.598 21.665
-       angles -1.234 -74.066 2.761
-       scale 0.702
-      }
-      {
-       coords 5.444 -1.04 31.62
-       angles 0 130.181 0
-       scale 0.354
-      }
-      {
-       coords 5.205 -0.662 22.531
-       angles 3.32 123.688 -1.896
-       scale 0.556
+       coords -1.426 -0.206 3.088
+       angles 2.872 -83.23 1.201
+       scale 0.359
       }
      }
-     $grp SCR_IndestructibleEnvironmentalEntity : "{46D02BBCD83033CC}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_01/Granite_BeachCluster_01.et" {
-      {
-       coords -3.619 0.285 -15.652
-       angles 0.406 -108.362 -0.135
-       scale 0.787
-      }
-      {
-       coords 2.027 0.464 -33.402
-       angles 1.922 50.438 -1.032
-       scale 0.875
-      }
-      {
-       coords 2.923 0.369 -44.448
-       angles 4.491 109.952 3.892
-       scale 0.753
-      }
-      {
-       coords 5.142 -0.922 28.121
-       angles -4.524 -111.774 5.919
-       scale 0.703
-      }
+     SCR_IndestructibleEnvironmentalEntity : "{46D02BBCD83033CC}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_01/Granite_BeachCluster_01.et" {
+      coords 3.655 0.023 -9.27
+      angles 2.118 -66.541 3.711
+      scale 1.015
      }
-     $grp SCR_IndestructibleEnvironmentalEntity : "{75E7837701ADA216}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_03/Granite_BeachStone_03.et" {
-      {
-       coords -0.661 0.084 -22.661
-       angles -1.879 134.982 -2.121
-       scale 0.899
-      }
-      {
-       coords -2.998 0.177 -21.802
-       angles 4.058 -179.324 -4.119
-       scale 0.618
-      }
-      {
-       coords -2.311 0.282 -31.633
-       angles 1.03 163.855 2.356
-       scale 0.619
-      }
-      {
-       coords 2.302 0.151 -39.342
-       angles -0.36 37.256 0.498
-       scale 0.874
-      }
-      {
-       coords 0.047 0.153 -33.618
-       angles -3.822 -68.051 -4.268
-       scale 0.579
-      }
+     SCR_IndestructibleEnvironmentalEntity : "{75E7837701ADA216}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_03/Granite_BeachStone_03.et" {
+      coords -3.872 0.069 -8.743
+      angles -1.877 56.68 4.077
+      scale 1.157
      }
-     $grp SCR_IndestructibleEnvironmentalEntity : "{FC2FFB6EB18CBA53}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_BeachStone_01.et" {
-      {
-       coords -0.463 -0.064 -47.061
-       angles 1.868 152.341 -1.98
-       scale 0.985
-      }
-      {
-       coords 5.314 0.838 -30.697
-       angles -0.855 -22.545 3.954
-       scale 0.379
-      }
-      {
-       coords -4.592 0.031 -14.436
-       angles -1.984 -136.377 -1.567
-       scale 0.679
-      }
+     SCR_IndestructibleEnvironmentalEntity : "{907BCF8E0D48357D}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_02/Granite_BeachStone_02.et" {
+      coords -2.58 -0.459 7.618
+      angles 1.824 -51.648 -4.638
+      scale 1.171
+     }
+     SCR_IndestructibleEnvironmentalEntity : "{FC2FFB6EB18CBA53}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_BeachStone_01.et" {
+      coords -4.054 0.541 -6.751
+      angles -0.506 0.439 -3.316
+      scale 0.373
      }
     }
    }
    GZ_ForestGeneratorEntity : "{0BF0914187103849}Prefabs/Generators/Forest/GZ_FG_BeachStones_Sparse.et" {
     Flags 0x100003 0
-    m_iSeed 27971
+    m_iSeed 8096
     {
-     SCR_IndestructibleEnvironmentalEntity : "{46D02BBCD83033CC}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_01/Granite_BeachCluster_01.et" {
-      coords -2.587 0.066 3.401
-      angles 0.869 -15.306 6.391
-      scale 1.092
+     $grp SCR_IndestructibleEnvironmentalEntity : "{2A841F5C64F4BCE2}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_02/Granite_BeachCluster_02.et" {
+      {
+       coords 4.907 0.098 -1.602
+       angles -5.426 -76.786 -3.02
+       scale 1.136
+      }
+      {
+       coords 5.372 0.155 0.283
+       angles 1.385 20.359 -4.95
+       scale 0.839
+      }
+      {
+       coords -2.389 0.125 0.255
+       angles 6.365 -120.779 -1.803
+       scale 0.443
+      }
+     }
+     $grp SCR_IndestructibleEnvironmentalEntity : "{46D02BBCD83033CC}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_BeachCluster_01/Granite_BeachCluster_01.et" {
+      {
+       coords 4.635 0.017 5.921
+       angles -1.433 -21.625 1.028
+       scale 0.855
+      }
+      {
+       coords -1.187 0.224 -4.848
+       angles 1.19 -56.347 4.382
+       scale 1.031
+      }
+      {
+       coords -3.724 0.248 1.843
+       angles 2.793 -169.692 -8.127
+       scale 1.081
+      }
+     }
+     SCR_IndestructibleEnvironmentalEntity : "{907BCF8E0D48357D}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_02/Granite_BeachStone_02.et" {
+      coords -1.783 -0.733 26.438
+      angles -1.331 75.412 1.763
+      scale 0.728
      }
      SCR_IndestructibleEnvironmentalEntity : "{FC2FFB6EB18CBA53}PrefabLibrary/DefaultLibrary/Rocks/Granite/Granite_Stone_01/Granite_BeachStone_01.et" {
-      coords -1.354 0.12 -2.343
-      angles -4.263 -137.96 -4.532
-      scale 0.442
+      coords -2.683 -0.768 28.161
+      angles 4.631 169.272 -2.297
+      scale 0.229
      }
     }
    }
