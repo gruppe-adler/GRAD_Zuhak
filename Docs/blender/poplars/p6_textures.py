@@ -29,6 +29,11 @@ FAR_W, FAR_H, FAR_COLS = 227, 341, 9
 # poplar crown (mean about 58 69 36 in its source sheet), with the same material values as vanilla
 LEAF_TONE = (0.65, 0.63, 0.74)
 LEAF_AO = (0.30, 0.55)  # NTC alpha = base + share * baked occlusion; mean near vanilla's 0.72
+# billboards lack 3D self-shadowing (NormalsToCamera 1, GeometryAOIntensity 0): bake AO-driven darkening into foliage,
+# trim excess blue, slightly darken flat bark, and fill empty cell background with foliage mean (not whitened trunk)
+IMPOSTOR_LEAF_SHADE = (0.56, 0.34)  # base + share * ao (sRGB multiplier)
+IMPOSTOR_LEAF_TINT = (1.0, 1.0, 0.90)
+IMPOSTOR_WOOD_SHADE = 0.82
 BARK_GREY, BARK_GAIN, BARK_LIFT = 0.55, 1.1, 0.21  # towards grey, then lifted (vanilla poplar bark: mean 87 sRGB)
 # billboards: the light trunk darkens over FAR_FADE (share of its height, at least FAR_FADE_MIN m) up to where it forks
 FAR_FADE, FAR_FADE_MIN = 0.15, 0.5
@@ -51,10 +56,10 @@ def load(cell, kind, size):
     return np.asarray(image, np.float32) / 255.0
 
 
-def dilate(img, have, steps=48):
+def dilate(img, have, steps=48, fill_value=None):
     """Push the values of covered pixels into the empty ones (no halos in the mips); the rest gets the mean."""
     img, have = img.copy(), have.copy()
-    mean = img[have].mean(0)
+    mean = img[have].mean(0) if fill_value is None else fill_value
     for _ in range(steps):
         if have.all():
             break
@@ -114,7 +119,14 @@ def atlas(prefix, cells, cw, ch, rows):
             metres = cell['y1'] - (lines - cell['py0']) / (cell['py1'] - cell['py0']) * (cell['y1'] - cell['y0'])
             light = (light_bark(cell, a, metres) * (thick > 0.5))[..., None]
             colour = (colour + (whiten(albedo[..., :3]) - colour) * light).astype(np.float32)
-        colour = dilate(colour, have)
+            leaf_mul = (IMPOSTOR_LEAF_SHADE[0] + IMPOSTOR_LEAF_SHADE[1] * ao)[..., None] * np.array(IMPOSTOR_LEAF_TINT, np.float32)
+            mul = leaf_mul * (1.0 - thick[..., None]) + IMPOSTOR_WOOD_SHADE * thick[..., None]
+            colour = (colour * mul).astype(np.float32)
+            foliage_mask = have & (thick < 0.5)
+            fill_rgb = colour[foliage_mask].mean(0) if foliage_mask.any() else colour[have].mean(0)
+            colour = dilate(colour, have, steps=2, fill_value=fill_rgb)
+        else:
+            colour = dilate(colour, have)
         packed = np.dstack([n[..., 0] * 0.5 + 0.5, 0.5 - n[..., 1] * 0.5, thick, LEAF_AO[0] + LEAF_AO[1] * ao])
         packed = dilate(packed, have)
         rough = dilate(rough[..., None], have)[..., 0]
@@ -124,6 +136,9 @@ def atlas(prefix, cells, cw, ch, rows):
         alpha[y:y + ch, x:x + cw] = a
     used = rows * ch
     bcr[used:], ntc[used:] = bcr[used - 1], ntc[used - 1]
+    used_x = (SIZE // cw) * cw
+    if used_x < SIZE:
+        bcr[:, used_x:], ntc[:, used_x:] = bcr[:, used_x - 1:used_x], ntc[:, used_x - 1:used_x]
     Image.fromarray(u8(bcr), "RGBA").save("%s/GZ_Poplar_%s_BCR.tif" % (STAGE, prefix), compression="tiff_lzw")
     Image.fromarray(u8(ntc), "RGBA").save("%s/GZ_Poplar_%s_NTC.tif" % (STAGE, prefix), compression="tiff_lzw")
     Image.fromarray(u8(alpha), "L").convert("RGB").save("%s/GZ_Poplar_%s_A.png" % (STAGE, prefix))
