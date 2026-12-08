@@ -14,5 +14,10 @@ GenericEntity {
    }
    ObjectHeightmapBias 1
   }
+  RigidBody "{E0FCA215ECABB721}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
  }
 }

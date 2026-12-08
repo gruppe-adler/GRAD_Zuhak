@@ -404,7 +404,7 @@ def write_emat_and_prefab(name, folder, mask_tif):
 
     emat = f"""MatPBRMulti {{
  Color 0.397 0.352 0.279 1
- SurfaceProperties "{{D745FD8FC67DB26A}}Common/Materials/Game/stone.gamemat"
+ SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  Enabled_4 1
  BCR_4 "{layer_res('CliffLayer_SandstonePaleCream_BCR.edds')}"

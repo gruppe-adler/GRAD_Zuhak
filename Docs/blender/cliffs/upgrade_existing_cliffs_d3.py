@@ -158,13 +158,20 @@ def rnm_blend_dx(orig_dx: np.ndarray, delta_dx: np.ndarray, fade_w: np.ndarray):
     return 0.5 + 0.5 * rx, 0.5 + 0.5 * ry
 
 
-def upgrade_single_uv_nmo(cliff: str):
+def upgrade_single_uv_nmo(cliff: str, out_path: str = None, zones: bool = False):
+    """Rebake the D3 NMO from the backed-up ORIGINAL NMO.
+
+    out_path: write here instead of into the addon (pilot mode, addon untouched).
+    zones:    fine bedding notches only inside height zones (see imc.wire_hp_fracture_bump_and_ao).
+    """
     folder = os.path.join(CLIFFS_DIR, cliff)
     fbx_path = os.path.join(folder, f"{cliff}.fbx")
-    nmo_tif = os.path.join(folder, f"{cliff}_NMO.tif")
+    nmo_tif = out_path or os.path.join(folder, f"{cliff}_NMO.tif")
     backup_tif = os.path.join(BACKUP_DIR, f"{cliff}_NMO.tif")
     os.makedirs(BACKUP_DIR, exist_ok=True)
     if not os.path.exists(backup_tif):
+        if out_path:
+            raise RuntimeError(f"No NMO backup for {cliff}; refusing to derive a pilot from an already upgraded file")
         shutil.copy2(nmo_tif, backup_tif)
         log(f"  backed up original NMO -> {backup_tif}")
 
@@ -204,7 +211,7 @@ def upgrade_single_uv_nmo(cliff: str):
     lod0.data.materials.clear()
     lod0.data.materials.append(mat)
 
-    crev_ao_sock = imc.wire_hp_fracture_bump_and_ao(mat)
+    crev_ao_sock = imc.wire_hp_fracture_bump_and_ao(mat, cliff_h=(imc.mesh_height_m(lod0) if zones else None))
 
     bpy.ops.object.select_all(action="DESELECT")
     lod0.select_set(True)

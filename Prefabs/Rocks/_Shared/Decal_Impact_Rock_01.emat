@@ -1,0 +1,17 @@
+MatPBRDecal {
+ Color 0.86 0.74 0.62 1
+ ZBias 2
+ Sort decal
+ SortBias 2
+ SurfaceProperties "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+ AlphaTest 0.3
+ BlendMode AlphaBlend
+ AtlasLayout "2x2"
+ BCRMap "{D285DF0D98A7C16D}Assets/Decals/Concrete/Impact/Data/Decal_Impact_Concrete_BCR.edds"
+ OpacityMap "{01B64DE890868DE4}Assets/Decals/Concrete/Impact/Data/Decal_Impact_Concrete_MASK.edds"
+ NormalPower 4
+ NMOMap "{EA5D649F41D093F3}Assets/Decals/Concrete/Impact/Data/Decal_Impact_Concrete_NMO.edds"
+ HeightMap "{DB5FBC4BD5B94E22}Assets/Decals/Concrete/Impact/Data/Decal_Impact_Concrete_A.edds"
+ ParallaxScale 0.1
+ ParallaxMidlePlane 0
+}

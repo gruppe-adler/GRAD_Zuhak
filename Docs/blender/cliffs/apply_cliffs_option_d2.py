@@ -42,6 +42,7 @@ BENCH_DIR = r"C:\Users\nomisum\.gemini\antigravity\brain\fd129480-ef92-42c0-9507
 PILOT_DIR = os.path.join(BENCH_DIR, "d2_pilot")
 
 SANDSTONE_4 = ued.SANDSTONE_4
+ROLLOUT_VARIANT = "d2"
 
 FONT_5X7 = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -98,9 +99,15 @@ def upsample2x_bilinear(arr2d: np.ndarray) -> np.ndarray:
     return out
 
 
-def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str):
-    """Bake 3 seamless 2K passes on LOD0 and synthesize 2K <Cliff>_MCR + 4K <Cliff>_MASK."""
+def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str, variant: str = "d2"):
+    """Bake seamless 2K passes on LOD0 and synthesize 2K <Cliff>_MCR + 4K <Cliff>_MASK.
+
+    variant "d2":  bands everywhere (soft lateral interruption only).
+    variant "d2b": height ZONES decide where bands exist at all (some heights are band-free),
+                   bands pinch out as lenses (blobs, not columns) and each zone gets its own tone.
+    """
     res = 2048
+    d2b = (variant == "d2b")
     folder = os.path.join(CLIFFS_DIR, cliff)
     fbx_path = os.path.join(folder, f"{cliff}.fbx")
 
@@ -181,8 +188,9 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
         nt.links.new(cmb.outputs["Vector"], tn.inputs["Vector"])
         return tn.outputs["Fac"]
 
-    sock_sbroad = make_noise(0.045, 0.045, z_eff.outputs["Value"], 0.95, detail=2.5, rough=0.45)
-    sock_smed = make_noise(0.065, 0.065, z_eff.outputs["Value"], 2.15, detail=2.5, rough=0.48)
+    # d2b: fewer, thicker beds (period ~2.2 m / ~1.1 m instead of ~1 m / ~0.5 m) so a band zone is not a wall of lines
+    sock_sbroad = make_noise(0.045, 0.045, z_eff.outputs["Value"], 0.45 if d2b else 0.95, detail=2.5, rough=0.45)
+    sock_smed = make_noise(0.065, 0.065, z_eff.outputs["Value"], 0.95 if d2b else 2.15, detail=2.5, rough=0.48)
     sock_brkb = make_noise(0.13, 0.13, sep_p.outputs["Z"], 0.16, off_x=17.3, off_y=5.1, detail=2.2, rough=0.45)
     sock_brkg = make_noise(0.14, 0.14, sep_p.outputs["Z"], 0.18, off_x=-11.7, off_y=23.4, detail=2.2, rough=0.45)
     sock_patch = make_noise(0.065, 0.065, sep_p.outputs["Z"], 0.045, detail=2.5, rough=0.52)
@@ -208,6 +216,24 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
 
     p1 = bake_rgb(sock_sbroad, sock_smed, sock_brkb, "_bk_p1")
     p2 = bake_rgb(sock_brkg, sock_patch, sock_str, "_bk_p2")
+    p4 = None
+    if d2b:
+        # Height zones (~6 m vertical, ~40 m lateral => nearly horizontal zone borders that still wander),
+        # secondary zones at other heights, and lens noise (~9 m wide, ~1 m tall blobs) for bed pinch-outs.
+        # Zone size follows the cliff height (~3 primary / ~4.5 secondary zones over the full height) and
+        # lateral drift is tiny (~80 m features) so zone borders stay near-horizontal across the whole face.
+        nv_ = len(lod0.data.vertices)
+        co_ = np.empty(nv_ * 3, dtype=np.float32)
+        lod0.data.vertices.foreach_get("co", co_)
+        co_ = co_.reshape(-1, 3)
+        cliff_h = float(co_[:, 2].max() - co_[:, 2].min())
+        zmul_a = float(np.clip(3.0 / max(cliff_h, 1.0), 0.08, 0.35))
+        zmul_b = float(np.clip(4.5 / max(cliff_h, 1.0), 0.12, 0.50))
+        log(f"  {cliff}: height {cliff_h:.1f} m -> zone z-mult {zmul_a:.3f}/{zmul_b:.3f}")
+        sock_za = make_noise(0.012, 0.012, z_eff.outputs["Value"], zmul_a, off_x=41.0, off_y=-7.7, detail=1.2, rough=0.35)
+        sock_zb = make_noise(0.015, 0.015, z_eff.outputs["Value"], zmul_b, off_x=-33.1, off_y=12.9, detail=1.2, rough=0.35)
+        sock_lens = make_noise(0.11, 0.11, z_eff.outputs["Value"], 0.90, off_x=5.3, off_y=-19.7, detail=2.0, rough=0.45)
+        p4 = bake_rgb(sock_za, sock_zb, sock_lens, "_bk_p4")
 
     pz_scaled = nt.nodes.new("ShaderNodeMath"); pz_scaled.operation = "MULTIPLY"; pz_scaled.inputs[1].default_value = 0.025
     nt.links.new(sep_p.outputs["Z"], pz_scaled.inputs[0])
@@ -236,10 +262,39 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
     m_brk_b = np.clip((brk_b - 0.36) / 0.24, 0.0, 1.0)
     m_brk_g = np.clip((brk_g - 0.38) / 0.24, 0.0, 1.0)
 
+    zone_tone = 0.0
+    gate_p = gate_s = None
+    if d2b:
+        def pct_gate(x, cover, soft=0.35):
+            """Soft 0..1 gate that is ON for ~`cover` of the valid area (rank based, robust to noise range)."""
+            xv = x[valid_2k]
+            t = float(np.percentile(xv, 100.0 * (1.0 - cover)))
+            s = max(float(xv.std()), 1e-4) * soft
+            return np.clip((x - t) / s * 0.5 + 0.5, 0.0, 1.0).astype(np.float32)
+
+        za, zb, lens = p4[..., 0], p4[..., 1], p4[..., 2]
+        zone_a = pct_gate(za, 0.32, 0.30)     # primary band regime: ~32% of the height range
+        # secondary thin-bed regime at other heights; shrinks on low cliffs (<20 m) so they keep band-free heights
+        sec_cover = 0.22 * float(np.clip((cliff_h - 8.0) / 12.0, 0.15, 1.0))
+        log(f"  {cliff}: secondary bed cover {sec_cover:.2f}")
+        zone_b = pct_gate(zb, sec_cover, 0.30)
+        lens_p = pct_gate(lens, 0.58)         # primary beds exist where lens is high ...
+        lens_s = pct_gate(1.0 - lens, 0.52)   # ... secondary beds where it is low (complementary)
+        gate_p = zone_a * lens_p
+        gate_s = zone_b * lens_s * (1.0 - 0.6 * zone_a)
+        zs = lambda x: np.clip((x - float(x[valid_2k].mean())) / max(float(x[valid_2k].std()), 1e-4), -1.5, 1.5)
+        zone_tone = 0.055 * zs(za) + 0.035 * zs(zb)   # each height zone gets its own tone (brighter / darker rock)
+        m_brk_b = gate_p
+        m_brk_g = np.maximum(gate_p, gate_s)
+
     # ---- 1. 2K GlobalMCRMap ----
-    sb_c = np.clip((s_broad - 0.5) * 3.6, -1.0, 1.0) * (0.25 + 0.75 * m_brk_b)
-    sm_c = np.clip((s_med - 0.5) * 3.2, -1.0, 1.0) * (0.25 + 0.75 * m_brk_g)
-    strata_delta = 0.20 * sb_c + 0.10 * sm_c
+    if d2b:
+        sb_c = np.clip((s_broad - 0.5) * 3.6, -1.0, 1.0) * (0.10 + 0.90 * gate_p)
+        sm_c = np.clip((s_med - 0.5) * 3.2, -1.0, 1.0) * (0.10 + 0.90 * gate_s)
+    else:
+        sb_c = np.clip((s_broad - 0.5) * 3.6, -1.0, 1.0) * (0.25 + 0.75 * m_brk_b)
+        sm_c = np.clip((s_med - 0.5) * 3.2, -1.0, 1.0) * (0.25 + 0.75 * m_brk_g)
+    strata_delta = (0.17 * sb_c + 0.05 * sm_c) if d2b else (0.20 * sb_c + 0.10 * sm_c)
     patch_delta = np.clip((n_patch - 0.5) * 3.0, -1.0, 1.0) * 0.13
 
     streak_mask = np.clip((n_str - 0.52) / 0.13, 0.0, 1.0) ** 1.3
@@ -249,9 +304,9 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
     dust_w = np.clip((2.3 - pz) / 2.1, 0.0, 1.0) * w_top * (1.0 - fade_w)
     dust_delta = 0.11 * dust_w
 
-    r_d = (strata_delta * 1.18 + patch_delta * 1.08 + streak_delta * 0.88 + dust_delta * 1.12) * (w_wall + dust_w * (1.0 - w_wall))
-    g_d = (strata_delta * 0.90 + patch_delta * 0.95 + streak_delta * 1.00 + dust_delta * 0.96) * (w_wall + dust_w * (1.0 - w_wall))
-    b_d = (strata_delta * 0.62 + patch_delta * 0.82 + streak_delta * 1.12 + dust_delta * 0.72) * (w_wall + dust_w * (1.0 - w_wall))
+    r_d = (strata_delta * 1.18 + patch_delta * 1.08 + streak_delta * 0.88 + dust_delta * 1.12 + zone_tone * 1.00) * (w_wall + dust_w * (1.0 - w_wall))
+    g_d = (strata_delta * 0.90 + patch_delta * 0.95 + streak_delta * 1.00 + dust_delta * 0.96 + zone_tone * 0.85) * (w_wall + dust_w * (1.0 - w_wall))
+    b_d = (strata_delta * 0.62 + patch_delta * 0.82 + streak_delta * 1.12 + dust_delta * 0.72 + zone_tone * 0.60) * (w_wall + dust_w * (1.0 - w_wall))
 
     for arr_d in (r_d, g_d, b_d):
         if valid_2k.any():
@@ -272,6 +327,7 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
     sm_4k = upsample2x_bilinear(s_med)
     mb_4k = upsample2x_bilinear(m_brk_b)
     mg_4k = upsample2x_bilinear(m_brk_g)
+    gs_4k = upsample2x_bilinear(gate_s) if d2b else None
     ww_4k = upsample2x_bilinear(w_wall)
     # Valid 4K mask derived from valid_2k upsampled cleanly (or coverage near seams)
     valid_4k = np.repeat(np.repeat(valid_2k, 2, axis=0), 2, axis=1)
@@ -281,13 +337,24 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
     orig_b = orig_mask_4k[..., 2]
 
     # B (Layer 4 - SandstonePale @ 2.1m): primary broken beds + offset thinner vertical-distributed beds
-    b_prim = np.clip((sb_4k - 0.45) / 0.08, 0.0, 1.0) * (0.15 + 0.85 * mb_4k)
-    b_sec = np.clip((sm_4k - 0.52) / 0.075, 0.0, 1.0) * (0.20 + 0.80 * (1.0 - mb_4k)) * 0.55
+    if d2b:
+        # Beds exist ONLY inside their height zone / lens; everywhere else the original rock stays untouched.
+        b_prim = np.clip((sb_4k - 0.53) / 0.07, 0.0, 1.0) * mb_4k
+        b_sec = np.clip((sm_4k - 0.58) / 0.07, 0.0, 1.0) * gs_4k * 0.40
+    else:
+        b_prim = np.clip((sb_4k - 0.45) / 0.08, 0.0, 1.0) * (0.15 + 0.85 * mb_4k)
+        b_sec = np.clip((sm_4k - 0.52) / 0.075, 0.0, 1.0) * (0.20 + 0.80 * (1.0 - mb_4k)) * 0.55
     b_add = np.clip(np.maximum(b_prim, b_sec), 0.0, 0.82) * ww_4k
-    new_b = np.maximum(orig_b * (1.0 - 0.20 * ww_4k), b_add)
+    if d2b:
+        # The ORIGINAL mask already carries Layer-4 streaks at every height; keep them only inside band zones
+        # so band-free heights are really free (soft: 35% of the original stays as natural variation).
+        keep_orig = 0.35 + 0.65 * np.clip(mg_4k, 0.0, 1.0)
+        new_b = np.maximum(orig_b * (1.0 - ww_4k * (1.0 - keep_orig)) * (1.0 - 0.20 * ww_4k), b_add)
+    else:
+        new_b = np.maximum(orig_b * (1.0 - 0.20 * ww_4k), b_add)
 
     # G (Layer 3 - Scree @ 2.8m): recessed beds interrupted independently + crevices
-    g_bed = (np.clip((0.43 - sb_4k) / 0.075, 0.0, 1.0) * 0.70 + np.clip((0.42 - sm_4k) / 0.07, 0.0, 1.0) * 0.45) * (0.20 + 0.80 * mg_4k)
+    g_bed = (np.clip((0.43 - sb_4k) / 0.075, 0.0, 1.0) * 0.70 + np.clip((0.42 - sm_4k) / 0.07, 0.0, 1.0) * 0.45) * ((0.06 + 0.94 * mg_4k) if d2b else (0.20 + 0.80 * mg_4k))
     g_crev = np.clip((0.82 - ao_4k) / 0.22, 0.0, 1.0) * 0.45
     g_add = np.clip(g_bed + g_crev, 0.0, 0.88) * ww_4k
     new_g = np.maximum(orig_g, g_add)
@@ -302,6 +369,18 @@ def generate_d2_maps(cliff: str, mcr_out: str, mask_out: str, src_mask_path: str
     mask_4k[~valid_4k] = 0.0
     mask_4k = imc.dilate_rgb_or_rgba(mask_4k, valid_4k, passes=12)
     imc.save_tiff_8bit(mask_4k, mask_out, has_alpha=False)
+
+    # Vertical profile: share of wall pixels carrying a visible Layer-4 bed per 2 m height bin (variety check)
+    wall = valid_2k & (w_wall > 0.5)
+    if wall.any():
+        b2k = mask_4k[..., 2].reshape(res, 2, res, 2).mean(axis=(1, 3))
+        bins = np.floor(pz[wall] / 2.0).astype(int)
+        prof = []
+        for b in range(int(bins.max()) + 1):
+            sel = bins == b
+            if sel.sum() > 200:
+                prof.append(f"{b*2}m:{int(round(100.0 * float((b2k[wall][sel] > 0.25).mean())))}%")
+        log(f"  {cliff} [{variant}] bed coverage by height: " + " ".join(prof))
 
     om = orig_mask_4k[valid_4k].mean(axis=0)
     nm = mask_4k[valid_4k].mean(axis=0)
@@ -411,7 +490,7 @@ def _parse_emat(emat_path: str) -> dict:
     return merged
 
 
-def _build_d2_mat(asset: str, variant: str, uv_names: list, mcr_path: str, mask_path: str, t4_override: float):
+def _build_d2_mat(asset: str, variant: str, uv_names: list, mcr_path: str, mask_path: str, t4_override: float, gnmo_path: str = None):
     dd = os.path.join(CLIFFS_DIR, asset, "Data")
     ep = os.path.join(dd, f"{asset}.emat" if variant == "Red" else f"{asset}_Sandstone.emat")
     cfg = _parse_emat(ep)
@@ -481,7 +560,7 @@ def _build_d2_mat(asset: str, variant: str, uv_names: list, mcr_path: str, mask_
         return nm.outputs["Normal"]
 
     n_det = dx_to_gl(nrm_det, 1.5)
-    tex_gnmo = nt.nodes.new("ShaderNodeTexImage"); tex_gnmo.image = _load_img(_edds_to_tif(cfg["GlobalNMOMap"]), "Non-Color")
+    tex_gnmo = nt.nodes.new("ShaderNodeTexImage"); tex_gnmo.image = _load_img(gnmo_path or _edds_to_tif(cfg["GlobalNMOMap"]), "Non-Color")
     nt.links.new(uv_node.outputs["UV"], tex_gnmo.inputs["Vector"])
     ao_pow = nt.nodes.new("ShaderNodeMath"); ao_pow.operation = "POWER"; ao_pow.inputs[1].default_value = cfg.get("GlobalLayerGlobalAO", 1.2)
     nt.links.new(tex_gnmo.outputs["Alpha"], ao_pow.inputs[0])
@@ -517,10 +596,11 @@ def _draw_bar(img_rgba: np.ndarray, text: str, scale=4):
         cx += 6 * scale
 
 
-def _save_1x2_cmp(left_png: str, right_png: str, out_png: str):
+def _save_1x2_cmp(left_png: str, right_png: str, out_png: str,
+                  labels=("D V1 (DURCHGEHEND / 3.5M L4)", "D2 (VERSATZ + UNTERBRUCH / 2.1M L4)")):
     W, H = 1152, 720
     canvas = np.zeros((H, W * 2, 4), dtype=np.float32)
-    for col, (png, lbl) in enumerate(((left_png, "D V1 (DURCHGEHEND / 3.5M L4)"), (right_png, "D2 (VERSATZ + UNTERBRUCH / 2.1M L4)"))):
+    for col, (png, lbl) in enumerate(((left_png, labels[0]), (right_png, labels[1]))):
         img = bpy.data.images.load(png, check_existing=False)
         px = np.empty(W * H * 4, dtype=np.float32)
         img.pixels.foreach_get(px)
@@ -538,17 +618,25 @@ def _save_1x2_cmp(left_png: str, right_png: str, out_png: str):
     log(f"  saved 1x2 comparison {out_png}")
 
 
-def run_pilot():
+def run_pilot(variant: str = "d2", nmo_zones: bool = False):
     os.makedirs(PILOT_DIR, exist_ok=True)
+    sfx = "D2" if variant == "d2" else ("D2bN" if nmo_zones else "D2b")
     pilot_specs = [
         ("Cliff_ErodedSandstoneWall", {"Red": ["front18m", "mid", "closeup40cm"]}),
         ("Cliff_DesertCliffSolid04", {"Red": ["front18m", "mid", "closeup40cm"], "Sandstone": ["front18m", "mid"]}),
     ]
     for asset, cam_plan in pilot_specs:
-        mcr_p = os.path.join(PILOT_DIR, f"{asset}_MCR_d2.tif")
-        mask_p = os.path.join(PILOT_DIR, f"{asset}_MASK_d2.tif")
-        orig_mask_p = os.path.join(CLIFFS_DIR, asset, f"{asset}_MASK.tif")
-        generate_d2_maps(asset, mcr_p, mask_p, orig_mask_p)
+        mcr_p = os.path.join(PILOT_DIR, f"{asset}_MCR_{sfx.lower()}.tif")
+        mask_p = os.path.join(PILOT_DIR, f"{asset}_MASK_{sfx.lower()}.tif")
+        # always derive from the ORIGINAL (pre-D2) mask backup so the pilot never compounds on a rolled-out file
+        orig_mask_p = os.path.join(BACKUP_MASK_DIR, f"{asset}_MASK.tif")
+        if not os.path.exists(orig_mask_p):
+            orig_mask_p = os.path.join(CLIFFS_DIR, asset, f"{asset}_MASK.tif")
+        generate_d2_maps(asset, mcr_p, mask_p, orig_mask_p, variant=variant)
+        gnmo_p = None
+        if nmo_zones:
+            gnmo_p = os.path.join(PILOT_DIR, f"{asset}_NMO_zones.tif")
+            ued.upgrade_single_uv_nmo(asset, out_path=gnmo_p, zones=True)
 
         m_per_uv = float(json.load(open(os.path.join(CLIFFS_DIR, asset, f"{asset}_report.json"), encoding="utf-8"))["m_per_uv_unit"])
         t4 = round(m_per_uv / 2.1, 1)
@@ -592,7 +680,7 @@ def run_pilot():
         }
 
         for var, cks in cam_plan.items():
-            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4)
+            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4, gnmo_path=gnmo_p)
             for i in range(len(lod0.data.materials)):
                 lod0.data.materials[i] = mat
             for ck in cks:
@@ -600,13 +688,130 @@ def run_pilot():
                 cam.location = eye
                 cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
                 cam.data.lens = lens
-                d2_png = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_D2.png")
+                d2_png = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_{sfx}.png")
                 scene.render.filepath = d2_png
                 bpy.ops.render.render(write_still=True)
-                d1v1_png = os.path.join(BENCH_DIR, f"{asset}_{ck}_{var}_D_Opt34_Combo.png")
-                if os.path.exists(d1v1_png):
-                    _save_1x2_cmp(d1v1_png, d2_png, os.path.join(PILOT_DIR, f"cmp_{asset}_{ck}_{var}.png"))
-    log("PILOT_D2_DONE")
+                if variant == "d2":
+                    d1v1_png = os.path.join(BENCH_DIR, f"{asset}_{ck}_{var}_D_Opt34_Combo.png")
+                    if os.path.exists(d1v1_png):
+                        _save_1x2_cmp(d1v1_png, d2_png, os.path.join(PILOT_DIR, f"cmp_{asset}_{ck}_{var}.png"))
+                else:
+                    d2_ref = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_D2.png")
+                    if os.path.exists(d2_ref):
+                        _save_1x2_cmp(d2_ref, d2_png, os.path.join(PILOT_DIR, f"cmpb_{asset}_{ck}_{var}.png" if not nmo_zones else f"cmpn_{asset}_{ck}_{var}.png"),
+                                      labels=("D2 (BAENDER UMLAUFEND)", "D2B + ZONEN-NORMALMAP" if nmo_zones else "D2B (HOEHENZONEN + LINSEN)"))
+    log("PILOT_D2_DONE" if variant == "d2" else ("PILOT_D2BN_DONE" if nmo_zones else "PILOT_D2B_DONE"))
+
+
+def run_line_diag(asset: str = "Cliff_ErodedSandstoneWall"):
+    """Which texture channel draws the horizontal lines? Render the front view with sources switched off."""
+    os.makedirs(PILOT_DIR, exist_ok=True)
+    mcr_p = os.path.join(PILOT_DIR, f"{asset}_MCR_d2b.tif")
+    mask_p = os.path.join(PILOT_DIR, f"{asset}_MASK_d2b.tif")
+    gnmo_zone = os.path.join(PILOT_DIR, f"{asset}_NMO_zones.tif")
+    orig_gnmo = imc.read_tif_np(os.path.join(ued.BACKUP_DIR, f"{asset}_NMO.tif"))
+    H = orig_gnmo.shape[0]
+    neutral_gnmo = os.path.join(PILOT_DIR, "diag_neutral_NMO.tif")
+    ng = np.zeros((H, H, 4), dtype=np.float32); ng[..., 0] = 0.5; ng[..., 1] = 0.5; ng[..., 3] = 1.0
+    imc.save_tiff_8bit(ng, neutral_gnmo, has_alpha=True)
+    neutral_mcr = os.path.join(PILOT_DIR, "diag_neutral_MCR.tif")
+    nm = np.full((2048, 2048, 4), 0.5, dtype=np.float32)
+    imc.save_tiff_8bit(nm, neutral_mcr, has_alpha=True)
+    mk = imc.read_tif_np(mask_p)[..., :3].copy()
+    mk[..., 1] = 0.0; mk[..., 2] = 0.0
+    mask_rg = os.path.join(PILOT_DIR, "diag_mask_R_only.tif")
+    imc.save_tiff_8bit(mk, mask_rg, has_alpha=False)
+
+    m_per_uv = float(json.load(open(os.path.join(CLIFFS_DIR, asset, f"{asset}_report.json"), encoding="utf-8"))["m_per_uv_unit"])
+    t4 = round(m_per_uv / 2.1, 1)
+    imc.clear_scene()
+    scene, cam = _setup_cycles(1152, 720, 24)
+    bpy.ops.import_scene.fbx(filepath=os.path.join(CLIFFS_DIR, asset, f"{asset}.fbx"))
+    lod0 = next(o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_LOD0"))
+    for o in list(bpy.data.objects):
+        if o not in (lod0, cam) and o.type == "MESH":
+            bpy.data.objects.remove(o, do_unlink=True)
+    uv_names = [u.name for u in lod0.data.uv_layers]
+    nv = len(lod0.data.vertices)
+    co = np.empty(nv * 3, dtype=np.float32); lod0.data.vertices.foreach_get("co", co)
+    M = np.array(lod0.matrix_world, dtype=np.float32)
+    w = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    lo, hi = w.min(axis=0), w.max(axis=0); dims = hi - lo
+    center = Vector(((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, (lo[2] + hi[2]) * 0.5))
+    eye = Vector((center.x, lo[1] - max(20.0, dims[0] * 0.52), lo[2] + dims[2] * 0.48))
+    cases = [
+        ("1_full_D2bN", mcr_p, mask_p, gnmo_zone),
+        ("2_noGlobalNMO", mcr_p, mask_p, neutral_gnmo),
+        ("3_noMCR_noMaskGB", neutral_mcr, mask_rg, gnmo_zone),
+        ("4_layers_only", neutral_mcr, mask_rg, neutral_gnmo),
+        ("5_origNMO_noMCR_noMaskGB", neutral_mcr, mask_rg, os.path.join(ued.BACKUP_DIR, f"{asset}_NMO.tif")),
+    ]
+    for name, mc, mk_, gn in cases:
+        mat = _build_d2_mat(asset, "Red", uv_names, mc, mk_, t4, gnmo_path=gn)
+        for i in range(len(lod0.data.materials)):
+            lod0.data.materials[i] = mat
+        cam.location = eye
+        cam.rotation_euler = (center - eye).to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = 35.0
+        scene.render.filepath = os.path.join(PILOT_DIR, f"diag_{asset}_{name}.png")
+        bpy.ops.render.render(write_still=True)
+    log("LINE_DIAG_DONE")
+
+
+def run_preview(assets, variants=("Red", "Sandstone"), out_dir: str = None):
+    """Render overview + mid + 40 cm close-up of INSTALLED cliffs (addon MCR/MASK/NMO as they are on disk)."""
+    out_dir = out_dir or os.path.join(BENCH_DIR, "new_cliffs_preview")
+    os.makedirs(out_dir, exist_ok=True)
+    for asset in assets:
+        folder = os.path.join(CLIFFS_DIR, asset)
+        mcr_p = os.path.join(folder, f"{asset}_MCR.tif")
+        mask_p = os.path.join(folder, f"{asset}_MASK.tif")
+        m_per_uv = float(json.load(open(os.path.join(folder, f"{asset}_report.json"), encoding="utf-8"))["m_per_uv_unit"])
+        t4 = round(m_per_uv / 2.1, 1)
+        imc.clear_scene()
+        scene, cam = _setup_cycles(1152, 720, 24)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(folder, f"{asset}.fbx"))
+        lod0 = next((o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_LOD0")), None)
+        if lod0 is None:
+            lod0 = max((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: len(o.data.polygons))
+        for o in list(bpy.data.objects):
+            if o not in (lod0, cam) and o.type == "MESH":
+                bpy.data.objects.remove(o, do_unlink=True)
+        uv_names = [u.name for u in lod0.data.uv_layers]
+        nv = len(lod0.data.vertices)
+        co = np.empty(nv * 3, dtype=np.float32); lod0.data.vertices.foreach_get("co", co)
+        M = np.array(lod0.matrix_world, dtype=np.float32)
+        w = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+        lo, hi = w.min(axis=0), w.max(axis=0); dims = hi - lo
+        center = Vector(((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, (lo[2] + hi[2]) * 0.5))
+        log(f"  {asset}: dims = {dims[0]:.1f} x {dims[1]:.1f} x {dims[2]:.1f} m")
+        M_w, R_w = lod0.matrix_world, lod0.matrix_world.to_3x3()
+        target_z = lo[2] + dims[2] * 0.42
+        best_poly, best_score = None, 1e18
+        for p in lod0.data.polygons:
+            wn = (R_w @ p.normal).normalized()
+            if wn.y < -0.55 and abs(wn.z) < 0.45:
+                wc = M_w @ p.center
+                sc = abs(wc.x - center.x) * 0.7 + abs(wc.z - target_z) * 1.2 + (wc.y - lo[1]) * 0.7
+                if sc < best_score:
+                    best_score = sc; best_poly = (wc, wn)
+        hit, hn = best_poly if best_poly else (center, Vector((0.0, -1.0, 0.0)))
+        cameras = {
+            "overview": (Vector((center.x, lo[1] - max(30.0, dims[2] * 1.5), lo[2] + dims[2] * 0.40)), center, 35.0),
+            "mid": (hit + Vector((hn.x, hn.y, 0.12)).normalized() * 10.5 + Vector((0.0, 0.0, 1.0)), hit, 35.0),
+            "closeup40cm": (hit + hn * 0.44, hit, 28.0),
+        }
+        for var in variants:
+            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4)
+            for i in range(len(lod0.data.materials)):
+                lod0.data.materials[i] = mat
+            for ck, (eye, look, lens) in cameras.items():
+                cam.location = eye
+                cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
+                cam.data.lens = lens
+                scene.render.filepath = os.path.join(out_dir, f"{asset}_{ck}_{var}.png")
+                bpy.ops.render.render(write_still=True)
+    log("PREVIEW_DONE")
 
 
 def update_single_uv_emats_d2(cliff: str, m_per_uv: float, mcr_guid: str):
@@ -668,7 +873,7 @@ def rollout_cliff(cliff: str):
         log(f"  backed up original MASK -> {backup_mask}")
 
     mcr_tif = os.path.join(folder, f"{cliff}_MCR.tif")
-    generate_d2_maps(cliff, mcr_tif, mask_tif, backup_mask)
+    generate_d2_maps(cliff, mcr_tif, mask_tif, backup_mask, variant=ROLLOUT_VARIANT)
 
     mcr_guid = imc.guid(f"{cliff}_MCR")
     mcr_meta = os.path.join(folder, f"{cliff}_MCR.edds.meta")
@@ -685,10 +890,22 @@ def main():
     ap.add_argument("--pilot-only", action="store_true")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--nmo-zones", action="store_true", help="pilot: also rebake NMO with height-zoned bedding notches")
+    ap.add_argument("--line-diag", action="store_true")
+    ap.add_argument("--preview", default="", help="comma-separated cliffs: render overview/mid/40cm of the installed files")
+    ap.add_argument("--variant", default="d2", choices=("d2", "d2b"), help="strata variant (d2b = height zones + lenses)")
     args = ap.parse_args(argv)
+    global ROLLOUT_VARIANT
+    ROLLOUT_VARIANT = args.variant
 
+    if args.line_diag:
+        run_line_diag()
+        return
+    if args.preview:
+        run_preview([c.strip() for c in args.preview.split(",") if c.strip()])
+        return
     if args.pilot_only:
-        run_pilot()
+        run_pilot(args.variant, args.nmo_zones)
         return
 
     all_cliffs = sorted(d for d in os.listdir(CLIFFS_DIR) if d.startswith("Cliff_") and os.path.isdir(os.path.join(CLIFFS_DIR, d)))

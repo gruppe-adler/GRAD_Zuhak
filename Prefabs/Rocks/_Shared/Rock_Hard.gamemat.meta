@@ -1,0 +1,19 @@
+MetaFileClass {
+ Name "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+ Configurations {
+  GameMaterialResourceClass PC {
+  }
+  GameMaterialResourceClass XBOX_ONE : PC {
+  }
+  GameMaterialResourceClass XBOX_SERIES : PC {
+  }
+  GameMaterialResourceClass PS4 : PC {
+  }
+  GameMaterialResourceClass PS5 : PC {
+  }
+  GameMaterialResourceClass HEADLESS : PC {
+  }
+  GameMaterialResourceClass Xbox : PC {
+  }
+ }
+}

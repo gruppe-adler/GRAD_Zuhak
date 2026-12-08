@@ -7,7 +7,7 @@ rep = json.load(open(os.path.join(root, name, f"{name}_report.json")))
 rel = f"Prefabs/Rocks/Cliffs/{name}"
 L = {"CliffLayer_RockPorous": ("456F9AC41EC2E1CA", "7DB72156C7B5B354"), "CliffLayer_Sand": ("400909965D675648", "78D1B204841004D6"),
      "CliffLayer_Scree": ("6278EAA54D460434", "5AA05137943156AA"), "CliffLayer_SandstonePale": ("0A95F13AD8712A95", "324D4AA80106780B")}
-lines = ["MatPBRMulti {", ' SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"',
+lines = ["MatPBRMulti {", ' SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"',
          f' MaskMap "{rel}/{name}_MASK.edds"', f' GlobalNMOMap "{rel}/{name}_NMO.edds"']
 for e in rep["emat"]:
     n, l = e["slot"], e["layer"]

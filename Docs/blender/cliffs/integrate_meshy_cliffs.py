@@ -31,6 +31,7 @@ SCRATCH_DIR = os.path.join(tempfile.gettempdir(), "shashpul_meshy_tmp")
 BLENDER_EXE = bpy.app.binary_path
 
 SOURCE_ROOT = r"C:\Users\nomisum\Downloads\Meshy_models_20261207_111503"
+SOURCE_ROOT_2 = r"C:\Users\nomisum\Downloads\Meshy_models_20261208_205722"
 
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
@@ -102,6 +103,26 @@ SPECS = [
     dict(folder="Meshy_AI_Desert_Rock_Spire_5_20261207_image-to-3d-texture_02899d5a",
          asset="Cliff_DesertRockSpire05", prefab_base="Cliff_Base_DesertRockSpire05",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.0,
+         pebble_cfg=None),
+    dict(folder="Meshy_AI_Red_Rock_Cliff_20261208_image-to-3d-texture_c47f47e8", root=SOURCE_ROOT_2,
+         asset="Cliff_RedRockCliff01", prefab_base="Cliff_Base_RedRockCliff01",
+         kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
+         pebble_cfg=None),
+    dict(folder="Meshy_AI_Red_Rock_Cliff_2_20261208_image-to-3d-texture_d9317106", root=SOURCE_ROOT_2,
+         asset="Cliff_RedRockCliff02", prefab_base="Cliff_Base_RedRockCliff02",
+         kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
+         pebble_cfg=None),
+    dict(folder="Meshy_AI_Red_Rock_Cliff_3_20261208_image-to-3d-texture_5c6c8406", root=SOURCE_ROOT_2,
+         asset="Cliff_RedRockCliff03", prefab_base="Cliff_Base_RedRockCliff03",
+         kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
+         pebble_cfg=None),
+    dict(folder="Meshy_AI_Red_Rock_Cliff_4_20261208_image-to-3d-texture_a2ce0b30", root=SOURCE_ROOT_2,
+         asset="Cliff_RedRockCliff04", prefab_base="Cliff_Base_RedRockCliff04",
+         kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
+         pebble_cfg=None),
+    dict(folder="Meshy_AI_Red_Rock_Cliff_5_20261208_image-to-3d-texture_18398251", root=SOURCE_ROOT_2,
+         asset="Cliff_RedRockCliff05", prefab_base="Cliff_Base_RedRockCliff05",
+         kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
          pebble_cfg=None),
 ]
 
@@ -575,7 +596,7 @@ def apply_clean_macro_spikey_geometry(hp, amp_scale: float = 1.0):
 
 
 def prepare_hp_mesh(spec, amp_scale: float = None):
-    dp = os.path.join(SOURCE_ROOT, spec["folder"])
+    dp = os.path.join(spec.get("root", SOURCE_ROOT), spec["folder"])
     fbx_path = glob.glob(os.path.join(dp, "*.fbx"))[0]
     bpy.ops.import_scene.fbx(filepath=fbx_path)
     hp = next(o for o in bpy.data.objects if o.type == "MESH")
@@ -1416,8 +1437,24 @@ def fbm3d(x: np.ndarray, y: np.ndarray, z: np.ndarray, octaves: int = 3, seed: i
     return acc / max(norm, 1e-6)
 
 
-def wire_hp_fracture_bump_and_ao(hp_mat):
-    """Build seamless 3D strictly-horizontal World-Z sedimentary strata bump & joint-AO graph."""
+def mesh_height_m(ob) -> float:
+    """World-space Z extent of a mesh object (m)."""
+    nv = len(ob.data.vertices)
+    co = np.empty(nv * 3, dtype=np.float32)
+    ob.data.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    M = np.array(ob.matrix_world, dtype=np.float32)
+    z = co @ M[2, :3] + M[2, 3]
+    return float(z.max() - z.min())
+
+
+def wire_hp_fracture_bump_and_ao(hp_mat, cliff_h: float = None, bare_floor: float = 0.08):
+    """Build seamless 3D strictly-horizontal World-Z sedimentary strata bump & joint-AO graph.
+
+    cliff_h (m): when given, the fine bedding notches (h2 ~0.5 m, h3 ~20 cm) and their joint AO only exist
+    inside HEIGHT ZONES (same zone noise as apply_cliffs_option_d2 'd2b'); between the zones they are damped to
+    `bare_floor`, so the face is not covered by lines at every height. Macro benches (h1) stay untouched.
+    """
     nt = hp_mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
 
@@ -1492,6 +1529,50 @@ def wire_hp_fracture_bump_and_ao(hp_mat):
     m_lat.inputs["To Min"].default_value = 0.25; m_lat.inputs["To Max"].default_value = 1.0
     nt.links.new(n_lat.outputs["Fac"], m_lat.inputs["Value"])
 
+    zone_gate_sock = None
+    if cliff_h:
+        zmul_a = float(np.clip(3.0 / max(cliff_h, 1.0), 0.08, 0.35))
+        zmul_b = float(np.clip(4.5 / max(cliff_h, 1.0), 0.12, 0.50))
+
+        def zone_noise(sxy, zmul, ox, oy, detail, rough):
+            mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY_ADD"; mx.inputs[1].default_value = sxy; mx.inputs[2].default_value = ox
+            nt.links.new(sep_p.outputs["X"], mx.inputs[0])
+            my = nt.nodes.new("ShaderNodeMath"); my.operation = "MULTIPLY_ADD"; my.inputs[1].default_value = sxy; my.inputs[2].default_value = oy
+            nt.links.new(sep_p.outputs["Y"], my.inputs[0])
+            mz = nt.nodes.new("ShaderNodeMath"); mz.operation = "MULTIPLY"; mz.inputs[1].default_value = zmul
+            nt.links.new(z_h.outputs["Value"], mz.inputs[0])
+            cv = nt.nodes.new("ShaderNodeCombineXYZ")
+            nt.links.new(mx.outputs["Value"], cv.inputs["X"]); nt.links.new(my.outputs["Value"], cv.inputs["Y"]); nt.links.new(mz.outputs["Value"], cv.inputs["Z"])
+            tn = nt.nodes.new("ShaderNodeTexNoise")
+            tn.inputs["Scale"].default_value = 1.0; tn.inputs["Detail"].default_value = detail; tn.inputs["Roughness"].default_value = rough
+            nt.links.new(cv.outputs["Vector"], tn.inputs["Vector"])
+            return tn.outputs["Fac"]
+
+        def soft_gate(sock, lo, hi):
+            mr = nt.nodes.new("ShaderNodeMapRange"); mr.clamp = True; mr.interpolation_type = "SMOOTHSTEP"
+            mr.inputs["From Min"].default_value = lo; mr.inputs["From Max"].default_value = hi
+            mr.inputs["To Min"].default_value = 0.0; mr.inputs["To Max"].default_value = 1.0
+            nt.links.new(sock, mr.inputs["Value"])
+            return mr.outputs["Result"]
+
+        g_a = soft_gate(zone_noise(0.012, zmul_a, 41.0, -7.7, 1.2, 0.35), 0.50, 0.57)        # primary zones (~1/3 of height)
+        g_b = soft_gate(zone_noise(0.015, zmul_b, -33.1, 12.9, 1.2, 0.35), 0.54, 0.60)       # thin secondary zones
+        gb_w = nt.nodes.new("ShaderNodeMath"); gb_w.operation = "MULTIPLY"; gb_w.inputs[1].default_value = 0.55
+        nt.links.new(g_b, gb_w.inputs[0])
+        g_max = nt.nodes.new("ShaderNodeMath"); g_max.operation = "MAXIMUM"
+        nt.links.new(g_a, g_max.inputs[0]); nt.links.new(gb_w.outputs["Value"], g_max.inputs[1])
+        g_fl = nt.nodes.new("ShaderNodeMapRange"); g_fl.clamp = True
+        g_fl.inputs["From Min"].default_value = 0.0; g_fl.inputs["From Max"].default_value = 1.0
+        g_fl.inputs["To Min"].default_value = float(bare_floor); g_fl.inputs["To Max"].default_value = 1.0
+        nt.links.new(g_max.outputs["Value"], g_fl.inputs["Value"])
+        zone_gate_sock = g_fl.outputs["Result"]
+        # lateral presence is damped by the zone gate: notches/laminations only live inside the zones
+        m_lat_z = nt.nodes.new("ShaderNodeMath"); m_lat_z.operation = "MULTIPLY"
+        nt.links.new(m_lat.outputs["Result"], m_lat_z.inputs[0]); nt.links.new(zone_gate_sock, m_lat_z.inputs[1])
+        m_lat_fine = m_lat_z.outputs["Value"]
+    else:
+        m_lat_fine = m_lat.outputs["Result"]
+
     # 1. Macro horizontal sandstone benches (~1.4-2.5 m)
     n1 = nt.nodes.new("ShaderNodeTexNoise")
     n1.inputs["Scale"].default_value = 1.0; n1.inputs["Detail"].default_value = 2.5; n1.inputs["Roughness"].default_value = 0.45
@@ -1516,7 +1597,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat):
     notch2.inputs["To Min"].default_value = 0.0; notch2.inputs["To Max"].default_value = 1.0
     nt.links.new(d2.outputs["Value"], notch2.inputs["Value"])
     h2_lat = nt.nodes.new("ShaderNodeMath"); h2_lat.operation = "MULTIPLY"
-    nt.links.new(notch2.outputs["Result"], h2_lat.inputs[0]); nt.links.new(m_lat.outputs["Result"], h2_lat.inputs[1])
+    nt.links.new(notch2.outputs["Result"], h2_lat.inputs[0]); nt.links.new(m_lat_fine, h2_lat.inputs[1])
     h2 = nt.nodes.new("ShaderNodeMath"); h2.operation = "MULTIPLY"; h2.inputs[1].default_value = 0.32
     nt.links.new(h2_lat.outputs["Value"], h2.inputs[0])
 
@@ -1525,7 +1606,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat):
     n3.inputs["Scale"].default_value = 1.0; n3.inputs["Detail"].default_value = 2.0; n3.inputs["Roughness"].default_value = 0.45
     nt.links.new(p_fine.outputs["Vector"], n3.inputs["Vector"])
     h3_lat = nt.nodes.new("ShaderNodeMath"); h3_lat.operation = "MULTIPLY"
-    nt.links.new(n3.outputs["Fac"], h3_lat.inputs[0]); nt.links.new(m_lat.outputs["Result"], h3_lat.inputs[1])
+    nt.links.new(n3.outputs["Fac"], h3_lat.inputs[0]); nt.links.new(m_lat_fine, h3_lat.inputs[1])
     h3 = nt.nodes.new("ShaderNodeMath"); h3.operation = "MULTIPLY"; h3.inputs[1].default_value = 0.13
     nt.links.new(h3_lat.outputs["Value"], h3.inputs[0])
 
@@ -1548,8 +1629,18 @@ def wire_hp_fracture_bump_and_ao(hp_mat):
     ao_med.inputs["From Min"].default_value = 0.0; ao_med.inputs["From Max"].default_value = 0.055
     ao_med.inputs["To Min"].default_value = 0.78; ao_med.inputs["To Max"].default_value = 1.0
     nt.links.new(d2.outputs["Value"], ao_med.inputs["Value"])
+    ao_med_sock = ao_med.outputs["Result"]
+    if zone_gate_sock is not None:
+        # joint AO of the fine notches also only inside the zones: ao = 1 - (1 - ao_med) * gate
+        inv_ao = nt.nodes.new("ShaderNodeMath"); inv_ao.operation = "SUBTRACT"; inv_ao.inputs[0].default_value = 1.0
+        nt.links.new(ao_med.outputs["Result"], inv_ao.inputs[1])
+        inv_g = nt.nodes.new("ShaderNodeMath"); inv_g.operation = "MULTIPLY"
+        nt.links.new(inv_ao.outputs["Value"], inv_g.inputs[0]); nt.links.new(zone_gate_sock, inv_g.inputs[1])
+        ao_med_z = nt.nodes.new("ShaderNodeMath"); ao_med_z.operation = "SUBTRACT"; ao_med_z.inputs[0].default_value = 1.0
+        nt.links.new(inv_g.outputs["Value"], ao_med_z.inputs[1])
+        ao_med_sock = ao_med_z.outputs["Value"]
 
-    s1 = nt.nodes.new("ShaderNodeMath"); s1.operation = "SUBTRACT"; s1.inputs[1].default_value = 0.5
+    s1 =nt.nodes.new("ShaderNodeMath"); s1.operation = "SUBTRACT"; s1.inputs[1].default_value = 0.5
     nt.links.new(n1.outputs["Fac"], s1.inputs[0])
     d1 = nt.nodes.new("ShaderNodeMath"); d1.operation = "ABSOLUTE"
     nt.links.new(s1.outputs["Value"], d1.inputs[0])
@@ -1559,7 +1650,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat):
     nt.links.new(d1.outputs["Value"], ao_mac.inputs["Value"])
 
     ao_raw = nt.nodes.new("ShaderNodeMath"); ao_raw.operation = "MULTIPLY"
-    nt.links.new(ao_med.outputs["Result"], ao_raw.inputs[0]); nt.links.new(ao_mac.outputs["Result"], ao_raw.inputs[1])
+    nt.links.new(ao_med_sock, ao_raw.inputs[0]); nt.links.new(ao_mac.outputs["Result"], ao_raw.inputs[1])
 
     ao_fac = nt.nodes.new("ShaderNodeMath"); ao_fac.operation = "MULTIPLY"
     nt.links.new(wall_mask.outputs["Value"], ao_fac.inputs[0]); nt.links.new(m_lat.outputs["Result"], ao_fac.inputs[1])
@@ -1985,7 +2076,7 @@ def xob_meta_text(asset: str, has_terrain: bool, mat_refs: dict) -> str:
     GeometryParam UTM_{asset} {{
      LayerPreset "RockFireView"
      SurfaceProperties {{
-      "{{D745FD8FC67DB26A}}Common/Materials/Game/stone.gamemat"
+      "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
      }}
      Mass 0
      Margin 0
@@ -2050,7 +2141,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 
     # Write 3 rock .emat + .emat.meta
     red_emat = f"""MatPBRMulti {{
- SurfaceProperties "{{D745FD8FC67DB26A}}Common/Materials/Game/stone.gamemat"
+ SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
  NormalPower 1.25
@@ -2102,7 +2193,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 """
     sand_emat = f"""MatPBRMulti {{
  Color 0.397 0.352 0.279 1
- SurfaceProperties "{{D745FD8FC67DB26A}}Common/Materials/Game/stone.gamemat"
+ SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
  NormalPower 1.25
