@@ -6,10 +6,11 @@ Twelve static cliffs (up to 50 m along the longest horizontal side, pivot at the
 
 ```
 _Layers/   shared by all cliffs, 4K, seamless
-  CliffLayer_RockPorous_*     Material 1 (Base)        cracked_red_ground
-  CliffLayer_Sand_*           Material 2 (MaskMap R)   sandy_gravel_02
-  CliffLayer_Scree_*          Material 3 (MaskMap G)   red_laterite_soil_stones
-  CliffLayer_SandstonePale_*  Material 4 (MaskMap B)   worn_rock_natural_01
+  CliffLayer_CliffBlocks_*    Material 1 (Cliff walls)  rock_face_03 (D1 isotropic upgrade)
+  CliffLayer_RockPorous_*     Terrain slots / Castle    cracked_red_ground
+  CliffLayer_Sand_*           Material 2 (MaskMap R)    sandy_gravel_02
+  CliffLayer_Scree_*          Material 3 (MaskMap G)    red_laterite_soil_stones
+  CliffLayer_SandstonePale_*  Material 4 (MaskMap B)    worn_rock_natural_01
     *_BCR.tif / *_NMO.tif           colour-graded to the reference look (recommended)
     *_RAW_BCR.tif / *_RAW_NMO.tif   untouched scans, only repacked (tint with Color N)
     *_DETAIL_MASK.tif               height map, usable as Mask N breakup noise
@@ -150,3 +151,25 @@ MatPBRMulti {
 - Canyon Wall and Horseshoe Ridge are hollow, double-skinned Meshy meshes: their LOD0 is rebuilt from the flood-filled voxel solid (12 cm), shrink-wrapped onto the outer surface, then decimated. Source surface outside it by more than 10 cm: none on Canyon Wall; on Horseshoe Ridge 16% of the source area, almost all of it the source's ground plate in the bottom 0.5 m (0.4% higher up). Horseshoe Ridge also has a few long, downward-facing triangles under overhangs 0.5–1.3 m above its base: sink it at least 1.5 m into the terrain.
 - Checked for every cliff: FBX re-import (collider closed, OCC_ quads), share of inward-facing faces (≤0.4%, small scattered faces, i.e. no back-face-culling holes), back-face-culled renders from six sides, UV stretch/density, and long thin triangles measured against the 2M-tri source (above 0.3 m only on Horseshoe Ridge, see above).
 - The rock material and the terrain slot were checked in Workbench on Crimson Badlands Ridge; the other cliffs use the same set-up but were checked less. The Blender preview is an imitation of the shader.
+
+## December 2026 Expansion (11 Meshy Cliffs, Option D1 Overhaul Across All 38 Cliffs, All 3 Colors)
+
+Added 11 cliffs (6 wide 50 m cliffs with terrain-top slots + 45 `Rock_Debris_*` children each, and 5 narrow 25 m rock spires; 33 ready-to-place `.et` prefabs across Red, `Sandstone`, and `SandstoneGrey`, generated via `Docs/blender/cliffs/integrate_meshy_cliffs.py`) and rolled out **Option D1 (`rock_face_03`)** across all 38 cliffs in `Prefabs/Rocks/Cliffs/` (including the 27 existing cliffs via `Docs/blender/cliffs/upgrade_existing_cliffs_d3.py`):
+
+- **Option D1 `MatPBRMulti` (`CliffLayer_CliffBlocks`):** Layer 1 (`CliffLayer_CliffBlocks` / `CliffLayer_CliffBlocksCream`, 4K isotropic `rock_face_03` PBR scan) with incommensurate repeats of **1.5 m** (Base, `2,731 px/m`), **2.5 m** (Sand), **2.8 m** (Scree), and **3.5 m** (Pale Sandstone), layer height maps (`_DETAIL_MASK.edds`) + `MaskSharpness`, and balanced relief (`NormalPower 1.25`, `GlobalLayerGlobalAO 1.2`, `CavityFromAO 0.2`, `DetNormal_1 1.5`). The 4 procedural `Cliff_Sandstone_*` dual-UV cliffs use material-only D1 (`UVSrcGlobalMaps "UV set 2"`, `CliffLayer_CliffBlocksCream` at `6.7` tiling, no `GlobalNMOMap`).
+- **Meshy-guided 4K `MASK` & horizontal-strata `NMO`:** `Cliff_<Asset>_NMO.tif` combines DirectX macro normals with strictly horizontal World-Z sedimentary strata & multi-scale geometric AO (no Voronoi net; clamped to tangent radius `<= 0.78`; terrain-border attenuated across 1.5 m). Sculpted-in 3D pebbles smoothed cleanly via topology-safe 1-ring edge-Laplacian smoothing (`smooth_sculpted_pebbles`), `ray_miss` inpainting guard, and `count_self_intersections` gate (`<= 25`, `LOD0_six` 1–15, `UTM_bnd=0`).
+- **Notes:** `Cliff_DesertRockSpire02` had its bottom 5% pedestal/corner spike sliced off and capped watertight (`bnd=0, nm=0`). Terrain-topped wide cliffs use standalone non-inheriting `.et` prefabs per color variant because each carries color-matched `Rock_Debris_*` top debris children; rock-only spires inherit `_Sandstone.et` / `_SandstoneGrey.et` from the Red prefab.
+
+| Asset | Size (m) | LOD0 tris | UV islands | 1 UV unit | Mask px/m | Tiling base / R / G / B | Collider | Occluders | Top / Debris |
+|---|---|---|---|---|---|---|---|---|---|
+| Cliff_DesertCliffSolid02 | 49.6 × 50.0 × 18.9 | 220,000 | 772 | 125.29 m | 32.7 | 83.5 / 50.1 / 44.7 / 35.8 | 20,000 tris, decimate, dev. 0.014 m mean | 22.0 × 17.5 × 8.0; 16.5 × 9.5 × 7.5; 21.0 × 5.0 × 5.5 | Terrain slot + 45 debris |
+| Cliff_DesertCliffSolid03 | 50.0 × 39.1 × 19.3 | 220,000 | 794 | 120.78 m | 33.9 | 80.5 / 48.3 / 43.1 / 34.5 | 20,000 tris, decimate, dev. 0.015 m mean | 17.5 × 9.5 × 8.0; 13.0 × 11.0 × 6.5; 11.0 × 4.5 × 11.0 | Terrain slot + 45 debris |
+| Cliff_DesertCliffSolid04 | 50.0 × 47.0 × 22.2 | 220,000 | 725 | 133.27 m | 30.7 | 88.8 / 53.3 / 47.6 / 38.1 | 20,000 tris, decimate, dev. 0.015 m mean | 27.0 × 9.5 × 16.5; 24.5 × 9.5 × 9.5; 32.5 × 7.0 × 4.0 | Terrain slot + 45 debris |
+| Cliff_DesertCliffSolid05 | 50.0 × 34.2 × 20.8 | 220,000 | 813 | 127.72 m | 32.1 | 85.1 / 51.1 / 45.6 / 36.5 | 20,000 tris, decimate, dev. 0.016 m mean | 20.0 × 15.0 × 18.5; 7.0 × 8.0 × 16.0; 17.0 × 4.0 × 9.0 | Terrain slot + 45 debris |
+| Cliff_DesertCliffSolid06 | 48.0 × 50.0 × 30.1 | 220,000 | 726 | 144.23 m | 28.4 | 96.2 / 57.7 / 51.5 / 41.2 | 20,000 tris, decimate, dev. 0.015 m mean | 22.0 × 25.0 × 18.5; 17.0 × 17.5 × 7.5; 5.5 × 15.0 × 14.5 | Terrain slot + 45 debris |
+| Cliff_DesertSCurve01 | 50.0 × 44.3 × 17.5 | 221,540 | 716 | 112.31 m | 36.5 | 74.9 / 44.9 / 40.1 / 32.1 | 20,000 tris, decimate, dev. 0.010 m mean | 16.0 × 19.0 × 8.5; 14.5 × 11.0 × 4.5; 7.0 × 7.0 × 13.0 | Terrain slot + 45 debris |
+| Cliff_DesertRockSpire01 | 16.3 × 16.2 × 25.0 | 125,332 | 567 | 65.80 m | 62.3 | 43.9 / 26.3 / 23.5 / 18.8 | 16,000 tris, decimate, dev. 0.010 m mean | 8.5 × 3.5 × 13.5; 4.0 × 3.5 × 9.0; 6.5 × 2.0 × 9.5 | Rock-only |
+| Cliff_DesertRockSpire02 | 12.6 × 12.5 × 25.0 | 125,242 | 323 | 52.49 m | 78.0 | 35.0 / 21.0 / 18.7 / 15.0 | 16,000 tris, decimate, dev. 0.009 m mean | 5.5 × 2.5 × 14.5; 2.0 × 2.0 × 16.0 | Rock-only |
+| Cliff_DesertRockSpire03 | 19.4 × 17.3 × 25.0 | 125,000 | 488 | 65.21 m | 62.8 | 43.5 / 26.1 / 23.3 / 18.6 | 16,000 tris, decimate, dev. 0.010 m mean | 7.5 × 6.5 × 11.5; 2.0 × 5.5 × 10.5; 7.0 × 3.0 × 5.0 | Rock-only |
+| Cliff_DesertRockSpire04 | 16.6 × 13.5 × 25.0 | 125,486 | 294 | 48.73 m | 84.1 | 32.5 / 19.5 / 17.4 / 13.9 | 15,998 tris, decimate, dev. 0.007 m mean | 5.0 × 4.0 × 21.0; 2.0 × 4.5 × 9.5; 1.0 × 6.0 × 13.0 | Rock-only |
+| Cliff_DesertRockSpire05 | 19.2 × 16.8 × 25.0 | 125,000 | 414 | 61.24 m | 66.9 | 40.8 / 24.5 / 21.9 / 17.5 | 16,000 tris, decimate, dev. 0.009 m mean | 6.0 × 6.0 × 17.0; 3.5 × 7.0 × 8.0; 5.5 × 2.5 × 9.0 | Rock-only |

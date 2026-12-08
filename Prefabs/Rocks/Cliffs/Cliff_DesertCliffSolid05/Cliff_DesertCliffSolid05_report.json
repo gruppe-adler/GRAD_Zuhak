@@ -1,0 +1,212 @@
+{
+  "asset": "Cliff_DesertCliffSolid05",
+  "size_m": 50.0,
+  "uv": {
+    "surface_m2": 4851.4,
+    "coverage": 0.297,
+    "m_per_uv_unit": 127.72,
+    "mask4096_px_per_m": 32.1,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.01,
+      "95": 1.08,
+      "99": 1.17
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.55,
+      "5": 0.65,
+      "50": 0.78,
+      "95": 0.89,
+      "99": 1.05
+    },
+    "charts": 193,
+    "islands": 813,
+    "split_rounds": [
+      59,
+      63,
+      57,
+      54,
+      58,
+      51
+    ],
+    "seam_edge_share": 0.0613
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_DesertCliffSolid05_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_DesertCliffSolid05_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.106,
+    0.01,
+    0.054
+  ],
+  "dimensions_m": [
+    50.0,
+    34.16,
+    20.79
+  ],
+  "surface_m2": 4851.4,
+  "m_per_uv_unit": 127.72,
+  "mask_px_per_m": 32.1,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 2.8,
+      "TilingU": 45.6,
+      "TilingV": 45.6,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 51.1,
+      "TilingV": 51.1,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 45.6,
+      "TilingV": 45.6,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 36.5,
+      "TilingV": 36.5,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "lods": {
+    "Cliff_DesertCliffSolid05_LOD0": {
+      "tris": 220000,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD1": {
+      "tris": 110000,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD2": {
+      "tris": 55000,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD3": {
+      "tris": 27500,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD4": {
+      "tris": 13750,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD5": {
+      "tris": 6874,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertCliffSolid05_LOD6": {
+      "tris": 3436,
+      "material": "Cliff_DesertCliffSolid05",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_DesertCliffSolid05",
+    "path": "decimate",
+    "tris": 20000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.016,
+      "p95": 0.038,
+      "max": 0.068
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      101,
+      69,
+      42
+    ],
+    "inside_voxels": 128382
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_DesertCliffSolid05_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        20.0,
+        15.0,
+        18.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_DesertCliffSolid05_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        7.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_DesertCliffSolid05_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        17.0,
+        4.0,
+        9.0
+      ]
+    }
+  ],
+  "fbx": "Cliff_DesertCliffSolid05.fbx"
+}

@@ -1,0 +1,833 @@
+GZ_RockDebrisGeneratorEntity {
+ ID "43D0C1C4E9E55C33"
+ Flags 0x100003 0
+ coords 0 0 0
+ m_fRockAmount 1
+ m_fDebrisAmount 0
+ m_fTerrainNormalFactor 0.6
+ m_fSinkFactor 1.5
+ m_fErosionFactor 1
+ m_iSeed 1076
+ m_bEntitiesFollowTerrainOnShapeMove 0
+ m_bRandomiseSeedOnUse 1
+ m_bAvoidObjects 1
+ m_bAvoidRoads 1
+ m_bAvoidRivers 1
+ m_bAvoidPowerLines 1
+ m_bAvoidTracks 1
+ m_bAvoidLakes 1
+ m_aLevels {
+  ForestGeneratorBottomLevel intermediate {
+  }
+ }
+ m_aClusters {
+  ForestGeneratorCircleCluster Boulders_Large {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Rock_DesertChunk_01_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{6A7370812B4DBEBD}Prefabs/Rocks/Debris/Rock_DesertChunk_01_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_02_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{CB246A9704477844}Prefabs/Rocks/Debris/Rock_DesertChunk_02_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_03_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{F9518D56B9E4D610}Prefabs/Rocks/Debris/Rock_DesertChunk_03_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_04_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{938F69807371C51A}Prefabs/Rocks/Debris/Rock_DesertChunk_04_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_05_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{B2522B6495738CFC}Prefabs/Rocks/Debris/Rock_DesertChunk_05_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_06_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{809AAD7AB9C2AD54}Prefabs/Rocks/Debris/Rock_DesertChunk_06_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_07_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{3886BB13B9FEA746}Prefabs/Rocks/Debris/Rock_DesertChunk_07_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_08_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{B208DE58995E0495}Prefabs/Rocks/Debris/Rock_DesertChunk_08_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_09_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{A35BF99AC35BD129}Prefabs/Rocks/Debris/Rock_DesertChunk_09_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_10_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{26094A50232A172B}Prefabs/Rocks/Debris/Rock_DesertChunk_10_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_11_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{22ED4B5F65B8E66B}Prefabs/Rocks/Debris/Rock_DesertChunk_11_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_12_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{069E3F1A3745D260}Prefabs/Rocks/Debris/Rock_DesertChunk_12_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_13_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{D707F6A17132E1F0}Prefabs/Rocks/Debris/Rock_DesertChunk_13_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_18_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{65E970E4E79F2AB8}Prefabs/Rocks/Debris/Rock_DesertChunk_18_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_19_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{69919D7683213DF6}Prefabs/Rocks/Debris/Rock_DesertChunk_19_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_20_Sandstone {
+     m_fMinScale 1.2
+     m_fMaxScale 2.1
+     m_Prefab "{B73048C1F2887CC7}Prefabs/Rocks/Debris/Rock_DesertChunk_20_Sandstone.et"
+     m_fBotDistance 1.6
+     m_fRandomPitchAngle 10
+     m_fRandomRollAngle 10
+     m_fVerticalOffset -0.35
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 4.0
+     m_fMaxRadius 24.0
+    }
+   }
+   m_fMinCDENSHA 12
+   m_fMaxCDENSHA 20
+  }
+  ForestGeneratorCircleCluster Boulders_Medium {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Rock_DesertChunk_01_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{6A7370812B4DBEBD}Prefabs/Rocks/Debris/Rock_DesertChunk_01_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_02_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{CB246A9704477844}Prefabs/Rocks/Debris/Rock_DesertChunk_02_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_03_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{F9518D56B9E4D610}Prefabs/Rocks/Debris/Rock_DesertChunk_03_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_04_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{938F69807371C51A}Prefabs/Rocks/Debris/Rock_DesertChunk_04_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_05_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{B2522B6495738CFC}Prefabs/Rocks/Debris/Rock_DesertChunk_05_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_06_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{809AAD7AB9C2AD54}Prefabs/Rocks/Debris/Rock_DesertChunk_06_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_07_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{3886BB13B9FEA746}Prefabs/Rocks/Debris/Rock_DesertChunk_07_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_08_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{B208DE58995E0495}Prefabs/Rocks/Debris/Rock_DesertChunk_08_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_09_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{A35BF99AC35BD129}Prefabs/Rocks/Debris/Rock_DesertChunk_09_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_10_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{26094A50232A172B}Prefabs/Rocks/Debris/Rock_DesertChunk_10_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_11_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{22ED4B5F65B8E66B}Prefabs/Rocks/Debris/Rock_DesertChunk_11_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_12_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{069E3F1A3745D260}Prefabs/Rocks/Debris/Rock_DesertChunk_12_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_13_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{D707F6A17132E1F0}Prefabs/Rocks/Debris/Rock_DesertChunk_13_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_18_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{65E970E4E79F2AB8}Prefabs/Rocks/Debris/Rock_DesertChunk_18_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_19_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{69919D7683213DF6}Prefabs/Rocks/Debris/Rock_DesertChunk_19_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_20_Sandstone {
+     m_fMinScale 0.6
+     m_fMaxScale 1.3
+     m_Prefab "{B73048C1F2887CC7}Prefabs/Rocks/Debris/Rock_DesertChunk_20_Sandstone.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 15
+     m_fRandomRollAngle 15
+     m_fVerticalOffset -0.2
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 1
+     m_fMinRadius 2.0
+     m_fMaxRadius 16.0
+    }
+   }
+   m_fMinCDENSHA 10
+   m_fMaxCDENSHA 18
+  }
+  ForestGeneratorCircleCluster Boulders_Small {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Rock_DesertChunk_01_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{6A7370812B4DBEBD}Prefabs/Rocks/Debris/Rock_DesertChunk_01_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_02_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{CB246A9704477844}Prefabs/Rocks/Debris/Rock_DesertChunk_02_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_03_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{F9518D56B9E4D610}Prefabs/Rocks/Debris/Rock_DesertChunk_03_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_04_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{938F69807371C51A}Prefabs/Rocks/Debris/Rock_DesertChunk_04_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_05_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{B2522B6495738CFC}Prefabs/Rocks/Debris/Rock_DesertChunk_05_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_06_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{809AAD7AB9C2AD54}Prefabs/Rocks/Debris/Rock_DesertChunk_06_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_07_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{3886BB13B9FEA746}Prefabs/Rocks/Debris/Rock_DesertChunk_07_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_08_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{B208DE58995E0495}Prefabs/Rocks/Debris/Rock_DesertChunk_08_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_09_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{A35BF99AC35BD129}Prefabs/Rocks/Debris/Rock_DesertChunk_09_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_10_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{26094A50232A172B}Prefabs/Rocks/Debris/Rock_DesertChunk_10_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_11_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{22ED4B5F65B8E66B}Prefabs/Rocks/Debris/Rock_DesertChunk_11_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_12_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{069E3F1A3745D260}Prefabs/Rocks/Debris/Rock_DesertChunk_12_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_13_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{D707F6A17132E1F0}Prefabs/Rocks/Debris/Rock_DesertChunk_13_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_18_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{65E970E4E79F2AB8}Prefabs/Rocks/Debris/Rock_DesertChunk_18_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_19_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{69919D7683213DF6}Prefabs/Rocks/Debris/Rock_DesertChunk_19_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_20_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 0.8
+     m_Prefab "{B73048C1F2887CC7}Prefabs/Rocks/Debris/Rock_DesertChunk_20_Sandstone.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 20
+     m_fRandomRollAngle 20
+     m_fVerticalOffset -0.1
+     m_fMaxTerrainSlope 38
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 1.0
+     m_fMaxRadius 12.0
+    }
+   }
+   m_fMinCDENSHA 10
+   m_fMaxCDENSHA 18
+  }
+  ForestGeneratorCircleCluster Boulder_Accumulations {
+   m_aObjects {
+    SmallForestGeneratorClusterObject Rock_DesertChunk_01_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{6A7370812B4DBEBD}Prefabs/Rocks/Debris/Rock_DesertChunk_01_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_03_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{F9518D56B9E4D610}Prefabs/Rocks/Debris/Rock_DesertChunk_03_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_05_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{B2522B6495738CFC}Prefabs/Rocks/Debris/Rock_DesertChunk_05_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_07_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{3886BB13B9FEA746}Prefabs/Rocks/Debris/Rock_DesertChunk_07_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_09_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{A35BF99AC35BD129}Prefabs/Rocks/Debris/Rock_DesertChunk_09_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_11_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{22ED4B5F65B8E66B}Prefabs/Rocks/Debris/Rock_DesertChunk_11_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_18_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{65E970E4E79F2AB8}Prefabs/Rocks/Debris/Rock_DesertChunk_18_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+    SmallForestGeneratorClusterObject Rock_DesertChunk_19_Sandstone {
+     m_fMinScale 0.4
+     m_fMaxScale 2.0
+     m_Prefab "{69919D7683213DF6}Prefabs/Rocks/Debris/Rock_DesertChunk_19_Sandstone.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 16
+     m_fRandomRollAngle 16
+     m_fVerticalOffset -0.22
+     m_fMaxTerrainSlope 35
+     m_iMinCount 0
+     m_iMaxCount 2
+     m_fMinRadius 2.0
+     m_fMaxRadius 18.0
+    }
+   }
+   m_fMinCDENSHA 6
+   m_fMaxCDENSHA 12
+  }
+ }
+}

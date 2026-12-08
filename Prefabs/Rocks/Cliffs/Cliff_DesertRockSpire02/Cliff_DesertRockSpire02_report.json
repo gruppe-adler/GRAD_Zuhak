@@ -1,0 +1,200 @@
+{
+  "asset": "Cliff_DesertRockSpire02",
+  "size_m": 25.0,
+  "uv": {
+    "surface_m2": 1188.0,
+    "coverage": 0.431,
+    "m_per_uv_unit": 52.49,
+    "mask4096_px_per_m": 78.0,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.01,
+      "95": 1.08,
+      "99": 1.15
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.64,
+      "5": 0.76,
+      "50": 0.95,
+      "95": 1.12,
+      "99": 1.26
+    },
+    "charts": 77,
+    "islands": 323,
+    "split_rounds": [
+      32,
+      31,
+      18,
+      9,
+      8,
+      6
+    ],
+    "seam_edge_share": 0.0561
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_DesertRockSpire02_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_DesertRockSpire02_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.016,
+    0.045,
+    0.031
+  ],
+  "dimensions_m": [
+    12.63,
+    12.46,
+    25.0
+  ],
+  "surface_m2": 1188.0,
+  "m_per_uv_unit": 52.49,
+  "mask_px_per_m": 78.0,
+  "global_nmo": true,
+  "has_terrain_slot": false,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 2.8,
+      "TilingU": 18.7,
+      "TilingV": 18.7,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 21.0,
+      "TilingV": 21.0,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 18.7,
+      "TilingV": 18.7,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 15.0,
+      "TilingV": 15.0,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "lods": {
+    "Cliff_DesertRockSpire02_LOD0": {
+      "tris": 125242,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD1": {
+      "tris": 62620,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD2": {
+      "tris": 31310,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD3": {
+      "tris": 15654,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD4": {
+      "tris": 7826,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD5": {
+      "tris": 3912,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_DesertRockSpire02_LOD6": {
+      "tris": 1956,
+      "material": "Cliff_DesertRockSpire02",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_DesertRockSpire02",
+    "path": "decimate",
+    "tris": 16000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.009,
+      "p95": 0.023,
+      "max": 0.035
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      26,
+      25,
+      51
+    ],
+    "inside_voxels": 10726
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_DesertRockSpire02_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        5.5,
+        2.5,
+        14.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_DesertRockSpire02_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        2.0,
+        2.0,
+        16.0
+      ]
+    }
+  ],
+  "fbx": "Cliff_DesertRockSpire02.fbx"
+}

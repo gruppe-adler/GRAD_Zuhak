@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{A7A39323C807C7F4}Prefabs/Rocks/Debris/Rock_DesertChunk_20/Rock_DesertChunk_20.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{28058BD1684EA36B}" {
+     SourceMaterial "Rock_DesertChunk_20"
+     AssignedMaterial "{5C44D00C692B193E}Prefabs/Rocks/Debris/Rock_DesertChunk_20/Data/Rock_DesertChunk_20.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Rock_DesertChunk_20 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Rock_DesertChunk_20 {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{B874C17F101D765F}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{71FE8D611B0A1595}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{55E55F816ED95167}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{2C39F735C2D40AFA}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{58F7746367A76415}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{A389DF3A27DEFC43}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{6944FEAB1F86DE90}" {
+   }
+  }
+ }
+}

@@ -974,7 +974,7 @@ $grp SplineShapeEntity {
     }
    }
    ShapePoint "{6A969D66D2B6CFD0}" {
-    Position -95.875 62.799 159.476
+    Position -93.718 62.048 162.596
     Data {
      ForestGeneratorPointData "{000000002C57B0BA}" {
      }
@@ -1013,8 +1013,7 @@ $grp SplineShapeEntity {
   {
    GZ_RockDebrisGeneratorEntity : "{94F2E603EBE2F262}Prefabs/WEGenerators/Stones/GZ_DebrisGenerator_Tan.et" {
     Flags 0x100003 0
-    coords 0 0 0
-    m_iSeed 26325
+    m_iSeed 5953
     m_bPrintArea 1
     m_bPrintEntitiesCount 1
     {
@@ -1375,11 +1374,6 @@ $grp SplineShapeEntity {
        scale 1.222
       }
       {
-       coords -81.032 53.222 100.959
-       angles -15.105 171.406 -29.51
-       scale 0.783
-      }
-      {
        coords -16.003 56.314 140.64
        angles 2.438 86.887 5.419
        scale 1.141
@@ -1533,11 +1527,6 @@ $grp SplineShapeEntity {
        coords -67.564 39.93 60.719
        angles -5.11 169.137 -36.521
        scale 1.398
-      }
-      {
-       coords -91.568 62.087 142.911
-       angles 10.728 -26.357 14.573
-       scale 1.12
       }
       {
        coords -42.31 21.442 76.455
@@ -2303,11 +2292,6 @@ $grp SplineShapeEntity {
        coords -74.105 52.529 123.793
        angles 15.634 -12.406 30.493
        scale 1.692
-      }
-      {
-       coords 1.623 66.818 190.075
-       angles 16.855 50.464 2.751
-       scale 0.5
       }
       {
        coords 0.462 66.529 189.946
@@ -3148,11 +3132,6 @@ $grp SplineShapeEntity {
        coords -72.28 45.903 91.56
        angles -40.075 98.786 13.277
        scale 1.93
-      }
-      {
-       coords -94.542 62.295 158.102
-       angles -20.315 83.178 -4.081
-       scale 1.508
       }
       {
        coords -24.959 9.703 41.106
@@ -5187,11 +5166,6 @@ $grp SplineShapeEntity {
        scale 0.993
       }
       {
-       coords -90.888 61.847 141.082
-       angles -0.342 5.486 20.538
-       scale 0.58
-      }
-      {
        coords -44.577 23.679 78.062
        angles -40.777 169.947 -25.451
        scale 1.149
@@ -6342,11 +6316,6 @@ $grp SplineShapeEntity {
        scale 1.645
       }
       {
-       coords -2.331 60.897 160.28
-       angles 16.435 108.847 -15.344
-       scale 1.38
-      }
-      {
        coords -40.609 43.339 136.206
        angles -25.988 -114.935 -12.722
        scale 0.531
@@ -6495,11 +6464,6 @@ $grp SplineShapeEntity {
        coords -72.318 44.77 89.983
        angles -37.098 90.081 45.003
        scale 1.707
-      }
-      {
-       coords -94.481 62.24 159.058
-       angles -13.343 36.325 10.823
-       scale 1.135
       }
       {
        coords -24.544 9.471 41.623
@@ -7831,6 +7795,11 @@ $grp SplineShapeEntity {
        angles -33.599 171.973 -2.727
        scale 0.41
       }
+      {
+       coords -51.634 57.008 178.285
+       angles 24.101 -77.192 -25.342
+       scale 0.464
+      }
      }
      $grp GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
       {
@@ -8204,11 +8173,6 @@ $grp SplineShapeEntity {
        scale 1.296
       }
       {
-       coords -81.144 53.261 100.729
-       angles 19.725 -15.994 26.033
-       scale 0.682
-      }
-      {
        coords -16.665 56.189 139.938
        angles -0.304 135.005 9.299
        scale 1.105
@@ -8322,16 +8286,6 @@ $grp SplineShapeEntity {
        coords -89.414 61.33 142.339
        angles 12.219 -36.477 12.673
        scale 1.07
-      }
-      {
-       coords -91.572 62.049 143.835
-       angles -7.196 22.238 20.059
-       scale 1.887
-      }
-      {
-       coords -90.212 61.544 142.922
-       angles 2.32 -0.564 17.774
-       scale 1.852
       }
       {
        coords -44.082 23.228 78.037
@@ -9754,19 +9708,9 @@ $grp SplineShapeEntity {
        scale 0.427
       }
       {
-       coords -93.838 62.242 156.276
-       angles 12.23 -155.933 -17.388
-       scale 1.061
-      }
-      {
        coords -92.176 61.6 158.278
        angles -18.344 72.274 3.627
        scale 0.615
-      }
-      {
-       coords -93.159 61.938 157.147
-       angles -6.333 8.688 18.192
-       scale 1.082
       }
       {
        coords -26.632 10.054 42.883
@@ -11268,6 +11212,26 @@ $grp SplineShapeEntity {
        angles -26.813 102.978 28.027
        scale 0.498
       }
+      {
+       coords -61.078 56.786 174.634
+       angles -39.307 129.591 11.512
+       scale 1.843
+      }
+      {
+       coords -61.539 56.993 174.41
+       angles -31.729 117.362 22.869
+       scale 0.767
+      }
+      {
+       coords -48.483 56.639 179.072
+       angles 2.022 -107.49 -35.289
+       scale 0.676
+      }
+      {
+       coords -50.012 56.313 177.995
+       angles -26.515 111.454 25.553
+       scale 0.697
+      }
      }
      $grp GenericEntity : "{6D4D60F813A46D4B}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_D_Sandstone.et" {
       {
@@ -11521,11 +11485,6 @@ $grp SplineShapeEntity {
        scale 0.743
       }
       {
-       coords -89.186 60.984 137.918
-       angles -15.324 56.847 14.964
-       scale 1.731
-      }
-      {
        coords -37.029 20.478 72.393
        angles 38.343 51.318 2.501
        scale 0.551
@@ -11574,11 +11533,6 @@ $grp SplineShapeEntity {
        coords -9.302 59.183 153.567
        angles 11.254 30.285 -4.157
        scale 0.881
-      }
-      {
-       coords -81.62 53.685 101.552
-       angles 10.256 -0.877 30.345
-       scale 0.804
       }
       {
        coords -18.406 55.931 141.35
@@ -12976,16 +12930,6 @@ $grp SplineShapeEntity {
        scale 1.374
       }
       {
-       coords -95.046 62.372 158.97
-       angles -1.031 -10.686 17.088
-       scale 1.673
-      }
-      {
-       coords -94 62.315 156.63
-       angles 6.388 -173.186 -20.204
-       scale 0.666
-      }
-      {
        coords -27.026 10.28 44.172
        angles -10.909 21.125 25.148
        scale 0.407
@@ -14245,6 +14189,21 @@ $grp SplineShapeEntity {
        angles -17.872 76.501 36.194
        scale 1.203
       }
+      {
+       coords -58.943 57.193 175.417
+       angles -10.595 -102.721 -34.26
+       scale 1.527
+      }
+      {
+       coords -48.905 56.79 179.262
+       angles -2.494 65.73 26.685
+       scale 1.41
+      }
+      {
+       coords -50.557 56.238 177.647
+       angles -11.458 81.951 32.391
+       scale 0.929
+      }
      }
      $grp GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
       {
@@ -14448,11 +14407,6 @@ $grp SplineShapeEntity {
        scale 1.298
       }
       {
-       coords -89.394 61.176 138.593
-       angles 4.515 -8.574 20.416
-       scale 0.794
-      }
-      {
        coords -55.877 43.303 133.127
        angles 17.491 -5.585 33.339
        scale 0.521
@@ -14581,21 +14535,6 @@ $grp SplineShapeEntity {
        coords -67.014 39.583 60.827
        angles -8.119 7.556 36.027
        scale 0.891
-      }
-      {
-       coords -91.143 61.937 141.155
-       angles 1.818 -6.02 20.407
-       scale 0.656
-      }
-      {
-       coords -89.807 61.479 141.921
-       angles 1.117 -2.145 17.778
-       scale 0.662
-      }
-      {
-       coords -91.95 62.179 144.923
-       angles -1.638 171.86 -22.332
-       scale 1.95
       }
       {
        coords -42.785 21.99 77.102
@@ -15673,11 +15612,6 @@ $grp SplineShapeEntity {
        scale 1.642
       }
       {
-       coords -93.285 61.934 159.018
-       angles -2.427 165.153 -16.979
-       scale 0.449
-      }
-      {
        coords -26.57 10.38 45.097
        angles -11.743 108.434 20.772
        scale 0.45
@@ -16727,6 +16661,16 @@ $grp SplineShapeEntity {
        angles 33.952 -1.962 29.138
        scale 0.805
       }
+      {
+       coords -60.152 56.954 174.983
+       angles 4.91 92.732 35.164
+       scale 0.453
+      }
+      {
+       coords -52.256 56.335 176.933
+       angles -17.061 99.318 26.98
+       scale 1.078
+      }
      }
      $grp GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
       {
@@ -16938,16 +16882,6 @@ $grp SplineShapeEntity {
        coords -88.586 60.856 137.843
        angles 16.52 -37.384 13.625
        scale 0.546
-      }
-      {
-       coords -89.03 60.898 136.295
-       angles 3.879 -5.732 24.234
-       scale 0.645
-      }
-      {
-       coords -88.746 60.76 136.065
-       angles -20.049 55.938 14.423
-       scale 0.672
       }
       {
        coords -36.369 20.852 72.511
@@ -18335,21 +18269,6 @@ $grp SplineShapeEntity {
        scale 1.874
       }
       {
-       coords -95.157 62.397 159.418
-       angles 7.067 -176.236 -16.123
-       scale 1.224
-      }
-      {
-       coords -93.943 62.125 157.829
-       angles -0.854 -7.926 18.074
-       scale 1.482
-      }
-      {
-       coords -93.327 61.795 159.434
-       angles 17.275 -92.389 5.815
-       scale 1.795
-      }
-      {
        coords -28.256 11.139 44.106
        angles 3.308 -172.238 -45.869
        scale 1.355
@@ -19554,6 +19473,16 @@ $grp SplineShapeEntity {
        angles -32.47 -151.637 -26.779
        scale 1.416
       }
+      {
+       coords -58.567 56.765 174.515
+       angles 2.028 89.488 31.771
+       scale 0.526
+      }
+      {
+       coords -48.463 56.344 178.589
+       angles -3.977 75.284 35.143
+       scale 0.444
+      }
      }
      $grp GenericEntity : "{EB8ACED1DDA088C9}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_Sandstone.et" {
       {
@@ -19762,11 +19691,6 @@ $grp SplineShapeEntity {
        scale 1.065
       }
       {
-       coords -89.1 60.947 136.907
-       angles -8.622 172.632 -19.441
-       scale 0.74
-      }
-      {
        coords -38.79 19.046 71.355
        angles 7.83 74.05 14.641
        scale 1.707
@@ -19820,11 +19744,6 @@ $grp SplineShapeEntity {
        coords -8.037 59.695 155.435
        angles 8.743 126.259 7.396
        scale 0.872
-      }
-      {
-       coords -81.328 53.627 102.557
-       angles -7.922 179.561 -31.201
-       scale 1.121
       }
       {
        coords -79.231 52.058 101.168
@@ -19955,11 +19874,6 @@ $grp SplineShapeEntity {
        coords -64.795 37.757 60.054
        angles 10.654 -170.612 -37.168
        scale 1.95
-      }
-      {
-       coords -91.127 62.002 143.313
-       angles -1.033 6.197 20.489
-       scale 0.405
       }
       {
        coords -43.529 22.522 77.387
@@ -20622,11 +20536,6 @@ $grp SplineShapeEntity {
        scale 0.696
       }
       {
-       coords -27.832 11.705 16.9
-       angles 29.768 -157.427 -20.981
-       scale 1.84
-      }
-      {
        coords -41.921 21.693 45.387
        angles 44.301 -113.281 -1.545
        scale 1.889
@@ -20770,11 +20679,6 @@ $grp SplineShapeEntity {
        coords -40.308 19.197 23.593
        angles -47.75 127.638 15.93
        scale 1.599
-      }
-      {
-       coords -37.792 18.072 21.799
-       angles -2.951 166.038 -37.366
-       scale 0.76
       }
       {
        coords -60.531 53.242 167.218
@@ -21225,11 +21129,6 @@ $grp SplineShapeEntity {
        coords -68.927 43.11 90.376
        angles 10 2.87 38.549
        scale 0.66
-      }
-      {
-       coords -92.64 61.799 156.852
-       angles -11.845 28.46 15.177
-       scale 0.8
       }
       {
        coords -27.055 10.4 42.571
@@ -22804,11 +22703,6 @@ $grp SplineShapeEntity {
        scale 1.194
       }
       {
-       coords -89.763 61.096 135.712
-       angles -1.234 -170.627 -22.776
-       scale 1.51
-      }
-      {
        coords -87.098 60.25 137.684
        angles -11.009 160.151 -17.383
        scale 1.026
@@ -23076,7 +22970,6 @@ $grp SplineShapeEntity {
       {
        coords -62.389 38.678 107.271
        angles -37.8 138.828 -22.045
-       scale 1
       }
       {
        coords -27.931 59.532 169.194
@@ -24067,16 +23960,6 @@ $grp SplineShapeEntity {
        coords -70.701 44.442 90.7
        angles 35.705 -26.62 21.444
        scale 1.195
-      }
-      {
-       coords -93.968 62.111 158.558
-       angles -12.968 31.199 12.955
-       scale 1.128
-      }
-      {
-       coords -93.518 62.069 157.625
-       angles -0.961 166.517 -18.069
-       scale 0.646
       }
       {
        coords -25.818 9.935 41.959
@@ -25267,6 +25150,11 @@ $grp SplineShapeEntity {
        coords 8.364 29.729 63.693
        angles 29.649 -40.262 -16.692
        scale 0.676
+      }
+      {
+       coords -51.012 56.394 177.623
+       angles -18.663 90.162 28.234
+       scale 0.701
       }
      }
     }

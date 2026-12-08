@@ -1,0 +1,154 @@
+{
+  "asset": "Rock_DesertChunk_04",
+  "source": "desert_rock_chunk_4/Meshy_AI_desert_rock_chunk_4_1207111326_image-to-3d-texture.fbx",
+  "size_m": 5.0,
+  "scale_from_meshy": 2.63078,
+  "dimensions_m": [
+    5.0,
+    3.79,
+    3.505
+  ],
+  "uv": {
+    "surface_m2": 58.3,
+    "coverage": 0.332,
+    "m_per_uv_unit": 13.242,
+    "mask2048_px_per_m": 154.7,
+    "nmo2048_px_per_m": 154.7,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.03,
+      "95": 1.22,
+      "99": 1.56
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.5,
+      "5": 0.71,
+      "50": 0.94,
+      "95": 1.13,
+      "99": 1.32
+    },
+    "charts": 33,
+    "islands": 409,
+    "split_rounds": [
+      20,
+      24,
+      35,
+      46,
+      53,
+      70
+    ],
+    "seam_edge_share": 0.098
+  },
+  "textures": {
+    "MASK": {
+      "file": "Rock_DesertChunk_04_MASK.tif",
+      "size": 2048
+    },
+    "NMO": {
+      "file": "Rock_DesertChunk_04_NMO.tif",
+      "size": 2048
+    }
+  },
+  "mask_mean_rgb": [
+    0.047,
+    0.155,
+    0.165
+  ],
+  "surface_m2": 58.3,
+  "m_per_uv_unit": 13.242,
+  "mask_px_per_m": 154.7,
+  "nmo_px_per_m": 154.7,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "RockLayer_Rock05",
+      "repeat_m": 1.1,
+      "TilingU": 12.04,
+      "TilingV": 12.04,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 3723.6
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 1.45,
+      "TilingU": 9.13,
+      "TilingV": 9.13,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2824.8
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 1.85,
+      "TilingU": 7.16,
+      "TilingV": 7.16,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2214.1
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 2.35,
+      "TilingU": 5.63,
+      "TilingV": 5.63,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1743.0
+    }
+  ],
+  "lods": {
+    "Rock_DesertChunk_04_LOD0": {
+      "tris": 32000,
+      "material": "Rock_DesertChunk_04",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Rock_DesertChunk_04_LOD1": {
+      "tris": 16000,
+      "material": "Rock_DesertChunk_04",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Rock_DesertChunk_04_LOD2": {
+      "tris": 8000,
+      "material": "Rock_DesertChunk_04",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Rock_DesertChunk_04_LOD3": {
+      "tris": 4000,
+      "material": "Rock_DesertChunk_04",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Rock_DesertChunk_04_LOD4": {
+      "tris": 1500,
+      "material": "Rock_DesertChunk_04",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Rock_DesertChunk_04",
+    "path": "decimate",
+    "tris": 2500,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.0054,
+      "p95": 0.0138,
+      "max": 0.0327
+    }
+  },
+  "occluders": [],
+  "fbx": "Rock_DesertChunk_04.fbx"
+}

@@ -1,0 +1,24 @@
+GenericEntity {
+ ID "85A6CD67E9F232D7"
+ components {
+  MeshObject "{9CE6C0F2176DBB60}" {
+   Object "{F325FE698AB6309E}Prefabs/Rocks/Debris/Rock_DesertChunk_06/Rock_DesertChunk_06.xob"
+   Materials {
+    MaterialAssignClass "{F5BE2FA4BBD5C181}" {
+     SourceMaterial "Rock_DesertChunk_06"
+     AssignedMaterial "{0FE4F2726D7E2C88}Prefabs/Rocks/Debris/Rock_DesertChunk_06/Data/Rock_DesertChunk_06.emat"
+    }
+   }
+   LODFactors {
+    5 4 3 2 1
+   }
+   PixelSizeScale 1.5
+   ObjectHeightmapBias 1
+  }
+  RigidBody "{7E25FD46A682FCCB}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

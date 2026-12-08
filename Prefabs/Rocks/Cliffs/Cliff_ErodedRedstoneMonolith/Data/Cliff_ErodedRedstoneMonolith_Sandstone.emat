@@ -3,15 +3,22 @@ MatPBRMulti {
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
  MaskMap "{86AF0BAFCD55D8DA}Prefabs/Rocks/Cliffs/Cliff_ErodedRedstoneMonolith/Cliff_ErodedRedstoneMonolith_MASK.edds"
  GlobalNMOMap "{43306BE05864DE36}Prefabs/Rocks/Cliffs/Cliff_ErodedRedstoneMonolith/Cliff_ErodedRedstoneMonolith_NMO.edds"
- BCR_1 "{2EE5E5D67EC32C05}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorousCream_BCR.edds"
- NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ NormalPower 1.25
+ GlobalLayerGlobalAO 1.2
+ CavityFromAO 0.2
+ BCR_1 "{0BA2EF8E42163077}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocksCream_BCR.edds"
+ NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ DetNormal_1 1.5
  UVTransform_1 MatUVTransform {
-  TilingU 32.5
-  TilingV 32.5
+  TilingU 43.4
+  TilingV 43.4
  }
  Enabled_2 1
  BCR_2 "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ DetNormal_2 1.15
+ MaskSharpness_2 0.75
+ Mask_2 "{C86931F550255ED3}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_DETAIL_MASK.edds"
  UVTransform_2 MatUVTransform {
   TilingU 24.1
   TilingV 24.1
@@ -19,6 +26,9 @@ MatPBRMulti {
  Enabled_3 1
  BCR_3 "{CD36E21BA524C7F7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_ScreeCream_BCR.edds"
  NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ DetNormal_3 1.25
+ MaskSharpness_3 0.75
+ Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
  UVTransform_3 MatUVTransform {
   TilingU 19.7
   TilingV 19.7
@@ -26,6 +36,9 @@ MatPBRMulti {
  Enabled_4 1
  BCR_4 "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
  NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ DetNormal_4 1.15
+ MaskSharpness_4 0.65
+ Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
  UVTransform_4 MatUVTransform {
   TilingU 15.9
   TilingV 15.9

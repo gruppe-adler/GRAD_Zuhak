@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "E37345417EAD4A39"
+ components {
+  MeshObject "{2D0289BA84524FA9}" {
+   Object "{8E5F22937178E8CE}Prefabs/Rocks/Cliffs/Cliff_DesertRockSpire02/Cliff_DesertRockSpire02.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
+  }
+  RigidBody "{2BF5AD42D9D2198A}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

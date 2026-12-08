@@ -112,3 +112,35 @@ New layers in `Debris/_Layers/`: `RockLayer_Rock05_{BCR,NMO}` plus `RockLayer_Ro
 `.meta` files are hand-written with new GUIDs; Workbench builds `.xob`/`.edds` on the next open. Not checked in the engine.
 Skipped: the second README copy (`README (1).md`, the 0.15 m batch's README, merged here), `_enfusion.blend` previews, `RockLayer_Rock08`, `DETAIL_MASK` tifs, `scripts/`.
 Deleted as not nice: all six sculpted Rock_CliffDebris_*.
+
+## Desert Rock Chunks (2–10 m, 2026-12-07)
+
+16 Meshy desert rock chunks (`Rock_DesertChunk_01..13, 18, 19, 20`) imported from `~/Downloads/desert_rock_chunks` via `Docs/blender/rocks/integrate_desert_chunks.py` into `Prefabs/Rocks/Debris/`, each with **Red**, **Sandstone**, and **SandstoneGrey** prefabs and `.emat` variants (48 `.et` + `.emat` total).
+
+- **Authored size:** `max(dim_x, dim_y, dim_z) = 5.0 m`, pivot at XY bbox center and `z_min = 0.0`, scaled in-game to **2–10 m** (`0.4–2.0`) by the chunk generators.
+- **Mesh & collision:** Smooth-shaded LOD0–LOD4 (`32k / 16k / 8k / 4k / 1.5k` tris, UV seams preserved), watertight `UTM_<Asset>` collider (`2500` tris, `usage="RockFireView"`, `stone.gamemat`), and inscribed 6-quad `OCC_<Asset>_01` occluder where inscribed box volume >= `6.0 m³` (`05`, `09`, `11`, `18`).
+- **Textures & materials (`MatPBRMulti`):** Per-rock `2048×2048` DirectX `GlobalNMOMap` (baked HP + Meshy 4K normal detail, weighted `1.2 m / 0.25 m` AO in alpha) and `MaskMap` inspired by the Meshy 4K albedo strata (`RockLayer_Rock05` / `RockLayer_Rock05Cream` dominant at ~59–65%, with `CliffLayer_{Sand,Scree,SandstonePale}` + `_DETAIL_MASK`). Tighter layer repeats `(1.1, 1.45, 1.85, 2.35) m` at `5.0 m` keep first-person texel density at `1743–3724 px/m` (`871–1862 px/m` even at `10 m` scale).
+
+| Asset | Size (m) | LOD0 / UTM tris | Occluder | Mask/NMO px/m (UV cov) | Mask R / G / B / Base | Tiling 1 / 2 / 3 / 4 |
+|---|---|---|---|---|---|---|
+| Rock_DesertChunk_01 | 5.00 x 2.25 x 2.70 | 32000 / 2500 | - | 229 px/m (54%) | 6.0% / 15.5% / 16.1% / 62.4% | 8.14 / 6.17 / 4.84 / 3.81 |
+| Rock_DesertChunk_02 | 5.00 x 3.10 x 4.56 | 32000 / 2500 | - | 180 px/m (44%) | 5.3% / 15.5% / 15.8% / 63.4% | 10.33 / 7.84 / 6.14 / 4.84 |
+| Rock_DesertChunk_03 | 5.00 x 2.82 x 1.34 | 32000 / 2500 | - | 206 px/m (41%) | 8.9% / 15.4% / 16.6% / 59.1% | 9.04 / 6.86 / 5.38 / 4.23 |
+| Rock_DesertChunk_04 | 5.00 x 3.79 x 3.50 | 32000 / 2500 | - | 155 px/m (33%) | 4.7% / 15.5% / 16.5% / 63.3% | 12.04 / 9.13 / 7.16 / 5.63 |
+| Rock_DesertChunk_05 | 5.00 x 3.18 x 3.60 | 32000 / 2500 | 1 (4.00 x 1.75 x 2.75 m) | 162 px/m (53%) | 5.1% / 15.4% / 14.9% / 64.6% | 11.47 / 8.7 / 6.82 / 5.37 |
+| Rock_DesertChunk_06 | 5.00 x 2.26 x 4.80 | 32000 / 2500 | - | 170 px/m (41%) | 4.1% / 15.4% / 16.8% / 63.7% | 10.94 / 8.3 / 6.5 / 5.12 |
+| Rock_DesertChunk_07 | 4.28 x 5.00 x 3.37 | 32000 / 2500 | - | 98 px/m (17%) | 6.3% / 15.5% / 15.1% / 63.1% | 19.01 / 14.42 / 11.3 / 8.9 |
+| Rock_DesertChunk_08 | 3.07 x 2.16 x 5.00 | 32000 / 2500 | - | 226 px/m (47%) | 2.2% / 15.6% / 17.0% / 65.2% | 8.23 / 6.24 / 4.89 / 3.85 |
+| Rock_DesertChunk_09 | 5.00 x 3.96 x 3.67 | 32000 / 2500 | 1 (2.25 x 1.25 x 2.50 m) | 158 px/m (43%) | 5.2% / 15.4% / 16.9% / 62.5% | 11.78 / 8.94 / 7.0 / 5.51 |
+| Rock_DesertChunk_10 | 5.00 x 2.60 x 3.00 | 31998 / 2500 | - | 182 px/m (39%) | 5.8% / 15.6% / 16.2% / 62.4% | 10.21 / 7.74 / 6.07 / 4.78 |
+| Rock_DesertChunk_11 | 5.00 x 2.84 x 3.49 | 32000 / 2500 | 1 (3.00 x 1.50 x 2.25 m) | 203 px/m (58%) | 4.9% / 15.5% / 16.7% / 62.9% | 9.18 / 6.97 / 5.46 / 4.3 |
+| Rock_DesertChunk_12 | 5.00 x 1.56 x 3.58 | 32000 / 2500 | - | 236 px/m (58%) | 4.9% / 15.5% / 17.0% / 62.6% | 7.9 / 5.99 / 4.69 / 3.7 |
+| Rock_DesertChunk_13 | 5.00 x 2.61 x 1.14 | 31998 / 2500 | - | 261 px/m (55%) | 8.9% / 15.3% / 16.6% / 59.2% | 7.13 / 5.41 / 4.24 / 3.34 |
+| Rock_DesertChunk_18 | 3.99 x 5.00 x 3.04 | 32000 / 2500 | 1 (3.00 x 3.50 x 1.25 m) | 178 px/m (53%) | 6.3% / 15.3% / 18.6% / 59.8% | 10.48 / 7.95 / 6.23 / 4.9 |
+| Rock_DesertChunk_19 | 5.00 x 2.49 x 2.41 | 31998 / 2500 | - | 236 px/m (54%) | 7.2% / 15.4% / 18.0% / 59.4% | 7.89 / 5.98 / 4.69 / 3.69 |
+| Rock_DesertChunk_20 | 5.00 x 3.05 x 3.75 | 32000 / 2500 | - | 191 px/m (47%) | 4.2% / 15.5% / 16.7% / 63.6% | 9.75 / 7.4 / 5.8 / 4.56 |
+
+### Chunk Generators (`Prefabs/WEGenerators/Stones/`)
+- `GZ_RockChunkGenerator_Red.et`, `GZ_RockChunkGenerator_Tan.et`, `GZ_RockChunkGenerator_SandStoneGrey.et` (`GZ_RockDebrisGeneratorEntity`, `m_fRockAmount 1`, `m_fDebrisAmount 0`, `m_fTerrainNormalFactor 0.6`, `m_fSinkFactor 1.5`).
+- Each spawns all 16 matching-color chunk prefabs across four `ForestGeneratorCircleCluster` clusters (`Boulders_Large` scale `1.2–2.1` / `6.0–10.5 m`, `m_fBotDistance 1.6`, `m_fVerticalOffset -0.35`; `Boulders_Medium` scale `0.6–1.3` / `3.0–6.5 m`, `m_fBotDistance 1.1`, `m_fVerticalOffset -0.20`; `Boulders_Small` scale `0.4–0.8` / `2.0–4.0 m`, `m_fBotDistance 0.7`, `m_fVerticalOffset -0.10`; `Boulder_Accumulations` scale `0.4–2.0` / `2.0–10.0 m`, `m_fBotDistance 0.9`, `m_fVerticalOffset -0.22`).
+- Open Workbench (or select all `Rock_DesertChunk_*.tif` in Resource Browser -> Reimport resource) so Enfusion compiles all `.fbx` and `.tif` sources into `.xob`/`.edds` using the pre-wired `.meta` GUIDs.

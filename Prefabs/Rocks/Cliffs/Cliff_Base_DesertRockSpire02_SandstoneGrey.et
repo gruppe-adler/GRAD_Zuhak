@@ -1,0 +1,13 @@
+GenericEntity : "{0548804C11BAF3D6}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRockSpire02.et" {
+ ID "B3C1868329A1440D"
+ components {
+  MeshObject "{2D0289BA84524FA9}" {
+   Materials {
+    MaterialAssignClass "{A5411958309F9094}" {
+     SourceMaterial "Cliff_DesertRockSpire02"
+     AssignedMaterial "{02ABEA087E44F8C2}Prefabs/Rocks/Cliffs/Cliff_DesertRockSpire02/Data/Cliff_DesertRockSpire02_SandstoneGrey.emat"
+    }
+   }
+  }
+ }
+}

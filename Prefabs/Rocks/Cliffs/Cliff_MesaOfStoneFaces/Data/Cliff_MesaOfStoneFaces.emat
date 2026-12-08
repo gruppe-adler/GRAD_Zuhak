@@ -2,18 +2,24 @@ MatPBRMulti {
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
  MaskMap "{1E451DD70A1CFE80}Prefabs/Rocks/Cliffs/Cliff_MesaOfStoneFaces/Cliff_MesaOfStoneFaces_MASK.edds"
  GlobalNMOMap "{5009ADACE3C948CE}Prefabs/Rocks/Cliffs/Cliff_MesaOfStoneFaces/Cliff_MesaOfStoneFaces_NMO.edds"
- GlobalLayerGlobalAO 1.5
+ NormalPower 1.25
+ GlobalLayerGlobalAO 1.2
+ CavityFromAO 0.2
  Color_1 0.72 0.58 0.60 1
- BCR_1 "{456F9AC41EC2E1CA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds"
- NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
+ NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ DetNormal_1 1.5
  UVTransform_1 MatUVTransform {
-  TilingU 47.8
-  TilingV 47.8
+  TilingU 63.8
+  TilingV 63.8
  }
  Enabled_2 1
  Color_2 0.90 0.80 0.70 1
  BCR_2 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
  NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ DetNormal_2 1.15
+ MaskSharpness_2 0.75
+ Mask_2 "{C86931F550255ED3}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_DETAIL_MASK.edds"
  UVTransform_2 MatUVTransform {
   TilingU 35.4
   TilingV 35.4
@@ -22,6 +28,9 @@ MatPBRMulti {
  Color_3 0.38 0.30 0.31 1
  BCR_3 "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
  NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ DetNormal_3 1.25
+ MaskSharpness_3 0.75
+ Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
  UVTransform_3 MatUVTransform {
   TilingU 29.0
   TilingV 29.0
@@ -30,6 +39,9 @@ MatPBRMulti {
  Color_4 0.86 0.82 0.76 1
  BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
  NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ DetNormal_4 1.15
+ MaskSharpness_4 0.65
+ Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
  UVTransform_4 MatUVTransform {
   TilingU 23.3
   TilingV 23.3

@@ -1,0 +1,13 @@
+GenericEntity : "{3F66621F6AB8D92F}Prefabs/Rocks/Debris/Rock_DesertChunk_13.et" {
+ ID "0B6EF79D811FB41F"
+ components {
+  MeshObject "{663F9EE3D35BB9B2}" {
+   Materials {
+    MaterialAssignClass "{0E319A6F0DFAE405}" {
+     SourceMaterial "Rock_DesertChunk_13"
+     AssignedMaterial "{80997F611B8068C4}Prefabs/Rocks/Debris/Rock_DesertChunk_13/Data/Rock_DesertChunk_13_Sandstone.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,12 +1,17 @@
 MatPBRMulti {
  SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
- GlobalLayerGlobalAO 1.5
+ GlobalLayerGlobalAO 1.2
+ CavityFromAO 0.2
  MaskMap "{B0221E64BF6A4DEA}Prefabs/Rocks/Cliffs/Cliff_ErodedCanyonWall_cut/Cliff_ErodedCanyonWall_cut_MASK.edds"
  GlobalNMOMap "{5729E8EB298842CA}Prefabs/Rocks/Cliffs/Cliff_ErodedCanyonWall_cut/Cliff_ErodedCanyonWall_cut_NMO.edds"
+ NormalPower 1.25
  Enabled_4 1
  Color_4 0.86 0.82 0.76 1
  BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
  NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ DetNormal_4 1.15
+ MaskSharpness_4 0.65
+ Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
  UVTransform_4 MatUVTransform "{6AACC51F22FEBF67}" {
   TilingU 17.2
   TilingV 17.2
@@ -16,6 +21,9 @@ MatPBRMulti {
  Color_3 0.38 0.30 0.31 1
  BCR_3 "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
  NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ DetNormal_3 1.25
+ MaskSharpness_3 0.75
+ Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
  UVTransform_3 MatUVTransform "{6AACC51F22FEBF84}" {
   TilingU 21.4
   TilingV 21.4
@@ -24,15 +32,19 @@ MatPBRMulti {
  Color_2 0.90 0.80 0.70 1
  BCR_2 "{2C7746265F1497BF}system/terrain/terrain_BCR.edds"
  NMO_2 "{0B400D625C52D1A8}system/terrain/terrain_NHO.edds"
+ DetNormal_2 1.15
+ MaskSharpness_2 0.75
+ Mask_2 "{C86931F550255ED3}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_DETAIL_MASK.edds"
  UVTransform_2 MatUVTransform "{6AACC51F22FEBFA4}" {
   TilingU 26.1
   TilingV 26.1
  }
  Color_1 0.72 0.58 0.60 1
- BCR_1 "{456F9AC41EC2E1CA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds"
- NMO_1 "{7DB72156C7B5B354}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NMO.edds"
+ BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
+ NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ DetNormal_1 1.5
  UVTransform_1 MatUVTransform "{6AACC51F22FEBFE9}" {
-  TilingU 35.2
-  TilingV 35.2
+  TilingU 47.0
+  TilingV 47.0
  }
 }
