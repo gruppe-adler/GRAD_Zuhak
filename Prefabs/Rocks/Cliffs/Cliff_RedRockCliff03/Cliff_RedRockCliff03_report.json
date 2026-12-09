@@ -1,0 +1,212 @@
+{
+  "asset": "Cliff_RedRockCliff03",
+  "size_m": 30.0,
+  "uv": {
+    "surface_m2": 2465.3,
+    "coverage": 0.395,
+    "m_per_uv_unit": 79.02,
+    "mask4096_px_per_m": 51.8,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.01,
+      "95": 1.08,
+      "99": 1.18
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.91,
+      "5": 1.07,
+      "50": 1.27,
+      "95": 1.42,
+      "99": 1.6
+    },
+    "charts": 105,
+    "islands": 623,
+    "split_rounds": [
+      51,
+      53,
+      56,
+      56,
+      52,
+      46
+    ],
+    "seam_edge_share": 0.0605
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_RedRockCliff03_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_RedRockCliff03_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.046,
+    0.013,
+    0.065
+  ],
+  "dimensions_m": [
+    22.59,
+    12.54,
+    30.0
+  ],
+  "surface_m2": 2465.3,
+  "m_per_uv_unit": 79.02,
+  "mask_px_per_m": 51.8,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 52.7,
+      "TilingV": 52.7,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 31.6,
+      "TilingV": 31.6,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 28.2,
+      "TilingV": 28.2,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 22.6,
+      "TilingV": 22.6,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "lods": {
+    "Cliff_RedRockCliff03_LOD0": {
+      "tris": 150312,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD1": {
+      "tris": 75156,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD2": {
+      "tris": 37578,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD3": {
+      "tris": 18788,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD4": {
+      "tris": 9394,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD5": {
+      "tris": 4696,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockCliff03_LOD6": {
+      "tris": 2348,
+      "material": "Cliff_RedRockCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_RedRockCliff03",
+    "path": "decimate",
+    "tris": 18000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.009,
+      "p95": 0.023,
+      "max": 0.043
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      46,
+      26,
+      61
+    ],
+    "inside_voxels": 35600
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_RedRockCliff03_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        20.5,
+        3.5,
+        22.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RedRockCliff03_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        14.5,
+        3.0,
+        7.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RedRockCliff03_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        17.0,
+        1.5,
+        8.5
+      ]
+    }
+  ],
+  "fbx": "Cliff_RedRockCliff03.fbx"
+}

@@ -303402,11 +303402,6 @@ $grp SplineShapeEntity {
   }
  }
 }
-SCR_IndestructibleEnvironmentalEntity : "{12FCFDEE79B4BB35}Prefabs/Rocks/Desert/DesertCliff_NS_03.et" {
- coords 1195.295 -25.6 1131.809
- angles 19.952 -40.435 174.919
- scale 0.7
-}
 GenericEntity : "{183EE3302F10853E}Prefabs/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_rusty.et" {
  coords 13.234 -9.987 701.733
  angles 0 16.3 0
@@ -303422,10 +303417,6 @@ SCR_DestructibleEntity : "{8CBA9D089278A4D7}Prefabs/Structures/Industrial/CoalMi
  Flags 0 0x80000
  coords 30.985 -9.99 715.426
  angles 0 -28.215 0
-}
-SCR_IndestructibleEnvironmentalEntity : "{9B3485F7C995A370}Prefabs/Rocks/Desert/DesertCliff_NS_01.et" {
- coords 1194.466 -40.811 1131.865
- angles -10.545 -32.807 0
 }
 ParticleEffectEntity : "{A9B17C22B4099625}Prefabs/Particles/Water/Waterfall_mist.et" {
  coords 632.271 -34.101 844.982

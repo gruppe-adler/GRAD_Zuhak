@@ -46,7 +46,7 @@ DIRT_BASE_MATS = {
     "Dirt_01",
     "Dirt_02",
     "Dirt_03",
-    "GreySandstoneDirt_01",
+    "GZ_GreySandstoneDirt_01",
     "TanSandstoneDirt_01",
 }
 

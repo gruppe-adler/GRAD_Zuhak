@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{B69B89CF1487BC33}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff05/Cliff_RedRockCliff05.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{03C8E31E856E990D}" {
+     SourceMaterial "Cliff_RedRockCliff05"
+     AssignedMaterial "{7069F1328521263A}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff05/Data/Cliff_RedRockCliff05.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cliff_RedRockCliff05 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cliff_RedRockCliff05 {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{113CFA980D110981}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{FC78DA31E1417536}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{C74EC4EAEA636934}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{0181A5B50FB856F2}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{278FA19002C60022}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{127317503751C8F7}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{C20C6652EE7A4859}" {
+   }
+  }
+ }
+}

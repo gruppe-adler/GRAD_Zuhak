@@ -1,5 +1,8 @@
 MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+ GlobalMCRMap "{E5CA90E335C3CEE7}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff02/Cliff_RedRockCliff02_MCR.edds"
+ OverlayBlackPower 0.55
+ OverlayWhitePower 0.45
  MaskMap "{F28F8C276C2DB6D1}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff02/Cliff_RedRockCliff02_MASK.edds"
  GlobalNMOMap "{E84678E0ACE5123E}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff02/Cliff_RedRockCliff02_NMO.edds"
  NormalPower 1.25
@@ -40,11 +43,11 @@ MatPBRMulti {
  BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
  NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
  Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
- MaskSharpness_4 0.65
- DetNormal_4 1.15
+ MaskSharpness_4 0.85
+ DetNormal_4 1.45
  UVTransform_4 MatUVTransform {
-  TilingU 26.1
-  TilingV 26.1
+  TilingU 43.6
+  TilingV 43.6
   Rotation 90
  }
 }

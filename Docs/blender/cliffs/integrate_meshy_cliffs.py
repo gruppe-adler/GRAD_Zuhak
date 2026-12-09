@@ -31,7 +31,8 @@ SCRATCH_DIR = os.path.join(tempfile.gettempdir(), "shashpul_meshy_tmp")
 BLENDER_EXE = bpy.app.binary_path
 
 SOURCE_ROOT = r"C:\Users\nomisum\Downloads\Meshy_models_20261207_111503"
-SOURCE_ROOT_2 = r"C:\Users\nomisum\Downloads\Meshy_models_20261208_205722"
+NMO_ZONES = True  # bake the fine bedding notches into the 4K GlobalNMOMap only inside height zones
+SOURCE_ROOT_2 =r"C:\Users\nomisum\Downloads\Meshy_models_20261208_205722"
 
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
@@ -87,23 +88,23 @@ SPECS = [
     dict(folder="Meshy_AI_Desert_Rock_Spire_1_20261207_image-to-3d-texture_ab310f26",
          asset="Cliff_DesertRockSpire01", prefab_base="Cliff_Base_DesertRockSpire01",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.06,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Desert_Rock_Spire_2_20261207_image-to-3d-texture_dc2a0f7d",
          asset="Cliff_DesertRockSpire02", prefab_base="Cliff_Base_DesertRockSpire02",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.05,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Desert_Rock_Spire_3_20261207_image-to-3d-texture_70c9846e",
          asset="Cliff_DesertRockSpire03", prefab_base="Cliff_Base_DesertRockSpire03",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.0,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Desert_Rock_Spire_4_20261207_image-to-3d-texture_781cf9df",
          asset="Cliff_DesertRockSpire04", prefab_base="Cliff_Base_DesertRockSpire04",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.16,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Desert_Rock_Spire_5_20261207_image-to-3d-texture_02899d5a",
          asset="Cliff_DesertRockSpire05", prefab_base="Cliff_Base_DesertRockSpire05",
          kind="spire", target_m=25.0, lod0_tris=125000, utm_tris=16000, trim_bottom=0.0,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Red_Rock_Cliff_20261208_image-to-3d-texture_c47f47e8", root=SOURCE_ROOT_2,
          asset="Cliff_RedRockCliff01", prefab_base="Cliff_Base_RedRockCliff01",
          kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
@@ -119,11 +120,11 @@ SPECS = [
     dict(folder="Meshy_AI_Red_Rock_Cliff_4_20261208_image-to-3d-texture_a2ce0b30", root=SOURCE_ROOT_2,
          asset="Cliff_RedRockCliff04", prefab_base="Cliff_Base_RedRockCliff04",
          kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
     dict(folder="Meshy_AI_Red_Rock_Cliff_5_20261208_image-to-3d-texture_18398251", root=SOURCE_ROOT_2,
          asset="Cliff_RedRockCliff05", prefab_base="Cliff_Base_RedRockCliff05",
          kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
-         pebble_cfg=None),
+         pebble_cfg=None, amp_scale=0.55),
 ]
 
 
@@ -654,7 +655,7 @@ def prepare_hp_mesh(spec, amp_scale: float = None):
         log("  pebble smoothing skipped (clean mesh)")
 
     # Macro-spikey angular rock fracture displacement (fine high-freq fractures baked in 4K GlobalNMO)
-    eff_amp = amp_scale if amp_scale is not None else (1.0 if spec["kind"] == "wide" else 0.78)
+    eff_amp = amp_scale if amp_scale is not None else spec.get("amp_scale", (1.0 if spec["kind"] == "wide" else 0.78))
     apply_clean_macro_spikey_geometry(hp, amp_scale=eff_amp)
 
     # Check watertightness
@@ -1680,7 +1681,8 @@ def bake_nmo_and_mask(hp, ob_lod0, dims_m, folder: str, asset: str, kind: str, r
     hp_nt = hp_mat.node_tree
     hp_out = next(n for n in hp_nt.nodes if n.type == "OUTPUT_MATERIAL")
     hp_bsdf = next(n for n in hp_nt.nodes if n.type == "BSDF_PRINCIPLED")
-    crev_ao_sock = wire_hp_fracture_bump_and_ao(hp_mat)
+    # Fine bedding notches only inside height zones (see wire_hp_fracture_bump_and_ao); macro benches stay everywhere.
+    crev_ao_sock = wire_hp_fracture_bump_and_ao(hp_mat, cliff_h=(float(dims_m[2]) if NMO_ZONES else None))
 
     # Prepare LP bake target material
     lp_mat = bpy.data.materials.new(asset)

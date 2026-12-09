@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "25BCE7FE33261A99"
+ components {
+  MeshObject "{E7AD4CA65DAF2A9B}" {
+   Object "{B69B89CF1487BC33}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff05/Cliff_RedRockCliff05.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
+  }
+  RigidBody "{8AACC2F4D59FDD21}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

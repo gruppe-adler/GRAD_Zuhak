@@ -758,7 +758,7 @@ def run_line_diag(asset: str = "Cliff_ErodedSandstoneWall"):
     log("LINE_DIAG_DONE")
 
 
-def run_preview(assets, variants=("Red", "Sandstone"), out_dir: str = None):
+def run_preview(assets, variants=("Red", "Sandstone"), out_dir: str = None, neutral_nmo: bool = False, views=None, suffix: str = "", gnmo_dir: str = None):
     """Render overview + mid + 40 cm close-up of INSTALLED cliffs (addon MCR/MASK/NMO as they are on disk)."""
     out_dir = out_dir or os.path.join(BENCH_DIR, "new_cliffs_preview")
     os.makedirs(out_dir, exist_ok=True)
@@ -801,15 +801,27 @@ def run_preview(assets, variants=("Red", "Sandstone"), out_dir: str = None):
             "mid": (hit + Vector((hn.x, hn.y, 0.12)).normalized() * 10.5 + Vector((0.0, 0.0, 1.0)), hit, 35.0),
             "closeup40cm": (hit + hn * 0.44, hit, 28.0),
         }
+        gn = None
+        if gnmo_dir:
+            gn = os.path.join(gnmo_dir, f"{asset}_NMO.tif")
+            if not os.path.exists(gn):
+                log(f"  {asset}: no NMO in {gnmo_dir}, skipped")
+                continue
+        if neutral_nmo:
+            gn = os.path.join(out_dir, "neutral_NMO.tif")
+            ng = np.zeros((1024, 1024, 4), dtype=np.float32); ng[..., 0] = 0.5; ng[..., 1] = 0.5; ng[..., 3] = 1.0
+            imc.save_tiff_8bit(ng, gn, has_alpha=True)
         for var in variants:
-            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4)
+            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4, gnmo_path=gn)
             for i in range(len(lod0.data.materials)):
                 lod0.data.materials[i] = mat
             for ck, (eye, look, lens) in cameras.items():
+                if views and ck not in views:
+                    continue
                 cam.location = eye
                 cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
                 cam.data.lens = lens
-                scene.render.filepath = os.path.join(out_dir, f"{asset}_{ck}_{var}.png")
+                scene.render.filepath = os.path.join(out_dir, f"{asset}_{ck}_{var}{suffix}.png")
                 bpy.ops.render.render(write_still=True)
     log("PREVIEW_DONE")
 
@@ -892,8 +904,14 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--nmo-zones", action="store_true", help="pilot: also rebake NMO with height-zoned bedding notches")
     ap.add_argument("--line-diag", action="store_true")
+    ap.add_argument("--neutral-nmo", action="store_true", help="preview with a flat GlobalNMO (diagnostic)")
     ap.add_argument("--preview", default="", help="comma-separated cliffs: render overview/mid/40cm of the installed files")
     ap.add_argument("--variant", default="d2", choices=("d2", "d2b"), help="strata variant (d2b = height zones + lenses)")
+    ap.add_argument("--nmo-dir", default="", help="preview: take <cliff>_NMO.tif from this folder instead of the installed one")
+    ap.add_argument("--out", default="", help="preview: output folder")
+    ap.add_argument("--views", default="", help="preview: comma-separated overview,mid,closeup40cm")
+    ap.add_argument("--suffix", default="", help="preview: file name suffix")
+    ap.add_argument("--variants", default="", help="preview: comma-separated Red,Sandstone,SandstoneGrey")
     args = ap.parse_args(argv)
     global ROLLOUT_VARIANT
     ROLLOUT_VARIANT = args.variant
@@ -902,7 +920,9 @@ def main():
         run_line_diag()
         return
     if args.preview:
-        run_preview([c.strip() for c in args.preview.split(",") if c.strip()])
+        pv_variants = tuple(v for v in args.variants.split(",") if v) or (("Sandstone",) if args.neutral_nmo else ("Red", "Sandstone"))
+        pv_views = tuple(v for v in args.views.split(",") if v) or (("overview",) if args.neutral_nmo else None)
+        run_preview([c.strip() for c in args.preview.split(",") if c.strip()], variants=pv_variants, out_dir=args.out or None, neutral_nmo=args.neutral_nmo, views=pv_views, suffix=args.suffix or ("_noNMO" if args.neutral_nmo else ""), gnmo_dir=args.nmo_dir or None)
         return
     if args.pilot_only:
         run_pilot(args.variant, args.nmo_zones)

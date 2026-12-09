@@ -1,0 +1,20 @@
+Particle {
+ Color 1 1 1 1
+ AlbedoMap "{2B7F437F2E35430D}Particles/_Materials/Fluid/T_RiverCurrent_FoamRipples_8x8_2048_BCR.edds" clampu clampv
+ Ambient 1 1 1 1
+ EmissiveAbsoluteLV 0
+ AlphaToEmissiveLV FromAlphaCurves
+ ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ TileU 8
+ TileV 8
+ SphereSizeMultiplier 0.15
+ Backlight 0.35
+ BacklightStretching 0.25
+ OverdrawWater 1
+ Softness 0.35
+ DepthScale 0.1
+ CameraBlendNear 0.15
+ CameraBlendFar 0.4
+}

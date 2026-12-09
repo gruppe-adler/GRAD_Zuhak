@@ -29,6 +29,7 @@ Status as of **2026-12-02**.
 | **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`, `Terrains/Common/Surfaces`) | `CliffLayer_RockPorous_{BCR,NMO,NHO,T_BCR,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_RockPorousCream_BCR` | `cracked_red_ground` |
 | **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_SandstonePale_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandstonePaleCream_BCR` | `worn_rock_natural_01` |
 | **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`, `Terrains/Common/Surfaces`) | `CliffLayer_Sand_{BCR,NMO,NHO,T_BCR,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandCream_BCR` | `sandy_gravel_02` |
+| **Terrain Surface** (`Terrains/Common/Surfaces/Data`) | `GZ_TanSandstoneDirt_{BCR,NHO}` (4K sandstone-tinted recolour; BCR.A = roughness; NHO = DirectX normal) | `dry_mud_field_001` |
 | **Cliffs** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_Scree_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_ScreeCream_BCR`, `CliffLayer_ScreeWarm_BCR` | `red_laterite_soil_stones` |
 | **Rock Debris** (`Prefabs/Rocks/Debris/_Layers`) | `RockLayer_Rock05_{BCR,NMO}`, `RockLayer_Rock05Cream_BCR` | `rock_05` |
 | **`ZohakCastle_01`** (`Prefabs/Structures/ZohakCastle_01/_Layers`) | `ZohakLayer_Strata_{BCR,NMO}` | `cliff_side` |

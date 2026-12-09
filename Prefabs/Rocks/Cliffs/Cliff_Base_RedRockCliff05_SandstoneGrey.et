@@ -1,0 +1,13 @@
+GenericEntity : "{DCFC5B287CBA8D5F}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockCliff05.et" {
+ ID "0772BF205CE42184"
+ components {
+  MeshObject "{E7AD4CA65DAF2A9B}" {
+   Materials {
+    MaterialAssignClass "{58D1F5512B036BE5}" {
+     SourceMaterial "Cliff_RedRockCliff05"
+     AssignedMaterial "{38BE72B77C5A6429}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff05/Data/Cliff_RedRockCliff05_SandstoneGrey.emat"
+    }
+   }
+  }
+ }
+}
