@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color 0.397 0.352 0.279 1
+ Color 0.385 0.225 0.172 1
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  GlobalMCRMap "{9B540E8BF1183353}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff01/Cliff_RedRockCliff01_MCR.edds"
  OverlayBlackPower 0.55
@@ -13,8 +13,8 @@ MatPBRMulti {
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
  DetNormal_1 1.5
  UVTransform_1 MatUVTransform {
-  TilingU 57.1
-  TilingV 57.1
+  TilingU 10
+  TilingV 10
  }
  Enabled_2 1
  BCR_2 "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
@@ -43,8 +43,8 @@ MatPBRMulti {
  MaskSharpness_4 0.85
  DetNormal_4 1.45
  UVTransform_4 MatUVTransform {
-  TilingU 40.8
-  TilingV 40.8
+  TilingU 10
+  TilingV 10
   Rotation 90
  }
 }

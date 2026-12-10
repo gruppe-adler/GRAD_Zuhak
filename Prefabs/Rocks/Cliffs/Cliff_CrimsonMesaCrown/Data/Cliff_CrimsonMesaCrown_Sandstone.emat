@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color 0.397 0.352 0.279 1
+ Color 0.385 0.225 0.172 1
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{B8790DDABABD1C97}Prefabs/Rocks/Cliffs/Cliff_CrimsonMesaCrown/Cliff_CrimsonMesaCrown_MASK.edds"
  GlobalNMOMap "{628037F6399B1FCF}Prefabs/Rocks/Cliffs/Cliff_CrimsonMesaCrown/Cliff_CrimsonMesaCrown_NMO.edds"
@@ -41,7 +41,7 @@ MatPBRMulti {
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
  DetNormal_1 1.5
  UVTransform_1 MatUVTransform "{6AE74233332B56B2}" {
-  TilingU 43.0
-  TilingV 43.0
+  TilingU 10
+  TilingV 10
  }
 }

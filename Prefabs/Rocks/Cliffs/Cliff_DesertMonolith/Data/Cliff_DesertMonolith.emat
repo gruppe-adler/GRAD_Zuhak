@@ -1,6 +1,6 @@
 MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
- GlobalLayerGlobalAO 1.2
+ GlobalLayerGlobalAO 0.6
  MaskMap "{4616765ECBAC18D6}Prefabs/Rocks/Cliffs/Cliff_DesertMonolith/Cliff_DesertMonolith_MASK.edds"
  GlobalNMOMap "{B73F5995394A19C1}Prefabs/Rocks/Cliffs/Cliff_DesertMonolith/Cliff_DesertMonolith_NMO.edds"
  Enabled_4 1
@@ -22,8 +22,8 @@ MatPBRMulti {
  MaskSharpness_3 0.75
  Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
  UVTransform_3 MatUVTransform "{6B131CD87BD24693}" {
-  TilingU 40.9
-  TilingV 40.9
+  TilingU 10
+  TilingV 10
  }
  DetNormal_3 1.25
  Enabled_2 1

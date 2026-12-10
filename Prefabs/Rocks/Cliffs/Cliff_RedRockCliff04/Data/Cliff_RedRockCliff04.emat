@@ -5,7 +5,7 @@ MatPBRMulti {
  OverlayWhitePower 0.45
  MaskMap "{2E663139D5A15466}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff04/Cliff_RedRockCliff04_MASK.edds"
  GlobalNMOMap "{D0915E6BACE46BDB}Prefabs/Rocks/Cliffs/Cliff_RedRockCliff04/Cliff_RedRockCliff04_NMO.edds"
- GlobalLayerGlobalAO 1.2
+ GlobalLayerGlobalAO 0.6
  Color_1 0.72 0.58 0.60 1
  BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
@@ -44,8 +44,8 @@ MatPBRMulti {
  MaskSharpness_4 0.65
  DetNormal_4 1.15
  UVTransform_4 MatUVTransform {
-  TilingU 41.2
-  TilingV 41.2
+  TilingU 10
+  TilingV 10
   Rotation 90
  }
 }
