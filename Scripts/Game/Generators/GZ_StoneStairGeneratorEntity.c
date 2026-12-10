@@ -1,4 +1,4 @@
-[EntityEditorProps(category: "GameScripted/Generators", description: "Stone stair generator: rows of stones across a spline/polyline, spaced by how fast the terrain climbs", dynamicBox: true, visible: true)]
+[EntityEditorProps(category: "GameScripted/Generators", description: "Stone stair generator: rows of stones across a spline/polyline, spaced by how fast the terrain climbs", dynamicBox: true, visible: false)]
 class GZ_StoneStairGeneratorEntityClass : SCR_LineGeneratorBaseEntityClass
 {
 }

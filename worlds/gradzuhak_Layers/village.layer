@@ -834,8 +834,20 @@ $grp SplineShapeEntity {
    ShapePoint "{6A9528A55B0C6845}" {
     Position 0 0 0
    }
+   ShapePoint "{6B1552DBC0AE03D7}" {
+    Position -11.01 1.285 19.135
+   }
+   ShapePoint "{6B1552DBC38179A1}" {
+    Position -50.125 17.406 95.656
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -23.88 3.944 44.815
+      OutTangent -9.134 2.842 17.141
+     }
+    }
+   }
    ShapePoint "{6A9528A55B0C7D40}" {
-    Position -64.757 22.332 120.001
+    Position -64.757 18.011 120.001
    }
   }
   {
@@ -849,7 +861,19 @@ $grp SplineShapeEntity {
         Position 0 0 0
        }
        ShapePoint "{556C65561A62EBA9}" {
-        Position -64.757 22.332 120.001
+        Position -11.01 1.285 19.135
+       }
+       ShapePoint "{6B1552DBC0AF1C87}" {
+        Position -50.125 17.406 95.656
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent -23.88 3.944 44.815
+          OutTangent -9.134 2.842 17.141
+         }
+        }
+       }
+       ShapePoint "{6B1552DBC382A672}" {
+        Position -64.757 18.011 120.001
        }
       }
       IsClosedSpline 0
@@ -865,8 +889,14 @@ $grp SplineShapeEntity {
    ShapePoint "{6A9528A55B0C6845}" {
     Position -37.319 -0.347 -17.324
    }
+   ShapePoint "{6B1552D52555717E}" {
+    Position -48.169 0.723 4.973
+   }
+   ShapePoint "{6B1552DBE2AFE6C1}" {
+    Position -79.696 12.751 57.511
+   }
    ShapePoint "{6A9528A55B0C7D40}" {
-    Position -110.203 24.115 113.962
+    Position -106.092 18.242 104.973
    }
   }
   {
@@ -877,10 +907,16 @@ $grp SplineShapeEntity {
       ID "556C65569DF42CF7"
       SplinePoints {
        ShapePoint "{556C65561A62B78A}" {
-        Position -37.319 -0.347 -17.323
+        Position -37.319 -0.347 -17.324
        }
        ShapePoint "{556C65561A62EBA9}" {
-        Position -110.203 24.115 113.962
+        Position -48.169 0.723 4.973
+       }
+       ShapePoint "{6B1552DBE2A140D2}" {
+        Position -79.696 12.752 57.511
+       }
+       ShapePoint "{6B1552D525565780}" {
+        Position -106.092 18.242 104.973
        }
       }
       IsClosedSpline 0
@@ -894,7 +930,19 @@ $grp SplineShapeEntity {
   coords 193.281 -2.166 830.939
   Points {
    ShapePoint "{6A9528A55B0C6845}" {
-    Position 40.459 -0.725 14.634
+    Position 37.388 -0.62 13.4
+   }
+   ShapePoint "{6B1552DBCE57EA76}" {
+    Position 17.506 3.678 53.738
+   }
+   ShapePoint "{6B1552DBACF54BD3}" {
+    Position -9.377 16.239 104.508
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -9.417 3.699 18.437
+      OutTangent -11.509 4.521 22.534
+     }
+    }
    }
    ShapePoint "{6A9528A55B0C7D40}" {
     Position -22.618 20.349 132.384
@@ -908,9 +956,21 @@ $grp SplineShapeEntity {
       ID "556C65569DF42CF7"
       SplinePoints {
        ShapePoint "{556C65561A62B78A}" {
-        Position 40.459 -0.725 14.634
+        Position 37.388 -0.62 13.4
        }
        ShapePoint "{556C65561A62EBA9}" {
+        Position 17.506 3.678 53.738
+       }
+       ShapePoint "{6B1552DBACF689EB}" {
+        Position -9.377 16.24 104.508
+        Data {
+         SplinePointData "{00000000D8F1BA4F}" {
+          InTangent -9.417 3.699 18.437
+          OutTangent -11.509 4.521 22.534
+         }
+        }
+       }
+       ShapePoint "{6B1552DBCE28FE5D}" {
         Position -22.618 20.349 132.384
        }
       }
