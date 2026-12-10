@@ -1,0 +1,267 @@
+{
+  "asset": "Cliff_RedRockPlatformB",
+  "size_m": 50.0,
+  "uv": {
+    "surface_m2": 3957.5,
+    "coverage": 0.575,
+    "m_per_uv_unit": 82.98,
+    "mask4096_px_per_m": 49.4,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.0,
+      "95": 1.02,
+      "99": 1.06
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 1.01,
+      "5": 1.14,
+      "50": 1.21,
+      "95": 1.24,
+      "99": 1.39
+    },
+    "charts": 145,
+    "islands": 439,
+    "split_rounds": [
+      69,
+      20,
+      16,
+      16,
+      11,
+      14
+    ],
+    "seam_edge_share": 0.0529
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_RedRockPlatformB_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_RedRockPlatformB_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.086,
+    0.003,
+    0.057
+  ],
+  "dimensions_m": [
+    50.0,
+    45.97,
+    4.32
+  ],
+  "surface_m2": 3957.5,
+  "m_per_uv_unit": 82.98,
+  "mask_px_per_m": 49.4,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 13.2,
+      "TilingV": 13.2,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 16.0,
+      "TilingV": 16.0,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 29.6,
+      "TilingV": 29.6,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 21.6,
+      "TilingV": 21.6,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "emat_default_tilings": [
+    55.3,
+    33.2,
+    29.6,
+    23.7
+  ],
+  "emat_tone_factors": [
+    0.238,
+    0.481,
+    1.0,
+    0.912
+  ],
+  "extra_material_slots": {
+    "Cliff_RedRockPlatformB": [
+      "Cliff_RedRockPlatformB_p2",
+      "Cliff_RedRockPlatformB_p3"
+    ],
+    "Cliff_RedRockPlatformB_terrain": [
+      "Cliff_RedRockPlatformB_p2_terrain"
+    ]
+  },
+  "slot_tris_per_lod": {
+    "Cliff_RedRockPlatformB_LOD0": {
+      "Cliff_RedRockPlatformB": 44260,
+      "Cliff_RedRockPlatformB_terrain": 33610,
+      "Cliff_RedRockPlatformB_p2": 44260,
+      "Cliff_RedRockPlatformB_p3": 44260,
+      "Cliff_RedRockPlatformB_p2_terrain": 33610
+    },
+    "Cliff_RedRockPlatformB_LOD1": {
+      "Cliff_RedRockPlatformB": 33836,
+      "Cliff_RedRockPlatformB_terrain": 32329,
+      "Cliff_RedRockPlatformB_p2": 33835
+    },
+    "Cliff_RedRockPlatformB_LOD2": {
+      "Cliff_RedRockPlatformB": 34028,
+      "Cliff_RedRockPlatformB_terrain": 15972
+    },
+    "Cliff_RedRockPlatformB_LOD3": {
+      "Cliff_RedRockPlatformB": 17013,
+      "Cliff_RedRockPlatformB_terrain": 7987
+    },
+    "Cliff_RedRockPlatformB_LOD4": {
+      "Cliff_RedRockPlatformB": 8431,
+      "Cliff_RedRockPlatformB_terrain": 4069
+    },
+    "Cliff_RedRockPlatformB_LOD5": {
+      "Cliff_RedRockPlatformB": 4135,
+      "Cliff_RedRockPlatformB_terrain": 2115
+    },
+    "Cliff_RedRockPlatformB_LOD6": {
+      "Cliff_RedRockPlatformB": 2042,
+      "Cliff_RedRockPlatformB_terrain": 1082
+    }
+  },
+  "lods": {
+    "Cliff_RedRockPlatformB_LOD0": {
+      "tris": 200000,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD1": {
+      "tris": 100000,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD2": {
+      "tris": 50000,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD3": {
+      "tris": 25000,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD4": {
+      "tris": 12500,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD5": {
+      "tris": 6250,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RedRockPlatformB_LOD6": {
+      "tris": 3124,
+      "material": "Cliff_RedRockPlatformB",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_RedRockPlatformB",
+    "path": "decimate",
+    "tris": 20000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.006,
+      "p95": 0.014,
+      "max": 0.025
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      101,
+      92,
+      9
+    ],
+    "inside_voxels": 34163
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_RedRockPlatformB_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        23.0,
+        23.0,
+        1.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RedRockPlatformB_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        9.5,
+        22.0,
+        1.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RedRockPlatformB_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        15.0,
+        13.5,
+        1.0
+      ]
+    }
+  ],
+  "fbx": "Cliff_RedRockPlatformB.fbx"
+}
