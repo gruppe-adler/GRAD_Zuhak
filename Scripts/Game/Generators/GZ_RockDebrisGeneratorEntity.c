@@ -1,4 +1,4 @@
-[EntityEditorProps(category: "GameScripted/Generators", description: "Rock debris generator: forest-generator style scatter of rocks, with optional terrain-normal alignment", dynamicBox: true, visible: true)]
+[EntityEditorProps(category: "GameScripted/Generators", description: "Rock debris generator: forest-generator style scatter of rocks, with optional terrain-normal alignment", dynamicBox: true, visible: false)]
 class GZ_RockDebrisGeneratorEntityClass : SCR_AreaGeneratorBaseEntityClass
 {
 }

@@ -1,4 +1,4 @@
-[EntityEditorProps(category: "GameScripted/Generators", description: "Poplar forest: the closer the trees stand, the longer their bare stems", dynamicBox: true, visible: true)]
+[EntityEditorProps(category: "GameScripted/Generators", description: "Poplar forest: the closer the trees stand, the longer their bare stems", dynamicBox: true, visible: false)]
 class GZ_PoplarForestGeneratorEntityClass : SCR_AreaGeneratorBaseEntityClass
 {
 }
