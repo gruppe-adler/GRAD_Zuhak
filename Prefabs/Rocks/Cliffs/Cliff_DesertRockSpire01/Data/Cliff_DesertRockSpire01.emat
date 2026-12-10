@@ -2,16 +2,14 @@ MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{CBC2CAB98B4D2673}Prefabs/Rocks/Cliffs/Cliff_DesertRockSpire01/Cliff_DesertRockSpire01_MASK.edds"
  GlobalNMOMap "{6469BC87D0B72F05}Prefabs/Rocks/Cliffs/Cliff_DesertRockSpire01/Cliff_DesertRockSpire01_NMO.edds"
- NormalPower 1.25
  GlobalLayerGlobalAO 1.2
- CavityFromAO 0.2
  Color_1 0.72 0.58 0.60 1
  BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
- DetNormal_1 1.5
+ DetNormal_1 0.5
  UVTransform_1 MatUVTransform {
-  TilingU 43.9
-  TilingV 43.9
+  TilingU 10.5
+  TilingV 10.5
  }
  Enabled_2 1
  Color_2 0.90 0.80 0.70 1
@@ -21,8 +19,8 @@ MatPBRMulti {
  MaskSharpness_2 0.75
  DetNormal_2 1.15
  UVTransform_2 MatUVTransform {
-  TilingU 26.3
-  TilingV 26.3
+  TilingU 12.6
+  TilingV 12.6
  }
  Enabled_3 1
  Color_3 0.38 0.30 0.31 1
@@ -43,8 +41,8 @@ MatPBRMulti {
  MaskSharpness_4 0.65
  DetNormal_4 1.15
  UVTransform_4 MatUVTransform {
-  TilingU 18.8
-  TilingV 18.8
+  TilingU 17.1
+  TilingV 17.1
   Rotation 90
  }
 }
