@@ -1,0 +1,310 @@
+GenericEntity {
+ ID "4A9FEDB55D1DBE72"
+ components {
+  MeshObject "{3B9ADDAD179F7B56}" {
+   Object "{94E393FA10E08ECC}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Cliff_RedRockPlatformE.xob"
+   Materials {
+    MaterialAssignClass "{C267A68E72039EFD}" {
+     SourceMaterial "Cliff_RedRockPlatformE"
+     AssignedMaterial "{36119200C65C55BA}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Data/Cliff_RedRockPlatformE_SandstoneGrey.emat"
+    }
+    MaterialAssignClass "{6ADEE29FE0FCFE59}" {
+     SourceMaterial "Cliff_RedRockPlatformE_p2"
+     AssignedMaterial "{36119200C65C55BA}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Data/Cliff_RedRockPlatformE_SandstoneGrey.emat"
+    }
+    MaterialAssignClass "{CD9D75CD2CD41E88}" {
+     SourceMaterial "Cliff_RedRockPlatformE_p3"
+     AssignedMaterial "{36119200C65C55BA}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Data/Cliff_RedRockPlatformE_SandstoneGrey.emat"
+    }
+    MaterialAssignClass "{104463F6C4AE238E}" {
+     SourceMaterial "Cliff_RedRockPlatformE_terrain"
+     AssignedMaterial "{56692B64700734F7}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Data/Cliff_RedRockPlatformE_Sandstone_terrainGrey.emat"
+    }
+    MaterialAssignClass "{965334404D509161}" {
+     SourceMaterial "Cliff_RedRockPlatformE_p2_terrain"
+     AssignedMaterial "{56692B64700734F7}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Data/Cliff_RedRockPlatformE_Sandstone_terrainGrey.emat"
+    }
+   }
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
+  }
+  RigidBody "{E3362A369BA4AB2C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ {
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "542C411CD2DA5359"
+   coords 19.435 1.956 -8.595
+   angles 7.5 -37.1 0.8
+   scale 2.98
+  }
+  GenericEntity : "{DBF4A8B2B0C4312D}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_D_SandstoneGrey.et" {
+   ID "3257806111BF4616"
+   coords 1.376 2.355 -10.301
+   angles -3.2 12.6 7.7
+   scale 2.63
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "B346784A9D1EA8DB"
+   coords 18.637 2.676 10.273
+   angles 1.0 20.0 6.6
+   scale 2.84
+  }
+  GenericEntity : "{74E69A5D0DD27A65}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_SandstoneGrey.et" {
+   ID "CF7ECF6575245FC7"
+   coords -19.408 2.817 9.998
+   angles 1.4 90.1 -7.1
+   scale 2.63
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "E882A5BED3E6ACA7"
+   coords -11.244 2.733 7.540
+   angles 0.9 24.9 -3.2
+   scale 2.43
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "DC4F1397C3E1B84F"
+   coords 11.424 2.266 8.905
+   angles -6.9 -160.1 5.3
+   scale 2.73
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "6E20390F9F133B1D"
+   coords 7.911 2.119 8.938
+   angles 6.6 -127.7 5.6
+   scale 2.59
+  }
+  GenericEntity : "{74E69A5D0DD27A65}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_SandstoneGrey.et" {
+   ID "F3D88AADB2F5B6B6"
+   coords -7.382 2.531 -10.366
+   angles 2.1 -74.9 3.4
+   scale 2.30
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "C91C73CD8D61C757"
+   coords 18.449 2.413 8.086
+   angles -4.9 -4.7 -5.5
+   scale 2.38
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "5D3DC7BD7662F0CC"
+   coords 14.253 2.611 -0.607
+   angles -1.9 -122.7 -2.8
+   scale 2.42
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "F52154D92CC53FEB"
+   coords -10.601 2.697 1.127
+   angles 3.9 -174.1 2.4
+   scale 2.83
+  }
+  GenericEntity : "{88DAF4016B4013EF}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_SandstoneGrey.et" {
+   ID "818F736FC59180AA"
+   coords 10.463 2.717 4.091
+   angles 7.0 -74.4 -8.0
+   scale 2.71
+  }
+  GenericEntity : "{DBF4A8B2B0C4312D}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_D_SandstoneGrey.et" {
+   ID "DB207878150FA61B"
+   coords -2.029 2.601 -8.934
+   angles 2.9 7.6 -0.1
+   scale 2.41
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "9875619A8F3F8DCF"
+   coords 8.914 2.732 5.807
+   angles 5.6 -105.3 1.4
+   scale 2.37
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "7B793AAB369AF7FC"
+   coords 12.275 2.765 -17.868
+   angles -3.9 -49.5 7.9
+   scale 2.52
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "FBD12D4BD9941D79"
+   coords -16.235 2.821 -9.463
+   angles -6.6 84.4 4.8
+   scale 2.97
+  }
+  GenericEntity : "{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et" {
+   ID "7692A342BB266184"
+   coords -9.261 2.724 -16.947
+   angles 7.4 -37.4 -6.4
+   scale 2.76
+  }
+  GenericEntity : "{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et" {
+   ID "13C1EAAAA166BF85"
+   coords 15.864 2.626 -14.287
+   angles -4.6 57.9 0.6
+   scale 2.84
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "F1A669CC59B5883B"
+   coords 16.479 2.742 -5.739
+   angles -3.2 -52.4 5.9
+   scale 2.46
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "28F5285C0A013FB0"
+   coords -16.767 2.712 -11.509
+   angles 0.0 65.6 -3.4
+   scale 2.97
+  }
+  GenericEntity : "{74E69A5D0DD27A65}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_SandstoneGrey.et" {
+   ID "ED5F45FDAE7F3657"
+   coords 17.792 2.583 -8.716
+   angles -3.3 -70.0 -5.6
+   scale 2.39
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "696C800477ABF17C"
+   coords 7.011 2.294 12.098
+   angles -0.5 -124.3 0.1
+   scale 2.57
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "3E2AC3589B095046"
+   coords 17.681 2.767 11.819
+   angles 7.4 -124.9 3.7
+   scale 2.84
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "E696434C6790468C"
+   coords -15.675 2.802 12.019
+   angles 5.0 3.3 5.8
+   scale 2.69
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "AD922BC83F2B5E77"
+   coords -11.748 2.735 8.024
+   angles 7.4 88.5 7.9
+   scale 2.96
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "6B215812E052649D"
+   coords -7.100 2.730 4.053
+   angles -1.5 -66.8 5.6
+   scale 2.62
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "61886ADE29D0CBF4"
+   coords 5.169 2.953 -2.748
+   angles -6.1 -48.7 -2.6
+   scale 2.89
+  }
+  GenericEntity : "{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et" {
+   ID "85471A61AF7A40D0"
+   coords -2.920 2.721 0.162
+   angles -3.1 -31.7 6.3
+   scale 2.66
+  }
+  GenericEntity : "{DBF4A8B2B0C4312D}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_D_SandstoneGrey.et" {
+   ID "FA212A5B8CFE26C6"
+   coords 4.704 2.473 1.063
+   angles -6.0 176.7 -3.9
+   scale 2.36
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "05B731501D40F2F4"
+   coords 7.576 2.536 -10.140
+   angles 1.3 5.5 0.7
+   scale 2.54
+  }
+  GenericEntity : "{519088F590FBBD11}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_SandstoneGrey.et" {
+   ID "DDCBD9A89495A75B"
+   coords 12.896 2.901 -0.507
+   angles -7.7 -6.5 0.2
+   scale 2.37
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "D9B13138563F818E"
+   coords 10.181 2.788 -5.547
+   angles 1.1 10.1 4.8
+   scale 2.93
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "43E4C1D43C46A14D"
+   coords 4.466 2.396 6.227
+   angles 0.3 89.0 -4.7
+   scale 2.97
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "F6ADFBDAA7F98780"
+   coords 0.405 2.672 -1.352
+   angles -0.3 -70.6 -6.0
+   scale 2.49
+  }
+  GenericEntity : "{74E69A5D0DD27A65}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_SandstoneGrey.et" {
+   ID "2963BEDAF59E0602"
+   coords 5.999 2.746 -16.718
+   angles 3.2 -104.8 5.1
+   scale 2.37
+  }
+  GenericEntity : "{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et" {
+   ID "DCC9A515E498F60B"
+   coords 11.736 2.772 -2.674
+   angles 1.0 -128.7 -7.3
+   scale 2.55
+  }
+  GenericEntity : "{DBF4A8B2B0C4312D}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_D_SandstoneGrey.et" {
+   ID "AB695602D63FC8F9"
+   coords 11.560 2.661 -3.216
+   angles 0.3 92.3 -7.2
+   scale 2.82
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "9753F7A130426537"
+   coords -15.152 2.965 9.008
+   angles -3.7 179.5 -0.8
+   scale 2.84
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "29B0F88FAF48843F"
+   coords 6.700 2.472 15.090
+   angles -0.5 -4.7 0.3
+   scale 2.95
+  }
+  GenericEntity : "{8F2C6EC8CC4169A3}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_SandstoneGrey.et" {
+   ID "70F0A6FD235B5B60"
+   coords -9.539 2.524 3.184
+   angles -1.9 29.9 -3.1
+   scale 2.94
+  }
+  GenericEntity : "{F3AED0B6C7AC1491}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_SandstoneGrey.et" {
+   ID "56AAD9EFA9FD9E0C"
+   coords 0.387 3.032 -3.080
+   angles 6.4 19.5 6.4
+   scale 2.28
+  }
+  GenericEntity : "{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et" {
+   ID "239D9466C26AC034"
+   coords 12.792 2.619 -11.637
+   angles -0.3 85.9 4.4
+   scale 2.31
+  }
+  GenericEntity : "{88DAF4016B4013EF}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_SandstoneGrey.et" {
+   ID "C688AE5CBC68513C"
+   coords 13.249 2.667 14.788
+   angles 6.4 144.3 -6.7
+   scale 2.81
+  }
+  GenericEntity : "{88DAF4016B4013EF}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_SandstoneGrey.et" {
+   ID "7DF0F72E9C398AFF"
+   coords -11.215 2.624 17.011
+   angles -0.4 -57.0 -0.7
+   scale 2.73
+  }
+  GenericEntity : "{A7ABE1C29E1A8EF4}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_SandstoneGrey.et" {
+   ID "AEF0B69955C7AADA"
+   coords -6.956 2.834 -2.329
+   angles -3.9 0.8 0.5
+   scale 2.95
+  }
+ }
+}

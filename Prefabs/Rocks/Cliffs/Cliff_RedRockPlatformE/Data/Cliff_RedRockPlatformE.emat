@@ -1,0 +1,48 @@
+MatPBRMulti {
+ SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+ MaskMap "{3368D55F56E53CB8}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Cliff_RedRockPlatformE_MASK.edds"
+ GlobalNMOMap "{4323E824C6F2748D}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformE/Cliff_RedRockPlatformE_NMO.edds"
+ GlobalLayerGlobalAO 1.2
+ Color_1 0.72 0.58 0.60 1
+ BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
+ NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ DetNormal_1 0.5
+ UVTransform_1 MatUVTransform {
+  TilingU 15.4
+  TilingV 15.4
+ }
+ Enabled_2 1
+ Color_2 0.90 0.80 0.70 1
+ BCR_2 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ Mask_2 "{C86931F550255ED3}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_DETAIL_MASK.edds"
+ MaskSharpness_2 0.75
+ DetNormal_2 1.15
+ UVTransform_2 MatUVTransform {
+  TilingU 18.8
+  TilingV 18.8
+ }
+ Enabled_3 1
+ Color_3 0.38 0.30 0.31 1
+ BCR_3 "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
+ NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
+ MaskSharpness_3 0.75
+ DetNormal_3 1.25
+ UVTransform_3 MatUVTransform {
+  TilingU 34.8
+  TilingV 34.8
+ }
+ Enabled_4 1
+ Color_4 0.86 0.82 0.76 1
+ BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
+ NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
+ Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
+ MaskSharpness_4 0.65
+ DetNormal_4 1.15
+ UVTransform_4 MatUVTransform {
+  TilingU 25.4
+  TilingV 25.4
+  Rotation 90
+ }
+}

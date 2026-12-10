@@ -26,13 +26,19 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CLIFFS_DIR = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs")
-TOOLS_DIR = os.path.join(CLIFFS_DIR, "_Tools")
+# CLIFF_STAGE_DIR: write all outputs (FBX, tif, metas, emats, prefabs) into this folder instead of the addon, so an open
+# Workbench never sees half-finished files; copy them into Prefabs/Rocks/Cliffs afterwards (metas first).
+CLIFFS_DIR = os.environ.get("CLIFF_STAGE_DIR") or CLIFFS_DIR
+TOOLS_DIR = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Tools")
 SCRATCH_DIR = os.path.join(tempfile.gettempdir(), "shashpul_meshy_tmp")
 BLENDER_EXE = bpy.app.binary_path
 
 SOURCE_ROOT = r"C:\Users\nomisum\Downloads\Meshy_models_20261207_111503"
 NMO_ZONES = True  # bake the fine bedding notches into the 4K GlobalNMOMap only inside height zones
 SOURCE_ROOT_2 =r"C:\Users\nomisum\Downloads\Meshy_models_20261208_205722"
+SOURCE_ROOT_3 = r"C:\Users\nomisum\Downloads\Meshy_models_20261209_193950"
+SLOT_TRI_LIMIT = 60000  # XOB section limit is 65535 tris: keep every material slot (per LOD) below it by splitting into extra slots
+TONE_TILING = (0.238, 0.481, 1.0, 0.912)  # user-tuned layer tiling factors (Cliff_DesertMonolith) applied to the default tilings
 
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
@@ -125,6 +131,40 @@ SPECS = [
          asset="Cliff_RedRockCliff05", prefab_base="Cliff_Base_RedRockCliff05",
          kind="spire", target_m=30.0, lod0_tris=150000, utm_tris=18000, trim_bottom=0.04,
          pebble_cfg=None, amp_scale=0.55),
+    # Red Rock Platforms A-H (2026-12-09): flat slabs 1.9 x 1.2..1.9 x 0.12..0.42 (Meshy units) -> "wide", 50 m on the long edge.
+    # lod_factors like the RedRockCliff siblings; slots are split to < SLOT_TRI_LIMIT tris by split_oversize_slots().
+    dict(folder="Meshy_AI_Red_Rock_Platform_A_20261209_generate_a520aa92", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformA", prefab_base="Cliff_Base_RedRockPlatformA",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_B_20261209_generate_dea1bb77", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformB", prefab_base="Cliff_Base_RedRockPlatformB",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_C_20261209_generate_1b3bba08", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformC", prefab_base="Cliff_Base_RedRockPlatformC",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_D_20261209_generate_89d256c6", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformD", prefab_base="Cliff_Base_RedRockPlatformD",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_E_20261209_generate_5d50d363", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformE", prefab_base="Cliff_Base_RedRockPlatformE",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_F_20261209_generate_a5ab29a9", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformF", prefab_base="Cliff_Base_RedRockPlatformF",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_G_20261209_generate_5a6355d1", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformG", prefab_base="Cliff_Base_RedRockPlatformG",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+    dict(folder="Meshy_AI_Red_Rock_Platform_H_20261209_generate_f020e4a2", root=SOURCE_ROOT_3,
+         asset="Cliff_RedRockPlatformH", prefab_base="Cliff_Base_RedRockPlatformH",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
 ]
 
 
@@ -1011,6 +1051,20 @@ def unwrap_lod0_fold_conformal(ob):
     bpy.ops.uv.pack_islands(margin=0.003)
     bpy.ops.object.mode_set(mode="OBJECT")
 
+    # Packer sometimes leaves the whole layout in a small corner of 0..1 (seen on 50 m platforms with one huge flat island:
+    # all UVs inside 0..0.16 -> 8 px/m). A uniform scale keeps every island's texel density and shape, so fill the tile.
+    uv_all = np.empty(len(me.loops) * 2, dtype=np.float64)
+    me.uv_layers["UVMap"].data.foreach_get("uv", uv_all)
+    uv_all = uv_all.reshape(-1, 2)
+    uv_lo, uv_hi = uv_all.min(axis=0), uv_all.max(axis=0)
+    span = float((uv_hi - uv_lo).max())
+    if 1e-6 < span < 0.95:
+        pad = 0.002
+        uv_all = (uv_all - uv_lo) * ((1.0 - 2.0 * pad) / span) + pad
+        me.uv_layers["UVMap"].data.foreach_set("uv", uv_all.ravel())
+        me.update()
+        log(f"  UV layout renormalised to fill 0..1 (was {span:.3f} wide, x{(1.0 - 2.0 * pad) / span:.2f})")
+
     # Count final UV islands & seam share
     bm = bmesh.new()
     bm.from_mesh(me)
@@ -1449,6 +1503,9 @@ def mesh_height_m(ob) -> float:
     return float(z.max() - z.min())
 
 
+NOTCH_SCALE = float(os.environ.get("CLIFF_NOTCH_SCALE", "1.0"))  # <1 weakens the fine horizontal notches / laminations (h2, h3, joint AO)
+
+
 def wire_hp_fracture_bump_and_ao(hp_mat, cliff_h: float = None, bare_floor: float = 0.08):
     """Build seamless 3D strictly-horizontal World-Z sedimentary strata bump & joint-AO graph.
 
@@ -1599,7 +1656,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat, cliff_h: float = None, bare_floor: floa
     nt.links.new(d2.outputs["Value"], notch2.inputs["Value"])
     h2_lat = nt.nodes.new("ShaderNodeMath"); h2_lat.operation = "MULTIPLY"
     nt.links.new(notch2.outputs["Result"], h2_lat.inputs[0]); nt.links.new(m_lat_fine, h2_lat.inputs[1])
-    h2 = nt.nodes.new("ShaderNodeMath"); h2.operation = "MULTIPLY"; h2.inputs[1].default_value = 0.32
+    h2 = nt.nodes.new("ShaderNodeMath"); h2.operation = "MULTIPLY"; h2.inputs[1].default_value = 0.32 * NOTCH_SCALE
     nt.links.new(h2_lat.outputs["Value"], h2.inputs[0])
 
     # 3. Fine horizontal sedimentary laminations (~15-25 cm)
@@ -1608,7 +1665,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat, cliff_h: float = None, bare_floor: floa
     nt.links.new(p_fine.outputs["Vector"], n3.inputs["Vector"])
     h3_lat = nt.nodes.new("ShaderNodeMath"); h3_lat.operation = "MULTIPLY"
     nt.links.new(n3.outputs["Fac"], h3_lat.inputs[0]); nt.links.new(m_lat_fine, h3_lat.inputs[1])
-    h3 = nt.nodes.new("ShaderNodeMath"); h3.operation = "MULTIPLY"; h3.inputs[1].default_value = 0.13
+    h3 = nt.nodes.new("ShaderNodeMath"); h3.operation = "MULTIPLY"; h3.inputs[1].default_value = 0.13 * NOTCH_SCALE
     nt.links.new(h3_lat.outputs["Value"], h3.inputs[0])
 
     a12 = nt.nodes.new("ShaderNodeMath"); a12.operation = "ADD"
@@ -1628,7 +1685,7 @@ def wire_hp_fracture_bump_and_ao(hp_mat, cliff_h: float = None, bare_floor: floa
     # Subtle horizontal bedding-joint AO only (floor >= 0.74 before NMO clamp)
     ao_med = nt.nodes.new("ShaderNodeMapRange"); ao_med.clamp = True
     ao_med.inputs["From Min"].default_value = 0.0; ao_med.inputs["From Max"].default_value = 0.055
-    ao_med.inputs["To Min"].default_value = 0.78; ao_med.inputs["To Max"].default_value = 1.0
+    ao_med.inputs["To Min"].default_value = 1.0 - 0.22 * NOTCH_SCALE; ao_med.inputs["To Max"].default_value = 1.0
     nt.links.new(d2.outputs["Value"], ao_med.inputs["Value"])
     ao_med_sock = ao_med.outputs["Result"]
     if zone_gate_sock is not None:
@@ -2004,6 +2061,76 @@ def fade_wall_to_base_native(fbx_path: str, mask_tif: str, nmo_tif: str, width: 
     log(f"  fade_wall_to_base: {(weight > 0.02).mean()*100:.1f}% touched, {(weight > 0.98).mean()*100:.1f}% faded")
 
 
+def split_oversize_slots(fbx_path: str, limit: int = SLOT_TRI_LIMIT):
+    """Re-import the finished FBX and split every material slot (per LOD) with more than `limit` triangles into
+    spatially compact chunks that get their own materials ('<mat>_p2', '<mat>_p3', ...; terrain: '<asset>_p2_terrain').
+    Keeps every XOB section below the 65535 triangle counter. Returns (extras, slot_tris):
+      extras    {base material name: [extra material names]} (names shared by all LODs)
+      slot_tris {lod object name: {material name: tris}}
+    Nothing is rewritten when no slot is too large."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=fbx_path, colors_type="LINEAR")
+    extras = {}
+    slot_tris = {}
+    changed = False
+    mats = {}
+
+    def get_mat(name):
+        m = bpy.data.materials.get(name)
+        return m if m is not None else bpy.data.materials.new(name)
+
+    lods = sorted((o for o in bpy.data.objects if o.type == "MESH" and "_LOD" in o.name), key=lambda o: o.name)
+    for ob in lods:
+        me = ob.data
+        nf = len(me.polygons)
+        mi = np.empty(nf, dtype=np.int32)
+        me.polygons.foreach_get("material_index", mi)
+        cen = np.empty(nf * 3, dtype=np.float64)
+        me.polygons.foreach_get("center", cen)
+        cen = cen.reshape(-1, 3)
+        base_mats = list(me.materials)
+        for slot, mat in enumerate(base_mats):
+            idx = np.flatnonzero(mi == slot)
+            if len(idx) <= limit:
+                continue
+            k = int(math.ceil(len(idx) / float(limit)))
+            ext = np.ptp(cen[idx, :2], axis=0)
+            ax = int(np.argmax(ext))
+            order = idx[np.argsort(cen[idx, ax], kind="stable")]
+            chunks = np.array_split(order, k)
+            for j, chunk in enumerate(chunks[1:], 2):
+                if mat.name.endswith("_terrain"):
+                    new_name = f"{mat.name[:-len('_terrain')]}_p{j}_terrain"
+                else:
+                    new_name = f"{mat.name}_p{j}"
+                nm = get_mat(new_name)
+                if new_name not in [m.name for m in me.materials]:
+                    me.materials.append(nm)
+                mi[chunk] = [m.name for m in me.materials].index(new_name)
+                lst = extras.setdefault(mat.name, [])
+                if new_name not in lst:
+                    lst.append(new_name)
+            changed = True
+        me.polygons.foreach_set("material_index", mi)
+        me.update()
+        cnt = {}
+        for s, m in enumerate(me.materials):
+            cnt[m.name] = int((mi == s).sum())
+        slot_tris[ob.name] = cnt
+    for base in extras:
+        extras[base].sort(key=lambda n: int(re.search(r"_p(\d+)", n).group(1)))
+    if changed:
+        bpy.ops.export_scene.fbx(
+            filepath=fbx_path, use_selection=False, object_types={"MESH"}, apply_unit_scale=True,
+            apply_scale_options="FBX_SCALE_NONE", axis_forward="-Z", axis_up="Y", use_mesh_modifiers=False,
+            mesh_smooth_type="FACE", add_leaf_bones=False, bake_anim=False, path_mode="AUTO",
+            use_custom_props=True, colors_type="LINEAR")
+        log(f"  split_oversize_slots: extras={extras}")
+    for n, c in slot_tris.items():
+        log(f"  slot tris {n}: {c}")
+    return extras, slot_tris
+
+
 def meta_simple(guid_str: str, res_path: str, cls_name: str, extra_pc: str = "") -> str:
     lines = ["MetaFileClass {", f' Name "{{{guid_str}}}{res_path}"', " Configurations {"]
     for c in CONFIGS:
@@ -2042,20 +2169,24 @@ def tex_meta_text(guid_str: str, res_path: str, conf_type: str) -> str:
     return "\n".join(lines)
 
 
-def xob_meta_text(asset: str, has_terrain: bool, mat_refs: dict) -> str:
+def slot_list(asset: str, has_terrain: bool, extras: dict = None):
+    """[(source material name, 'rock'|'terr')] for the base slots plus the extra slots made by split_oversize_slots()."""
+    extras = extras or {}
+    out = [(asset, "rock")] + [(n, "rock") for n in extras.get(asset, [])]
+    if has_terrain:
+        out += [(asset + "_terrain", "terr")] + [(n, "terr") for n in extras.get(asset + "_terrain", [])]
+    return out
+
+
+def xob_meta_text(asset: str, has_terrain: bool, mat_refs: dict, extras: dict = None) -> str:
     xob_g = guid(f"{asset}.xob")
     rel = f"Prefabs/Rocks/Cliffs/{asset}/{asset}.xob"
-    assigns = [
-        f'    MaterialAssignClass "{{{guid(asset + ".xob.ma1")}}}" {{\n'
-        f'     SourceMaterial "{asset}"\n'
-        f'     AssignedMaterial "{mat_refs["red"]}"\n'
-        f'    }}'
-    ]
-    if has_terrain:
+    assigns = []
+    for n, (src, kind_) in enumerate(slot_list(asset, has_terrain, extras), 1):
         assigns.append(
-            f'    MaterialAssignClass "{{{guid(asset + ".xob.ma2")}}}" {{\n'
-            f'     SourceMaterial "{asset}_terrain"\n'
-            f'     AssignedMaterial "{mat_refs["red_terr"]}"\n'
+            f'    MaterialAssignClass "{{{guid(asset + ".xob.ma" + str(n))}}}" {{\n'
+            f'     SourceMaterial "{src}"\n'
+            f'     AssignedMaterial "{mat_refs["red"] if kind_ == "rock" else mat_refs["red_terr"]}"\n'
             f'    }}'
         )
     assign_block = "\n".join(assigns)
@@ -2119,7 +2250,8 @@ def xob_meta_text(asset: str, has_terrain: bool, mat_refs: dict) -> str:
 """
 
 
-def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_report, occ_reports, occ_grid, has_terrain):
+def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_report, occ_reports, occ_grid, has_terrain,
+                          extras=None, slot_tris=None):
     asset = spec["asset"]
     prefab_base = spec["prefab_base"]
     folder = os.path.join(CLIFFS_DIR, asset)
@@ -2137,7 +2269,9 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
         f.write(tex_meta_text(guid(asset + "_NMO"), f"{rel_dir}/{asset}_NMO.edds", "TextureNType.conf"))
 
     m_per_uv = uv_m["m_per_uv_unit"]
-    tilings = [round(m_per_uv / r, 1) for r in REPEATS]
+    default_tilings = [round(m_per_uv / r, 1) for r in REPEATS]
+    # user-tuned look (Cliff_DesertMonolith): layer tilings = default x TONE_TILING
+    tilings = [round(t * f, 1) for t, f in zip(default_tilings, TONE_TILING)]
     t1, t2, t3, t4 = tilings
     t_terr = round(m_per_uv / 1.5, 1)
 
@@ -2146,13 +2280,11 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
  SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
- NormalPower 1.25
  GlobalLayerGlobalAO 1.2
- CavityFromAO 0.2
  Color_1 0.72 0.58 0.60 1
  BCR_1 "{LAYERS['CliffBlocks_BCR']}"
  NMO_1 "{LAYERS['CliffBlocks_NMO']}"
- DetNormal_1 1.5
+ DetNormal_1 0.5
  UVTransform_1 MatUVTransform {{
   TilingU {t1}
   TilingV {t1}
@@ -2198,12 +2330,10 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
  SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
- NormalPower 1.25
  GlobalLayerGlobalAO 1.2
- CavityFromAO 0.2
  BCR_1 "{LAYERS['CliffBlocksCream_BCR']}"
  NMO_1 "{LAYERS['CliffBlocks_NMO']}"
- DetNormal_1 1.5
+ DetNormal_1 0.5
  UVTransform_1 MatUVTransform {{
   TilingU {t1}
   TilingV {t1}
@@ -2304,28 +2434,23 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 
     # Write .xob.meta
     with open(os.path.join(folder, f"{asset}.xob.meta"), "w", newline="\n", encoding="utf-8") as f:
-        f.write(xob_meta_text(asset, has_terrain, mat_refs))
+        f.write(xob_meta_text(asset, has_terrain, mat_refs, extras))
 
     # Write .et prefabs + .et.meta
     xob_ref = f"{{{guid(asset + '.xob')}}}{rel_dir}/{asset}.xob"
-    lod_factors = "4 3.5 3 2.5 2 1.5 1" if spec["kind"] == "wide" else "3 2.5 2 1.8 1.5 1.2 1"
+    lod_factors = spec.get("lod_factors") or ("4 3.5 3 2.5 2 1.5 1" if spec["kind"] == "wide" else "3 2.5 2 1.8 1.5 1.2 1")
     mesh_comp_guid = guid(asset + ".et.mesh")
     rb_comp_guid = guid(asset + ".et.rb")
 
     def make_standalone_et(variant_key: str, mat_key: str, terr_key: str = None):
         mat_block = ""
         if variant_key not in ("", "red"):
-            assigns = [
-                f'    MaterialAssignClass "{{{guid(asset + variant_key + ".ma1")}}}" {{\n'
-                f'     SourceMaterial "{asset}"\n'
-                f'     AssignedMaterial "{mat_refs[mat_key]}"\n'
-                f'    }}'
-            ]
-            if has_terrain and terr_key:
+            assigns = []
+            for n, (src, kind_) in enumerate(slot_list(asset, has_terrain and bool(terr_key), extras), 1):
                 assigns.append(
-                    f'    MaterialAssignClass "{{{guid(asset + variant_key + ".ma2")}}}" {{\n'
-                    f'     SourceMaterial "{asset}_terrain"\n'
-                    f'     AssignedMaterial "{mat_refs[terr_key]}"\n'
+                    f'    MaterialAssignClass "{{{guid(asset + variant_key + ".ma" + str(n))}}}" {{\n'
+                    f'     SourceMaterial "{src}"\n'
+                    f'     AssignedMaterial "{mat_refs[mat_key if kind_ == "rock" else terr_key]}"\n'
                     f'    }}'
                 )
             mat_block = "   Materials {\n" + "\n".join(assigns) + "\n   }\n"
@@ -2350,16 +2475,19 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
         )
 
     def make_child_et(parent_ref: str, variant_key: str, mat_key: str):
+        assigns = "\n".join(
+            f'    MaterialAssignClass "{{{guid(asset + variant_key + ".ma" + str(n))}}}" {{\n'
+            f'     SourceMaterial "{src}"\n'
+            f'     AssignedMaterial "{mat_refs[mat_key]}"\n'
+            f'    }}'
+            for n, (src, _k) in enumerate(slot_list(asset, False, extras), 1))
         return (
             f'GenericEntity : "{parent_ref}" {{\n'
             f' ID "{guid(asset + variant_key + ".ent")}"\n'
             f' components {{\n'
             f'  MeshObject "{{{mesh_comp_guid}}}" {{\n'
             f'   Materials {{\n'
-            f'    MaterialAssignClass "{{{guid(asset + variant_key + ".ma1")}}}" {{\n'
-            f'     SourceMaterial "{asset}"\n'
-            f'     AssignedMaterial "{mat_refs[mat_key]}"\n'
-            f'    }}\n'
+            f'{assigns}\n'
             f'   }}\n'
             f'  }}\n'
             f' }}\n'
@@ -2417,6 +2545,10 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
         "global_nmo": True,
         "has_terrain_slot": has_terrain,
         "emat": emat_rep,
+        "emat_default_tilings": default_tilings,
+        "emat_tone_factors": list(TONE_TILING),
+        "extra_material_slots": extras or {},
+        "slot_tris_per_lod": slot_tris or {},
         "lods": lod_reports,
         "collider": col_report,
         "occluder_grid": occ_grid,
@@ -2618,7 +2750,12 @@ def process_spec(spec, rebake_existing: bool = False):
     else:
         raise RuntimeError(f"split_terrain_slot failed ({res_split.returncode}):\n{res_split.stdout}\n{res_split.stderr}")
 
-    write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_report, occ_reports, occ_grid, has_terrain)
+    extras, slot_tris = {}, {}
+    if spec.get("split_slots", True):
+        extras, slot_tris = split_oversize_slots(fbx_path, SLOT_TRI_LIMIT)
+
+    write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_report, occ_reports, occ_grid, has_terrain,
+                          extras=extras, slot_tris=slot_tris)
 
     if has_terrain:
         prefab_base = spec["prefab_base"]

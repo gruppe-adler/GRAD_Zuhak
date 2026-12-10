@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{7460C7750B4429F4}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformH/Cliff_RedRockPlatformH.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EC4C495614A38744}" {
+     SourceMaterial "Cliff_RedRockPlatformH"
+     AssignedMaterial "{D163355AF989467A}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformH/Data/Cliff_RedRockPlatformH.emat"
+    }
+    MaterialAssignClass "{C5DC3272CFD6F7A8}" {
+     SourceMaterial "Cliff_RedRockPlatformH_p2"
+     AssignedMaterial "{D163355AF989467A}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformH/Data/Cliff_RedRockPlatformH.emat"
+    }
+    MaterialAssignClass "{B815061EBF331CDA}" {
+     SourceMaterial "Cliff_RedRockPlatformH_p3"
+     AssignedMaterial "{D163355AF989467A}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformH/Data/Cliff_RedRockPlatformH.emat"
+    }
+    MaterialAssignClass "{8CE805053D9A2A33}" {
+     SourceMaterial "Cliff_RedRockPlatformH_terrain"
+     AssignedMaterial "{BEE3E2E9F91A4F1C}Prefabs/Rocks/Cliffs/Cliff_RedRockPlatformH/Data/Cliff_RedRockPlatformH_terrain.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cliff_RedRockPlatformH {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cliff_RedRockPlatformH {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{AFDAF2CCCFB98623}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{DDB971A7AA8C3014}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{71CF27884F0240A8}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{896D644191AA0DD1}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{7621168243D4C0BF}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{7F5BD985EADB0687}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{1DD03487851CEF6D}" {
+   }
+  }
+ }
+}

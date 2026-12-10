@@ -618,7 +618,20 @@ def _save_1x2_cmp(left_png: str, right_png: str, out_png: str,
     log(f"  saved 1x2 comparison {out_png}")
 
 
-def run_pilot(variant: str = "d2", nmo_zones: bool = False):
+def lerp_tif(new_p: str, base_p, out_p: str, s: float, neutral_shape=None):
+    """out = base + s * (new - base).  base None -> flat 0.5 (neutral).  s=0 reproduces the base, s=1 the new bake."""
+    new = imc.read_tif_np(new_p).astype(np.float32)
+    if base_p is not None and os.path.exists(base_p):
+        base = imc.read_tif_np(base_p).astype(np.float32)
+        if base.shape[-1] != new.shape[-1]:
+            c = min(base.shape[-1], new.shape[-1]); base = base[..., :c]; new = new[..., :c]
+    else:
+        base = np.full_like(new, 0.5)
+    out = base + float(s) * (new - base)
+    imc.save_tiff_8bit(np.clip(out, 0.0, 1.0), out_p, has_alpha=(out.shape[-1] == 4))
+
+
+def run_pilot(variant: str = "d2", nmo_zones: bool = False, strengths=None):
     os.makedirs(PILOT_DIR, exist_ok=True)
     sfx = "D2" if variant == "d2" else ("D2bN" if nmo_zones else "D2b")
     pilot_specs = [
@@ -679,27 +692,39 @@ def run_pilot(variant: str = "d2", nmo_zones: bool = False):
             "closeup40cm": (hit + hn * 0.44, hit, 28.0),
         }
 
-        for var, cks in cam_plan.items():
-            mat = _build_d2_mat(asset, var, uv_names, mcr_p, mask_p, t4, gnmo_path=gnmo_p)
-            for i in range(len(lod0.data.materials)):
-                lod0.data.materials[i] = mat
-            for ck in cks:
-                eye, look, lens = cameras[ck]
-                cam.location = eye
-                cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
-                cam.data.lens = lens
-                d2_png = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_{sfx}.png")
-                scene.render.filepath = d2_png
-                bpy.ops.render.render(write_still=True)
-                if variant == "d2":
-                    d1v1_png = os.path.join(BENCH_DIR, f"{asset}_{ck}_{var}_D_Opt34_Combo.png")
-                    if os.path.exists(d1v1_png):
-                        _save_1x2_cmp(d1v1_png, d2_png, os.path.join(PILOT_DIR, f"cmp_{asset}_{ck}_{var}.png"))
-                else:
-                    d2_ref = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_D2.png")
-                    if os.path.exists(d2_ref):
-                        _save_1x2_cmp(d2_ref, d2_png, os.path.join(PILOT_DIR, f"cmpb_{asset}_{ck}_{var}.png" if not nmo_zones else f"cmpn_{asset}_{ck}_{var}.png"),
-                                      labels=("D2 (BAENDER UMLAUFEND)", "D2B + ZONEN-NORMALMAP" if nmo_zones else "D2B (HOEHENZONEN + LINSEN)"))
+        for s in (strengths or [1.0]):
+            # strength blend: s=0 -> original files, s=1 -> full new bake; MCR (colour bake) is NOT shipped -> flat neutral
+            tag = f"{sfx}_s{int(round(s * 100)):03d}"
+            mcr_s = os.path.join(PILOT_DIR, f"{asset}_MCR_neutral.tif")
+            lerp_tif(mcr_p, None, mcr_s, 0.0)
+            mask_s = os.path.join(PILOT_DIR, f"{asset}_MASK_{tag}.tif")
+            lerp_tif(mask_p, os.path.join(CLIFFS_DIR, asset, f"{asset}_MASK.tif"), mask_s, s)
+            gnmo_s = None
+            if gnmo_p:
+                gnmo_s = os.path.join(PILOT_DIR, f"{asset}_NMO_{tag}.tif")
+                lerp_tif(gnmo_p, os.path.join(CLIFFS_DIR, asset, f"{asset}_NMO.tif"), gnmo_s, s)
+            scene.render.image_settings.file_format = "PNG"  # imc.save_tiff_8bit switches the scene to TIFF
+            for var, cks in cam_plan.items():
+                mat = _build_d2_mat(asset, var, uv_names, mcr_s, mask_s, t4, gnmo_path=gnmo_s)
+                for i in range(len(lod0.data.materials)):
+                    lod0.data.materials[i] = mat
+                for ck in cks:
+                    eye, look, lens = cameras[ck]
+                    cam.location = eye
+                    cam.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
+                    cam.data.lens = lens
+                    d2_png = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_{tag}.png")
+                    scene.render.filepath = d2_png
+                    bpy.ops.render.render(write_still=True)
+                    if variant == "d2":
+                        d1v1_png = os.path.join(BENCH_DIR, f"{asset}_{ck}_{var}_D_Opt34_Combo.png")
+                        if os.path.exists(d1v1_png):
+                            _save_1x2_cmp(d1v1_png, d2_png, os.path.join(PILOT_DIR, f"cmp_{asset}_{ck}_{var}.png"))
+                    else:
+                        d2_ref = os.path.join(PILOT_DIR, f"{asset}_{ck}_{var}_D2.png")
+                        if os.path.exists(d2_ref):
+                            _save_1x2_cmp(d2_ref, d2_png, os.path.join(PILOT_DIR, f"cmpb_{asset}_{ck}_{var}.png" if not nmo_zones else f"cmpn_{asset}_{ck}_{var}.png"),
+                                          labels=("D2 (BAENDER UMLAUFEND)", "D2B + ZONEN-NORMALMAP" if nmo_zones else "D2B (HOEHENZONEN + LINSEN)"))
     log("PILOT_D2_DONE" if variant == "d2" else ("PILOT_D2BN_DONE" if nmo_zones else "PILOT_D2B_DONE"))
 
 
@@ -765,6 +790,9 @@ def run_preview(assets, variants=("Red", "Sandstone"), out_dir: str = None, neut
     for asset in assets:
         folder = os.path.join(CLIFFS_DIR, asset)
         mcr_p = os.path.join(folder, f"{asset}_MCR.tif")
+        if not os.path.exists(mcr_p):  # no colour bake shipped for this cliff -> flat neutral (kept outside the addon)
+            mcr_p = os.path.join(out_dir, "_neutral_MCR.tif")
+            lerp_tif(os.path.join(folder, f"{asset}_MASK.tif"), None, mcr_p, 0.0)  # flat 0.5 (3 ch is fine for the preview)
         mask_p = os.path.join(folder, f"{asset}_MASK.tif")
         m_per_uv = float(json.load(open(os.path.join(folder, f"{asset}_report.json"), encoding="utf-8"))["m_per_uv_unit"])
         t4 = round(m_per_uv / 2.1, 1)
@@ -904,6 +932,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--nmo-zones", action="store_true", help="pilot: also rebake NMO with height-zoned bedding notches")
     ap.add_argument("--line-diag", action="store_true")
+    ap.add_argument("--strengths", default="", help="pilot: comma-separated blend strengths vs the original files, e.g. 0,0.3,0.5")
     ap.add_argument("--neutral-nmo", action="store_true", help="preview with a flat GlobalNMO (diagnostic)")
     ap.add_argument("--preview", default="", help="comma-separated cliffs: render overview/mid/40cm of the installed files")
     ap.add_argument("--variant", default="d2", choices=("d2", "d2b"), help="strata variant (d2b = height zones + lenses)")
@@ -925,7 +954,7 @@ def main():
         run_preview([c.strip() for c in args.preview.split(",") if c.strip()], variants=pv_variants, out_dir=args.out or None, neutral_nmo=args.neutral_nmo, views=pv_views, suffix=args.suffix or ("_noNMO" if args.neutral_nmo else ""), gnmo_dir=args.nmo_dir or None)
         return
     if args.pilot_only:
-        run_pilot(args.variant, args.nmo_zones)
+        run_pilot(args.variant, args.nmo_zones, [float(x) for x in args.strengths.split(',') if x.strip()] or None)
         return
 
     all_cliffs = sorted(d for d in os.listdir(CLIFFS_DIR) if d.startswith("Cliff_") and os.path.isdir(os.path.join(CLIFFS_DIR, d)))

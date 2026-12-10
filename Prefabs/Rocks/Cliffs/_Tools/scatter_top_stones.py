@@ -16,6 +16,7 @@ from mathutils.bvhtree import BVHTree
 
 CLIFFS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEBRIS = os.path.join(os.path.dirname(CLIFFS), 'Debris')
+CLIFFS = os.environ.get('CLIFF_STAGE_DIR') or CLIFFS   # optional staging folder (integrate_meshy_cliffs.py); prefabs are read/written there
 # height in metres at scale 1 (Docs/Rocks_Debris.md); all are 0.15 m long
 ROCKS = {'DesertMonolith_A': .08, 'DesertMonolith_B': .09, 'DesertMonolith_C': .06, 'DesertMonolith_D': .10,
          'DesertSlab': .03, 'DesertStone': .06, 'WeatheredSandstoneBoulder': .10, 'WeatheredStoneChunk': .09}
