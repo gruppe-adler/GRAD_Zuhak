@@ -2,9 +2,7 @@ MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{F1E33EFB1315CB16}Prefabs/Rocks/Cliffs/Cliff_CrimsonSentinel/Cliff_CrimsonSentinel_MASK.edds"
  GlobalNMOMap "{E73494A776E82DB6}Prefabs/Rocks/Cliffs/Cliff_CrimsonSentinel/Cliff_CrimsonSentinel_NMO.edds"
- NormalPower 1.25
  GlobalLayerGlobalAO 1.2
- CavityFromAO 0.2
  Enabled_4 1
  Color_4 0.86 0.82 0.76 1
  BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
@@ -13,8 +11,8 @@ MatPBRMulti {
  MaskSharpness_4 0.65
  Mask_4 "{51538F4DA55EE7EA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_DETAIL_MASK.edds"
  UVTransform_4 MatUVTransform "{6AB14A47A3B33AC3}" {
-  TilingU 12
-  TilingV 12
+  TilingU 10.9
+  TilingV 10.9
   Rotation 90
  }
  Enabled_3 1
@@ -36,15 +34,15 @@ MatPBRMulti {
  MaskSharpness_2 0.75
  Mask_2 "{C86931F550255ED3}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_DETAIL_MASK.edds"
  UVTransform_2 MatUVTransform "{6AB14A47A3B33D02}" {
-  TilingU 18.3
-  TilingV 18.3
+  TilingU 8.8
+  TilingV 8.8
  }
  Color_1 0.72 0.58 0.60 1
  BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
- DetNormal_1 1.5
+ DetNormal_1 0.5
  UVTransform_1 MatUVTransform "{6AB14A47A3B33D4C}" {
-  TilingU 32.9
-  TilingV 32.9
+  TilingU 7.8
+  TilingV 7.8
  }
 }
