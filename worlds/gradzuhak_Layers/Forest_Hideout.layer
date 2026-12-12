@@ -1,0 +1,72 @@
+SplineShapeEntity {
+ coords 1722.344 -41.521 1464.344
+ Points {
+  ShapePoint "{6B176D2B33AE2A81}" {
+   Position -1.965 -0.086 1.787
+  }
+  ShapePoint "{6B176D2B33A9FABD}" {
+   Position 5.296 0.175 -3.137
+  }
+  ShapePoint "{6B176D2B309B2675}" {
+   Position 9.857 0.298 -5.45
+  }
+  ShapePoint "{6B176D2B315BCDDE}" {
+   Position 14.348 0.452 -12.419
+  }
+  ShapePoint "{6B176D2B3F360240}" {
+   Position 25.702 -0.229 -16.143
+  }
+  ShapePoint "{6B176D2B3F99C0F8}" {
+   Position 36.063 -0.341 -22.335
+  }
+  ShapePoint "{6B176D2B3C37B8C0}" {
+   Position 45.292 -0.581 -17.354
+  }
+ }
+ {
+  RoadGeneratorEntity : "{98DF2267CDD17758}PrefabLibrary/DefaultLibrary/Generators/Roads/Dirt/RG_TrailGravel_01.et" {
+   coords 22.972 4.889 -51.937
+   AdjustHeightMap 0
+   RoadClearance 3
+   RoadWidth 5
+   {
+    RoadEntity {
+     ID "5262CB47BB2B3833"
+     SplinePoints {
+      ShapePoint "{5256DA7852E4536F}" {
+       Position -24.937 -4.975 53.723
+      }
+      ShapePoint "{5256DA7852E450A5}" {
+       Position -17.676 -4.714 48.799
+      }
+      ShapePoint "{6B0CAB2AEB3B91AB}" {
+       Position -13.115 -4.591 46.486
+      }
+      ShapePoint "{6B0CAB2AEB3B9141}" {
+       Position -8.624 -4.438 39.517
+      }
+      ShapePoint "{6B0CAB2AEB3B8EF2}" {
+       Position 2.73 -5.118 35.793
+      }
+      ShapePoint "{6B15597AD6A8629D}" {
+       Position 13.092 -5.23 29.602
+      }
+      ShapePoint "{6B15597AD6A86373}" {
+       Position 22.32 -5.47 34.582
+      }
+     }
+     IsClosedSpline 0
+     Width 5
+    }
+   }
+  }
+ }
+}
+SCR_DestructibleBuildingEntity : "{51046BADC48B7D21}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full_Red.et" {
+ coords 1725.022 -41.629 1468.681
+ angles -0.948 43.486 -1.488
+}
+SCR_DestructibleBuildingEntity : "{8B3C00CD3F95D17F}Prefabs/Structures/Bulding/HouseK/House_K_5_EP1_Full.et" {
+ coords 1718.162 -41.064 1456.081
+ angles 3.426 -143.972 0.377
+}

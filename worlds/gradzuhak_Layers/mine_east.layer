@@ -327028,9 +327028,15 @@ $grp Building : "{15800882954F2858}Prefabs/Tunnels/TT/Support/Pieces/TT_Turn90_W
   angles 0 -117.391 0
  }
 }
-GenericEntity : "{17141C691DCD56C1}Prefabs/Structures/Wreck/bluecar1.et" {
- coords 1915.623 -44.591 1833.671
- angles -10.224 -1.93 10.751
+$grp GenericEntity : "{17141C691DCD56C1}Prefabs/Structures/Wreck/bluecar1.et" {
+ {
+  coords 1915.623 -44.591 1833.671
+  angles -10.224 -1.93 10.751
+ }
+ {
+  coords 2032.902 -45.984 1610.807
+  angles 11.22 62.835 0
+ }
 }
 GenericEntity : "{183EE3302F10853E}Prefabs/Props/Industrial/CrawlerCraneWreck_01/CrawlerCraneWreck_01_rusty.et" {
  coords 1968.859 -48.736 1920.559
@@ -327045,6 +327051,10 @@ $grp Building : "{1C9DF4C8EB9D7164}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight
   coords 1993.239 -48.248 2023.782
   angles 0 -120.25 0
  }
+}
+GenericEntity : "{1CACF9A5C3CBA652}Prefabs/Structures/Wreck/lada_old.et" {
+ coords 2019.981 -48.951 1946.167
+ angles 0 -178.876 0
 }
 $grp Building : "{1CD40835570C091C}Prefabs/Tunnels/TT/TT_Cave_Ledge_Cascade.et" {
  {
@@ -327218,8 +327228,8 @@ Building : "{2EA3F36A28A8950C}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_4_Su
  angles 0 -34.032 0
 }
 GenericEntity : "{2F67953E56F1D453}Prefabs/Structures/Wreck/Trailer.et" {
- coords 2009.203 -48.951 1919.823
- angles 0 139.336 0
+ coords 2008.875 -48.951 1919.541
+ angles 0 143.633 0
 }
 $grp Building : "{308C0DC7C8474F04}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_C_Sup.et" {
  {
@@ -327257,7 +327267,7 @@ Building : "{355115B747CA0E68}Prefabs/Tunnels/TT/TT_Cave_Ledge_Switchback.et" {
  angles 0 -126.677 0
 }
 GenericEntity : "{363CCDA07496723F}Prefabs/Structures/Wreck/Skodovka_purple.et" {
- coords 2012.156 -48.951 1947.342
+ coords 2011.874 -48.951 1946.875
 }
 Building : "{38F73B82C6C96960}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_Wide_SupL.et" {
  coords 1858.792 -40.734 1983.571
@@ -327750,6 +327760,10 @@ Building : "{5BE840DCFD5A8912}Prefabs/Tunnels/TT/TT_Bamiyan_Pass_FaultSlot.et" {
  coords 1754.465 -55.418 1916.65
  angles 0 145.933 0
 }
+GenericEntity : "{61433F7BE40DC988}Prefabs/Structures/Wreck/car_hatchback.et" {
+ coords 2014.584 -48.951 1947.288
+ angles 0 5.696 0
+}
 Building : "{656B1F6424326226}Prefabs/Tunnels/TT/TT_Room_Sleeping.et" {
  coords 1993.929 -48.248 2042.556
  angles 0 158.326 0
@@ -327911,6 +327925,9 @@ SCR_DestructibleBuildingEntity : "{8301E6DC8F0AEE90}Prefabs/Structures/Bulding/S
 Building : "{8487A45C2F15B8B4}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight_2_SupLampL.et" {
  coords 1855.829 -40.769 1987.538
  angles 0 -36.681 0
+}
+GenericEntity : "{857C0558076EE658}Prefabs/Structures/Wreck/lada_red.et" {
+ coords 2017.241 -48.951 1946.698
 }
 $grp Building : "{8610E9C1DFCC8C64}Prefabs/Tunnels/TT/Support/Pieces/TT_Curve_15_C_Sup.et" {
  {
@@ -328402,7 +328419,7 @@ $grp Building : "{9F30C2AF230A3906}Prefabs/Tunnels/TT/Support/Pieces/TT_Slope_Su
  }
 }
 SCR_DestructibleBuildingEntity : "{A33B68467443EBAF}Prefabs/Structures/Industrial/Houses/Office_E_01/Office_E_01_ENP.et" {
- coords 2012.495 0.18 1938.417
+ coords 2012.446 0.18 1937.714
  angles 0 3.972 0
 }
 SCR_DestructibleBuildingEntity : "{A42182DF49D50A3B}Prefabs/Structures/Industrial/Houses/PortableCabin_E_02/PortableCabin_E_02.et" {
@@ -328692,7 +328709,7 @@ $grp Building : "{D4EDE3CF5F6AC5B8}Prefabs/Tunnels/TT/Support/Pieces/TT_Straight
 }
 GenericEntity : "{D6221D514F58856A}Prefabs/Structures/Wreck/Trailer_Green.et" {
  coords 2012.191 -48.951 1923.765
- angles 0 115.137 0
+ angles 0 109.831 0
 }
 Building : "{D6DBA82B5029888C}Prefabs/Tunnels/TT/Support/Pieces/TT_Dogleg_L_Sup.et" {
  coords 1910.07 -56.548 2001.351
@@ -328770,15 +328787,15 @@ $grp GenericEntity : "{DEB57429CD49782D}Prefabs/Props/Construction/GravelPile_01
   coords 2010.486 -45.445 2031.292
  }
  {
-  coords 1982.213 -48.951 1891.009
+  coords 1981.133 -48.951 1890.47
   scale 1.37
  }
  {
-  coords 1987.282 -48.951 1892.408
+  coords 1987.541 -48.951 1892.151
   scale 0.904
  }
  {
-  coords 1990.329 -48.951 1896.277
+  coords 1990.798 -48.951 1896.589
   scale 1.126
  }
 }
