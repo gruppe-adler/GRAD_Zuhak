@@ -601,6 +601,14 @@ class GZ_TunnelGrower
 		if (m_aIgnore.Contains(e) || (root && m_aIgnore.Contains(root)))
 			return false;
 
+		// What hangs on a tunnel piece (the cliff of a TT_*_Entry_Cliff and its stones) belongs to it: the network may run under it
+		if (root && root != e)
+		{
+			EntityPrefabData rootData = root.GetPrefabData();
+			if (rootData && m_Catalog.IndexOfPrefab(rootData.GetPrefabName()) >= 0)
+				return false;
+		}
+
 		if (m_Set.m_bIgnorePlants && Tree.Cast(e))
 			return false;
 

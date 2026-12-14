@@ -501,9 +501,33 @@ class GZ_TunnelCatalog
 		IEntity child = entity.GetChildren();
 		while (child)
 		{
-			Collect(child);
+			// the cliff hung on an entrance (TT_*_Entry_Cliff) is scenery: it must not count into the piece's box, its tops or
+			// which way its opening faces
+			if (!IsScenery(child))
+				Collect(child);
+
 			child = child.GetSibling();
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Made from a cliff prefab (Prefabs/Rocks/Cliffs/), at any depth of inheritance
+	protected static bool IsScenery(IEntity entity)
+	{
+		EntityPrefabData data = entity.GetPrefabData();
+		if (!data)
+			return false;
+
+		BaseContainer source = data.GetPrefab();
+		while (source)
+		{
+			if (source.GetResourceName().Contains("Prefabs/Rocks/Cliffs/"))
+				return true;
+
+			source = source.GetAncestor();
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------

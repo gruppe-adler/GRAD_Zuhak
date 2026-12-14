@@ -1,0 +1,263 @@
+{
+  "asset": "Cliff_TunnelWalk",
+  "size_m": 37.981285095214844,
+  "uv": {
+    "surface_m2": 1382.7,
+    "coverage": 0.635,
+    "m_per_uv_unit": 46.65,
+    "mask4096_px_per_m": 87.8,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.01,
+      "95": 1.08,
+      "99": 1.2
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.6,
+      "5": 0.84,
+      "50": 1.07,
+      "95": 1.24,
+      "99": 1.46
+    },
+    "charts": 49,
+    "islands": 272,
+    "split_rounds": [
+      37,
+      36,
+      28,
+      18,
+      12,
+      7
+    ],
+    "seam_edge_share": 0.0414
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_TunnelWalk_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_TunnelWalk_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.073,
+    0.024,
+    0.065
+  ],
+  "dimensions_m": [
+    28.89,
+    37.98,
+    8.08
+  ],
+  "surface_m2": 1382.7,
+  "m_per_uv_unit": 46.65,
+  "mask_px_per_m": 87.8,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 7.4,
+      "TilingV": 7.4,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 9.0,
+      "TilingV": 9.0,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 16.7,
+      "TilingV": 16.7,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 12.1,
+      "TilingV": 12.1,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "emat_default_tilings": [
+    31.1,
+    18.7,
+    16.7,
+    13.3
+  ],
+  "emat_tone_factors": [
+    0.238,
+    0.481,
+    1.0,
+    0.912
+  ],
+  "extra_material_slots": {
+    "Cliff_TunnelWalk": [
+      "Cliff_TunnelWalk_p2",
+      "Cliff_TunnelWalk_p3"
+    ]
+  },
+  "slot_tris_per_lod": {
+    "Cliff_TunnelWalk_LOD0": {
+      "Cliff_TunnelWalk": 54785,
+      "Cliff_TunnelWalk_terrain": 15645,
+      "Cliff_TunnelWalk_p2": 54785,
+      "Cliff_TunnelWalk_p3": 54785
+    },
+    "Cliff_TunnelWalk_LOD1": {
+      "Cliff_TunnelWalk": 41318,
+      "Cliff_TunnelWalk_terrain": 7364,
+      "Cliff_TunnelWalk_p2": 41318
+    },
+    "Cliff_TunnelWalk_LOD2": {
+      "Cliff_TunnelWalk": 41494,
+      "Cliff_TunnelWalk_terrain": 3506
+    },
+    "Cliff_TunnelWalk_LOD3": {
+      "Cliff_TunnelWalk": 20752,
+      "Cliff_TunnelWalk_terrain": 1748
+    },
+    "Cliff_TunnelWalk_LOD4": {
+      "Cliff_TunnelWalk": 10375,
+      "Cliff_TunnelWalk_terrain": 875
+    },
+    "Cliff_TunnelWalk_LOD5": {
+      "Cliff_TunnelWalk": 5180,
+      "Cliff_TunnelWalk_terrain": 444
+    },
+    "Cliff_TunnelWalk_LOD6": {
+      "Cliff_TunnelWalk": 2596,
+      "Cliff_TunnelWalk_terrain": 216
+    }
+  },
+  "lods": {
+    "Cliff_TunnelWalk_LOD0": {
+      "tris": 180000,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD1": {
+      "tris": 90000,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD2": {
+      "tris": 45000,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD3": {
+      "tris": 22500,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD4": {
+      "tris": 11250,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD5": {
+      "tris": 5624,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelWalk_LOD6": {
+      "tris": 2812,
+      "material": "Cliff_TunnelWalk",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_TunnelWalk",
+    "path": "decimate",
+    "tris": 16000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.007,
+      "p95": 0.018,
+      "max": 0.042
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      58,
+      76,
+      17
+    ],
+    "inside_voxels": 10233
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_TunnelWalk_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        5.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_TunnelWalk_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        4.0,
+        3.5,
+        4.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_TunnelWalk_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        2.5,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "fbx": "Cliff_TunnelWalk.fbx"
+}

@@ -1,0 +1,72 @@
+MetaFileClass {
+ Name "{C275BC0F706CC300}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Cliff_RidgeCliff07Skirt.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AB8CBB8B8C6E780D}" {
+     SourceMaterial "Cliff_RidgeCliff07Skirt"
+     AssignedMaterial "{6C01C915829F59A9}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Data/Cliff_RidgeCliff07Skirt.emat"
+    }
+    MaterialAssignClass "{9F2AF0E89829E70C}" {
+     SourceMaterial "Cliff_RidgeCliff07Skirt_p2"
+     AssignedMaterial "{6C01C915829F59A9}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Data/Cliff_RidgeCliff07Skirt.emat"
+    }
+    MaterialAssignClass "{A75A3B286D0E407D}" {
+     SourceMaterial "Cliff_RidgeCliff07Skirt_p3"
+     AssignedMaterial "{6C01C915829F59A9}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Data/Cliff_RidgeCliff07Skirt.emat"
+    }
+    MaterialAssignClass "{DDD0368212F04D6D}" {
+     SourceMaterial "Cliff_RidgeCliff07Skirt_p4"
+     AssignedMaterial "{6C01C915829F59A9}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Data/Cliff_RidgeCliff07Skirt.emat"
+    }
+    MaterialAssignClass "{F5A46B097E579F6B}" {
+     SourceMaterial "Cliff_RidgeCliff07Skirt_terrain"
+     AssignedMaterial "{C9F64C6199FB3F0D}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff07Skirt/Data/Cliff_RidgeCliff07Skirt_terrain.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cliff_RidgeCliff07Skirt {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cliff_RidgeCliff07Skirt {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{8B748832D6799D1F}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{895CC6209307B59B}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{2ACF42652046F880}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{9AE7508D7EF19D5E}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{FC85C395D091D3D7}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{5072BE1DA165E1DA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{8A90E8764FAD3E69}" {
+   }
+  }
+ }
+}

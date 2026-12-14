@@ -1,0 +1,263 @@
+{
+  "asset": "Cliff_RidgeCliff03",
+  "size_m": 50.0,
+  "uv": {
+    "surface_m2": 5154.3,
+    "coverage": 0.568,
+    "m_per_uv_unit": 95.26,
+    "mask4096_px_per_m": 43.0,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.02,
+      "95": 1.17,
+      "99": 1.39
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.52,
+      "5": 0.74,
+      "50": 1.05,
+      "95": 1.28,
+      "99": 1.55
+    },
+    "charts": 57,
+    "islands": 605,
+    "split_rounds": [
+      35,
+      53,
+      62,
+      77,
+      79,
+      66
+    ],
+    "seam_edge_share": 0.0552
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_RidgeCliff03_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_RidgeCliff03_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.072,
+    0.005,
+    0.072
+  ],
+  "dimensions_m": [
+    42.67,
+    49.99,
+    20.54
+  ],
+  "surface_m2": 5154.3,
+  "m_per_uv_unit": 95.26,
+  "mask_px_per_m": 43.0,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 15.1,
+      "TilingV": 15.1,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 18.3,
+      "TilingV": 18.3,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 34.0,
+      "TilingV": 34.0,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 24.8,
+      "TilingV": 24.8,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "emat_default_tilings": [
+    63.5,
+    38.1,
+    34.0,
+    27.2
+  ],
+  "emat_tone_factors": [
+    0.238,
+    0.481,
+    1.0,
+    0.912
+  ],
+  "extra_material_slots": {
+    "Cliff_RidgeCliff03": [
+      "Cliff_RidgeCliff03_p2",
+      "Cliff_RidgeCliff03_p3"
+    ]
+  },
+  "slot_tris_per_lod": {
+    "Cliff_RidgeCliff03_LOD0": {
+      "Cliff_RidgeCliff03": 56020,
+      "Cliff_RidgeCliff03_terrain": 31941,
+      "Cliff_RidgeCliff03_p2": 56020,
+      "Cliff_RidgeCliff03_p3": 56019
+    },
+    "Cliff_RidgeCliff03_LOD1": {
+      "Cliff_RidgeCliff03": 41537,
+      "Cliff_RidgeCliff03_terrain": 16927,
+      "Cliff_RidgeCliff03_p2": 41536
+    },
+    "Cliff_RidgeCliff03_LOD2": {
+      "Cliff_RidgeCliff03": 41123,
+      "Cliff_RidgeCliff03_terrain": 8877
+    },
+    "Cliff_RidgeCliff03_LOD3": {
+      "Cliff_RidgeCliff03": 20571,
+      "Cliff_RidgeCliff03_terrain": 4429
+    },
+    "Cliff_RidgeCliff03_LOD4": {
+      "Cliff_RidgeCliff03": 10350,
+      "Cliff_RidgeCliff03_terrain": 2150
+    },
+    "Cliff_RidgeCliff03_LOD5": {
+      "Cliff_RidgeCliff03": 5224,
+      "Cliff_RidgeCliff03_terrain": 1026
+    },
+    "Cliff_RidgeCliff03_LOD6": {
+      "Cliff_RidgeCliff03": 2621,
+      "Cliff_RidgeCliff03_terrain": 503
+    }
+  },
+  "lods": {
+    "Cliff_RidgeCliff03_LOD0": {
+      "tris": 200000,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD1": {
+      "tris": 100000,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD2": {
+      "tris": 50000,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD3": {
+      "tris": 25000,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD4": {
+      "tris": 12500,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD5": {
+      "tris": 6250,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_RidgeCliff03_LOD6": {
+      "tris": 3124,
+      "material": "Cliff_RidgeCliff03",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_RidgeCliff03",
+    "path": "decimate",
+    "tris": 20000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.017,
+      "p95": 0.041,
+      "max": 0.08
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      86,
+      100,
+      42
+    ],
+    "inside_voxels": 124888
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_RidgeCliff03_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        18.5,
+        12.0,
+        12.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RidgeCliff03_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        18.0,
+        10.5,
+        6.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_RidgeCliff03_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        11.5,
+        8.5,
+        8.0
+      ]
+    }
+  ],
+  "fbx": "Cliff_RidgeCliff03.fbx"
+}

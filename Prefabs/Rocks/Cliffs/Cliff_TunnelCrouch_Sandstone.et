@@ -1,0 +1,21 @@
+GenericEntity : "{147E2A244E654A41}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch.et" {
+ ID "198C56A63A6CC817"
+ components {
+  MeshObject "{DC6DDD1358344E1A}" {
+   Materials {
+    MaterialAssignClass "{A43E1DD3AB439C10}" {
+     SourceMaterial "Cliff_TunnelCrouch"
+     AssignedMaterial "{16BA2433E964C138}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch_Sandstone.emat"
+    }
+    MaterialAssignClass "{33F2B9A761C100E0}" {
+     SourceMaterial "Cliff_TunnelCrouch_p2"
+     AssignedMaterial "{16BA2433E964C138}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch_Sandstone.emat"
+    }
+    MaterialAssignClass "{2E0A64464D3BB349}" {
+     SourceMaterial "Cliff_TunnelCrouch_p3"
+     AssignedMaterial "{16BA2433E964C138}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch_Sandstone.emat"
+    }
+   }
+  }
+ }
+}

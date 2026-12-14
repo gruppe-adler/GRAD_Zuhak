@@ -1002,12 +1002,7 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 
 			worldPos[1] = world.GetSurfaceY(worldPos[0], worldPos[2]);							// snaps to ground here
 
-			vector normalSamplePos = worldPos;
-			vector terrainNormal = SCR_TerrainHelper.GetTerrainNormal(normalSamplePos, world);
-			if (terrainNormal.LengthSq() < 0.001)
-				terrainNormal = vector.Up;
-
-			terrainNormal.Normalize();
+			vector terrainNormal = GetGroundNormal(worldPos);
 			float slopeDeg = Math.Acos(Math.Clamp(terrainNormal[1], -1, 1)) * Math.RAD2DEG;
 
 			vector localPos = CoordToLocal(worldPos);
@@ -1574,6 +1569,21 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		}
 
 		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Terrain normal at a world position from central height differences.
+	//! Not SCR_TerrainHelper.GetTerrainNormal: that traces, and when it gave nothing back a whole generation was
+	//! placed as if the ground were flat
+	protected vector GetGroundNormal(vector pointWorld)
+	{
+		BaseWorld world = GetWorld();
+		float d = 1.0;
+		float dx = (world.GetSurfaceY(pointWorld[0] + d, pointWorld[2]) - world.GetSurfaceY(pointWorld[0] - d, pointWorld[2])) / (2 * d);
+		float dz = (world.GetSurfaceY(pointWorld[0], pointWorld[2] + d) - world.GetSurfaceY(pointWorld[0], pointWorld[2] - d)) / (2 * d);
+		vector normal = Vector(-dx, 1, -dz);
+		normal.Normalize();
+		return normal;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2261,8 +2271,7 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 
 		if (tree.m_fMaxTerrainSlope < SCR_ForestGeneratorTreeBase.MAX_TERRAIN_SLOPE)
 		{
-			vector pointW = pointWorld; // to not modify pointWorld
-			vector normal = SCR_TerrainHelper.GetTerrainNormal(pointW, GetWorld());
+			vector normal = GetGroundNormal(pointWorld);
 
 			if (normal[1] < Math.Cos(tree.m_fMaxTerrainSlope * Math.DEG2RAD))
 				return false;
@@ -2774,11 +2783,7 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	//! return false if the object must not be spawned
 	protected bool ApplyTerrainRules(notnull SCR_ForestGeneratorTreeBase object, vector pointWorld)
 	{
-		vector samplePos = pointWorld;
-		vector normal = SCR_TerrainHelper.GetTerrainNormal(samplePos, GetWorld());
-		if (normal.LengthSq() < 0.001)
-			return true; // cannot sample, do not interfere
-
+		vector normal = GetGroundNormal(pointWorld);
 		float slopeDeg = Math.Acos(Math.Clamp(normal[1], -1, 1)) * Math.RAD2DEG;
 		m_iStatsTested++;
 

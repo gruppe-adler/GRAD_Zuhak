@@ -1,0 +1,176 @@
+Building {
+ ID "A6B3CFF7A691A5B1"
+ UndergroundStructure 1
+ components {
+  MeshObject "{9077C58B5C6E2C98}" {
+   Object "{CCB52A8BDCF504DC}Assets/Tunnels/TT/TT_C_Entry_Cliff.xob"
+   Materials {
+    MaterialAssignClass "{7543A26237983A0B}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{4FA62EF7B3295F2C}Assets/Tunnels/TT/Data/TT_Earth_CliffMouth.emat"
+    }
+   }
+  }
+  RigidBody "{EA9202A617655D27}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{F8CA5F812592A439}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "D2CD3C1D20A19930"
+   coords 0 0.773 0.500
+   LVReflectionBrightness -2
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -2
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "B3DA0F9C9F4F6D6E"
+     Box BoundingVolume "{3C0C9DB50C60B4DA}" {
+      Size 3.300 3.635 2.600
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "D44B3966D1C423B3"
+   coords 0 0.489 2.000
+   LVReflectionBrightness -5
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -5
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "536DFB2B5E0D8DF0"
+     Box BoundingVolume "{3E44BB752B4472C0}" {
+      Size 3.300 4.202 2.400
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "A06CA4E276EEF43E"
+   coords 0 0.051 3.400
+   LVReflectionBrightness -8
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -8
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "AE1C4CD7B0DE9C2A"
+     Box BoundingVolume "{EBEE7B9F7D9B6BB3}" {
+      Size 3.300 4.467 2.400
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "8AD5232B05D22ED4"
+   coords 0 -0.518 4.800
+   LVReflectionBrightness -11
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -11
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "F59452BD977D7B47"
+     Box BoundingVolume "{4445A7AE3E661961}" {
+      Size 3.300 4.467 2.400
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "7A7406E795251BDF"
+   coords 0 -1.129 6.300
+   LVReflectionBrightness -14
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -14
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "3675D3AA5974566E"
+     Box BoundingVolume "{6880B3A0EA5CA96F}" {
+      Size 3.300 4.548 2.600
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "311CBDE94EE428C3"
+   coords 0 -1.780 7.900
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "18484C14EC7CD33B"
+     Box BoundingVolume "{14B943FC5BC4ADCA}" {
+      Size 3.300 4.548 2.600
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "5FC0C4DBF6F4F471"
+   coords 0 -2.279 9.500
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "46D3B6AC44EA5870"
+     Box BoundingVolume "{FAF4A83667F0E2B3}" {
+      Size 3.300 4.243 2.600
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "3EA140F5F3D748C9"
+   coords 0 -2.600 11.300
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "DF5BE0072C61750C"
+     Box BoundingVolume "{FEF09370AE1F28BA}" {
+      Size 3.300 3.601 3.000
+     }
+     BoxLerp 0.80
+    }
+   }
+  }
+  GenericEntity : "{147E2A244E654A41}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch.et" {
+   ID "A8DC080127FAAF36"
+   coords -5.585 -0.897 -1.769
+   angles 0 18.00 0
+  }
+ }
+}

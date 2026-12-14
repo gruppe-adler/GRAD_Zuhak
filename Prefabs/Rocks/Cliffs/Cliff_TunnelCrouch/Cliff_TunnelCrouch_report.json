@@ -1,0 +1,256 @@
+{
+  "asset": "Cliff_TunnelCrouch",
+  "size_m": 21.982495307922363,
+  "uv": {
+    "surface_m2": 939.1,
+    "coverage": 0.604,
+    "m_per_uv_unit": 39.44,
+    "mask4096_px_per_m": 103.8,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.02,
+      "95": 1.15,
+      "99": 1.33
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.47,
+      "5": 0.62,
+      "50": 0.85,
+      "95": 1.03,
+      "99": 1.22
+    },
+    "charts": 45,
+    "islands": 416,
+    "split_rounds": [
+      36,
+      45,
+      53,
+      47,
+      36,
+      27
+    ],
+    "seam_edge_share": 0.0549
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_TunnelCrouch_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_TunnelCrouch_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.073,
+    0.025,
+    0.079
+  ],
+  "dimensions_m": [
+    17.67,
+    21.98,
+    11.41
+  ],
+  "surface_m2": 939.1,
+  "m_per_uv_unit": 39.44,
+  "mask_px_per_m": 103.8,
+  "global_nmo": true,
+  "has_terrain_slot": false,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 6.3,
+      "TilingV": 6.3,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 7.6,
+      "TilingV": 7.6,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 14.1,
+      "TilingV": 14.1,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 10.3,
+      "TilingV": 10.3,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "emat_default_tilings": [
+    26.3,
+    15.8,
+    14.1,
+    11.3
+  ],
+  "emat_tone_factors": [
+    0.238,
+    0.481,
+    1.0,
+    0.912
+  ],
+  "extra_material_slots": {
+    "Cliff_TunnelCrouch": [
+      "Cliff_TunnelCrouch_p2",
+      "Cliff_TunnelCrouch_p3"
+    ]
+  },
+  "slot_tris_per_lod": {
+    "Cliff_TunnelCrouch_LOD0": {
+      "Cliff_TunnelCrouch": 46667,
+      "Cliff_TunnelCrouch_p2": 46667,
+      "Cliff_TunnelCrouch_p3": 46666
+    },
+    "Cliff_TunnelCrouch_LOD1": {
+      "Cliff_TunnelCrouch": 35000,
+      "Cliff_TunnelCrouch_p2": 35000
+    },
+    "Cliff_TunnelCrouch_LOD2": {
+      "Cliff_TunnelCrouch": 35000
+    },
+    "Cliff_TunnelCrouch_LOD3": {
+      "Cliff_TunnelCrouch": 17500
+    },
+    "Cliff_TunnelCrouch_LOD4": {
+      "Cliff_TunnelCrouch": 8750
+    },
+    "Cliff_TunnelCrouch_LOD5": {
+      "Cliff_TunnelCrouch": 4374
+    },
+    "Cliff_TunnelCrouch_LOD6": {
+      "Cliff_TunnelCrouch": 2186
+    }
+  },
+  "lods": {
+    "Cliff_TunnelCrouch_LOD0": {
+      "tris": 140000,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD1": {
+      "tris": 70000,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD2": {
+      "tris": 35000,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD3": {
+      "tris": 17500,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD4": {
+      "tris": 8750,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD5": {
+      "tris": 4374,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_TunnelCrouch_LOD6": {
+      "tris": 2186,
+      "material": "Cliff_TunnelCrouch",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_TunnelCrouch",
+    "path": "decimate",
+    "tris": 16000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.008,
+      "p95": 0.02,
+      "max": 0.049
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      36,
+      44,
+      23
+    ],
+    "inside_voxels": 7820
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_TunnelCrouch_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        6.0,
+        7.5,
+        3.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_TunnelCrouch_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        5.0,
+        3.5,
+        3.0
+      ]
+    },
+    {
+      "name": "OCC_Cliff_TunnelCrouch_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        4.5,
+        4.0,
+        2.5
+      ]
+    }
+  ],
+  "fbx": "Cliff_TunnelCrouch.fbx"
+}

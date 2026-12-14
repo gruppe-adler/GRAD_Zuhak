@@ -34,6 +34,8 @@ SCRATCH_DIR = os.path.join(tempfile.gettempdir(), "shashpul_meshy_tmp")
 BLENDER_EXE = bpy.app.binary_path
 
 SOURCE_ROOT = r"C:\Users\nomisum\Downloads\Meshy_models_20261207_111503"
+# Tripo ridge cliffs (2026-12-13), run prep_tripo_ridges.py on the unzipped models first (adds rock to the bare sides)
+SOURCE_ROOT_4 = r"C:\Users\nomisum\Downloads\Tripo_ridge_cliffs_20261214\prepped"
 NMO_ZONES = True  # bake the fine bedding notches into the 4K GlobalNMOMap only inside height zones
 SOURCE_ROOT_2 =r"C:\Users\nomisum\Downloads\Meshy_models_20261208_205722"
 SOURCE_ROOT_3 = r"C:\Users\nomisum\Downloads\Meshy_models_20261209_193950"
@@ -166,6 +168,36 @@ SPECS = [
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
          pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
 ]
+SPECS += [
+    dict(folder=f"{i:02d}", root=SOURCE_ROOT_4, asset=f"Cliff_RidgeCliff{i:02d}", prefab_base=f"Cliff_Base_RidgeCliff{i:02d}",
+         kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
+         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1",
+         # remeshed rock splits into ~2000 tiny islands with the defaults (16% of the tile used); this gives ~800 and ~38%
+         uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600))
+    for i in range(1, 11)
+]
+
+# Cliffs that hide a tunnel mouth: prep_entry_cliffs.py carves them and writes them to $ENTRY_CLIFF_SRC
+ENTRY_ROOT = os.environ.get("ENTRY_CLIFF_SRC", "")
+for _v, _tris in (("Walk", 180000), ("Crouch", 140000), ("Prone", 110000)):
+    _info = os.path.join(ENTRY_ROOT, _v + ".json")
+    if ENTRY_ROOT and os.path.exists(_info):
+        SPECS.append(dict(folder=_v, root=ENTRY_ROOT, asset=f"Cliff_Tunnel{_v}", prefab_base=f"Cliff_Tunnel{_v}",
+                          kind="wide", target_m=json.load(open(_info))["target_m"], lod0_tris=_tris, utm_tris=16000,
+                          trim_bottom=0.0, pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6,
+                          uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
+
+# Ridges with a rock skirt below ground level (add_skirt.py writes them to $SKIRT_SRC); the pivot stays at the old base
+SKIRT_ROOT = os.environ.get("SKIRT_SRC", "")
+for _i in range(1, 11):
+    _info = os.path.join(SKIRT_ROOT, f"{_i:02d}.json")
+    if SKIRT_ROOT and os.path.exists(_info):
+        _d = json.load(open(_info))
+        SPECS.append(dict(folder=f"{_i:02d}", root=SKIRT_ROOT, asset=f"Cliff_RidgeCliff{_i:02d}Skirt",
+                          prefab_base=f"Cliff_Base_RidgeCliff{_i:02d}Skirt", kind="wide", target_m=_d["target_m"],
+                          pivot_z=_d["pivot_z"], lod0_tris=220000, utm_tris=20000, trim_bottom=0.0, pebble_cfg=None,
+                          lod_factors="3 2.5 2 1.8 1.5 1.2 1",
+                          uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
 
 
 def guid(key: str) -> str:
@@ -261,7 +293,7 @@ def mesh_stats(me):
 
 
 def decimate_mesh(ob, target_tris: int, delimit_uv: bool = False):
-    cur = len(ob.data.polygons)
+    cur = sum(p.loop_total - 2 for p in ob.data.polygons)  # triangles: a quad mesh counted as polygons ends at twice the target
     if cur <= target_tris:
         return
     m = ob.modifiers.new("dec", "DECIMATE")
@@ -303,6 +335,31 @@ def count_self_intersections(me) -> int:
             nonadj += 1
     bm.free()
     return nonadj
+
+
+def relax_self_intersections(me, limit: int = 25, rounds: int = 40) -> int:
+    """Smooth only the vertices around crossing faces until at most `limit` non-adjacent pairs cross. Returns the count."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    n = 0
+    for _ in range(rounds):
+        bm.faces.ensure_lookup_table()
+        ov = BVHTree.FromBMesh(bm).overlap(BVHTree.FromBMesh(bm))
+        bad = [(i, j) for i, j in ov if i < j and not (set(bm.faces[i].verts) & set(bm.faces[j].verts))]
+        n = len(bad)
+        if n <= limit // 2:
+            break
+        verts = {v for pair in bad for f in pair for v in bm.faces[f].verts}
+        verts |= {e.other_vert(v) for v in list(verts) for e in v.link_edges}
+        moved = [(v, v.co.lerp(sum((e.other_vert(v).co for e in v.link_edges), Vector()) / len(v.link_edges), 0.5))
+                 for v in verts]
+        for v, co in moved:
+            v.co = co
+        bm.normal_update()
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    return n
 
 
 def smooth_sculpted_pebbles(hp, radius_m: float, max_boulder_h: float, max_slope_deg: float, iters: int):
@@ -679,7 +736,7 @@ def prepare_hp_mesh(spec, amp_scale: float = None):
     for v in bm.verts:
         v.co.x = (v.co.x - cx) * scale
         v.co.y = (v.co.y - cy) * scale
-        v.co.z = (v.co.z - cz) * scale
+        v.co.z = (v.co.z - cz) * scale - spec.get("pivot_z", 0.0)
 
     bm.to_mesh(hp.data)
     bm.free()
@@ -809,7 +866,7 @@ def compute_uv_metrics(me):
     }
 
 
-def unwrap_lod0_fold_conformal(ob):
+def unwrap_lod0_fold_conformal(ob, min_chart=30, margin=0.003, normal_smooth=8, max_aniso=1.38, min_split=40):
     """Segment LOD0 into fold-aligned contiguous charts, unwrap conformally, split high-stretch islands, pack."""
     me = ob.data
     while me.uv_layers:
@@ -837,7 +894,7 @@ def unwrap_lod0_fold_conformal(ob):
         np.add.at(vn, fv[:, k], fn * fa[:, None])
     e = np.unique(np.sort(np.concatenate([fv[:, [0, 1]], fv[:, [1, 2]], fv[:, [2, 0]]]), axis=1), axis=0)
     deg = np.bincount(e.ravel(), minlength=nv).astype(np.float64)
-    for _ in range(8):
+    for _ in range(normal_smooth):
         s = np.zeros_like(vn)
         np.add.at(s, e[:, 0], vn[e[:, 1]])
         np.add.at(s, e[:, 1], vn[e[:, 0]])
@@ -879,9 +936,9 @@ def unwrap_lod0_fold_conformal(ob):
                     q.append(v)
         cid += 1
 
-    # Merge tiny charts (< 30 faces) into largest adjacent chart
+    # Merge tiny charts (< min_chart faces) into largest adjacent chart
     counts = np.bincount(chart, minlength=cid)
-    for c_small in np.flatnonzero(counts < 30):
+    for c_small in np.flatnonzero(counts < min_chart):
         faces_c = np.flatnonzero(chart == c_small)
         if len(faces_c) == 0:
             continue
@@ -1003,14 +1060,14 @@ def unwrap_lod0_fold_conformal(ob):
                 continue
             idx_arr = np.array(isl, dtype=np.int64)
             has_flip = bool((sa[idx_arr] <= 0.0).any())
-            if len(isl) < 40 and not has_flip:
+            if len(isl) < min_split and not has_flip:
                 continue
             p95_a = float(np.percentile(aniso[idx_arr], 95))
             p95_s = float(np.percentile(tscale[idx_arr], 95))
             p05_s = max(float(np.percentile(tscale[idx_arr], 5)), 1e-9)
             med_all = max(float(np.median(tscale)), 1e-9)
             has_degenerate = float(np.min(tscale[idx_arr])) < 0.05 * med_all or float(np.max(tscale[idx_arr])) > 8.0 * med_all
-            if has_flip or p95_a > 1.38 or (p95_s / p05_s) > 2.2 or has_degenerate:
+            if has_flip or p95_a > max_aniso or (p95_s / p05_s) > 2.2 or has_degenerate:
                 pts = fc[idx_arr]
                 ctr = pts.mean(axis=0)
                 cov = np.cov((pts - ctr).T)
@@ -1048,7 +1105,7 @@ def unwrap_lod0_fold_conformal(ob):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
-    bpy.ops.uv.pack_islands(margin=0.003)
+    bpy.ops.uv.pack_islands(margin=margin)
     bpy.ops.object.mode_set(mode="OBJECT")
 
     # Packer sometimes leaves the whole layout in a small corner of 0..1 (seen on 50 m platforms with one huge flat island:
@@ -2280,7 +2337,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
  SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
- GlobalLayerGlobalAO 1.2
+ GlobalLayerGlobalAO 0.6
  Color_1 0.72 0.58 0.60 1
  BCR_1 "{LAYERS['CliffBlocks_BCR']}"
  NMO_1 "{LAYERS['CliffBlocks_NMO']}"
@@ -2326,7 +2383,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 }}
 """
     sand_emat = f"""MatPBRMulti {{
- Color 0.397 0.352 0.279 1
+ Color 0.385 0.225 0.172 1
  SurfaceProperties "{{78A2340C9A594A54}}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{mask_ref}"
  GlobalNMOMap "{nmo_ref}"
@@ -2372,7 +2429,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 }}
 """
     sand_ref = f"{{{guid(asset + '_Sandstone.emat')}}}{rel_dir}/Data/{asset}_Sandstone.emat"
-    grey_emat = f'MatPBRMulti : "{sand_ref}" {{\n Color 0.202 0.193 0.168 1\n}}\n'
+    grey_emat = f'MatPBRMulti : "{sand_ref}" {{\n Color 0.205 0.138 0.115 1\n}}\n'
 
     mat_files = [
         (f"{asset}.emat", guid(asset + ".emat"), red_emat),
@@ -2402,7 +2459,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 }}
 """
         terr_sand = f"""MatTerrainObject : "{{003244BB00581E06}}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {{
- Color 0.397 0.352 0.279 1
+ Color 0.385 0.225 0.172 1
  BCRMap "{LAYERS['RockPorousCream_BCR']}"
  NMOMap "{LAYERS['RockPorous_NMO']}"
  GlobalMapsUVTransform MatUVTransform {{
@@ -2416,7 +2473,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 }}
 """
         terr_sand_ref = f"{{{guid(asset + '_Sandstone_terrain.emat')}}}{rel_dir}/Data/{asset}_Sandstone_terrain.emat"
-        terr_grey = f'MatTerrainObject : "{terr_sand_ref}" {{\n Color 0.202 0.193 0.168 1\n}}\n'
+        terr_grey = f'MatTerrainObject : "{terr_sand_ref}" {{\n Color 0.205 0.138 0.115 1\n}}\n'
         mat_files += [
             (f"{asset}_terrain.emat", guid(asset + "_terrain.emat"), terr_red),
             (f"{asset}_Sandstone_terrain.emat", guid(asset + "_Sandstone_terrain.emat"), terr_sand),
@@ -2650,6 +2707,9 @@ def process_spec(spec, rebake_existing: bool = False):
         self_ix = count_self_intersections(ob_lod0.data)
         log(f"  LOD0 self_ix={self_ix}")
         if self_ix > 25:
+            self_ix = relax_self_intersections(ob_lod0.data)
+            log(f"  LOD0 self_ix after local relax={self_ix}")
+        if self_ix > 25:
             log(f"  WARNING: {asset} LOD0 self_ix={self_ix} > 25, rebuilding with amp_scale=0.55")
             bpy.data.objects.remove(ob_lod0, do_unlink=True)
             bpy.data.objects.remove(hp, do_unlink=True)
@@ -2675,7 +2735,7 @@ def process_spec(spec, rebake_existing: bool = False):
                 raise RuntimeError(f"{asset} LOD0 has {self_ix} self-intersections (> 25) even at amp_scale=0.55!")
 
         # Clean single fold-aligned conformal UVMap on LOD0
-        uv_m = unwrap_lod0_fold_conformal(ob_lod0)
+        uv_m = unwrap_lod0_fold_conformal(ob_lod0, **spec.get("uv_cfg", {}))
 
         # Build Collider & Occluders & LOD1..LOD6
         ob_col, col_report = build_collider(ob_lod0, asset, spec["utm_tris"])

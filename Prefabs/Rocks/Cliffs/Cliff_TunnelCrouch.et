@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "B87023CD20FF5BDE"
+ components {
+  MeshObject "{DC6DDD1358344E1A}" {
+   Object "{4C707860A66D1B93}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Cliff_TunnelCrouch.xob"
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
+  }
+  RigidBody "{DEABB236CCA48026}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

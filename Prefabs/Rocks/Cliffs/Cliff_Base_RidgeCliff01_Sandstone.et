@@ -1,0 +1,25 @@
+GenericEntity : "{CBD7B8C6D77E3D3C}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff01.et" {
+ ID "7A8A49889E25A5BE"
+ components {
+  MeshObject "{9921797AE573E6A0}" {
+   Materials {
+    MaterialAssignClass "{DF1F5D83FDE500C7}" {
+     SourceMaterial "Cliff_RidgeCliff01"
+     AssignedMaterial "{FDB083E6C70F83AC}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff01/Data/Cliff_RidgeCliff01_Sandstone.emat"
+    }
+    MaterialAssignClass "{5FC4E3FF5229E8F9}" {
+     SourceMaterial "Cliff_RidgeCliff01_p2"
+     AssignedMaterial "{FDB083E6C70F83AC}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff01/Data/Cliff_RidgeCliff01_Sandstone.emat"
+    }
+    MaterialAssignClass "{B507F68C3A2C6883}" {
+     SourceMaterial "Cliff_RidgeCliff01_p3"
+     AssignedMaterial "{FDB083E6C70F83AC}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff01/Data/Cliff_RidgeCliff01_Sandstone.emat"
+    }
+    MaterialAssignClass "{8CCFAD1B482DFADF}" {
+     SourceMaterial "Cliff_RidgeCliff01_p4"
+     AssignedMaterial "{FDB083E6C70F83AC}Prefabs/Rocks/Cliffs/Cliff_RidgeCliff01/Data/Cliff_RidgeCliff01_Sandstone.emat"
+    }
+   }
+  }
+ }
+}

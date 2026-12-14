@@ -173,3 +173,22 @@ Added 11 cliffs (6 wide 50 m cliffs with terrain-top slots + 45 `Rock_Debris_*` 
 | Cliff_DesertRockSpire03 | 19.4 × 17.3 × 25.0 | 125,000 | 488 | 65.21 m | 62.8 | 43.5 / 26.1 / 23.3 / 18.6 | 16,000 tris, decimate, dev. 0.010 m mean | 7.5 × 6.5 × 11.5; 2.0 × 5.5 × 10.5; 7.0 × 3.0 × 5.0 | Rock-only |
 | Cliff_DesertRockSpire04 | 16.6 × 13.5 × 25.0 | 125,486 | 294 | 48.73 m | 84.1 | 32.5 / 19.5 / 17.4 / 13.9 | 15,998 tris, decimate, dev. 0.007 m mean | 5.0 × 4.0 × 21.0; 2.0 × 4.5 × 9.5; 1.0 × 6.0 × 13.0 | Rock-only |
 | Cliff_DesertRockSpire05 | 19.2 × 16.8 × 25.0 | 125,000 | 414 | 61.24 m | 66.9 | 40.8 / 24.5 / 21.9 / 17.5 | 16,000 tris, decimate, dev. 0.009 m mean | 6.0 × 6.0 × 17.0; 3.5 × 7.0 × 8.0; 5.5 × 2.5 × 9.0 | Rock-only |
+
+## Ridge cliffs (10 Tripo ridges, all 3 colors)
+
+`Cliff_RidgeCliff01`–`10`, 30 prefabs (`Cliff_Base_RidgeCliffNN[_Sandstone|_SandstoneGrey].et`), same D1 layer set as above.
+The sources had large featureless faces, so `Docs/blender/cliffs/prep_tripo_ridges.py` scales them to 50 m, remeshes them and
+stamps rock detail from donor walls onto those faces before `integrate_meshy_cliffs.py` runs.
+
+| Asset | Size (m) | LOD0 tris | UV islands | 1 UV unit | Mask px/m | Tiling base / R / G / B | Collider | Top / Debris |
+|---|---|---|---|---|---|---|---|---|
+| Cliff_RidgeCliff01 | 42.0 × 50.0 × 27.9 | 200,000 | 740 | 99.49 m | 41.2 | 66.3 / 39.8 / 35.5 / 28.4 | 20,000 tris | Rock-only |
+| Cliff_RidgeCliff02 | 40.2 × 50.0 × 25.9 | 200,000 | 710 | 93.80 m | 43.7 | 62.5 / 37.5 / 33.5 / 26.8 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff03 | 42.7 × 50.0 × 20.5 | 200,000 | 605 | 95.26 m | 43.0 | 63.5 / 38.1 / 34.0 / 27.2 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff04 | 50.0 × 34.1 × 20.4 | 200,000 | 683 | 91.08 m | 45.0 | 60.7 / 36.4 / 32.5 / 26.0 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff05 | 50.0 × 49.5 × 22.6 | 200,000 | 659 | 101.20 m | 40.5 | 67.5 / 40.5 / 36.1 / 28.9 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff06 | 47.1 × 50.0 × 16.3 | 199,998 | 824 | 92.26 m | 44.4 | 61.5 / 36.9 / 33.0 / 26.4 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff07 | 50.1 × 46.8 × 19.9 | 200,000 | 806 | 98.00 m | 41.8 | 65.3 / 39.2 / 35.0 / 28.0 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff08 | 50.1 × 30.8 × 20.0 | 200,000 | 924 | 89.28 m | 45.9 | 59.5 / 35.7 / 31.9 / 25.5 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff09 | 38.0 × 50.0 × 10.6 | 200,000 | 456 | 60.98 m | 67.2 | 40.7 / 24.4 / 21.8 / 17.4 | 20,000 tris | Terrain slot + debris |
+| Cliff_RidgeCliff10 | 28.4 × 50.0 × 19.2 | 200,000 | 653 | 85.03 m | 48.2 | 56.7 / 34.0 / 30.4 / 24.3 | 20,000 tris | Terrain slot + debris |

@@ -1,0 +1,64 @@
+MetaFileClass {
+ Name "{4C707860A66D1B93}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Cliff_TunnelCrouch.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F2500AE9CAEF2807}" {
+     SourceMaterial "Cliff_TunnelCrouch"
+     AssignedMaterial "{AC1C2E34D975E5FB}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch.emat"
+    }
+    MaterialAssignClass "{6E4C48E703A8693D}" {
+     SourceMaterial "Cliff_TunnelCrouch_p2"
+     AssignedMaterial "{AC1C2E34D975E5FB}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch.emat"
+    }
+    MaterialAssignClass "{44A253BC8DE7C355}" {
+     SourceMaterial "Cliff_TunnelCrouch_p3"
+     AssignedMaterial "{AC1C2E34D975E5FB}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch/Data/Cliff_TunnelCrouch.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cliff_TunnelCrouch {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cliff_TunnelCrouch {
+     LayerPreset "RockFireView"
+     SurfaceProperties {
+      "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{33A71CDE933C94EB}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{FC70D9B0E0E26123}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{683CC6297749FE42}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6D098A803580E2D5}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{468D4E4D3870ED69}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{5B5D56C750B080A2}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{2EE95BDAA33A63F7}" {
+   }
+  }
+ }
+}

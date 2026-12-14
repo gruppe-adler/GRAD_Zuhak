@@ -311770,6 +311770,11 @@ $grp GenericEntity : "{10A3D6B2AA05E11A}Prefabs/Rocks/Cliffs/Cliff_Base_DesertFo
   angles 0 -22.223 0
   scale 2.11
  }
+ {
+  coords 580.606 132.743 1536.529
+  angles 6.675 61.734 0
+  scale 1.983
+ }
 }
 $grp GenericEntity : "{119A72D174C9DF6A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_SandstoneGrey.et" {
  {
@@ -311829,6 +311834,20 @@ $grp GenericEntity : "{12660A7E9C17899F}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
  {
   coords 126.08 -5.474 819.064
   angles 0 154.065 0
+ }
+ {
+  coords 1776.448 -23.003 1809.399
+  angles 0 -32.986 0
+  scale 1.83
+ }
+ {
+  coords 1260.729 -2.534 1271.151
+  angles 8.618 0 0
+  scale 1.66
+ }
+ {
+  coords 1331.183 -18.761 1252.478
+  angles 13.594 1.196 5.077
  }
 }
 $grp GenericEntity : "{153E7C2A26A2C0BD}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedCanyonWall_SandstoneGrey.et" {
@@ -311912,6 +311931,20 @@ $grp GenericEntity : "{230D977EE2257159}Prefabs/Rocks/Cliffs/Cliff_Base_Weathere
   angles 0 146.484 0
   scale 1.75
  }
+ {
+  coords 1315.405 120.64 1798.45
+  scale 2.04
+ }
+ {
+  coords 1270.575 204.42 2044.537
+  angles 0 36.827 0
+  scale 2.17
+ }
+ {
+  coords 1288.759 174.516 2047.253
+  angles 0 64.888 0
+  scale 2.48
+ }
 }
 $grp GenericEntity : "{25DE64834BEA2EAC}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCliffSolid02_Sandstone.et" {
  {
@@ -311937,6 +311970,11 @@ $grp GenericEntity : "{25DE64834BEA2EAC}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
  {
   coords 320.418 -9.337 965.523
  }
+}
+GenericEntity : "{26689EBA048EB5BA}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff03_Sandstone.et" {
+ coords 970.278 218.559 1990.27
+ angles 0 -135.264 0
+ scale 2.13
 }
 $grp GenericEntity : "{27DECF808825166A}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformF_SandstoneGrey.et" {
  {
@@ -312057,6 +312095,11 @@ $grp GenericEntity : "{285E028DDE2F58EF}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
   angles 0 38.531 0
   scale 2
  }
+ {
+  coords 1584.719 -5.727 1509.333
+  angles 0 -51.953 0
+  scale 1.88
+ }
 }
 $grp GenericEntity : "{286908A1D4E7EBB7}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCliffSolid03_SandstoneGrey.et" {
  {
@@ -312097,6 +312140,11 @@ $grp GenericEntity : "{286908A1D4E7EBB7}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
   coords 1160.471 19.926 1340.086
   angles 0 -21.378 0
   scale 2.2
+ }
+ {
+  coords 1567.304 -14.029 1630.836
+  angles 0 -114.49 0
+  scale 2.29
  }
 }
 SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/HouseL/House_L_4_EP1.et" {
@@ -312216,6 +312264,11 @@ $grp GenericEntity : "{3086185FBD05977D}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
   coords 514.089 206.209 1734.28
   scale 2.16
  }
+ {
+  coords 1637.31 -44.423 1512.408
+  angles 0 -165.59 0
+  scale 1.59
+ }
 }
 $grp SCR_DestructibleBuildingEntity : "{356F79334AC4B4E9}Prefabs/Structures/Bulding/HouseC/House_C_4_EP1.et" {
  {
@@ -312300,6 +312353,11 @@ SCR_DestructibleBuildingEntity : "{4C2C7FEB6DE91EAF}Prefabs/Structures/Bulding/H
  coords 128.712 -10.04 741.791
  angles 0 63.209 0
 }
+GenericEntity : "{4C3462D92A0A0EB9}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff06_SandstoneGrey.et" {
+ coords 1514.164 8.855 1570.862
+ angles 0.529 -174.659 -5.641
+ scale 2.32
+}
 $grp GenericEntity : "{4EBC2766B769F7CE}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRockSpire04_SandstoneGrey.et" {
  {
   coords 1786.226 27.717 689.311
@@ -312322,10 +312380,35 @@ $grp GenericEntity : "{4EBC2766B769F7CE}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
   coords 560.656 12.106 1051.547
   scale 1.84
  }
+ {
+  coords 327.691 357.062 2042.503
+  scale 1.82
+ }
+ {
+  coords 334.29 348.173 2050.889
+  angles 0 -157.395 0
+  scale 1.87
+ }
+ {
+  coords 1579.1 -44.729 1434.805
+  angles 0 -48.256 0
+  scale 1.87
+ }
+ {
+  coords 1266.397 169.565 2023.719
+  scale 2.86
+ }
 }
-GenericEntity : "{4F426DCBB394FB36}Prefabs/Rocks/Cliffs/Cliff_Base_DesertMesaFragment_SandstoneGrey.et" {
- coords 352.529 -44.866 802.812
- angles 0 -29.578 0
+$grp GenericEntity : "{4F426DCBB394FB36}Prefabs/Rocks/Cliffs/Cliff_Base_DesertMesaFragment_SandstoneGrey.et" {
+ {
+  coords 352.529 -44.866 802.812
+  angles 0 -29.578 0
+ }
+ {
+  coords 1594.565 -56.237 1488.016
+  angles 0 127.355 0
+  scale 2.43
+ }
 }
 $grp GenericEntity : "{571242425051C1CC}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCitadel_SandstoneGrey.et" {
  {
@@ -312400,6 +312483,14 @@ $grp GenericEntity : "{573F2A450B146F4A}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
   coords 543.448 205.384 1712.77
   scale 2.02
  }
+ {
+  coords 994.73 174.702 1734.204
+  scale 1.81
+ }
+ {
+  coords 1279.076 167.675 2023.369
+  scale 2.66
+ }
 }
 GenericEntity : "{586E07EEA880EE5A}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedDesertEscarpment_Sandstone.et" {
  coords 481.855 71.614 1320.509
@@ -312469,6 +312560,20 @@ $grp GenericEntity : "{58D5563DAB2CD31E}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedDe
   angles 0 45.574 0
   scale 1.944
  }
+ {
+  coords 934.262 192.016 1733.019
+  angles 13.623 -23.572 -5.867
+  scale 1.9
+ }
+ {
+  coords 630.404 111.223 1531.479
+  scale 1.58
+ }
+}
+GenericEntity : "{5A466FD1FCFB8D73}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff07_SandstoneGrey.et" {
+ coords 1102.133 117.858 1582.959
+ angles -17.132 125.611 0
+ scale 1.66
 }
 $grp GenericEntity : "{5AFFB2297631A992}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedDesertEscarpment_SandstoneGrey.et" {
  {
@@ -312528,6 +312633,24 @@ $grp GenericEntity : "{5AFFB2297631A992}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedDe
   angles 13.28 77.738 20.228
   scale 1.87
  }
+ {
+  coords 965.652 149.826 1690.968
+  angles 0 -15.14 0
+  scale 2.14
+ }
+ {
+  coords 840.944 130.982 1632.535
+  angles 0 116.509 0
+  scale 1.96
+ }
+ {
+  coords 1779.7 -27.596 1761.181
+ }
+ {
+  coords 1382.485 53.722 1649.406
+  angles 0 -103.09 0
+  scale 1.85
+ }
 }
 SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
  coords 75.97 9.472 860.232
@@ -312584,6 +312707,69 @@ $grp GenericEntity : "{5DFB76D483A48B66}Prefabs/Rocks/Cliffs/Cliff_Base_DesertSC
   coords 585.953 151.393 1621.863
   angles 13.955 -48.95 -3.893
   scale 2.81
+ }
+ {
+  coords 1417.284 35.724 1595.346
+  angles 2.662 -143.02 -3.53
+  scale 1.98
+ }
+ {
+  coords 1547.961 -1.911 1540.196
+  angles 0 -62.354 0
+  scale 1.99
+ }
+ {
+  coords 1293.135 149.663 1965.762
+  scale 2.27
+ }
+}
+$grp GenericEntity : "{5ED8C031D0F3EAF0}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff02_SandstoneGrey.et" {
+ {
+  coords 876.805 209.256 1764.443
+  angles 0 101.138 0
+  scale 1.92
+ }
+ {
+  coords 984.42 245.226 2036.122
+  angles 0 21.642 0
+  scale 1.89
+ }
+ {
+  coords 1636.224 -36.748 1727.883
+  angles 0 63.553 0
+  scale 2.37
+ }
+ {
+  coords 1660.779 -35.758 1623.554
+  angles 0 -151.83 0
+  scale 1.602
+ }
+ {
+  coords 1416.912 22.598 1556.207
+  angles 0 121.95 0
+  scale 1.93
+ }
+ {
+  coords 1464.07 62.056 1941.532
+  angles -2.827 98.177 -0.919
+  scale 2.24
+ }
+}
+$grp GenericEntity : "{616499C9E25A7605}Prefabs/Rocks/Cliffs/Cliff_Cut_DesertFortress_SandstoneGrey.et" {
+ {
+  coords 862.443 115.31 1540.142
+  angles 3.608 64.344 -2.066
+  scale 2.05
+ }
+ {
+  coords 1500.113 -30.541 1402.013
+  angles 0 -45.124 0
+  scale 2.41
+ }
+ {
+  coords 1531.02 36.697 1807.413
+  angles 0 -119.061 0
+  scale 2.23
  }
 }
 $grp GenericEntity : "{65DC9F503F63AF83}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedSandstoneWall_SandstoneGrey.et" {
@@ -312713,6 +312899,15 @@ $grp GenericEntity : "{6841BFE28E614CBD}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
   angles 0 12.344 0
   scale 2.34
  }
+ {
+  coords 1512.422 -15.632 1455.752
+  angles 0 -68.888 0
+  scale 2.17
+ }
+ {
+  coords 1570.957 7.051 1744.934
+  scale 1.64
+ }
 }
 SCR_DestructibleBuildingEntity : "{691658C517CB444E}Prefabs/Structures/Bulding/HouseC/House_C_12_EP2.et" {
  coords 129.054 3.362 834.592
@@ -312750,6 +312945,22 @@ $grp GenericEntity : "{6A78FB6922C806AE}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
   coords 142.499 213.414 1574.875
   angles 0 88.169 0
   scale 2.02
+ }
+ {
+  coords 308.466 358.192 2041.58
+  scale 2.07
+ }
+ {
+  coords 1621.081 -42.964 1504.766
+  scale 2.17
+ }
+ {
+  coords 1572.457 0.796 1753.51
+  scale 1.93
+ }
+ {
+  coords 1252.654 202.521 2030.708
+  scale 2.33
  }
 }
 $grp GenericEntity : "{710A16EA44816502}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformB_Sandstone.et" {
@@ -312848,6 +313059,19 @@ $grp GenericEntity : "{7E62AA0A1DF9FD78}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedRe
   angles 0 -72.82 0
   scale 2.29
  }
+ {
+  coords 864.159 144.113 1692.975
+  angles 0 -37.341 0
+  scale 1.99
+ }
+ {
+  coords 1515.45 -14.179 1484.959
+  scale 1.82
+ }
+ {
+  coords 1873.725 -8.348 2018.246
+  scale 2.6
+ }
 }
 $grp GenericEntity : "{7EC12563BA0073E0}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockCliff02_SandstoneGrey.et" {
  {
@@ -312920,6 +313144,11 @@ $grp GenericEntity : "{7F26144B98289FCD}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonM
   coords 1023.604 61.409 1471.667
   scale 2.17
  }
+ {
+  coords 1447.743 -53.593 1367.886
+  angles 0 4.729 0
+  scale 1.81
+ }
 }
 $grp GenericEntity : "{876AB60A8BF5D37B}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_Sandstone.et" {
  {
@@ -312971,6 +313200,33 @@ $grp GenericEntity : "{8CDB305FDD2E1609}Prefabs/Rocks/Cliffs/Cliff_Cut_CrimsonBa
   angles 0 111.907 0
   scale 2.08
  }
+ {
+  coords 1548.757 18.252 1792.824
+  angles 0 -120.502 0
+  scale 2.65
+ }
+ {
+  coords 1840.925 -53.177 1825.527
+  angles 0 137.251 0
+  scale 2.41
+ }
+}
+$grp GenericEntity : "{8DA09E31C7F57353}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff09_SandstoneGrey.et" {
+ {
+  coords 1318.039 160.393 1850.905
+  angles -1.608 44.579 6.295
+  scale 1.119
+ }
+ {
+  coords 895.606 83.305 1309.727
+  angles 0 53.171 0
+  scale 0.64
+ }
+ {
+  coords 1284.342 4.805 1339.946
+  angles 3.12 -22.501 9.182
+  scale 1.75
+ }
 }
 $grp GenericEntity : "{91D75E7CE521F8CD}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformG_SandstoneGrey.et" {
  {
@@ -312986,6 +313242,28 @@ $grp GenericEntity : "{91D75E7CE521F8CD}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   angles 8.783 0.38 2.907
   scale 1.51
  }
+ {
+  coords 1689.213 -32.193 1688.307
+  angles -2.141 42.743 15.866
+  scale 1.95
+ }
+}
+$grp GenericEntity : "{9605108DE05A1EF6}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformB_SandstoneGrey.et" {
+ {
+  coords 1587.324 29.134 1855.471
+  angles 0 0 6.665
+  scale 1.69
+ }
+ {
+  coords 1244.394 7.647 1288.142
+  angles 5.831 0 0
+  scale 1.186
+ }
+ {
+  coords 1310.047 -6.996 1265.047
+  angles 3.481 -0.2 9.345
+  scale 0.937
+ }
 }
 GenericEntity : "{9739CDAA55409398}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRockSpire03_Sandstone.et" {
  coords 1806.625 -14.094 722.077
@@ -313000,6 +313278,23 @@ $grp SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Buld
  {
   coords 97.803 3.519 818.15
   angles 0 -30.768 0
+ }
+}
+$grp GenericEntity : "{9A602F14D063F4B5}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff04_SandstoneGrey.et" {
+ {
+  coords 838.172 218.716 1840.942
+  angles 0.404 56.895 1.672
+  scale 2.046
+ }
+ {
+  coords 720.948 44.629 1403.306
+  angles 0 -6.445 5.171
+  scale 2.58
+ }
+ {
+  coords 1407.885 -27.059 1382.828
+  angles 18.692 22.046 -7.454
+  scale 1.64
  }
 }
 $grp GenericEntity : "{A56DBAAA8D2B932A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCitadel_Sandstone.et" {
@@ -313024,6 +313319,22 @@ $grp GenericEntity : "{A56DBAAA8D2B932A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonM
   scale 1.56
  }
 }
+$grp GenericEntity : "{A61F39247579A87A}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff10_SandstoneGrey.et" {
+ {
+  coords 1312.098 152.802 1900.851
+  angles -2.753 160.099 -25.302
+  scale 1.77
+ }
+ {
+  coords 891.109 69.015 1279.013
+  angles -2.747 -177.526 -0.119
+ }
+ {
+  coords 1865.136 -58.015 1806.118
+  angles 1.163 47.89 18.336
+  scale 2.15
+ }
+}
 $grp GenericEntity : "{A8948C893B618676}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedDesertCliffs_SandstoneGrey.et" {
  {
   coords 959.536 0.702 1177.943
@@ -313043,6 +313354,10 @@ $grp GenericEntity : "{A8948C893B618676}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedDes
   coords 558.702 209.944 1657.445
   angles 0 13.973 0
   scale 1.648
+ }
+ {
+  coords 1565.404 -18.794 1620.161
+  scale 3
  }
 }
 $grp GenericEntity : "{A89C7400D6A12A0D}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformA_SandstoneGrey.et" {
@@ -313123,6 +313438,11 @@ $grp GenericEntity : "{B774EB5248DB40AF}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedCa
   angles 0 90.33 0
   scale 1.63
  }
+ {
+  coords 952.621 175.595 1705.238
+  angles 0 -152.559 0
+  scale 1.66
+ }
 }
 SCR_DestructibleBuildingEntity : "{B7952ECEF4ADF8F8}Prefabs/Structures/Bulding/HouseC/House_C_11_EP1.et" {
  coords 137.422 -0.733 819.33
@@ -313162,6 +313482,31 @@ $grp SCR_DestructibleBuildingEntity : "{BCA7012AFAE5ACAC}Prefabs/Structures/Buld
 SCR_DestructibleBuildingEntity : "{C1EAE57BFC75D349}Prefabs/Structures/Bulding/HouseK/House_K_8_EP1_full.et" {
  coords 170.112 -8.693 760.217
  angles 0 -30 0
+}
+$grp GenericEntity : "{C50486391AC421C6}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff05_SandstoneGrey.et" {
+ {
+  coords 695.275 285.468 2041.007
+  angles 0 36.208 0
+  scale 1.84
+ }
+ {
+  coords 1434.901 7.678 1508.126
+  angles 0 -73.948 0
+  scale 2.138
+ }
+ {
+  coords 1610.809 -32.224 1534.951
+  angles 0 52.957 0
+  scale 1.54
+ }
+ {
+  coords 1706.068 61.549 2038.193
+  scale 2.5
+ }
+ {
+  coords 853.284 66.447 1454.953
+  scale 1.88
+ }
 }
 $grp GenericEntity : "{C64E5A22FAC180D6}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_Sandstone.et" {
  {
@@ -313224,6 +313569,16 @@ $grp GenericEntity : "{CA02135E92B1D3F2}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonB
   angles 0 -17.156 0
   scale 2.09
  }
+ {
+  coords 1530.511 -41.994 1443.668
+  angles 0 167.209 0
+  scale 2.49
+ }
+ {
+  coords 1597.007 -17.634 1606.856
+  angles 0 -176.346 0
+  scale 1.89
+ }
 }
 $grp GenericEntity : "{CB0ADBE0195DA6E4}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformH_Sandstone.et" {
  {
@@ -313234,6 +313589,10 @@ $grp GenericEntity : "{CB0ADBE0195DA6E4}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   coords 528.442 41.595 1225.673
   angles 0 55.79 0
  }
+}
+Building : "{CB18B477519977F6}Prefabs/Tunnels/TT/TT_C_Entry_Cliff_SandstoneGrey.et" {
+ coords 461.141 92.817 1347.037
+ angles 0 74.372 0
 }
 SCR_DestructibleBuildingEntity : "{CB9DB26B05802278}Prefabs/Structures/Bulding/HouseK/House_K_6_EP1_Full.et" {
  coords 159.004 -7.298 753.016
@@ -313315,6 +313674,11 @@ GenericEntity : "{D0D2F79A9EC46A22}Prefabs/Rocks/Cliffs/Cliff_Base_HorseshoeRidg
  angles 0 -11.027 0
  scale 1.72
 }
+GenericEntity : "{D3B9D2C53D8E4368}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff04_Sandstone.et" {
+ coords 1513.944 42.855 1862.974
+ angles -3.612 70.704 6.43
+ scale 2.02
+}
 SCR_DestructibleBuildingEntity : "{D40477EDC8FFDDA8}Prefarbs/USE_THIS_New_buildings/Shop_01_big_WinDoor.et" {
  coords 102.471 0 954.395
  angles 0 -24.199 0
@@ -313343,6 +313707,18 @@ $grp GenericEntity : "{D4C28C2E7C26847F}Prefabs/Rocks/Cliffs/Cliff_Cut_ErodedDes
   scale 1.555
  }
 }
+$grp GenericEntity : "{D67AE763614B7F14}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff08_SandstoneGrey.et" {
+ {
+  coords 277.28 382.319 2047
+  angles 15.632 3.118 7.97
+  scale 1.99
+ }
+ {
+  coords 1653.568 -35.353 1618.275
+  angles 15.705 -61.299 -0.777
+  scale 1.76
+ }
+}
 $grp GenericEntity : "{D8953EDF6E1715AB}Prefabs/Rocks/Cliffs/Cliff_Cut_DesertFortress_Sandstone.et" {
  {
   coords 703.621 -9.86 1048.611
@@ -313368,6 +313744,11 @@ $grp GenericEntity : "{DA13CE109F6ACC81}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   coords 225.641 16.051 1002.971
   angles 3.518 -31.12 -2.121
  }
+ {
+  coords 1684.737 -35.88 1715.496
+  angles 10.252 -23.331 13.631
+  scale 1.75
+ }
 }
 $grp GenericEntity : "{DACAD4946FCA212F}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRockSpire01_SandstoneGrey.et" {
  {
@@ -313391,6 +313772,15 @@ $grp GenericEntity : "{DACAD4946FCA212F}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
  {
   coords 508.738 217.784 1737.662
   scale 1.82
+ }
+ {
+  coords 1633.279 -44.054 1528.359
+  angles 0 -93.826 0
+  scale 2.11
+ }
+ {
+  coords 1251.745 205.224 2045.922
+  scale 2.38
  }
 }
 SCR_DestructibleBuildingEntity : "{DBC11A2E486977D6}Prefabs/Structures/Bulding/HouseC/House_C_11_EP2.et" {
@@ -313458,6 +313848,48 @@ $grp GenericEntity : "{DF7D34CED21D16AB}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   coords 718.23 41.063 1204.983
   angles 0 8.339 0
  }
+ {
+  coords 428.117 50.595 1206.649
+  angles 0 49.456 16.676
+  scale 1.63
+ }
+ {
+  coords 1162.997 3.071 1249.737
+  angles 9.129 0 3.227
+  scale 1.97
+ }
+ {
+  coords 1675.297 20.59 1905.179
+  angles 3.531 43.21 1.475
+  scale 1.69
+ }
+}
+$grp GenericEntity : "{E1D434FFE253F3FF}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff01_SandstoneGrey.et" {
+ {
+  coords 903.192 193.741 1748.01
+  angles 0 -44.242 0
+  scale 1.96
+ }
+ {
+  coords 1019.507 164.771 1738.21
+  angles 0 -144.195 0
+  scale 1.76
+ }
+ {
+  coords 1551.09 -13.827 1517.698
+  angles 0 44.031 0
+  scale 1.8
+ }
+ {
+  coords 1637.219 -26.55 1610.884
+  angles 0 -172.949 0
+  scale 1.95
+ }
+ {
+  coords 1467.815 -11.409 1484.059
+  angles 0 97.798 0
+  scale 1.958
+ }
 }
 SCR_DestructibleBuildingEntity : "{E37664A99BA0A360}Prefabs/Structures/Bulding/HouseK/House_K_1_EP1_Fulll.et" {
  coords 94.279 9.472 876.215
@@ -313478,6 +313910,11 @@ $grp GenericEntity : "{E93A2DEE4A9D1CA6}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   angles 4.873 0.704 -1.374
   scale 1.44
  }
+ {
+  coords 1312.186 -1.602 1325.468
+  angles -0.188 20.624 9.026
+  scale 1.195
+ }
 }
 $grp GenericEntity : "{ED282360EC53FB00}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCliffSolid06_Sandstone.et" {
  {
@@ -313493,6 +313930,32 @@ $grp GenericEntity : "{ED282360EC53FB00}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
 SCR_DestructibleBuildingEntity : "{F2BFC2A25264EC0C}Prefabs/Structures/Bulding/HouseC/House_C_4_Police.et" {
  coords 65.553 13.289 882.149
  angles 0 -125.13 0
+}
+$grp GenericEntity : "{F2C563AB46C8FFC4}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff03_SandstoneGrey.et" {
+ {
+  coords 610.848 179.895 1699.097
+  angles 0 -79.354 0
+  scale 1.75
+ }
+ {
+  coords 1540.704 -10.952 1474.871
+  angles 0 41.496 0
+  scale 1.64
+ }
+ {
+  coords 1641.24 -30.634 1584.347
+  angles 0 -139.958 0
+  scale 1.131
+ }
+ {
+  coords 1615.827 89.936 2043.175
+  scale 1.72
+ }
+ {
+  coords 1366.253 70.812 1703.395
+  angles 0 130.841 0
+  scale 1.729
+ }
 }
 SCR_DestructibleBuildingEntity : "{F402DC09138C8C85}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full.et" {
  coords 142.373 -6.938 746.009
@@ -313533,10 +313996,22 @@ $grp GenericEntity : "{FC8487B00A5554DA}Prefabs/Rocks/Cliffs/Cliff_Cut_CrimsonMe
   scale 1.984
  }
 }
-GenericEntity : "{FC891B4A6A50DF4D}Prefabs/Rocks/Cliffs/Cliff_Cut_CrimsonMesaCitadel_SandstoneGrey.et" {
- coords 15.988 115.677 1242.568
- angles 0 -112.149 0
- scale 1.9
+$grp GenericEntity : "{FC891B4A6A50DF4D}Prefabs/Rocks/Cliffs/Cliff_Cut_CrimsonMesaCitadel_SandstoneGrey.et" {
+ {
+  coords 15.988 115.677 1242.568
+  angles 0 -112.149 0
+  scale 1.9
+ }
+ {
+  coords 893.718 106.593 1491.393
+  angles -7.449 -108.256 -12.715
+  scale 1.87
+ }
+ {
+  coords 918.176 73.128 1357.257
+  angles 0 -75.894 0
+  scale 2.06
+ }
 }
 $grp GenericEntity : "{FCDDA0F8918A0EC3}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformD_Sandstone.et" {
  {

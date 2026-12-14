@@ -1,0 +1,15 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ DiffuseIBL 0.45 0.45 0.45 1
+ SpecularIBL 0.2 0.2 0.2 1
+ Color 0.205 0.138 0.115 1
+ MetalnessScale 0
+ Cull none
+ DisableFog 1
+ BCRMap "{0BA2EF8E42163077}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocksCream_BCR.edds"
+ NMOMap "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{64BA6E83E30CE259}" {
+  TilingU 8
+  TilingV 8
+ }
+}
