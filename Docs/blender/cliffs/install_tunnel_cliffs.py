@@ -10,6 +10,9 @@ world stays valid.
 """
 import glob, hashlib, json, math, os, re, shutil, sys, time
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from prefab_children_follow import follow
+
 ADDON = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 STAGE, PHASE = sys.argv[1], sys.argv[2]
 CLIFFS = 'Prefabs/Rocks/Cliffs'
@@ -247,7 +250,7 @@ def cliff_prefabs(v, swap):
                     dropped.append(1)
                     return ''
                 return m.group(0)
-            text = re.sub(r'  GenericEntity : "[^"]+" \{\n(?:   [^\n{]*\n)*  \}\n', stone, read(full(rel)))
+            text = re.sub(r'  GenericEntity : "[^"]+" \{\n(?:   [^\n{]*\n|   components \{\n(?:    [^\n]*\n)*?   \}\n)*  \}\n', stone, read(full(rel)))
             put(rel, text)
             if dropped:
                 print(rel, 'removed', len(dropped), 'stones in front of the mouth')
@@ -286,6 +289,11 @@ elif PHASE == 'prefabs':
         cliff_prefabs(v, swapped)
         for suffix in SUFFIXES:
             entry_prefab(v, suffix)
+        # the entry's cliff child, and any stone that came without the component
+        for suffix in SUFFIXES:
+            for rel in ('%s/Cliff_Tunnel%s%s.et' % (CLIFFS, v, suffix),
+                        '%s/%s%s.et' % (TT_PREFABS, VARIANTS[v], suffix)):
+                put(rel, follow(read(full(rel)))[0])
     print('prefabs written')
 else:
     raise SystemExit('phase: assets or prefabs')

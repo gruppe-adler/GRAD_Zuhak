@@ -21,6 +21,10 @@ MOUTH_OUT = 0.14    # the mouth is this much wider and higher than the ring: mor
                     # so the rock rim hides the end face and the first stretch of wall shows the cliff's own rock
 DEEP = 4.0          # from here on the passage uses a second earth slot, assigned to the material that takes no sky light:
                     # past the first metres a gap between dark probes can then not show up as a glowing band
+# the cliff's floor lies 6 cm under the pivot: the passage floor starts below it and rises to 0, so no step (and no end face
+# of the shell) shows at the mouth
+MOUTH_DROP = 0.09
+DROP_RUN = 0.45
 _finish = kit['finish']
 
 
@@ -30,9 +34,16 @@ def finish_deep(piece, *args, **kwargs):
     earth = next(i for i, m in enumerate(me.materials) if m.name == 'TT_Earth')
     deep = bpy.data.materials.get('TT_Earth_Deep') or bpy.data.materials.new('TT_Earth_Deep')
     me.materials.append(deep)
+    ground = next(i for i, m in enumerate(me.materials) if m.name == 'TT_Ground')
+    colour = me.color_attributes['Col']
     for f in me.polygons:
         if f.material_index == earth and f.center.y > DEEP:
             f.material_index = len(me.materials) - 1
+        # the cut end of the shell at the mouth: terrain material glows pale inside the cliff, use the mouth's rock
+        elif f.material_index == ground and f.center.y < 0.02 and f.normal.y < -0.9:
+            f.material_index = earth
+            for k in f.loop_indices:
+                colour.data[k].color = (*kit['EARTH_COL'][:3], kit['EARTH_COL'][3])
     return objs
 
 
@@ -80,7 +91,9 @@ def build(fam):
         if fam == 'S':                                  # the walk height rule: 2.32 within 0.5 m of the joint
             H += smooth(min(max((total - pos.y) / 0.5, 0.0), 1.0)) * smooth(min(max(pos.y / 0.5, 0.0), 1.0)) * 0.12
         wide = MOUTH_OUT * smooth(min(max((1.5 - pos.y) / 0.6, 0.0), 1.0))         # full up to 0.9 m, gone at 1.5 m
-        inners.append(mk(c['hw'] + max(0.10 * k, wide), H + wide, c['r']))
+        drop = MOUTH_DROP * (1.0 - smooth(min(max(pos.y / DROP_RUN, 0.0), 1.0)))
+        pos.z -= drop                                                              # the floor only: the crown stays
+        inners.append(mk(c['hw'] + max(0.10 * k, wide), H + wide + drop, c['r']))
     outers = [kit['offset'](q, kit['SHELL']) for q in inners]
     # tunnel UVs, the joint at texture 0
     kit['sweep'](p.bm, samples, inners, outers, mat=kit['MAT_EARTH'], us=[pos.y - total for pos, _ in samples])

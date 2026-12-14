@@ -188,6 +188,10 @@ Building {
   }
   GenericEntity : "{FAA56A3A41BFFEAB}Prefabs/Rocks/Cliffs/Cliff_TunnelWalk.et" {
    ID "31F361787ABA40EB"
+   components {
+    Hierarchy "{E36AF3F71E6D379F}" {
+    }
+   }
    coords 4.414 -1.399 0.050
    angles 0 42.00 0
   }

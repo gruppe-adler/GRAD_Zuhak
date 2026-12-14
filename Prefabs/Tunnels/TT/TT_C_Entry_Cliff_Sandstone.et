@@ -169,6 +169,10 @@ Building {
   }
   GenericEntity : "{81F8B74E84AA3DAF}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch_Sandstone.et" {
    ID "BAF5D02EDE3AF26E"
+   components {
+    Hierarchy "{79FEB2884CD4099E}" {
+    }
+   }
    coords -5.585 -0.897 -1.769
    angles 0 18.00 0
   }

@@ -150,6 +150,10 @@ Building {
   }
   GenericEntity : "{8120FFC38C10913D}Prefabs/Rocks/Cliffs/Cliff_TunnelProne.et" {
    ID "BBAEC16F7D78D067"
+   components {
+    Hierarchy "{9F225964E4343A8C}" {
+    }
+   }
    coords 0.178 -1.394 3.150
    angles 0 -114.00 0
   }

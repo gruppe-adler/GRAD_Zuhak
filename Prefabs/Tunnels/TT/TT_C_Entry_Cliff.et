@@ -169,6 +169,10 @@ Building {
   }
   GenericEntity : "{147E2A244E654A41}Prefabs/Rocks/Cliffs/Cliff_TunnelCrouch.et" {
    ID "A8DC080127FAAF36"
+   components {
+    Hierarchy "{81CC6D2CF0E3B18A}" {
+    }
+   }
    coords -5.585 -0.897 -1.769
    angles 0 18.00 0
   }

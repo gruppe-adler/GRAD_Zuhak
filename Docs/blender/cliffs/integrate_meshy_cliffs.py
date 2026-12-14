@@ -2623,6 +2623,7 @@ def prune_top_stones_et(prefab_base: str, max_count: int = 45):
     block_re = re.compile(
         r'  GenericEntity : "\{[0-9A-F]{16}\}Prefabs/Rocks/Debris/[^"]+" \{\n'
         r'   ID "[0-9A-F]{16}"\n'
+        r'(?:   components \{\n(?:    [^\n]*\n)*?   \}\n)?'
         r'   coords ([^\n]+)\n'
         r'   angles [^\n]+\n'
         r'   scale ([0-9.]+)\n'

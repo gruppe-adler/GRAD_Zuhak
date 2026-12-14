@@ -49,6 +49,7 @@ class GZ_MenuEntry
 	bool m_bSteer;		// a two-opening piece: it has a turn and a length
 	float m_fTurn;		// degrees, right positive, from the heading it is joined at
 	float m_fAhead;		// metres ahead of the joint to its far opening
+	float m_fRise;		// metres its far opening lies above the joint, negative below
 }
 
 //! One piece of the catalog that fits the open end, with ALL its sides (the openings it can be joined by, each a pose)
@@ -194,6 +195,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	protected string m_sLastAsset;			// the piece placed last, offered first at the next open end
 	protected float m_fLastTurn;
 	protected int m_iLastMove;
+	protected int m_iLastLevel;		// the piece placed last led up (1), down (-1) or neither (0)
 	protected bool m_bTypeOpen;				// the other types are shown on the strip (only while navigating with Up / Down)
 	protected int m_iTypeOpenTick;
 	protected float m_fChipX;				// layout of the key strip
@@ -1523,6 +1525,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		m_sLastAsset = def.m_sName;
 		m_fLastTurn = entry.m_fTurn;
 		m_iLastMove = entry.m_iMove;
+		m_iLastLevel = LevelOf(entry);
 		Print(string.Format("GZ_TunnelSnapTool: placed %1 (opening %2) onto %3 opening %4", def.m_sName, entry.m_iSocket + 1, targetName, targetSocket + 1));
 
 		// take the new piece into the picture, then see what is left open on it
@@ -1576,6 +1579,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		bool toTheRight = vector.Dot(farDir, right) > 0;
 		entry.m_bSteer = true;
 		entry.m_fAhead = along;
+		entry.m_fRise = rise;
 		entry.m_fTurn = turn;
 		if (!toTheRight)
 			entry.m_fTurn = -turn;
@@ -1968,8 +1972,21 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Which side of a piece comes nearest to a turn and a walk / crouch / prone kind
-	protected int PickSide(GZ_Asset asset, float turn, int move)
+	//! 1: the piece leads up, -1: down, 0: stays level
+	protected int LevelOf(GZ_MenuEntry entry)
+	{
+		if (entry.m_fRise > 0.3)
+			return 1;
+
+		if (entry.m_fRise < -0.3)
+			return -1;
+
+		return 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Which side of a piece comes nearest to a turn, a walk / crouch / prone kind and a direction up or down
+	protected int PickSide(GZ_Asset asset, float turn, int move, int level)
 	{
 		int best = 0;
 		float bestScore = 100000;
@@ -1977,6 +1994,9 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		{
 			float score = 0;
 			if (entry.m_iMove != move)
+				score += 10000;
+
+			if (LevelOf(entry) != level)
 				score += 1000;
 
 			if (entry.m_bSteer)
@@ -2011,7 +2031,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		if (found >= 0)
 		{
 			m_iAsset = found;
-			m_iSide = PickSide(m_aAssets[found], m_fLastTurn, m_iLastMove);
+			m_iSide = PickSide(m_aAssets[found], m_fLastTurn, m_iLastMove, m_iLastLevel);
 			return;
 		}
 
@@ -2043,7 +2063,73 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Tab / Q: the next / previous side of the same piece (another of its openings joins the open end)
+	//! + / -: a piece that leads up / down. The selected piece turned round if it does that, else a slope (the plain
+	//! one before its variants) of the open end's size, else any piece that changes height that way
+	protected void LevelStep(int level)
+	{
+		GZ_MenuEntry current = SelectedEntry();
+		if (!current)
+			return;
+
+		if (LevelOf(current) == level)
+		{
+			SetHud("Already leads that way (PgUp / PgDn: other pieces)");
+			return;
+		}
+
+		// the size of the open end, not of the selected piece: that one may be a transition into another size
+		int stance = 0;
+		if (m_MenuDef.m_iSize == GZ_TunnelSize.C)
+			stance = 1;
+		else if (m_MenuDef.m_iSize == GZ_TunnelSize.P)
+			stance = 2;
+
+		int group = m_aAssets[m_iAsset].m_iGroup;
+		int bestAsset = -1;
+		int bestSide = -1;
+		float bestScore = 1000000;
+		foreach (int a, GZ_Asset asset : m_aAssets)
+		{
+			foreach (int s, GZ_MenuEntry entry : asset.m_aSides)
+			{
+				if (entry.m_iMove != stance || LevelOf(entry) != level)
+					continue;
+
+				float score = Math.AbsFloat(entry.m_fTurn) + 0.01 * asset.m_sName.Length();
+				if (a != m_iAsset)
+				{
+					score += 1000;
+					if (asset.m_iGroup != group)
+						score += 1000;
+				}
+
+				if (!asset.m_sName.Contains("Slope"))
+					score += 3000;
+
+				if (score < bestScore)
+				{
+					bestScore = score;
+					bestAsset = a;
+					bestSide = s;
+				}
+			}
+		}
+
+		if (bestAsset < 0)
+		{
+			string way = "down";
+			if (level > 0)
+				way = "up";
+
+			SetHud("No piece leading " + way + " fits this open end");
+			return;
+		}
+
+		SelectVariant(bestAsset, bestSide);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! V: the next / previous side of the same piece (another of its openings joins the open end)
 	protected void CycleSide(int dir)
 	{
 		GZ_MenuEntry current = SelectedEntry();
@@ -2240,6 +2326,20 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Key codes are positions on the keyboard: numpad +, the + key of a German layout, the = + key of a US one
+	protected bool IsPlusKey(int code)
+	{
+		return code == 78 || code == 27 || code == 13;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Numpad -, the - key of a German layout, the - key of a US one
+	protected bool IsMinusKey(int code)
+	{
+		return code == 74 || code == 53 || code == 12;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
 	{
 		// The first keys that reach the tool are logged, to see which ones the editor keeps for itself (ctrl+x is its Cut)
@@ -2351,8 +2451,12 @@ class GZ_TunnelSnapTool : WorldEditorTool
 				PieceStep(-1);
 			else if (key == KeyCode.KC_NEXT)
 				PieceStep(1);
-			else if (key == KeyCode.KC_TAB)
+			else if (key == KeyCode.KC_V)
 				CycleSide(1);
+			else if (IsPlusKey(key))
+				LevelStep(1);
+			else if (IsMinusKey(key))
+				LevelStep(-1);
 			else if (key == KeyCode.KC_1)
 				StanceJump(0);
 			else if (key == KeyCode.KC_2)
@@ -2531,9 +2635,11 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		GZ_MenuEntry current = SelectedEntry();
 		float turn = 0;
 		int move = 0;
+		int level = 0;
 		if (current)
 		{
 			move = current.m_iMove;
+			level = LevelOf(current);
 			if (current.m_bSteer)
 				turn = current.m_fTurn;
 		}
@@ -2546,7 +2652,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 			if (asset.m_iGroup != group)
 				continue;
 
-			int side = PickSide(asset, turn, move);
+			int side = PickSide(asset, turn, move, level);
 			GZ_MenuEntry entry = asset.m_aSides[side];
 			float score = 0;
 			if (entry.m_iMove != move)
@@ -2600,7 +2706,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 			turn = current.m_fTurn;
 
 		int next = members[(at + dir + members.Count()) % members.Count()];
-		SelectVariant(next, PickSide(m_aAssets[next], turn, current.m_iMove));
+		SelectVariant(next, PickSide(m_aAssets[next], turn, current.m_iMove, LevelOf(current)));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2948,7 +3054,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	//!   TYPE     only the chosen type; the other types appear while you navigate with Up / Down
 	//!   STEER    (normal tunnel) the turn levels, left to right, Left / Right moves along them
 	//!   PIECE    (every other type) the pieces of the type, Left / Right moves along them
-	//!   OPTIONS  stance (1 2 3), side (Tab), piece within the type (PgUp / PgDn)       KEYS  the rest
+	//!   OPTIONS  stance (1 2 3), side (V), up / down (+ -), piece within the type (PgUp / PgDn)       KEYS  the rest
 	//! Keycaps are bright when the key does something now, dim when it can't here, blue for the current choice.
 	protected void DrawMenu()
 	{
@@ -3132,7 +3238,8 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		AddKeyCap(world, "2", string.Format("crouch %1", crouchers), stanceCrouch);
 		AddKeyCap(world, "3", string.Format("prone %1", pronePieces), stanceProne);
 		int sides = chosen.m_aSides.Count();
-		AddKeyCap(world, "Tab", string.Format("side %1/%2", m_iSide + 1, sides), AvailState(sides > 1));
+		AddKeyCap(world, "V", string.Format("side %1/%2", m_iSide + 1, sides), AvailState(sides > 1));
+		AddKeyCap(world, "+ / -", "up / down", 0);
 		AddKeyCap(world, "PgUp/PgDn", string.Format("piece %1/%2", at + 1, members.Count()), AvailState(members.Count() > 1));
 
 		// KEYS: the rest

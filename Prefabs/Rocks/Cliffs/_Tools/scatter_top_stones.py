@@ -14,6 +14,9 @@ import bpy, sys, os, re, math, random, time
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'Docs', 'blender', 'cliffs'))
+from prefab_children_follow import follow
+
 CLIFFS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEBRIS = os.path.join(os.path.dirname(CLIFFS), 'Debris')
 CLIFFS = os.environ.get('CLIFF_STAGE_DIR') or CLIFFS   # optional staging folder (integrate_meshy_cliffs.py); prefabs are read/written there
@@ -168,7 +171,7 @@ for prefab, suffix in targets:
                 '   scale %.2f' % q['s'],
                 '  }']
     out += [' }', '}']
-    data = nl.join('\n'.join(out).split('\n')).encode('utf-8')
+    data = follow(nl.join('\n'.join(out).split('\n')))[0].encode('utf-8')   # the stones move with the cliff
     for attempt in range(30):       # git clients and Workbench lock files for a moment
         try:
             with open(path, 'wb') as f:

@@ -54,14 +54,16 @@ TYPE     Normal tunnel (8)   [Up/Down] other types        <- only the chosen typ
 TYPE     Normal tunnel (8)  Dripstone cave (3)  Rooms (2)  Entries (1)  Cave breakthroughs (0)  Ends and caps (1)
 STEER    [Left/Right]  ... Curve_15 15L  Curve_10 10L  [Straight_4 ^]  Curve_10 10R  Turn90 90R ...      (normal tunnel: turn levels, left to right)
 PIECE    [Left/Right]  ... Hall_A ^  [Pass_Meander <>]  Jct_Island *3 ...                               (any other type: its pieces)
-OPTIONS  [1] walk (8)  [2] crouch (2)  [3] prone (0)  [Tab] side 1/2  [PgUp/PgDn] piece 2/8
+OPTIONS  [1] walk (8)  [2] crouch (2)  [3] prone (0)  [V] side 1/2  [+ / -] up / down  [PgUp/PgDn] piece 2/8
 KEYS     [Space] place  [X/Ctrl+X/Backspace] remove selected  [N/B] other open end (4)  [O] overlaps shown  [Esc] close
 ```
 - **N** picks the nearest open end (**B** the previous; again: the next nearest) and (no camera movement any more: the automatic camera jump/follow was removed on request); or click an open end (red balls = open ends, yellow = under the cursor). A 50% ghost of the chosen piece appears. The piece placed last is offered first; at the first end, the longest straight.
 - **Up / Down: TYPE** of piece (normal tunnel, dripstone cave, rooms, entries, cave breakthroughs, ends/caps). Only the chosen type is shown on the strip; its siblings appear while you navigate with Up/Down and fold away 1.5 s after the last press or on any other key. Types with nothing that fits are grey.
 - **Left / Right** work on the row under the type. **In the normal tunnel type: steer** (unchanged): the next turn level that leans further that way, the gentlest first; again = sharper; the opposite arrow eases back; the row shows the turn levels left to right (one piece per level, nearest the current length). **In every other type** there is no turn to steer: Left/Right move to the previous / next piece of that type (wrapping).
 - **PageUp / PageDown:** previous / next piece of the current type (the PIECE row, with a glyph `^ > < <> U *N` and how many of it already stand in the world).
-- **Tab:** next *side* of the current piece. A piece is one placement with all its sides: a curve has a left and a right side, a room one per fitting opening, a straight (symmetric) one.
+- **+ / -:** a piece that leads up / down: the selected one turned round, else a slope of the same size. The direction
+  is kept for the next pieces. Numpad or the main + / - keys.
+- **V:** next *side* of the current piece (Tab never reached the tool). A piece is one placement with all its sides: a curve has a left and a right side, a room one per fitting opening, a straight (symmetric) one.
 - **1 / 2 / 3:** walking / crouching / prone option (the passage after the piece; `TT_Trans_S_C` is the crouch option at a standing end). The numbers say how many pieces of the current type offer each.
 - **Space** (or Enter) places the piece (one undo step, current layer). With "Chain" on, the next open end is chosen automatically.
 - **Remove: X, Ctrl+X, Backspace or Delete** (whichever the editor lets through; Ctrl+X is the editor's own Cut and Delete its own delete, so the tool may not get those) deletes the selected pieces of the kit (the one you just placed is selected; undoable) and selects the open end that comes free again, so a wrong piece is replaced with one more key. Only pieces of the kit are deleted. The log prints the first 60 keys that reach the tool (`SP_TunnelSnapTool: key <code> (ctrl, alt, shift)`), so you can see which keys the editor keeps.

@@ -22,11 +22,16 @@ blend material.
 3. Cut the terrain hole with the Terrain Tool along the passage (table). It lies inside the rock.
 4. Connect it: select it as the start (or as an end for connect mode) in the generator, or snap pieces onto opening "1".
 
-Move and rotate the **entry** (the root). The cliff is its child; `Prefabs/Rocks/Cliffs/Cliff_Tunnel*.et` can be placed on
+Move and rotate the **entry** (the root). The cliff is its child, and it and its loose stones carry a `Hierarchy`
+component so that they follow (the installer adds it, `cliffs/prefab_children_follow.py`). Pieces the generator has
+already placed are separate entities and stay where they are. `Prefabs/Rocks/Cliffs/Cliff_Tunnel*.et` can be placed on
 its own, but then there is no tunnel behind the mouth.
 
 ## The mouth
 
+- The cliff's floor lies 6 cm under the pivot, so the passage floor starts 9 cm down and rises to 0 within 45 cm
+  (`MOUTH_DROP`, `DROP_RUN`). The cut end of the shell there wears the mouth material, not `TT_Ground`, which glowed as
+  a pale strip.
 - The passage is 14 cm wider and higher than the joint ring for its first metre, so the rock rim (6 cm over the ring)
   hides its end face and first stretch of wall. What shows there is the cliff.
 - The first 4 m use `Assets/Tunnels/TT/Data/TT_Earth_CliffMouth*.emat`: the cliff's rock layer in the prefab's colour,

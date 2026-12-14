@@ -188,6 +188,10 @@ Building {
   }
   GenericEntity : "{733B60423A120570}Prefabs/Rocks/Cliffs/Cliff_TunnelWalk_Sandstone.et" {
    ID "BDA645C09A805C4F"
+   components {
+    Hierarchy "{D1E6C9ED4D89BB38}" {
+    }
+   }
    coords 4.414 -1.399 0.050
    angles 0 42.00 0
   }
