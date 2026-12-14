@@ -18,17 +18,41 @@ Building {
  {
   GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
    ID "6D8827403C76BA58"
-   coords 0 0.775 3.5
+   coords 0 -0.9125 3.5
    angleY 180
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 1.025 8
+     }
+    }
+   }
   }
   GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
    ID "D4D5C19CF71130D1"
-   coords -1.7 0.775 1.8
+   coords -1.7 -0.9125 1.8
    angleY 90
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 1.025 8
+     }
+    }
+   }
   }
   GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et" {
    ID "8FD0BA8660B60E11"
-   coords 0.304 0.483 1.496
+   coords 0.304 -0.2585 1.496
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 2.917 8
+     }
+    }
+   }
   }
  }
 }

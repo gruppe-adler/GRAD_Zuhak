@@ -1,0 +1,1256 @@
+[
+ {
+  "name": "GZ_Canal_S_Straight_1",
+  "width": 0.15,
+  "tris": [
+   1150,
+   318,
+   98,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_5_L",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": 5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_5_R",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": -5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_10_L",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": 10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_10_R",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": -10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_15_L",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": 15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_15_R",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": -15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Outlet_L",
+  "width": 0.15,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Outlet_R",
+  "width": 0.15,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_T",
+  "width": 0.15,
+  "tris": [
+   3714,
+   1282,
+   322,
+   260
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.95,
+     1.0,
+     0.0
+    ],
+    "heading": -90.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Start",
+  "width": 0.15,
+  "tris": [
+   2454,
+   1038,
+   533,
+   503
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_End",
+  "width": 0.15,
+  "tris": [
+   1264,
+   356,
+   107,
+   83
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Bridge_1",
+  "width": 0.15,
+  "tris": [
+   4761,
+   1918,
+   970,
+   932
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Straight_1",
+  "width": 0.25,
+  "tris": [
+   1150,
+   318,
+   98,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_5_L",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": 5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_5_R",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": -5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_10_L",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": 10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_10_R",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": -10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_15_L",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": 15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_15_R",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": -15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Outlet_L",
+  "width": 0.25,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Outlet_R",
+  "width": 0.25,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_T",
+  "width": 0.25,
+  "tris": [
+   3586,
+   1282,
+   322,
+   260
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     1.0,
+     1.0,
+     0.0
+    ],
+    "heading": -90.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Start",
+  "width": 0.25,
+  "tris": [
+   2454,
+   1038,
+   533,
+   503
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_End",
+  "width": 0.25,
+  "tris": [
+   1264,
+   356,
+   107,
+   83
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Bridge_1",
+  "width": 0.25,
+  "tris": [
+   5222,
+   2050,
+   981,
+   943
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Straight_1",
+  "width": 0.35,
+  "tris": [
+   1150,
+   318,
+   98,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_5_L",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": 5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_5_R",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.04361,
+     0.99873,
+     0.0
+    ],
+    "heading": -5.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_10_L",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": 10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_10_R",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.08705,
+     0.99493,
+     0.0
+    ],
+    "heading": -10.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_15_L",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": 15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_15_R",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.13015,
+     0.98862,
+     0.0
+    ],
+    "heading": -15.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Outlet_L",
+  "width": 0.35,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Outlet_R",
+  "width": 0.35,
+  "tris": [
+   2064,
+   576,
+   176,
+   120
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_T",
+  "width": 0.35,
+  "tris": [
+   3458,
+   1282,
+   322,
+   260
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     1.05,
+     1.0,
+     0.0
+    ],
+    "heading": -90.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Start",
+  "width": 0.35,
+  "tris": [
+   2454,
+   1038,
+   533,
+   503
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_End",
+  "width": 0.35,
+  "tris": [
+   1264,
+   356,
+   107,
+   83
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Bridge_1",
+  "width": 0.35,
+  "tris": [
+   5404,
+   2126,
+   1021,
+   983
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ }
+]

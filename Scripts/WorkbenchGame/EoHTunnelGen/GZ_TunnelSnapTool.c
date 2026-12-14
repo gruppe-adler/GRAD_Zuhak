@@ -73,7 +73,7 @@ class GZ_HoverFoot
 	float m_fY1;
 }
 
-[WorkbenchToolAttribute(name: "Entrance Snap (hover)", description: "Grow tunnels and caves (the TT kit) from the open ends by keyboard: N picks an open end, Up/Down the type, Left/Right the turn, Space places, X removes. All keys are listed on the strip at the top left.", awesomeFontCode: 0xF0C1)]
+[WorkbenchToolAttribute(name: "Entrance Snap (hover)", description: "Grow tunnels and caves (the TT kit) from the open ends by keyboard: N picks an open end, Up/Down the type, Left/Right the turn, Space places, Backspace removes. All keys are listed on the strip at the top left.", awesomeFontCode: 0xF0C1)]
 class GZ_TunnelSnapTool : WorldEditorTool
 {
 	[Attribute("2.5", UIWidgets.EditBox, "How close, in metres, the cursor ray has to pass to an opening to pick it", category: "Snap")]
@@ -1186,7 +1186,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 			}
 		}
 
-		// the whole path selected, so X removes it
+		// the whole path selected, so Backspace removes it
 		m_API.ClearEntitySelection();
 		foreach (int s, IEntitySource selected : m_aPathMade)
 		{
@@ -2342,7 +2342,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	//------------------------------------------------------------------------------------------------
 	protected override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
 	{
-		// The first keys that reach the tool are logged, to see which ones the editor keeps for itself (ctrl+x is its Cut)
+		// The first keys that reach the tool are logged, to see which ones the editor keeps for itself (X and Ctrl+X are its own)
 		if (m_iKeysLogged < 60 && !isAutoRepeat)
 		{
 			m_iKeysLogged++;
@@ -2365,8 +2365,8 @@ class GZ_TunnelSnapTool : WorldEditorTool
 			return;
 		}
 
-		// any other key of the tool ends "another one": X then removes the selected path, which stays selected until then
-		if (key == KeyCode.KC_M || key == KeyCode.KC_N || key == KeyCode.KC_B || key == KeyCode.KC_X || key == KeyCode.KC_BACK || key == KeyCode.KC_DELETE || key == KeyCode.KC_ESCAPE)
+		// any other key of the tool ends "another one": Backspace then removes the selected path, which stays selected until then
+		if (key == KeyCode.KC_M || key == KeyCode.KC_N || key == KeyCode.KC_B || key == KeyCode.KC_BACK || key == KeyCode.KC_DELETE || key == KeyCode.KC_ESCAPE)
 			ForgetPath();
 
 		if (key == KeyCode.KC_M)
@@ -2397,9 +2397,13 @@ class GZ_TunnelSnapTool : WorldEditorTool
 			return;
 		}
 
-		// remove: X (also with ctrl), Backspace or Delete, whichever of them the editor lets through
-		if (key == KeyCode.KC_X || key == KeyCode.KC_BACK || key == KeyCode.KC_DELETE)
+		// remove: Backspace (or Delete, if the editor lets it through). X is an editor shortcut
+		if (key == KeyCode.KC_BACK || key == KeyCode.KC_DELETE)
 		{
+			// while an open end is being built on, Backspace means its piece: after placing, the one just placed
+			if (m_bMenuOpen && key != KeyCode.KC_DELETE)
+				SelectMenuPiece();
+
 			RemoveSelected();
 			return;
 		}
@@ -2710,7 +2714,29 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! X: delete the selected pieces of the kit (one undo step); the open end that comes free again where a removed piece was
+	//! Selects (only) the piece whose open end the menu is on
+	protected void SelectMenuPiece()
+	{
+		RefreshWorld();
+		m_API.ClearEntitySelection();
+		float nearest = 0.3;
+		IEntitySource owner;
+		foreach (GZ_HoverSocket socket : m_aAll)
+		{
+			float distance = vector.Distance(socket.m_vPos, m_vMenuPos);
+			if (distance >= nearest)
+				continue;
+
+			nearest = distance;
+			owner = m_aWorld[socket.m_iWorld].m_Src;
+		}
+
+		if (owner)
+			m_API.SetEntitySelection(owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Backspace: delete the selected pieces of the kit (one undo step); the open end that comes free again where a removed piece was
 	//! joined is selected, so a wrong piece is replaced with one more key
 	protected void RemoveSelected()
 	{
@@ -2731,7 +2757,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 
 		if (doomed.IsEmpty())
 		{
-			SetHud("Remove (X, Ctrl+X, Backspace) takes the selected pieces of the kit: none is selected");
+			SetHud("Backspace takes the selected pieces of the kit: none is selected");
 			return;
 		}
 
@@ -3080,7 +3106,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 				AddKeyCap(world, "Drag / Shift+Click", "opening to opening: path", AvailState(ends > 1));
 				if (!m_aPathMade.IsEmpty())
 					AddKeyCap(world, "Space", "another path", 2);
-				AddKeyCap(world, "X / Ctrl+X / Bksp", "remove selected piece", 0);
+				AddKeyCap(world, "Backspace", "remove selected piece", 0);
 				AddKeyCap(world, "M", "move a placed piece", 0);
 			}
 			else
@@ -3246,7 +3272,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 		NewRow();
 		AddRowLabel(world, "KEYS");
 		AddKeyCap(world, "Space", "place", AvailState(current != null));
-		AddKeyCap(world, "X / Ctrl+X / Bksp", "remove selected", 0);
+		AddKeyCap(world, "Backspace", "remove selected", 0);
 		AddKeyCap(world, "N/B", string.Format("other open end %1", ends), AvailState(ends > 1));
 		string overlaps = "shown";
 		if (m_bHideOverlaps)

@@ -1,0 +1,23 @@
+GenericEntity {
+ ID "846307D3EA653A8D"
+ components {
+  GZ_CanalPieceComponent "{B220B147119240BE}" {
+   m_fTurn 10
+  }
+  MeshObject "{0AE1529FCA1A8107}" {
+   Object "{1BF63ED053BA40A4}Assets/Structures/Irrigation/Canal/GZ_Canal_S_Curve_10_R.xob"
+   Materials {
+    MaterialAssignClass "{0054B364467A0135}" {
+     SourceMaterial "Canal_Water"
+     AssignedMaterial "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    }
+   }
+  }
+  RigidBody "{B53A03C89C3DA77C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ coords 0 -0.063 0
+}
