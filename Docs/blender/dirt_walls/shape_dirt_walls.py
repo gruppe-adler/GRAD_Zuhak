@@ -24,9 +24,10 @@ ONLY = args[args.index("--only") + 1].split(",") if "--only" in args else None
 HEIGHT = 2.6           # m, the same for every wall so segments line up (crown height, not the highest straw)
 # name: (source, height m). Round is the smooth-topped wall of the fourth reference.
 WALLS = {name: (src, HEIGHT) for name, src in
-         (("Long", "Long"), ("Short", "Short"), ("XS", "Short"), ("Round", "Low"))}
-XS_LEN = 1.35          # m
-BURY = 0.90            # m of stone footing below ground, so slopes show masonry instead of a gap
+         (("Long", "Long"), ("Short", "Short"), ("XS", "Pier"), ("Round", "Low"), ("LongB", "Gully"), ("ShortB", "Brick"))}
+# sources made from text have their own proportions: stretch them along the wall towards these lengths
+LENGTHS = {"XS": 1.3, "LongB": 3.9, "ShortB": 3.0}
+BURY = 1.50            # m of stone footing below ground, so slopes show masonry instead of a gap
 BODY = 0.85            # m, thickness of the mud body; the same for every wall so segments butt together
 VOXEL = 0.007          # m, the closed working mesh every cut is made on; 12 mm melted the cracks away
 PRE_TRIS = 420000      # the closed mesh is thinned to this before the cuts; step 2 makes the LOD0
@@ -203,6 +204,45 @@ def thin_out(ob, tris):
         apply_modifier(ob, "DECIMATE", ratio=tris / have, use_collapse_triangulate=True)
 
 
+def seal(ob):
+    """The manifold solver silently does nothing on a mesh with a single bad edge: drop the faces around any and
+    fill the holes until there is none."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    before = sum(not e.is_manifold for e in bm.edges)
+    for _ in range(10):
+        bad = [e for e in bm.edges if not e.is_manifold]
+        if not bad:
+            break
+        verts = {v for e in bad for v in e.verts}
+        bmesh.ops.delete(bm, geom=list({f for v in verts for f in v.link_faces}), context="FACES_ONLY")
+        bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_edges], context="VERTS")
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    left = sum(not e.is_manifold for e in bm.edges)
+    assert not left, f"{ob.name}: {left} non-manifold edges left"
+    if before:
+        log(f"  sealed {before} bad edges")
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+def cut(ob, cutter):
+    """A difference that has to take something away."""
+    def volume():
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        v = bm.calc_volume()
+        bm.free()
+        return v
+    before = volume()
+    boolean(ob, cutter, "DIFFERENCE")
+    after = volume()
+    assert after < before - 0.05, f"{ob.name}: the cut removed nothing ({before:.2f} -> {after:.2f} m3)"
+
+
 def mark_thin(ob):
     """Straw tufts are the only thin things on a wall: flag what has another surface within 2 cm behind it."""
     me = ob.data
@@ -234,8 +274,8 @@ def add_footing(wall):
         return [sum(a[max(0, i - 2):i + 3]) / len(a[max(0, i - 2):i + 3]) for i in range(len(a))]
 
     near, far = smooth(near), smooth(far)
-    outline = [(x0 + i * step, near[i] + 0.07) for i in range(n + 1)]
-    outline += [(x0 + i * step, far[i] - 0.07) for i in reversed(range(n + 1))]
+    outline = [(x0 + i * step, near[i] - 0.01) for i in range(n + 1)]
+    outline += [(x0 + i * step, far[i] + 0.01) for i in reversed(range(n + 1))]
     bm = bmesh.new()
     face = bm.faces.new([bm.verts.new((x, y, -BURY)) for x, y in outline])
     ext = bmesh.ops.extrude_face_region(bm, geom=[face])
@@ -254,18 +294,20 @@ def add_footing(wall):
         q = Vector((p.x / 0.30, p.y / 0.30, p.z / 0.20)) + warp * 0.35
         d = noise.voronoi(q, distance_metric="DISTANCE", exponent=2.5)[0]
         edge = d[1] - d[0]
-        bulge = min(1.0, edge / 0.14) * 0.05 - 0.035 + noise.noise(p * 19.0) * 0.008    # flat faces, sharp joints
+        bulge = min(1.0, edge / 0.14) * 0.055 - 0.022 + noise.noise(p * 19.0) * 0.008    # flat faces, sharp joints
         w = max(0.0, min(1.0, -p.z / 0.04))     # the top stays flat inside the wall
         moves.append(v.normal * bulge * w)
         stone.append(max(0.0, min(1.0, (edge - 0.07) / 0.08)))
+    mid = (sum(near) + sum(far)) / (2 * len(near))
     for v, d in zip(bm.verts, moves):
         v.co += d
+        v.co.y += math.copysign(0.09 * max(0.0, min(1.0, -v.co.z / 0.6)), v.co.y - mid)     # batter
     bm.to_mesh(foot.data)
     bm.free()
     attr = foot.data.attributes.new("stone", "FLOAT", "POINT")
     attr.data.foreach_set("value", np.array(stone, np.float32))
     foot.data.attributes.new("straw", "FLOAT", "POINT")
-    apply_modifier(foot, "DECIMATE", ratio=min(1.0, 9000 / (len(foot.data.polygons) * 2)))
+    apply_modifier(foot, "DECIMATE", ratio=min(1.0, 14000 / (len(foot.data.polygons) * 2)))
     foot.data.materials.append(bpy.data.materials["Outer"])
     foot.data.materials.append(bpy.data.materials["Broken"])
     boolean(wall, foot, "UNION")
@@ -286,13 +328,18 @@ def load(source, height):
             bpy.data.objects.remove(o)
 
     lo, hi = extent(high)
+    if hi.x - lo.x < hi.y - lo.y:
+        high.data.transform(Matrix.Rotation(math.pi / 2, 4, "Z"))
+        lo, hi = extent(high)
     h = hi.z - lo.z
     # the wall body's footprint, measured where there is neither mat nor top
     band = [v.co for v in high.data.vertices if lo.z + 0.35 * h < v.co.z < lo.z + 0.7 * h]
     ys = sorted(c.y for c in band)
     y0, y1 = ys[len(ys) // 50], ys[-len(ys) // 50]
     mat_z = sorted(v.co.z for v in high.data.vertices if v.co.y < y0 - 0.08 * (y1 - y0) or v.co.y > y1 + 0.08 * (y1 - y0))
-    cut = mat_z[len(mat_z) // 2] + 0.012 * h          # just above the mat, so Tripo's footing stones survive
+    # just above the mat, so Tripo's footing stones survive; without a mat only the very bottom goes
+    flat = mat_z and mat_z[len(mat_z) // 2] < lo.z + 0.12 * h
+    cut = (mat_z[len(mat_z) // 2] if flat else lo.z) + 0.012 * h
     log(f"{source}: ground mat cut at {(cut - lo.z) / h:.3f} of the height")
     s = height / (hi.z - cut)
     log(f"{source}: body {(y1 - y0) * s:.2f} m thick at true proportions, set to {BODY} m")
@@ -336,34 +383,6 @@ def level(obs, height):
         for v in ob.data.vertices:
             if v.co.z > 0:
                 v.co.z *= k
-
-
-def make_xs(short, lo, hi, weld):
-    """Both real ends of the short wall pushed together, so the extra short piece has no flat sawn end.
-    weld: the closed mesh is capped and fused; the bake source is only cut and joined."""
-    half = XS_LEN / 2
-    lap = 0.10
-    parts = []
-    for sign, end in ((-1, lo.x), (1, hi.x)):
-        part = duplicate(short, "xs_part")
-        bm = bmesh.new()
-        bm.from_mesh(part.data)
-        cut_x = end - sign * (half + lap)
-        bisect(bm, (cut_x, 0, 0), (sign, 0, 0), cap=weld)
-        if weld:
-            for f in bm.faces:
-                f.material_index = 0   # what shows of the join is wall face, not broken earth
-        bmesh.ops.translate(bm, verts=bm.verts, vec=(-end + sign * half, 0.012 * sign, -0.006 * (sign + 1)))
-        bm.to_mesh(part.data)
-        bm.free()
-        parts.append(part)
-    if not weld:
-        join(parts[0], parts[1:])
-        return parts[0]
-    boolean(parts[0], parts[1], "UNION")
-    remove(parts[1])
-    keep_islands(parts[0], 2000)
-    return parts[0]
 
 
 # ---------------------------------------------------------------- damage
@@ -633,7 +652,7 @@ def breached(wall, name, height, rnd):
     out = duplicate(wall, f"DirtWall_{name}_Breached")
     cutter, cx = breach_cutter(name, height, rnd)
     jagged(cutter, 0.045, 0.085, 3.2)
-    boolean(out, cutter, "DIFFERENCE")
+    cut(out, cutter)
     keep_islands(out, 2500)
     remove(cutter)
     grounded_only(out)
@@ -664,7 +683,7 @@ def rubble(wall, name, height, rnd):
     lo, hi = extent(wall)
     cutter = rubble_cutter(lo, hi, height, rnd)
     jagged(cutter, 0.06, 0.11, 2.6)
-    boolean(out, cutter, "DIFFERENCE")
+    cut(out, cutter)
     keep_islands(out, 1300)
     remove(cutter)
     grounded_only(out)
@@ -720,7 +739,7 @@ def gate(wall, rnd):
     cutter = prism([(-half, 0.025), (half, 0.025), (half, 3.6), (-half, 3.6)], -1.3, 1.3, "cutter")
     jagged(cutter, 0.04, 0.018, 3.0)
     cutter.data.materials[0] = wall.data.materials[0]   # plastered reveals, not broken earth
-    boolean(out, cutter, "DIFFERENCE")
+    cut(out, cutter)
     keep_islands(out, 1500)
     remove(cutter)
     inner = GATE_CLEAR / 2
@@ -736,14 +755,15 @@ def gate(wall, rnd):
 
 def prepare(name, source, height):
     base, high = load(source, height)
-    if name == "XS":
+    if name in LENGTHS:
         lo, hi = extent(base)
-        xs, xs_high = make_xs(base, lo, hi, True), make_xs(high, lo, hi, False)
-        remove(base)
-        remove(high)
-        base, high = xs, xs_high
+        k = max(0.75, min(1.3, LENGTHS[name] / (hi.x - lo.x)))
+        log(f"{name}: {hi.x - lo.x:.2f} m long from the source, stretched by {k:.2f}")
+        for ob in (base, high):
+            ob.data.transform(Matrix.Diagonal((k, 1, 1, 1)))
     level((base, high), height)
     thin_out(base, PRE_TRIS)
+    seal(base)
     mark_thin(base)
     high.name = high.data.name = f"HIGH_{name}"
     high.hide_render = True

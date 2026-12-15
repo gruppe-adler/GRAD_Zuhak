@@ -1,3 +1,307 @@
+$grp GenericEntity {
+ {
+  components {
+   MeshObject "{6B1E107356B04FFC}" {
+    Object "{128FF8D6E0B5D57D}Prefabs/Structures/DirtWall_01/DirtWall_01_Long.xob"
+   }
+  }
+  coords 435.177 -31.466 531.317
+  angles 0 -13.441 0
+ }
+ {
+  components {
+   MeshObject "{6B1E1073437E0C54}" {
+    Object "{5A8828CE2DB4CDDD}Prefabs/Structures/DirtWall_01/DirtWall_01_Long_Breached.xob"
+   }
+  }
+  coords 442.223 -31.428 533.005
+  angles 0 -18.923 0
+ }
+ {
+  components {
+   MeshObject "{6B1E10737BF4C83D}" {
+    Object "{B2AB362864773739}Prefabs/Structures/DirtWall_01/DirtWall_01_Long_Rubble.xob"
+   }
+  }
+  coords 445.597 -31.395 534.026
+  angles 0 -15.477 0
+ }
+}
+PolylineShapeEntity {
+ coords 432.621 -31.384 528.854
+ Points {
+  ShapePoint "{6B1E1071938743AF}" {
+   Position 0 0 0
+  }
+  ShapePoint "{6B1E107193874BD7}" {
+   Position 11.072 -0.053 -20.856
+  }
+  ShapePoint "{6B1E10718ED10E22}" {
+   Position 15.009 0 -17.836
+  }
+  ShapePoint "{6B1E10718967413C}" {
+   Position 15.556 0 -13.739
+  }
+  ShapePoint "{6B1E107189EA2AD4}" {
+   Position 30.99 0 -12.322
+  }
+  ShapePoint "{6B1E107184D351C6}" {
+   Position 38.395 0 -13.405
+  }
+  ShapePoint "{6B1E1071870CEED1}" {
+   Position 39.363 0 -8.282
+  }
+  ShapePoint "{6B1E107187B37BD3}" {
+   Position 39.77 0 2.639
+  }
+  ShapePoint "{6B1E107180FCFF24}" {
+   Position 40.197 0 27.363
+  }
+  ShapePoint "{6B1E107182198BA7}" {
+   Position 33.161 -0 27.434
+  }
+  ShapePoint "{6B1E1071BC94DB75}" {
+   Position 28.454 0 23.507
+  }
+  ShapePoint "{6B1E1071BF18A541}" {
+   Position 24.472 -0 16.879
+  }
+  ShapePoint "{6B1E1071BFA282E5}" {
+   Position 21.437 -0 12.046
+  }
+  ShapePoint "{6B1E1071B9A051AD}" {
+   Position 15.63 0 7.392
+  }
+  ShapePoint "{6B1E1071B8ED6C85}" {
+   Position 6.668 0 3.922
+  }
+  ShapePoint "{6B1E1071BB3901EE}" {
+   Position 0.547 0 0.797
+  }
+ }
+ LineColor 0 0 0 0
+ {
+  WallGeneratorEntity : "{E38AD35571449668}Prefabs/WEGenerators/Walls/GZ_WG_DirtWall.et" {
+   Flags 0x100003 0
+   coords 0 0 0
+   m_iSeed 26710
+   {
+    $grp GenericEntity : "{04F4587C7B739D2D}Prefabs/Structures/DirtWall_01/DirtWall_01_XS.et" {
+     {
+      coords 10.818 0.793 -20.378
+      angles 0 62.037 0
+     }
+     {
+      coords 14.331 0.648 -18.445
+      angles 0 -41.991 0
+     }
+     {
+      coords 30.379 1.082 -12.39
+      angles 0 -6.397 0
+     }
+     {
+      coords 37.924 1.3 -13.331
+      angles 0 8.99 0
+     }
+     {
+      coords 39.224 1.235 -9.708
+      angles 0 -84.406 0
+     }
+     {
+      coords 39.315 1.2 -8.77
+      angles 0 -84.406 0
+     }
+     {
+      coords 40.186 -0.236 26.735
+      angles 0 -89.024 0
+     }
+     {
+      coords 30.249 -0.27 24.905
+      angles 0 -217.906 0
+     }
+     {
+      coords 29.506 -0.279 24.326
+      angles 0 -217.906 0
+     }
+     {
+      coords 28.763 -0.279 23.747
+      angles 0 -217.906 0
+     }
+     {
+      coords 24.731 -0.124 17.34
+      angles 0 -240.575 0
+     }
+     {
+      coords 22.057 -0.036 13.025
+      angles 0 -237.67 0
+     }
+     {
+      coords 8.62 -0.073 4.682
+      angles 0 -201.288 0
+     }
+     {
+      coords 7.742 -0.083 4.34
+      angles 0 -201.288 0
+     }
+     {
+      coords 0.893 -0.031 0.972
+      angles 0 -206.876 0
+     }
+    }
+    $grp GenericEntity : "{2CE66C97BF2551CB}Prefabs/Structures/DirtWall_01/DirtWall_01_Long.et" {
+     {
+      coords 0 0 0
+      angles 0 62.037 0
+     }
+     {
+      coords 1.776 0.063 -3.346
+      angles 0 62.037 0
+     }
+     {
+      coords 3.552 0.157 -6.691
+      angles 0 62.037 0
+     }
+     {
+      coords 5.328 0.286 -10.037
+      angles 0 62.037 0
+     }
+     {
+      coords 9.042 0.594 -17.033
+      angles 0 62.037 0
+     }
+     {
+      coords 15.031 0.625 -17.816
+      angles 0 -82.656 0
+     }
+     {
+      coords 15.515 0.553 -14.057
+      angles 0 -6.397 0
+     }
+     {
+      coords 31.315 1.109 -12.285
+      angles 0 8.99 0
+     }
+     {
+      coords 38.854 1.34 -13.478
+      angles 0 -84.406 0
+     }
+     {
+      coords 39.55 0.977 -3.704
+      angles 0 -88.016 0
+     }
+     {
+      coords 39.852 0.478 7.111
+      angles 0 -89.024 0
+     }
+     {
+      coords 39.917 0.309 10.898
+      angles 0 -89.024 0
+     }
+     {
+      coords 40.122 -0.121 22.948
+      angles 0 -89.024 0
+     }
+     {
+      coords 40.202 -0.261 27.677
+      angles 0 -181.974 0
+     }
+     {
+      coords 28.019 -0.27 23.169
+      angles 0 -240.575 0
+     }
+     {
+      coords 21.553 -0.031 12.229
+      angles 0 -219.237 0
+     }
+     {
+      coords 18.618 -0.021 9.832
+      angles 0 -219.237 0
+     }
+     {
+      coords 15.682 -0.01 7.434
+      angles 0 -201.288 0
+     }
+     {
+      coords 12.151 -0.055 6.058
+      angles 0 -201.288 0
+     }
+     {
+      coords 6.864 -0.09 3.998
+      angles 0 -206.876 0
+     }
+    }
+    $grp GenericEntity : "{4B949917BF35C6CE}Prefabs/Structures/DirtWall_01/DirtWall_01_Round.et" {
+     {
+      coords 7.104 0.442 -13.382
+      angles 0 62.037 0
+     }
+     {
+      coords 11.26 0.847 -21.21
+      angles 0 -41.991 0
+     }
+     {
+      coords 19.28 0.704 -13.635
+      angles 0 -6.397 0
+     }
+     {
+      coords 23.387 0.824 -13.174
+      angles 0 -6.397 0
+     }
+     {
+      coords 39.407 1.167 -7.833
+      angles 0 -88.016 0
+     }
+     {
+      coords 39.782 0.678 2.979
+      angles 0 -89.024 0
+     }
+     {
+      coords 39.981 0.159 14.684
+      angles 0 -89.024 0
+     }
+     {
+      coords 40.051 0.015 18.816
+      angles 0 -89.024 0
+     }
+     {
+      coords 33.512 -0.297 27.446
+      angles 0 -217.906 0
+     }
+     {
+      coords 24.269 -0.099 16.519
+      angles 0 -237.67 0
+     }
+    }
+    $grp GenericEntity : "{B3A2BB365455FD48}Prefabs/Structures/DirtWall_01/DirtWall_01_Short.et" {
+     {
+      coords 27.495 0.979 -12.714
+      angles 0 -6.397 0
+     }
+     {
+      coords 35.057 1.231 -12.877
+      angles 0 8.99 0
+     }
+     {
+      coords 39.681 0.815 0.08
+      angles 0 -88.016 0
+     }
+     {
+      coords 36.415 -0.278 27.546
+      angles 0 -181.974 0
+     }
+     {
+      coords 26.158 -0.181 19.868
+      angles 0 -240.575 0
+     }
+     {
+      coords 3.483 -0.081 2.285
+      angles 0 -206.876 0
+     }
+    }
+   }
+  }
+ }
+}
 $grp SplineShapeEntity {
  auto_canal_primary_241 {
   coords 449.877 -29.667 488.115
@@ -177,10 +481,17 @@ $grp SplineShapeEntity {
   }
   LineColor 0.3 1 0.3 1
  }
+ {
+  coords 433.363 -31.421 530.198
+ }
 }
 SCR_DestructibleBuildingEntity : "{008FA6D11D66D718}Prefabs/Structures/Bulding/Shed/Shed_Ind04.et" {
  coords 477.964 -28.943 486.714
  angles 0 -36.479 0
+}
+GenericEntity : "{04F4587C7B739D2D}Prefabs/Structures/DirtWall_01/DirtWall_01_XS.et" {
+ coords 452.71 -31.414 535.809
+ angles 0 -13.265 0
 }
 $grp SCR_DestructibleBuildingEntity : "{08E7D4A8FDE0DB6E}Prefabs/Structures/Bulding/HouseL/House_L_1_EP1_Full.et" {
  {
@@ -201,7 +512,7 @@ SCR_DestructibleBuildingEntity : "{0A5D2A4328FC8D24}Prefabs/Structures/Bulding/H
  angles 0 47.987 0
 }
 Tree : "{124518D13290A687}Prefabs/Vegetation/Bush/b_salix_cinerea_0.et" {
- coords 514.562 -0 527.017
+ coords 514.562 0 527.017
 }
 Tree : "{1B72E3F82B36964B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_3s.et" {
  coords 489.376 0.037 530.83
@@ -223,6 +534,10 @@ $grp SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Buld
   angles 0 -113.049 0
  }
 }
+GenericEntity : "{2CE66C97BF2551CB}Prefabs/Structures/DirtWall_01/DirtWall_01_Long.et" {
+ coords 438.68 -31.47 532.086
+ angles 0 -15.917 0
+}
 SCR_DestructibleBuildingEntity : "{2D93D42C2F8B4F3D}Prefabs/Structures/Bulding/Favella Shed/F_Gray_Shed_05.et" {
  coords 451.372 0.5 497.752
  angles 0 -25.73 0
@@ -230,6 +545,10 @@ SCR_DestructibleBuildingEntity : "{2D93D42C2F8B4F3D}Prefabs/Structures/Bulding/F
 Tree : "{3672E1C327D422D0}Prefabs/Vegetation/Bush/b_salix_cinerea_1w_aut.et" {
  coords 528.737 0.096 535.784
  angles 0 -56.815 0
+}
+GenericEntity : "{4B949917BF35C6CE}Prefabs/Structures/DirtWall_01/DirtWall_01_Round.et" {
+ coords 448.783 -31.334 535.03
+ angles 0 -11.082 0
 }
 SCR_DestructibleBuildingEntity : "{4C2C7FEB6DE91EAF}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full_White.et" {
  coords 452.639 -30.762 519.584
@@ -290,4 +609,8 @@ $grp SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Buld
   coords 442.778 -29.225 469.776
   angles 0 -29.01 0
  }
+}
+GenericEntity : "{FA9AECE7FB03B5AE}Prefabs/Structures/DirtWall_01/DirtWall_01_Gate_USSR.et" {
+ coords 453.191 -31.336 535.944
+ angles 0 -12.156 0
 }

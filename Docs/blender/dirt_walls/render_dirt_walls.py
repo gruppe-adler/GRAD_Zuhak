@@ -12,7 +12,7 @@ from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 WORK, OUT = args[0], args[1]
-SHOTS = args[2].split(",") if len(args) > 2 else ["lineup", "Long", "Short", "XS", "Round", "Gate", "close"]
+SHOTS = args[2].split(",") if len(args) > 2 else ["lineup", "Long", "LongB", "Short", "ShortB", "XS", "Round", "Gate", "close"]
 
 bpy.ops.wm.open_mainfile(filepath=f"{WORK}/DirtWall_textured.blend")
 sc = bpy.context.scene
@@ -75,7 +75,7 @@ def shot(name, objs, places, eye, target, lens, size):
 
 for s in SHOTS:
     if s == "lineup":
-        names = [n for n in ("Long", "Short", "XS", "Round", "Gate") if f"DirtWall_{n}" in walls]
+        names = [n for n in ("Long", "LongB", "Short", "ShortB", "XS", "Round", "Gate") if f"DirtWall_{n}" in walls]
         objs = [walls[f"DirtWall_{n}"] for n in names]
         x, places = 0.0, []
         for o in objs:

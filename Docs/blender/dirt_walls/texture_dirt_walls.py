@@ -6,6 +6,9 @@ Reads <work_dir>/DirtWall_shapes.blend. Writes DirtWall_textured.blend, per mode
 report.json. No colour is baked: colour comes from tiling layers. The NMO is Tripo's surface (normals and
 occlusion) baked onto the game mesh; Tripo's colour only decided where the stone and straw layers go.
 
+--only <models> --tag <t> builds a subset into DirtWall_textured_<t>.blend, so several can run side by side;
+merge_dirt_walls.py joins them.
+
 Two materials share the mask:
   wall face     black = mud (fine cracks), R = large plates, G = stone, B = straw
   broken earth  black = broken earth,                        G = stone, B = straw
@@ -21,11 +24,15 @@ import numpy as np
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
-WORK, LAYERS = sys.argv[sys.argv.index("--") + 1:][:2]
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+WORK, LAYERS = ARGS[:2]
+ONLY = ARGS[ARGS.index("--only") + 1].split(",") if "--only" in ARGS else None
+TAG = "_" + ARGS[ARGS.index("--tag") + 1] if "--tag" in ARGS else ""
 ADDON = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 STONE_NMO = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Layers", "CliffLayer_StoneDark_NMO.tif")
-LOD0_TRIS = 170000            # step 3 splits the slots so none passes the XOB limit of 65k
+LOD0_TRIS = 170000            # most an intact wall gets; step 3 splits the slots so none passes the XOB limit of 65k
 LOD0_TRIS_DAMAGED = 200000
+TRIS_PER_M = 42000            # shorter pieces get proportionally fewer (plus their two ends)
 MASK = 2048
 BAKE = 4096                   # normal bake of the intact walls
 BAKE_DAMAGED = 2048           # the damaged states are seen less and there are twice as many
@@ -34,7 +41,7 @@ DIRT_OPACITY = 0.8
 HEIGHT = 2.6
 PLATES_SHARE = 0.35           # of the wall face
 # metres covered by one repeat of each layer
-TILE = {"Mud": 2.0, "Plates": 3.2, "Broken": 1.3, "Stone": 1.5, "Straw": 1.1}
+TILE = {"Mud": 2.0, "Plates": 1.8, "Broken": 1.3, "Stone": 1.5, "Straw": 1.1}
 FACE_LAYERS = ("Mud", "Plates", "Stone", "Straw")
 BROKEN_LAYERS = ("Broken", None, "Stone", "Straw")
 
@@ -58,7 +65,10 @@ def slot_names(ob):
 
 def reduce(ob):
     tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
-    budget = LOD0_TRIS_DAMAGED if ob.name.endswith(("_Breached", "_Rubble")) else LOD0_TRIS
+    damaged = ob.name.endswith(("_Breached", "_Rubble"))
+    length = ob.dimensions.x
+    budget = min(LOD0_TRIS_DAMAGED if damaged else LOD0_TRIS,
+                 int(length * TRIS_PER_M) + (50000 if damaged else 20000))
     if tris > budget:
         mod = ob.modifiers.new("d", "DECIMATE")
         mod.ratio = budget / tris
@@ -434,6 +444,10 @@ highs = [o for o in bpy.data.objects if o.name.startswith("HIGH_")]
 for o in walls + highs:
     o.location = (0, 0, 0)
     o.hide_render = True
+if ONLY:
+    for o in [o for o in walls if o.name[len("DirtWall_"):] not in ONLY]:
+        walls.remove(o)
+        bpy.data.objects.remove(o)
 for ob in walls:
     wall = ob.name.split("_")[1]
     damaged = ob.name.endswith(("_Breached", "_Rubble"))
@@ -472,6 +486,6 @@ for _ in range(2):
         for x in list(block):
             if x.users == 0:
                 block.remove(x)
-json.dump(report, open(f"{WORK}/report.json", "w"), indent=1)
-bpy.ops.wm.save_as_mainfile(filepath=f"{WORK}/DirtWall_textured.blend")
+json.dump(report, open(f"{WORK}/report{TAG}.json", "w"), indent=1)
+bpy.ops.wm.save_as_mainfile(filepath=f"{WORK}/DirtWall_textured{TAG}.blend")
 log("saved")
