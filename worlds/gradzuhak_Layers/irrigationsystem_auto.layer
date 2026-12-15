@@ -38753,10 +38753,6 @@ $grp SplineShapeEntity {
   }
   LineColor 0 0.9 1 1
  }
- auto_canal_primary_241 {
-  coords 449.877 -29.667 488.115
-  LineColor 0 0.9 1 1
- }
  auto_canal_primary_242 {
   coords 739.136 -31.395 522.045
   Points {
@@ -39474,84 +39470,6 @@ $grp SplineShapeEntity {
   }
   LineColor 0.3 1 0.3 1
  }
- auto_canal_field_437 {
-  coords 510 -26.278 476.625
-  Points {
-   ShapePoint "{6AA828CFF4C6B255}" {
-    Position 0 0 0
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0 0 0
-      OutTangent 0 0 0
-     }
-    }
-   }
-   ShapePoint "{BB631ED23D368C12}" {
-    Position 2.812 -0.696 12.375
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.167 -0.156 2.279
-      OutTangent 0.167 -0.156 2.279
-     }
-    }
-   }
-   ShapePoint "{1A8EE10B09A3F555}" {
-    Position 1.312 -1.221 17.875
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -1.008 -0.218 2.045
-      OutTangent -1.008 -0.218 2.045
-     }
-    }
-   }
-   ShapePoint "{EA647621D3A1F352}" {
-    Position -2.719 -1.893 23.594
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -0.527 -0.285 2.747
-      OutTangent -0.527 -0.285 2.747
-     }
-    }
-   }
-   ShapePoint "{C3DCAF26927EF924}" {
-    Position -2.44 -3.247 37.419
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.659 -0.272 3.026
-      OutTangent 0.659 -0.272 3.026
-     }
-    }
-   }
-   ShapePoint "{C217D3AE3840D44C}" {
-    Position 1.719 -3.727 43.969
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.284 -0.11 1.447
-      OutTangent 0.284 -0.11 1.447
-     }
-    }
-   }
-   ShapePoint "{F4D9F20389837B44}" {
-    Position -0.594 -3.966 46.844
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -0.576 -0.102 1.358
-      OutTangent -0.576 -0.102 1.358
-     }
-    }
-   }
-   ShapePoint "{0DD15B42ECECFCBE}" {
-    Position -1.786 -4.344 52.232
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0 0 0
-      OutTangent 0 0 0
-     }
-    }
-   }
-  }
-  LineColor 0.3 1 0.3 1
- }
  auto_canal_primary_258 {
   coords 626.324 -30.397 520.706
   Points {
@@ -39815,102 +39733,6 @@ $grp SplineShapeEntity {
    }
    ShapePoint "{E637C6F1D4B51BC5}" {
     Position 16 -4.258 38.917
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0 0 0
-      OutTangent 0 0 0
-     }
-    }
-   }
-  }
-  LineColor 0.3 1 0.3 1
- }
- auto_canal_field_454 {
-  coords 521.786 -26.642 489.143
-  Points {
-   ShapePoint "{D5928F608E8A81B5}" {
-    Position 0 0 0
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0 0 0
-      OutTangent 0 0 0
-     }
-    }
-   }
-   ShapePoint "{EA7E660A77F445B0}" {
-    Position -3.731 -1.085 9.864
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -0.114 -0.322 3.042
-      OutTangent -0.114 -0.322 3.042
-     }
-    }
-   }
-   ShapePoint "{3EB06B4ABEDDC177}" {
-    Position -0.629 -1.779 16.826
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 1.233 -0.113 1.236
-      OutTangent 1.233 -0.113 1.236
-     }
-    }
-   }
-   ShapePoint "{D28C5F66BBDAC5C4}" {
-    Position 3.714 -1.765 17.326
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 1.53 0.129 -0.837
-      OutTangent 1.53 0.129 -0.837
-     }
-    }
-   }
-   ShapePoint "{631026EBFB5F44D3}" {
-    Position 5.714 -1.246 13.357
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.003 0.194 -1.779
-      OutTangent 0.003 0.194 -1.779
-     }
-    }
-   }
-   ShapePoint "{F1EF8EF668A0B4BA}" {
-    Position 3.73 -0.84 8.829
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.06 0.164 -1.512
-      OutTangent 0.06 0.164 -1.512
-     }
-    }
-   }
-   ShapePoint "{655DD34476E06DF1}" {
-    Position 6.013 -0.427 5.814
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -0.176 0.136 -1.506
-      OutTangent -0.176 0.136 -1.506
-     }
-    }
-   }
-   ShapePoint "{438DB107C10D453D}" {
-    Position 2.246 0.309 -3.855
-    Data {
-     SplinePointData SplinePointData {
-      InTangent -0.375 0.063 -2.199
-      OutTangent -0.375 0.063 -2.199
-     }
-    }
-   }
-   ShapePoint "{7398893843F85942}" {
-    Position 3.433 0.008 -9.299
-    Data {
-     SplinePointData SplinePointData {
-      InTangent 0.434 -0.068 -1.033
-      OutTangent 0.434 -0.068 -1.033
-     }
-    }
-   }
-   ShapePoint "{B29C3949B4478D50}" {
-    Position 5.381 -0.18 -11.31
     Data {
      SplinePointData SplinePointData {
       InTangent 0 0 0
@@ -231295,6 +231117,9 @@ SCR_DestructibleBuildingEntity : "{05426C25AB0FCB60}Prefabs/Structures/Bulding/H
  coords 198.234 1.094 847.223
  angles 0 -116.376 0
 }
+StaticModelEntity : "{0765187447161CA5}PrefabsEditable/Auto/Props/Agriculture/Farm/E_HaystackDryer_01.et" {
+ coords 501.213 0.313 524.438
+}
 $grp SCR_DestructibleBuildingEntity : "{08E7D4A8FDE0DB6E}Prefabs/Structures/Bulding/HouseL/House_L_1_EP1_Full.et" {
  {
   coords 120.15 0.403 806.276
@@ -231304,10 +231129,6 @@ $grp SCR_DestructibleBuildingEntity : "{08E7D4A8FDE0DB6E}Prefabs/Structures/Buld
   coords 80.588 0.306 814.55
   angles 0 -115.939 0
  }
-}
-SCR_DestructibleBuildingEntity : "{0A5D2A4328FC8D24}Prefabs/Structures/Bulding/HouseL/House_L_9_EP1.et" {
- coords 401.902 -30.07 479.044
- angles 0 47.987 0
 }
 $grp GenericEntity : "{0A7AA498828841E0}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCliffSolid05_SandstoneGrey.et" {
  {
@@ -231576,6 +231397,308 @@ SCR_DestructibleBuildingEntity : "{159E8F1052F9F927}Prefabs/Structures/Bulding/H
   }
  }
 }
+$grp Tree : "{1F3B020E02FF1DAB}Prefabs/Vegetation/Vegetables/PotatoCrop_01_Longline.et" {
+ {
+  coords 519.866 0.001 543.883
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 525.235 -0 549.639
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 519.008 0.001 544.681
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 524.377 0.03 550.437
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 518.226 0.022 545.409
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 523.595 0.085 551.165
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 517.437 0.066 546.143
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 522.806 0.097 551.899
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 516.568 0.078 546.951
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 521.937 0.057 552.707
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 515.696 0.043 547.763
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 521.065 0.057 553.519
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 514.717 0.045 548.674
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 520.086 0.091 554.43
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 513.836 0.037 549.494
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 519.206 0.143 555.25
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 513.06 0.036 550.216
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 518.43 0.126 555.972
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 512.186 0.082 551.029
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 517.556 0.09 556.785
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 511.18 0.028 551.965
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 516.55 0.081 557.721
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 510.22 0.029 552.859
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 515.59 0.093 558.615
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 509.342 0.051 553.676
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 514.712 0.074 559.432
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 508.406 0.035 554.547
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 513.776 0.067 560.303
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 507.409 0.022 555.475
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 512.779 0.082 561.231
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 506.905 0.027 555.944
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 512.275 0.064 561.7
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 507.915 0.018 555.004
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 513.285 0.082 560.76
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 508.925 0.058 554.064
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 514.295 0.066 559.82
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 509.848 0.036 553.205
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 515.218 0.088 558.961
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 510.725 0.025 552.389
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 516.095 0.096 558.145
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 511.733 0.063 551.451
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 517.103 0.076 557.207
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 512.635 0.058 550.612
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 518.005 0.101 556.368
+  angles 1.101 132.944 -3.065
+  placement none
+ }
+ {
+  coords 513.403 0.034 549.897
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 518.773 0.145 555.653
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 514.353 0.046 549.013
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 519.723 0.111 554.769
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 515.283 0.039 548.147
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 520.653 0.071 553.903
+  angles 1.101 132.944 -3.065
+  placement none
+ }
+ {
+  coords 516.127 0.056 547.362
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 521.497 0.058 553.118
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 516.997 0.091 546.552
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 522.367 0.075 552.308
+  angles 1.101 132.944 -3.065
+  placement none
+ }
+ {
+  coords 517.821 0.041 545.785
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 523.191 0.105 551.541
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 518.632 0.007 545.03
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 524.002 0.053 550.786
+  angles -1.101 -47.056 3.065
+  placement none
+ }
+ {
+  coords 519.481 0.001 544.24
+  angles 1.101 132.944 -3.065
+  placement none
+ }
+ {
+  coords 524.851 0.005 549.996
+  angles 1.101 132.944 -3.065
+  placement none
+ }
+}
 $grp GenericEntity : "{21C62EE06F719B37}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedSandstoneWall02_Sandstone.et" {
  {
   coords 569.085 -29.84 1037.78
@@ -231841,15 +231964,9 @@ $grp GenericEntity : "{286908A1D4E7EBB7}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCl
   scale 2.29
  }
 }
-$grp SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/HouseL/House_L_4_EP1.et" {
- {
-  coords 57.788 0.306 831.458
-  angles 0 -31.7 0
- }
- {
-  coords 383.435 -29.948 455.345
-  angles 0 149.514 0
- }
+SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/HouseL/House_L_4_EP1.et" {
+ coords 57.788 0.306 831.458
+ angles 0 -31.7 0
 }
 $grp GenericEntity : "{2B4FE1031B8AB5FE}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedCanyonWall_Sandstone.et" {
  {
@@ -232737,15 +232854,9 @@ $grp GenericEntity : "{752C5D8C782E065C}Prefabs/Rocks/Cliffs/Cliff_Base_DesertRo
   scale 1.41
  }
 }
-$grp SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Bulding/HouseL/House_L_3_EP1_Full.et" {
- {
-  coords 127.097 0.333 810.506
-  angles 0 150.507 0
- }
- {
-  coords 376.834 -30.312 460.848
-  angles 0 -50.999 0
- }
+SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Bulding/HouseL/House_L_3_EP1_Full.et" {
+ coords 127.097 0.333 810.506
+ angles 0 150.507 0
 }
 GenericEntity : "{7A6CC1BD51EC16C5}Prefabs/Rocks/Cliffs/Cliff_Base_DesertMesaFragment_Sandstone.et" {
  coords 699.332 4.599 1208.553
@@ -232882,10 +232993,6 @@ $grp GenericEntity : "{876AB60A8BF5D37B}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonM
   scale 2.571
  }
 }
-SCR_DestructibleBuildingEntity : "{89732831F26334E8}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1_Full.et" {
- coords 400.983 -28.956 450.709
- angles 0 -27.271 0
-}
 $grp GenericEntity : "{8AFFC830D3635099}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformG_Sandstone.et" {
  {
   coords 442.907 -8.741 930.509
@@ -232972,6 +233079,248 @@ $grp GenericEntity : "{91D75E7CE521F8CD}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   scale 1.95
  }
 }
+$grp Tree : "{9453357AF589DBE4}Prefabs/Vegetation/Vegetables/PotatoCrop_01_Shortline.et" {
+ {
+  coords 529.711 -0.001 554.117
+  angles 0 -45.855 0
+ }
+ {
+  coords 528.523 0.001 553.119
+  angles 0 -45.855 0
+ }
+ {
+  coords 528.853 0.004 554.915
+  angles 0 -45.855 0
+ }
+ {
+  coords 527.665 -0.013 553.917
+  angles 0 -45.855 0
+ }
+ {
+  coords 528.071 -0.001 555.643
+  angles 0 -45.855 0
+ }
+ {
+  coords 526.883 -0.002 554.645
+  angles 0 -45.855 0
+ }
+ {
+  coords 527.282 0.004 556.377
+  angles 0 -45.855 0
+ }
+ {
+  coords 526.094 -0.001 555.379
+  angles 0 -45.855 0
+ }
+ {
+  coords 526.413 0.016 557.185
+  angles 0 -45.855 0
+ }
+ {
+  coords 525.225 0.017 556.187
+  angles 0 -45.855 0
+ }
+ {
+  coords 525.541 0.042 557.997
+  angles 0 -45.855 0
+ }
+ {
+  coords 524.353 0.075 556.999
+  angles 0 -45.855 0
+ }
+ {
+  coords 524.562 0.095 558.909
+  angles 0 -45.855 0
+ }
+ {
+  coords 523.374 0.09 557.911
+  angles 0 -45.855 0
+ }
+ {
+  coords 523.682 0.084 559.729
+  angles 0 -45.855 0
+ }
+ {
+  coords 522.494 0.069 558.731
+  angles 0 -45.855 0
+ }
+ {
+  coords 522.906 0.06 560.451
+  angles 0 -45.855 0
+ }
+ {
+  coords 521.719 0.081 559.453
+  angles 0 -45.855 0
+ }
+ {
+  coords 522.032 0.1 561.264
+  angles 0 -45.855 0
+ }
+ {
+  coords 520.845 0.092 560.266
+  angles 0 -45.855 0
+ }
+ {
+  coords 521.026 0.057 562.2
+  angles 0 -45.855 0
+ }
+ {
+  coords 519.839 0.049 561.202
+  angles 0 -45.855 0
+ }
+ {
+  coords 520.066 0.043 563.094
+  angles 0 -45.855 0
+ }
+ {
+  coords 518.879 0.038 562.096
+  angles 0 -45.855 0
+ }
+ {
+  coords 519.188 0.031 563.911
+  angles 0 -45.855 0
+ }
+ {
+  coords 518.001 0.038 562.913
+  angles 0 -45.855 0
+ }
+ {
+  coords 518.252 0.04 564.782
+  angles 0 -45.855 0
+ }
+ {
+  coords 517.065 0.041 563.784
+  angles 0 -45.855 0
+ }
+ {
+  coords 517.255 0.018 565.71
+  angles 0 -45.855 0
+ }
+ {
+  coords 516.068 0.015 564.712
+  angles 0 -45.855 0
+ }
+ {
+  coords 516.751 0.007 566.179
+  angles 0 -45.855 0
+ }
+ {
+  coords 515.564 0.015 565.181
+  angles 0 -45.855 0
+ }
+ {
+  coords 517.761 0.036 565.239
+  angles 0 -45.855 0
+ }
+ {
+  coords 516.574 0.029 564.241
+  angles 0 -45.855 0
+ }
+ {
+  coords 518.771 0.032 564.299
+  angles 0 -45.855 0
+ }
+ {
+  coords 517.584 0.04 563.301
+  angles 0 -45.855 0
+ }
+ {
+  coords 519.694 0.038 563.44
+  angles 0 -45.855 0
+ }
+ {
+  coords 518.507 0.038 562.442
+  angles 0 -45.855 0
+ }
+ {
+  coords 520.571 0.05 562.624
+  angles 0 -45.855 0
+ }
+ {
+  coords 519.384 0.043 561.626
+  angles 0 -45.855 0
+ }
+ {
+  coords 521.579 0.083 561.686
+  angles 0 -45.855 0
+ }
+ {
+  coords 520.392 0.07 560.688
+  angles 0 -45.855 0
+ }
+ {
+  coords 522.48 0.08 560.847
+  angles 0 -45.855 0
+ }
+ {
+  coords 521.294 0.097 559.849
+  angles 0 -45.855 0
+ }
+ {
+  coords 523.248 0.064 560.132
+  angles 0 -45.855 0
+ }
+ {
+  coords 522.062 0.07 559.134
+  angles 0 -45.855 0
+ }
+ {
+  coords 524.198 0.103 559.248
+  angles 0 -45.855 0
+ }
+ {
+  coords 523.012 0.077 558.25
+  angles 0 -45.855 0
+ }
+ {
+  coords 525.128 0.065 558.382
+  angles 0 -45.855 0
+ }
+ {
+  coords 523.942 0.103 557.384
+  angles 0 -45.855 0
+ }
+ {
+  coords 525.972 0.028 557.597
+  angles 0 -45.855 0
+ }
+ {
+  coords 524.786 0.04 556.599
+  angles 0 -45.855 0
+ }
+ {
+  coords 526.842 0.01 556.787
+  angles 0 -45.855 0
+ }
+ {
+  coords 525.656 0.008 555.789
+  angles 0 -45.855 0
+ }
+ {
+  coords 527.666 0.003 556.02
+  angles 0 -45.855 0
+ }
+ {
+  coords 526.48 -0.003 555.022
+  angles 0 -45.855 0
+ }
+ {
+  coords 528.477 0.004 555.265
+  angles 0 -45.855 0
+ }
+ {
+  coords 527.291 -0.005 554.267
+  angles 0 -45.855 0
+ }
+ {
+  coords 529.326 0.004 554.475
+  angles 0 134.145 0
+ }
+ {
+  coords 528.14 -0.016 553.477
+  angles 0 134.145 0
+ }
+}
 $grp GenericEntity : "{9605108DE05A1EF6}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockPlatformB_SandstoneGrey.et" {
  {
   coords 1587.324 29.134 1855.471
@@ -233002,10 +233351,6 @@ $grp SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Buld
  {
   coords 97.803 3.519 818.15
   angles 0 -30.768 0
- }
- {
-  coords 419.099 -28.897 448.85
-  angles 0 151.885 0
  }
 }
 $grp GenericEntity : "{9A602F14D063F4B5}Prefabs/Rocks/Cliffs/Cliff_Base_RidgeCliff04_SandstoneGrey.et" {
@@ -233656,6 +234001,10 @@ $grp GenericEntity : "{E93A2DEE4A9D1CA6}Prefabs/Rocks/Cliffs/Cliff_Base_RedRockP
   scale 1.195
  }
 }
+StaticModelEntity : "{ECAF8FE9FFC28643}Prefabs/Props/Agriculture/Farm/HaystackDryer_01.et" {
+ coords 508.776 0 514.521
+ angles -3.846 0 0
+}
 $grp GenericEntity : "{ED282360EC53FB00}Prefabs/Rocks/Cliffs/Cliff_Base_DesertCliffSolid06_Sandstone.et" {
  {
   coords 432.828 2.223 1060.681
@@ -233701,15 +234050,9 @@ SCR_DestructibleBuildingEntity : "{F402DC09138C8C85}Prefabs/Structures/Bulding/H
  coords 142.373 -6.938 746.009
  angles 0 -29.053 0
 }
-$grp SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Bulding/HouseL/House_L_6_EP1.et" {
- {
-  coords 44.544 -0.949 775.021
-  angles 0 64.076 0
- }
- {
-  coords 395.955 -30.185 468.951
-  angles 0 60.816 0
- }
+SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Bulding/HouseL/House_L_6_EP1.et" {
+ coords 44.544 -0.949 775.021
+ angles 0 64.076 0
 }
 $grp GenericEntity : "{FC8487B00A5554DA}Prefabs/Rocks/Cliffs/Cliff_Cut_CrimsonMesaCitadel_Sandstone.et" {
  {

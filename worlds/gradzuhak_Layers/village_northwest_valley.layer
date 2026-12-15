@@ -1,0 +1,293 @@
+$grp SplineShapeEntity {
+ auto_canal_primary_241 {
+  coords 449.877 -29.667 488.115
+  LineColor 0 0.9 1 1
+ }
+ auto_canal_field_437 {
+  coords 510 -26.278 476.625
+  Points {
+   ShapePoint "{6AA828CFF4C6B255}" {
+    Position 0 0 0
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0 0 0
+      OutTangent 0 0 0
+     }
+    }
+   }
+   ShapePoint "{BB631ED23D368C12}" {
+    Position 2.812 -0.696 12.375
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.167 -0.156 2.279
+      OutTangent 0.167 -0.156 2.279
+     }
+    }
+   }
+   ShapePoint "{1A8EE10B09A3F555}" {
+    Position 1.312 -1.221 17.875
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -1.008 -0.218 2.045
+      OutTangent -1.008 -0.218 2.045
+     }
+    }
+   }
+   ShapePoint "{EA647621D3A1F352}" {
+    Position -2.719 -1.893 23.594
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0.527 -0.285 2.747
+      OutTangent -0.527 -0.285 2.747
+     }
+    }
+   }
+   ShapePoint "{C3DCAF26927EF924}" {
+    Position -2.44 -3.247 37.419
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.659 -0.272 3.026
+      OutTangent 0.659 -0.272 3.026
+     }
+    }
+   }
+   ShapePoint "{C217D3AE3840D44C}" {
+    Position 1.719 -3.727 43.969
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.284 -0.11 1.447
+      OutTangent 0.284 -0.11 1.447
+     }
+    }
+   }
+   ShapePoint "{F4D9F20389837B44}" {
+    Position -0.594 -3.966 46.844
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0.576 -0.102 1.358
+      OutTangent -0.576 -0.102 1.358
+     }
+    }
+   }
+   ShapePoint "{0DD15B42ECECFCBE}" {
+    Position -1.786 -4.344 52.232
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0 0 0
+      OutTangent 0 0 0
+     }
+    }
+   }
+  }
+  LineColor 0.3 1 0.3 1
+ }
+ auto_canal_field_454 {
+  coords 521.786 -26.642 489.143
+  Points {
+   ShapePoint "{D5928F608E8A81B5}" {
+    Position 0 0 0
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0 0 0
+      OutTangent 0 0 0
+     }
+    }
+   }
+   ShapePoint "{EA7E660A77F445B0}" {
+    Position -3.731 -1.085 9.864
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0.114 -0.322 3.042
+      OutTangent -0.114 -0.322 3.042
+     }
+    }
+   }
+   ShapePoint "{3EB06B4ABEDDC177}" {
+    Position -0.629 -1.779 16.826
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.233 -0.113 1.236
+      OutTangent 1.233 -0.113 1.236
+     }
+    }
+   }
+   ShapePoint "{D28C5F66BBDAC5C4}" {
+    Position 3.714 -1.765 17.326
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 1.53 0.129 -0.837
+      OutTangent 1.53 0.129 -0.837
+     }
+    }
+   }
+   ShapePoint "{631026EBFB5F44D3}" {
+    Position 5.714 -1.246 13.357
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.003 0.194 -1.779
+      OutTangent 0.003 0.194 -1.779
+     }
+    }
+   }
+   ShapePoint "{F1EF8EF668A0B4BA}" {
+    Position 3.73 -0.84 8.829
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.06 0.164 -1.512
+      OutTangent 0.06 0.164 -1.512
+     }
+    }
+   }
+   ShapePoint "{655DD34476E06DF1}" {
+    Position 6.013 -0.427 5.814
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0.176 0.136 -1.506
+      OutTangent -0.176 0.136 -1.506
+     }
+    }
+   }
+   ShapePoint "{438DB107C10D453D}" {
+    Position 2.246 0.309 -3.855
+    Data {
+     SplinePointData SplinePointData {
+      InTangent -0.375 0.063 -2.199
+      OutTangent -0.375 0.063 -2.199
+     }
+    }
+   }
+   ShapePoint "{7398893843F85942}" {
+    Position 3.433 0.008 -9.299
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0.434 -0.068 -1.033
+      OutTangent 0.434 -0.068 -1.033
+     }
+    }
+   }
+   ShapePoint "{B29C3949B4478D50}" {
+    Position 5.381 -0.18 -11.31
+    Data {
+     SplinePointData SplinePointData {
+      InTangent 0 0 0
+      OutTangent 0 0 0
+     }
+    }
+   }
+  }
+  LineColor 0.3 1 0.3 1
+ }
+}
+SCR_DestructibleBuildingEntity : "{008FA6D11D66D718}Prefabs/Structures/Bulding/Shed/Shed_Ind04.et" {
+ coords 477.964 -28.943 486.714
+ angles 0 -36.479 0
+}
+$grp SCR_DestructibleBuildingEntity : "{08E7D4A8FDE0DB6E}Prefabs/Structures/Bulding/HouseL/House_L_1_EP1_Full.et" {
+ {
+  coords 472.699 -29.206 492.488
+  angles 0 -28.542 0
+ }
+ {
+  coords 468.552 -31.04 537.656
+  angles 0 -90.452 0
+ }
+ {
+  coords 478.257 -29.206 503.068
+  angles 0 -122.463 0
+ }
+}
+SCR_DestructibleBuildingEntity : "{0A5D2A4328FC8D24}Prefabs/Structures/Bulding/HouseL/House_L_9_EP1.et" {
+ coords 401.902 -30.07 479.044
+ angles 0 47.987 0
+}
+Tree : "{124518D13290A687}Prefabs/Vegetation/Bush/b_salix_cinerea_0.et" {
+ coords 514.562 -0 527.017
+}
+Tree : "{1B72E3F82B36964B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_3s.et" {
+ coords 489.376 0.037 530.83
+}
+Tree : "{23C0BE9D80929DBD}Prefabs/Vegetation/Bush/b_salix_cinerea_1w.et" {
+ coords 526.693 0 539.263
+}
+StaticModelEntity : "{23D25D803133D43E}Prefabs/Structures/Bulding/HouseL/House_L_3_ruins_EP1.et.et" {
+ coords 412.811 -31.118 527.665
+ angles 0 32.369 0
+}
+$grp SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/HouseL/House_L_4_EP1.et" {
+ {
+  coords 383.435 -29.948 455.345
+  angles 0 149.514 0
+ }
+ {
+  coords 463.84 -30.301 503.576
+  angles 0 -113.049 0
+ }
+}
+SCR_DestructibleBuildingEntity : "{2D93D42C2F8B4F3D}Prefabs/Structures/Bulding/Favella Shed/F_Gray_Shed_05.et" {
+ coords 451.372 0.5 497.752
+ angles 0 -25.73 0
+}
+Tree : "{3672E1C327D422D0}Prefabs/Vegetation/Bush/b_salix_cinerea_1w_aut.et" {
+ coords 528.737 0.096 535.784
+ angles 0 -56.815 0
+}
+SCR_DestructibleBuildingEntity : "{4C2C7FEB6DE91EAF}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full_White.et" {
+ coords 452.639 -30.762 519.584
+ angles 0 179.754 0
+}
+StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/HaystackSmall_01.et" {
+ coords 501.857 -28.214 500.494
+ angles -7.643 -0.345 2.589
+}
+Tree : "{6C788B70DF94793B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_2s.et" {
+ coords 366.871 -0.079 487.289
+}
+$grp SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Bulding/HouseL/House_L_3_EP1_Full.et" {
+ {
+  coords 376.834 -30.312 460.848
+  angles 0 -50.999 0
+ }
+ {
+  coords 467.993 -31.3 547.348
+  angles 0 90.286 0
+ }
+}
+SCR_DestructibleBuildingEntity : "{89732831F26334E8}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1_Full.et" {
+ coords 400.983 -28.956 450.709
+ angles 0 -27.271 0
+}
+$grp SCR_DestructibleBuildingEntity : "{8B3C00CD3F95D17F}Prefabs/Structures/Bulding/HouseK/House_K_5_EP1_Full.et" {
+ {
+  coords 425.422 -29.827 499.153
+  angles 0 21.056 0
+ }
+ {
+  coords 453.135 -29.252 480.948
+  angles 0 -111.236 0
+ }
+}
+SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Bulding/HouseL/House_L_7_EP1.et" {
+ coords 419.099 -28.897 448.85
+ angles 0 151.885 0
+}
+Tree : "{BA785041AC632123}Prefabs/Vegetation/Bush/b_salix_cinerea_1.et" {
+ coords 525.355 0 534.24
+}
+SCR_DestructibleBuildingEntity : "{E37664A99BA0A360}Prefabs/Structures/Bulding/HouseK/House_K_1_EP1_Fulll.et" {
+ coords 455.273 -30.101 495.056
+ angles 0 -25.416 0
+}
+GenericEntity : "{E537DCDB9B3F2278}Prefabs/Props/Agriculture/Farm/HayPile_01.et" {
+ coords 508.615 -29.541 514.285
+ angles -3.846 0 0
+}
+$grp SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Bulding/HouseL/House_L_6_EP1.et" {
+ {
+  coords 395.955 -30.185 468.951
+  angles 0 60.816 0
+ }
+ {
+  coords 442.778 -29.225 469.776
+  angles 0 -29.01 0
+ }
+}

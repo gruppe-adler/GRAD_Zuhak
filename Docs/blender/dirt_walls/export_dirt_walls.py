@@ -1,0 +1,277 @@
+"""Dirt walls, step 3: LODs, colliders and FBX.
+
+  blender -b --factory-startup --python-exit-code 1 -P export_dirt_walls.py -- <work_dir>
+
+Reads DirtWall_textured.blend, writes <work_dir>/engine/DirtWall_01_<model>.fbx and export.json. Nothing is
+written into the addon here; write_wb.py does that in the right order.
+Each wall's origin is its left end on the ground (as the game's own walls), length along +X. The intact,
+breached and rubble models share that origin, so the damage states swap in place.
+"""
+import json
+import math
+import os
+import sys
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+
+WORK = sys.argv[sys.argv.index("--") + 1]
+OUT = f"{WORK}/engine"
+PREFIX = "DirtWall_01"
+LOD_RATIO = (1.0, 0.5, 0.22, 0.09, 0.035)
+SECTION_LIMIT = 65000
+CHUNK = 60000          # a material group is split along the wall into slots no bigger than this
+COLLIDER_TRIS = 2500
+PLANK_TILE = 2.0       # m covered by one repeat of the plank texture (8 planks of 0.25 m)
+
+
+def log(m):
+    print(f"[EXP] {m}", flush=True)
+
+
+def activate(o):
+    bpy.context.view_layer.update()
+    for x in bpy.context.view_layer.objects:
+        if x:
+            x.select_set(False)
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+
+
+def modifier(o, kind, **settings):
+    m = o.modifiers.new("m", kind)
+    for k, v in settings.items():
+        setattr(m, k, v)
+    activate(o)
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def new_object(name, me):
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def copy(src, name):
+    o = src.copy()
+    o.data = src.data.copy()
+    o.name = o.data.name = name
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def mat(name):
+    return bpy.data.materials.get(name) or bpy.data.materials.new(name)
+
+
+def islands(bm):
+    seen, out = set(), []
+    for v in bm.verts:
+        if v in seen:
+            continue
+        seen.add(v)
+        stack, part = [v], [v]
+        while stack:
+            x = stack.pop()
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+                    part.append(y)
+        out.append(part)
+    return out
+
+
+def split_slots(me, name):
+    """Source materials 0 face, 1 broken, 2 timber -> engine slots Mud, Mud2.., Broken, Broken2.., Timber."""
+    old = np.array([p.material_index for p in me.polygons], np.int32)
+    x = np.array([p.center.x for p in me.polygons])
+    new = np.zeros(len(old), np.int32)
+    slots = []
+    for source, kind in enumerate(("Mud", "Broken", "Timber")):
+        faces = np.nonzero(old == source)[0]
+        if not len(faces):
+            continue
+        parts = -(-len(faces) // CHUNK)
+        for i, chunk in enumerate(np.array_split(faces[np.argsort(x[faces], kind="stable")], parts)):
+            new[chunk] = len(slots)
+            slots.append(kind + (str(i + 1) if i else ""))
+    me.materials.clear()
+    for slot in slots:
+        me.materials.append(mat(f"{name}_{slot}"))
+    me.polygons.foreach_set("material_index", new)
+    return slots
+
+
+def plank_uvs(o, slot):
+    """Each timber face sits inside one plank, grain running along the beam."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    uvl = bm.loops.layers.uv.active
+    for k, part in enumerate(islands(bm)):
+        faces = {f for v in part for f in v.link_faces}
+        if not faces or next(iter(faces)).material_index != slot:
+            continue
+        lo = [min(v.co[i] for v in part) for i in range(3)]
+        hi = [max(v.co[i] for v in part) for i in range(3)]
+        long = max(range(3), key=lambda i: hi[i] - lo[i])
+        for f in faces:
+            face_axis = max((i for i in range(3)), key=lambda i: abs(f.normal[i]))
+            if face_axis == long:                                   # end grain: any short patch
+                a, b = [i for i in range(3) if i != long]
+            else:
+                a, b = next(i for i in range(3) if i not in (long, face_axis)), long
+            plank = (k * 3 + face_axis * 2 + (f.normal[face_axis] > 0)) % 8
+            for loop in f.loops:
+                p = loop.vert.co
+                loop[uvl].uv = (plank * 0.125 + 0.006 + (p[a] - lo[a]) / PLANK_TILE, (p[b] + k * 0.37) / PLANK_TILE)
+    bm.to_mesh(o.data)
+    bm.free()
+
+
+def clean_trimesh(o):
+    """Closed, manifold, triangles only (a trimesh does not collide from behind)."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for _ in range(6):
+        bad = [e for e in bm.edges if not e.is_manifold]
+        if not bad:
+            break
+        verts = {v for e in bad for v in e.verts}
+        bmesh.ops.delete(bm, geom=list({f for v in verts for f in v.link_faces}), context="FACES")
+        bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bad = sum(not e.is_manifold for e in bm.edges)
+    tris = len(bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    return tris, bad
+
+
+def colliders(src, name, timber_slot):
+    """One trimesh over the wall and heap (the loose clods stay walk-through), one box per timber."""
+    out, stats = [], {}
+    earth = copy(src, f"UTM_{name}_Earth")
+    bm = bmesh.new()
+    bm.from_mesh(earth.data)
+    drop, boxes = [], []
+    for part in islands(bm):
+        lo = Vector([min(v.co[i] for v in part) for i in range(3)])
+        hi = Vector([max(v.co[i] for v in part) for i in range(3)])
+        face = next((f for v in part for f in v.link_faces), None)
+        if face and face.material_index == timber_slot:
+            boxes.append((lo, hi))
+            drop.extend(part)
+        elif (hi - lo).length < 0.9:
+            drop.extend(part)
+    bmesh.ops.delete(bm, geom=drop, context="VERTS")
+    bm.to_mesh(earth.data)
+    bm.free()
+    modifier(earth, "REMESH", mode="VOXEL", voxel_size=0.06)
+    modifier(earth, "SMOOTH", factor=0.5, iterations=2)
+    tris = sum(len(p.vertices) - 2 for p in earth.data.polygons)
+    modifier(earth, "DECIMATE", ratio=min(1.0, COLLIDER_TRIS / tris), use_collapse_triangulate=True)
+    stats[earth.name] = clean_trimesh(earth)
+    out.append(earth)
+    for i, (lo, hi) in enumerate(boxes):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, verts=bm.verts, vec=hi - lo)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(lo + hi) / 2)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        me = bpy.data.meshes.new(f"UCX_{name}_Timber{i:02d}")
+        bm.to_mesh(me)
+        bm.free()
+        out.append(new_object(me.name, me))
+    for o in out:
+        me = o.data
+        for a in list(me.color_attributes):
+            me.color_attributes.remove(a)
+        while me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[0])
+        me.materials.clear()
+        me.materials.append(mat("Timber_col" if o.name.startswith("UCX") else "Earth_col"))
+        o["usage"] = "BuildingFireView"
+    return out, stats, len(boxes)
+
+
+bpy.ops.wm.open_mainfile(filepath=f"{WORK}/DirtWall_textured.blend")
+os.makedirs(OUT, exist_ok=True)
+atlas = json.load(open(f"{WORK}/report.json"))
+sources = sorted((o for o in bpy.data.objects if o.name.startswith("DirtWall_")), key=lambda o: o.name)
+for o in sources:
+    o.location = (0, 0, 0)
+bpy.context.view_layer.update()            # matrix_world is stale until then
+for o in sources:
+    o.data.transform(o.matrix_world)
+    o.matrix_world.identity()
+# the left end of each intact wall becomes the origin of all of its states
+# (a percentile, not the minimum: a straw tuft or stone sticking out must not push the next segment away)
+starts = {o.name[len("DirtWall_"):]: float(np.percentile([v.co.x for v in o.data.vertices if 0.3 < v.co.z < 2.0], 0.5))
+          for o in sources if "_" not in o.name[len("DirtWall_"):]}
+report = {"tile_m": atlas["tile_m"], "dirt_color": atlas["dirt_color"], "dirt_opacity": atlas["dirt_opacity"],
+          "models": {}}
+
+for src in sources:
+    key = src.name[len("DirtWall_"):]
+    wall = key.split("_")[0]
+    name = f"{PREFIX}_{key}"
+    me = src.data
+    me.transform(__import__("mathutils").Matrix.Translation((-starts[wall], 0, 0)))
+    slots = split_slots(me, name)
+    timber_slot = slots.index("Timber") if "Timber" in slots else -1
+    if timber_slot >= 0:
+        plank_uvs(src, timber_slot)
+    me = src.data
+    for a in list(me.color_attributes):
+        me.color_attributes.remove(a)
+    col = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")   # MatPBRMulti multiplies by it
+    col.data.foreach_set("color", [1.0] * (len(me.loops) * 4))
+    for a in ("stone", "straw", "thin"):
+        if a in me.attributes:
+            me.attributes.remove(me.attributes[a])
+    assert len(me.uv_layers) == 1, (name, len(me.uv_layers))
+
+    lods = []
+    for i, ratio in enumerate(LOD_RATIO):
+        o = copy(src, f"{name}_LOD{i}")
+        if ratio < 1:
+            modifier(o, "DECIMATE", ratio=ratio, use_collapse_triangulate=True)
+        lods.append(o)
+    for o in lods:
+        per = np.bincount([p.material_index for p in o.data.polygons], minlength=len(slots))
+        assert per.max() <= SECTION_LIMIT, (o.name, per)
+    cols, stats, boxes = colliders(src, name, timber_slot)
+
+    for x in bpy.context.view_layer.objects:
+        if x:
+            x.select_set(False)
+    for o in lods + cols:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = lods[0]
+    bpy.ops.export_scene.fbx(filepath=f"{OUT}/{name}.fbx", use_selection=True, object_types={"MESH"},
+                             use_mesh_modifiers=True, mesh_smooth_type="EDGE", add_leaf_bones=False,
+                             bake_anim=False, path_mode="AUTO", use_custom_props=True)
+    lo = [min(v.co[i] for v in lods[0].data.vertices) for i in range(3)]
+    hi = [max(v.co[i] for v in lods[0].data.vertices) for i in range(3)]
+    report["models"][key] = {
+        "atlas_m": atlas["models"][src.name]["atlas_m"], "slots": slots,
+        "lod_tris": [len(o.data.polygons) for o in lods], "colliders": stats, "timber_boxes": boxes,
+        "min": [round(x, 3) for x in lo], "max": [round(x, 3) for x in hi],
+    }
+    if key == "Gate":
+        report["gate_centre_x"] = round(-starts["Gate"], 4)     # the doorway was cut around x = 0
+    log(f"{name}: LODs {report['models'][key]['lod_tris']}, collider {stats}")
+    for o in lods + cols:
+        bpy.data.objects.remove(o)
+
+json.dump(report, open(f"{OUT}/export.json", "w"), indent=1)
+log("done")

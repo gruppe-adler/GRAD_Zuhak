@@ -36,6 +36,10 @@ Status as of **2026-12-02**.
 | **`CitadelTower_01`** (`Prefabs/Structures/CitadelTower_01`, `_Layers`) | `CitadelTower_01_Bark_{BCR,NMO}` (beam sides), `CitadelTowerLayer_MudBrick_{BCR,NMO}` (mud brick) | `bark_willow_02`, `clay_block_wall` |
 | **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_BrickTan_{BCR,NMO}`, `GateLayer_BrickWarm_{BCR,NMO}` | `red_brick` |
 | **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_WoodYellow_{BCR,NMO}`, micro-surface detail in `GateLayer_MetalGalv_{BCR,NMO}` | `fine_grained_wood` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Mud_{BCR,NMO}` (recoloured) | `clay_block_wall` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Broken_{BCR,NMO}` (recoloured, lower contrast) | `brown_mud_dry` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Plates_{BCR,NMO}` (recoloured) | `mud_cracked_dry_riverbed_002` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Straw_{BCR,NMO}` (recoloured) | `reed_roof_03` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Plaster_{BCR,NMO}`, `MosqueV5Layer_Dome_{BCR,NMO}` | `beige_wall_001` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Band_{BCR,NMO}`, `MosqueV5Layer_Rib_{BCR,NMO}` | `beige_wall_002` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Joint_{BCR,NMO}`, `MosqueV5Layer_Trim_{BCR,NMO}` | `white_stucco` |
@@ -137,6 +141,6 @@ The following pre-existing sets were imported into the repository before source 
 | Addon Path | Local Texture Stems | Notes |
 |---|---|---|
 | `Prefabs/Structures/Mosque_01/_Layers` | `MosqueLayer_Marble_{BCR,NMO}` | Shared 2K marble PBR layer retained for `FarewellGate_01_Plinth` and `FarewellGate_01_Plaques`. |
-| `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_StoneDark_{BCR,NMO}` | 4K stone layers used on `CitadelTower_01` base and `GZ_StairStone_*`, imported prior to `Prefabs/Rocks/Cliffs/_Layers/layers.json`. |
+| `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_StoneDark_{BCR,NMO}` | 4K stone layers used on `CitadelTower_01` base and `GZ_StairStone_*`, imported prior to `Prefabs/Rocks/Cliffs/_Layers/layers.json`. `DirtWallLayer_Stone_BCR` (`Prefabs/Structures/DirtWall_01/_Layers`) is a recolour of `CliffLayer_StoneDark_BCR`, and the dirt walls use `CliffLayer_StoneDark_NMO` by GUID. |
 | `Assets/Structures/Irrigation/Graben/Data` | `Graben_Lehm_{BCR,NMO}` | Repacked by `Docs/blender/graben_export.py` from external `GRABEN_Lehm_{diff,rough,nor_dx,ao}_2k.jpg` files (Poly Haven filename convention, likely CC0, exact slug unrecorded). |
 | `Prefabs/Structures/Infrastructure/Power/Powerlines/GZ_Connector` | `metal_bc`, `metal_n`, `porcelain_bc`, `porcelain_n` | Imported alongside `old_electrical_connector2.fbx` (`WroughtIron.emat` uses `metal_bc`/`metal_n`; `porcelain_*` is unused by `Porcelain.emat`). |
