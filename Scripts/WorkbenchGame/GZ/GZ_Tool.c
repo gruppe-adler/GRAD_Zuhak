@@ -79,6 +79,15 @@ class GZ_Tool : WorldEditorTool
 	[Attribute("0", UIWidgets.EditBox, "Pieces sit this much deeper than the lowest ground under them, metres", category: "Dirt wall")]
 	float m_fWallSink;
 
+	[Attribute("1.2", UIWidgets.EditBox, "How close, in metres, the cursor ray has to pass to a free wall end to pick it", category: "Dirt wall")]
+	float m_fWallPickRadius;
+
+	[Attribute("0.15", UIWidgets.EditBox, "Wall run: the most every joint may run further in or out than the joint overlap to make the pieces fit, metres. Larger fits more lengths with the pieces you chose, smaller keeps the joints as the generator makes them", category: "Dirt wall")]
+	float m_fWallFitSlack;
+
+	[Attribute("1", UIWidgets.CheckBox, "Mark the free wall ends near the cursor with orange balls (the ends a run can start from or stop at)", category: "Dirt wall")]
+	bool m_bWallNodes;
+
 	protected static const int KIT_CANAL = 0;
 	protected static const int KIT_TUNNEL = 1;
 	protected static const int KIT_WALL = 2;

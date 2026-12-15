@@ -5,12 +5,21 @@
 //! A see-through ghost of the chosen piece follows the cursor. Left click or Space places it. After the first piece the
 //! tool "chains": the ghost sits at the end of the last piece, runs on straight, and turns toward the cursor when the
 //! cursor is off to the side (snapped to a few degrees). Each piece runs into the one before it by the generator's joint
-//! overlap, so the joints hide the way they do in the wall generator. A column is centred on the joint it is placed at.
+//! overlap, so the joints hide the way they do in the wall generator (a piece runs into the next by the joint of the
+//! piece, the half column "XXS" only by 0.1 m: it is a stub, the generator treats it so too).
+//!
+//! Wall run (drag and drop, like the tunnel tool's path): every free end of a placed wall piece shows a small orange ball.
+//! Press on one, drag, and let go on another free end (or on the ground): the tool fills the way between with wall pieces,
+//! straight, the pieces of the chosen kind first and shorter ones where the length needs them, left and right halves
+//! paired the way the damage states expect. Nothing that stands is moved: what the pieces miss by is spread over the joints
+//! (each joint runs in or out by at most the "fit slack"). Space while dragging: another mix. After letting go, Space
+//! replaces the run by another mix; Backspace removes the run (it stays selected).
 //!
 //! Keys (none of them is a Workbench shortcut): Up / Down = kind (long wall, short wall, round wall, column, gate),
 //! Left / Right = piece of the kind (walls pick the next piece at random by themselves), Page Up / Page Down = turn the first piece,
-//! Space or Return = place, Backspace = take the last piece back (else the selected wall pieces), Escape = end the chain,
-//! N / B = go on from the end / the start of the selected wall piece.
+//! Space or Return = place, Backspace = take the last piece back (else the selected wall pieces), Escape = end the chain
+//! (or cancel a drag), N / B = go on from the end / the start of the selected wall piece. A click on a free end goes on
+//! from that end.
 //!
 //! The piece lengths in the catalogue below are the "body_m" of Docs/blender/dirt_walls (export.json): update them
 //! when a piece is rebuilt with another length.
@@ -25,6 +34,7 @@ class GZ_DirtWallPiece
 	int m_iGroup;
 	int m_iSide;			// 1: left half (joint at its far end), 2: right half (joint at its start), 0: none
 	bool m_bGate;
+	bool m_bStub;			// the half column: it runs into its neighbours only by a short joint
 
 	static GZ_DirtWallPiece Make(string name, string prefab, float body, int group, int side = 0, bool gate = false)
 	{
@@ -49,6 +59,40 @@ class GZ_DirtWallLink
 	bool m_bGate;
 	int m_iSide;
 	int m_iGroup;
+	int m_iPiece;			// index in the catalogue
+	bool m_bJointEnd;		// the end the chain goes on from is the damaged end of a half
+}
+
+//! One end of a placed wall piece: where a run can start or stop
+class GZ_WallNode
+{
+	IEntitySource m_Src;
+	int m_iPiece;			// index in the catalogue
+	bool m_bFar;			// the far end of the piece (else its start)
+	vector m_vPos;
+	float m_fHeading;		// degrees: the way a new piece runs on from this end
+	bool m_bJoint;			// the damaged end of a half (far end of a left half, start of a right half)
+}
+
+//! One piece of a planned run
+class GZ_WallStep
+{
+	int m_iPiece;
+	vector m_vOrigin;
+	float m_fHeading;
+}
+
+//! A planned run between two points, or why there is none
+class GZ_WallRun
+{
+	ref array<ref GZ_WallStep> m_aSteps = {};
+	string m_sFail;
+	vector m_vFrom;
+	vector m_vTo;
+	float m_fHeading;
+	float m_fLength;		// wall length, first origin to last far end, metres
+	float m_fAdjust;		// how far every joint was pushed in (+) or out (-) to make the pieces fit, metres
+	float m_fMissed;		// a run to the ground: how far the far end lies beyond (+) or short of (-) the point
 }
 
 class GZ_DirtWallTool : GZ_KitBase
@@ -71,6 +115,15 @@ class GZ_DirtWallTool : GZ_KitBase
 	[Attribute("0", UIWidgets.EditBox, "Pieces sit this much deeper than the lowest ground under them, metres", category: "Dirt wall")]
 	protected float m_fSink;
 
+	[Attribute("1.2", UIWidgets.EditBox, "How close, in metres, the cursor ray has to pass to a free wall end to pick it", category: "Dirt wall")]
+	protected float m_fPickRadius;
+
+	[Attribute("0.15", UIWidgets.EditBox, "Wall run: the most every joint may run further in or out than the joint overlap to make the pieces fit, metres. Larger fits more lengths with the pieces you chose, smaller keeps the joints as the generator makes them", category: "Dirt wall")]
+	protected float m_fFitSlack;
+
+	[Attribute("1", UIWidgets.CheckBox, "Mark the free wall ends near the cursor with orange balls (the ends a run can start from or stop at)", category: "Dirt wall")]
+	protected bool m_bNodeMarkers;
+
 	protected static const int GROUP_LONG = 0;
 	protected static const int GROUP_SHORT = 1;
 	protected static const int GROUP_ROUND = 2;
@@ -82,6 +135,30 @@ class GZ_DirtWallTool : GZ_KitBase
 	protected static const int MOVE_INTERVAL_MS = 30;
 	protected static const float MARKER_RADIUS = 0.12;
 	protected static const int COL_END = 0xFFFFFF00;
+	protected static const int COL_NODE = 0xCCFF8800;
+	protected static const int COL_RUN = 0xFF55FF55;
+	protected static const int COL_RUN_ALT = 0xFF55E0C0;
+	protected static const int COL_BAD = 0xFFFF4040;
+	protected static const int COL_START = 0xFF00FFFF;
+	protected static const float STUB_JOINT = 0.1;			// the half column runs into a neighbour this far (generator: joint 0.1)
+	protected static const float TAKEN_RADIUS = 0.85;		// another piece's end this close: the end is joined
+	protected static const float TAKEN_HEIGHT = 1.2;
+	protected static const float NODE_LIFT = 0.9;			// the cursor ray is tested against the middle of the wall, not its foot
+	protected static const float NODE_SHOW_RANGE = 45;
+	protected static const int GRID_KEY = 100003;
+	protected static const int SCAN_INTERVAL_MS = 1500;
+	protected static const int SCAN_REFRESH_MS = 15000;
+	protected static const float DRAG_PIXELS = 12;
+	protected static const float MIN_RUN = 0.35;			// shortest run to build, metres
+	protected static const float MAX_RUN = 160;
+	protected static const float TAIL_REACH = 3.6;			// the pieces after this much are searched, the ones before are drawn by lot
+	protected static const int TAIL_DEPTH = 4;
+	protected static const int SOLVE_ATTEMPTS = 24;
+	protected static const int MAX_PIECES = 160;
+	protected static const float PEN_OTHER_KIND = 0.8;
+	protected static const float PEN_COLUMN = 2.0;
+	protected static const float PEN_TAIL_PIECE = 0.2;
+	protected static const float PEN_END_JOINT = 2.0;
 	protected static const ResourceName GHOST_MATERIAL = "{5E7A9C31D04B82F6}Assets/Tunnels/TT/Data/TT_GhostPreview.emat";
 
 	protected ref array<ref GZ_DirtWallPiece> m_aPieces = {};
@@ -104,6 +181,49 @@ class GZ_DirtWallTool : GZ_KitBase
 	protected bool m_bHaveCursor;
 	protected IEntitySource m_WatchedSelection;	// the selected entity the tool has already looked at
 
+	// the free ends of the wall pieces in the world
+	protected ref array<ref GZ_WallNode> m_aNodes = {};
+	protected ref array<bool> m_aNodeFree = {};
+	protected ref map<int, ref array<int>> m_Grid = new map<int, ref array<int>>();
+	protected ref map<string, int> m_PieceCache = new map<string, int>();	// prefab name -> catalogue index (or -1)
+	protected int m_iNodeCount = -1;
+	protected int m_iLastScan;
+	protected int m_iNodeVersion;
+	protected int m_iHoverNode = -1;
+	protected string m_sShapeKey;
+
+	// the drag
+	protected bool m_bPressed;
+	protected bool m_bDragging;
+	protected float m_fPressX;
+	protected float m_fPressY;
+	protected vector m_vPressPoint;
+	protected ref GZ_WallNode m_DragNode;	// the end the drag started on (null: started on the ground)
+	protected int m_iSeed;
+	protected string m_sRunKey;
+	protected ref GZ_WallRun m_Run;
+
+	// the run last built, for "another mix"
+	protected ref array<IEntitySource> m_aRunMade = {};
+	protected ref GZ_WallNode m_RunA;
+	protected ref GZ_WallNode m_RunB;
+	protected vector m_vRunStart;
+	protected vector m_vRunEnd;
+
+	// the search
+	protected ref array<int> m_aFill = {};			// catalogue indices a run may use
+	protected ref array<float> m_aFillPenalty = {};
+	protected ref array<int> m_aPrefix = {};
+	protected ref array<int> m_aTail = {};
+	protected ref array<int> m_aBest = {};
+	protected float m_fBestCost;
+	protected float m_fSolveOverlap;
+	protected float m_fSolveSlack;
+	protected int m_iSolveEnds;				// how many ends of the run are joined to a piece that stands (0 - 2)
+	protected bool m_bSolveHasEnd;
+	protected bool m_bSolveEndJoint;
+	protected int m_iRng;
+
 	// what the ghost shows right now
 	protected bool m_bPoseValid;
 	protected vector m_vPoseOrigin;
@@ -119,6 +239,9 @@ class GZ_DirtWallTool : GZ_KitBase
 		m_fStraightSnap = tool.m_fWallStraightSnap;
 		m_fAimDistance = tool.m_fWallAimDistance;
 		m_fSink = tool.m_fWallSink;
+		m_fPickRadius = tool.m_fWallPickRadius;
+		m_fFitSlack = tool.m_fWallFitSlack;
+		m_bNodeMarkers = tool.m_bWallNodes;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -147,7 +270,9 @@ class GZ_DirtWallTool : GZ_KitBase
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("XS", "{04F4587C7B739D2D}" + dir + "XS.et", 1.001, GROUP_COLUMN));
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("XSB", "{56E134469888A157}" + dir + "XSB.et", 1.093, GROUP_COLUMN));
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("XSC", "{A0214D6CE50BBCAB}" + dir + "XSC.et", 1.208, GROUP_COLUMN));
-		m_aPieces.Insert(GZ_DirtWallPiece.Make("XXS", "{E0481AE65BD1B04B}" + dir + "XXS.et", 0.537, GROUP_COLUMN));
+		GZ_DirtWallPiece stub = GZ_DirtWallPiece.Make("XXS", "{E0481AE65BD1B04B}" + dir + "XXS.et", 0.537, GROUP_COLUMN);
+		stub.m_bStub = true;
+		m_aPieces.Insert(stub);
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("Gate", "{C4D83DA85AF79BCC}" + dir + "Gate.et", 3.017, GROUP_GATE, 0, true));
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("Gate_USSR", "{FA9AECE7FB03B5AE}" + dir + "Gate_USSR.et", 3.017, GROUP_GATE, 0, true));
 		m_aPieces.Insert(GZ_DirtWallPiece.Make("Gate_Wood", "{85E015CC45A8B6AE}" + dir + "Gate_Wood.et", 3.017, GROUP_GATE, 0, true));
@@ -187,6 +312,10 @@ class GZ_DirtWallTool : GZ_KitBase
 		m_bHeadingSet = false;
 		m_WatchedSelection = null;
 		m_aChain.Clear();
+		ResetDrag();
+		m_aRunMade.Clear();
+		m_iNodeCount = -1;
+		m_sShapeKey = "";
 		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
 		GZ_TunnelPlayHook.s_OnPlay.Insert(HideForPlay);
 	}
@@ -200,6 +329,13 @@ class GZ_DirtWallTool : GZ_KitBase
 		m_HudPiece = null;
 		m_HudKeys = null;
 		m_aChain.Clear();
+		ResetDrag();
+		m_aRunMade.Clear();
+		m_aNodes.Clear();
+		m_aNodeFree.Clear();
+		m_Grid.Clear();
+		m_iNodeCount = -1;
+		m_sShapeKey = "";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -207,8 +343,15 @@ class GZ_DirtWallTool : GZ_KitBase
 	{
 		DeleteGhost();
 		m_Shapes.Clear();
+		m_sShapeKey = "";
 		m_HudPiece = null;
 		m_HudKeys = null;
+		ResetDrag();
+		m_aRunMade.Clear();
+		m_aNodes.Clear();
+		m_aNodeFree.Clear();
+		m_Grid.Clear();
+		m_iNodeCount = -1;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -221,6 +364,10 @@ class GZ_DirtWallTool : GZ_KitBase
 	override void OnLeaveEvent()
 	{
 		DeleteGhost();
+		m_iHoverNode = -1;
+		m_sShapeKey = "";
+		if (!m_bDragging)
+			m_Shapes.Clear();
 	}
 
 	//================================================================================================
@@ -257,12 +404,23 @@ class GZ_DirtWallTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected float OverlapBetween(bool previousGate, bool nextGate)
+	//! How far a piece runs into its neighbour: its own joint (the stub is short)
+	protected float JointOf(GZ_DirtWallPiece piece)
 	{
-		if (previousGate || nextGate)
-			return m_fGateOverlap;
+		if (piece.m_bStub)
+			return Math.Min(m_fOverlap, STUB_JOINT);
 
 		return m_fOverlap;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The overlap at the joint of two pieces: a gate has its own, else the shorter of the two joints
+	protected float OverlapOfPieces(GZ_DirtWallPiece a, GZ_DirtWallPiece b)
+	{
+		if (a.m_bGate || b.m_bGate)
+			return m_fGateOverlap;
+
+		return Math.Min(JointOf(a), JointOf(b));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -393,7 +551,7 @@ class GZ_DirtWallTool : GZ_KitBase
 			}
 		}
 
-		float overlap = OverlapBetween(last.m_bGate, piece.m_bGate);
+		float overlap = OverlapOfPieces(m_aPieces[last.m_iPiece], piece);
 		origin = end - Dir(heading) * overlap;
 		origin[1] = LowestGround(origin, heading, piece.m_fBody, end[1]);
 		return true;
@@ -567,9 +725,12 @@ class GZ_DirtWallTool : GZ_KitBase
 		link.m_bGate = piece.m_bGate;
 		link.m_iSide = piece.m_iSide;
 		link.m_iGroup = piece.m_iGroup;
+		link.m_iPiece = m_iPiece;
+		link.m_bJointEnd = piece.m_iSide == 1;		// the far end of a left half is its damaged end
 		m_aChain.Insert(link);
 
 		ChooseNext(link);
+		m_iNodeCount = -1;		// the new piece's ends are looked up with the next mouse move
 
 		DeleteGhost();
 		ShowGhost();
@@ -577,8 +738,9 @@ class GZ_DirtWallTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! After a wall piece: the other half of a pair (a right half after a left half and the other way round), of any
-	//! variant of the kind; else a different piece of the kind
+	//! After a wall piece: the next piece starts where the last one ends, and the two ends have to match: a damaged end
+	//! (the far end of a left half, the start of a right half) meets a damaged end, a plain end a plain one. So the right
+	//! half follows a left half, a left half follows a right half, in whichever way the chain runs. Any variant of the kind.
 	protected void ChooseNext(GZ_DirtWallLink last)
 	{
 		// columns and gates stay what was chosen: only the wall pieces vary
@@ -586,18 +748,16 @@ class GZ_DirtWallTool : GZ_KitBase
 			return;
 
 		array<int> candidates = {};
-		int wantedSide = 0;
-		if (last.m_iSide == 1)
+		int wantedSide = 1;
+		if (last.m_bJointEnd)
 			wantedSide = 2;
-		else if (last.m_iSide == 2)
-			wantedSide = 1;
 
 		foreach (int i, GZ_DirtWallPiece piece : m_aPieces)
 		{
 			if (piece.m_iGroup != last.m_iGroup)
 				continue;
 
-			if (wantedSide != 0 && piece.m_iSide != wantedSide)
+			if (piece.m_iSide != wantedSide)
 				continue;
 
 			candidates.Insert(i);
@@ -605,9 +765,6 @@ class GZ_DirtWallTool : GZ_KitBase
 
 		if (candidates.IsEmpty())
 			return;
-
-		if (candidates.Count() > 1 && wantedSide == 0)
-			candidates.RemoveItem(m_iPiece);
 
 		m_iPiece = candidates[Math.RandomInt(0, candidates.Count())];
 	}
@@ -624,6 +781,7 @@ class GZ_DirtWallTool : GZ_KitBase
 				m_API.DeleteEntity(last.m_Src);
 
 			m_API.EndEntityAction();
+			m_iNodeCount = -1;
 			DeleteGhost();
 			ShowGhost();
 			ShowHud("Took the last piece back");
@@ -650,6 +808,7 @@ class GZ_DirtWallTool : GZ_KitBase
 			m_API.DeleteEntity(gone);
 
 		m_API.EndEntityAction();
+		m_iNodeCount = -1;
 		ShowHud(string.Format("Removed %1 wall piece(s)", doomed.Count()));
 	}
 
@@ -728,7 +887,6 @@ class GZ_DirtWallTool : GZ_KitBase
 			vector along = mat[0];
 			along[1] = 0;
 			along.Normalize();
-			float heading = Math.Atan2(along[0], along[2]) * Math.RAD2DEG;
 			bool forward = mode == 1;
 			if (mode < 0)
 			{
@@ -736,36 +894,40 @@ class GZ_DirtWallTool : GZ_KitBase
 				forward = !m_bHaveCursor || vector.DistanceXZ(farEnd, m_vCursor) <= vector.DistanceXZ(mat[3], m_vCursor);
 			}
 
-			GZ_DirtWallLink link = new GZ_DirtWallLink();
-			link.m_Src = null;		// not one of ours to take back
-			link.m_bGate = piece.m_bGate;
-			link.m_iSide = piece.m_iSide;
-			link.m_iGroup = piece.m_iGroup;
-			if (forward)
-			{
-				link.m_fHeading = heading;
-				vector farPoint = mat[3] + along * piece.m_fBody;
-				farPoint[1] = mat[3][1];
-				link.m_vEnd = farPoint;
-			}
-			else
-			{
-				link.m_fHeading = Wrap(heading + 180);
-				link.m_vEnd = mat[3];
-			}
+			GZ_WallNode node = MakeNode(src, index, forward);
+			if (!node)
+				continue;
 
-			m_aChain.Clear();
-			m_aChain.Insert(link);
-			m_iPiece = index;
-			ChooseNext(link);
-
-			DeleteGhost();
-			ShowGhost();
-			ShowHud("Going on from " + piece.m_sName);
+			ContinueFromNode(node);
 			return;
 		}
 
 		ShowHud("N / B: select a placed wall piece first");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Go on from a free end: the ghost sits there, running on along the end's heading
+	protected void ContinueFromNode(GZ_WallNode node)
+	{
+		GZ_DirtWallPiece piece = m_aPieces[node.m_iPiece];
+		GZ_DirtWallLink link = new GZ_DirtWallLink();
+		link.m_Src = null;		// not one of ours to take back
+		link.m_bGate = piece.m_bGate;
+		link.m_iSide = piece.m_iSide;
+		link.m_iGroup = piece.m_iGroup;
+		link.m_iPiece = node.m_iPiece;
+		link.m_bJointEnd = node.m_bJoint;
+		link.m_fHeading = node.m_fHeading;
+		link.m_vEnd = node.m_vPos;
+
+		m_aChain.Clear();
+		m_aChain.Insert(link);
+		m_iPiece = node.m_iPiece;
+		ChooseNext(link);
+
+		DeleteGhost();
+		ShowGhost();
+		ShowHud("Going on from " + piece.m_sName);
 	}
 
 	//================================================================================================
