@@ -8,16 +8,17 @@ OUT = sys.argv[1]
 ADDON = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 # linear mean colour of each layer, matched by eye to the reference picture (material tints stay at 1)
 TARGET = {"Mud": (0.40, 0.285, 0.175), "Broken": (0.37, 0.262, 0.160), "Straw": (0.56, 0.45, 0.22),
-          "Stone": (0.30, 0.255, 0.20), "Plates": (0.425, 0.305, 0.192), "Wood": (0.36, 0.315, 0.255)}
+          "Stone": (0.30, 0.255, 0.20), "Plates": (0.425, 0.305, 0.192), "Wood": (0.36, 0.315, 0.255),
+          "Plaster": (0.50, 0.405, 0.30)}
 ONLY = sys.argv[2:]                                # layer names to (re)make; none = all
 DESATURATE = {"Wood": 0.45}                        # sun bleached timber goes silver
 
 
-CONTRAST = {"Mud": 1.15, "Broken": 0.6, "Plates": 1.2, "Wood": 1.2}   # keep the cracks crisp; flatten the speckle of the broken earth
+CONTRAST = {"Mud": 1.15, "Broken": 0.6, "Plates": 1.2, "Wood": 1.2, "Plaster": 1.0}   # keep the cracks crisp; flatten the speckle of the broken earth
 
 
 # dry earth is matte; some scans were taken damp or polished
-ROUGH = {"Broken": 238, "Plates": 232, "Wood": 222}
+ROUGH = {"Broken": 238, "Plates": 232, "Wood": 222, "Plaster": 215}
 
 
 def recolour(rgb, target, contrast=1.0):
@@ -27,8 +28,9 @@ def recolour(rgb, target, contrast=1.0):
     lin = np.array(target, np.float32) + (lin - np.array(target, np.float32)) * contrast
     return np.clip(lin, 0, 1) ** (1 / 2.2) * 255.0 + 0.5
 LAYERS = {"Mud": "clay_block_wall", "Broken": "brown_mud_dry", "Straw": "reed_roof_03",
-          "Plates": "mud_cracked_dry_riverbed_002", "Wood": "rough_wood"}
-RES = {"Plates": "4k"}       # tiled 3.2 m wide for big plates, so it needs the pixels
+          "Plates": "mud_cracked_dry_riverbed_002", "Wood": "rough_wood",
+          "Plaster": "beige_wall_001"}
+RES = {"Plates": "4k", "Plaster": "4k"}       # tiled 3.2 m wide for big plates, so it needs the pixels
 
 
 def get(u):

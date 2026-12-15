@@ -10,6 +10,12 @@ class GZ_TunnelCollapseComponentClass : SCR_DestructionMultiPhaseComponentClass
 	[Attribute("0", UIWidgets.Slider, "Chance that the first blast skips the first fallen state (0 = never, 1 = always)", "0 1 0.05", category: "Tunnel Collapse")]
 	float m_fSkipFirstChance;
 
+	[Attribute("0", UIWidgets.EditBox, "Phase number (2 or higher) that is an alternative to the phase before it, e.g. a second breach: going to the phase before it picks one of the two at random, and the one that was not picked is skipped. 0 = no alternative", category: "Tunnel Collapse")]
+	int m_iAlternativePhase;
+
+	[Attribute("0.5", UIWidgets.Slider, "Chance that the alternative phase is taken instead of the phase before it", "0 1 0.05", category: "Tunnel Collapse")]
+	float m_fAlternativeChance;
+
 	[Attribute("1", UIWidgets.CheckBox, "The last state of this support can be dug out with an entrenching tool", category: "Tunnel Collapse")]
 	bool m_bDigWhenLast;
 
@@ -52,6 +58,17 @@ class GZ_TunnelCollapseComponent : SCR_DestructionMultiPhaseComponent
 		int next = phase + 1;
 		if (phase == 0 && next < last && Math.RandomFloat01() < data.m_fSkipFirstChance)
 			next++;
+
+		// two alternative phases (two kinds of breach): the one before the alternative is taken with the rest of the chance,
+		// from either of them the next state is the one after the pair
+		int alt = data.m_iAlternativePhase;
+		if (alt >= 2 && alt < last)
+		{
+			if (phase == alt - 1)
+				next = alt + 1;
+			else if (next == alt - 1 && Math.RandomFloat01() < data.m_fAlternativeChance)
+				next = alt;
+		}
 
 		m_fLastStepTime = GetOwner().GetWorld().GetWorldTime();
 

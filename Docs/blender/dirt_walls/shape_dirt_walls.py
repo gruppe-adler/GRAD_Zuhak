@@ -24,9 +24,18 @@ ONLY = args[args.index("--only") + 1].split(",") if "--only" in args else None
 HEIGHT = 2.6           # m, the same for every wall so segments line up (crown height, not the highest straw)
 # name: (source, height m). Round is the smooth-topped wall of the fourth reference.
 WALLS = {name: (src, HEIGHT) for name, src in
-         (("Long", "Long"), ("Short", "Short"), ("XS", "Pier"), ("Round", "Low"), ("LongB", "Gully"), ("ShortB", "Brick"))}
+         (("Long", "Long"), ("Short", "Short"), ("XS", "Post"), ("XSB", "Post"), ("XSC", "Post"), ("Round", "Low"), ("LongB", "Gully"), ("ShortB", "Pier"), ("XXS", "Post"))}
+# freshly plastered walls are made, not generated: name -> length m. 10 cm lower and 5 cm thinner than the earth walls.
+PLASTER = {"Plaster": 4.0, "PlasterS": 3.0}
+PLASTER_HEIGHT, PLASTER_BODY = HEIGHT - 0.10, 0.80
+WALLS.update({name: (None, PLASTER_HEIGHT) for name in PLASTER})
+# the pillar is placed in runs, so it comes in three close relatives made from the same source: mirrored or turned
+# round, started a little higher up (the courses land elsewhere), a few percent shorter or longer
+VARIANTS = {"XSB": {"mirror": True, "cut_up": 0.04}, "XSC": {"turn": True, "cut_up": 0.08}}
 # sources made from text have their own proportions: stretch them along the wall towards these lengths
-LENGTHS = {"XS": 1.3, "LongB": 3.9, "ShortB": 3.0}
+LENGTHS = {"XS": 1.3, "XSB": 1.22, "XSC": 1.38, "LongB": 3.9, "ShortB": 3.0, "GateWide": 5.0}
+# half of the pillar: this much is taken out of the middle of the source, both natural ends stay
+SLICES = {"XXS": 0.85}
 BURY = 1.50            # m of stone footing below ground, so slopes show masonry instead of a gap
 BODY = 0.85            # m, thickness of the mud body; the same for every wall so segments butt together
 VOXEL = 0.007          # m, the closed working mesh every cut is made on; 12 mm melted the cracks away
@@ -37,6 +46,10 @@ SILL = 0.10            # m left standing in the breach, low enough to walk over
 GATE_CLEAR = 1.40
 GATE_POST = 0.14
 GATE_LINTEL = (2.56, 2.68)
+# The vehicle gate: two timber posts, no lintel (open at the top, so tall cabs and tarps pass), two wooden leaves of
+# 1.66 m. Cut from the long wall stretched to 5.0 m, so a 0.58 m pier of earth is left at each end.
+GATE_WIDE_CLEAR = 3.40
+GATE_WIDE_POST = 0.22
 
 
 def log(m):
@@ -314,7 +327,123 @@ def add_footing(wall):
     remove(foot)
 
 
-def load(source, height):
+def outline(ob, plane):
+    """Front and back face and the crown of a half, measured on its cut: per 10 cm of height."""
+    cut = [v.co for v in ob.data.vertices if abs(v.co.x - plane) < 1e-4]
+    bins = np.arange(0.0, 3.3, 0.1)
+    front, back = np.full(len(bins), np.nan), np.full(len(bins), np.nan)
+    for i, z in enumerate(bins):
+        ys = [c.y for c in cut if abs(c.z - z - 0.05) < 0.05]
+        if ys:
+            front[i], back[i] = min(ys), max(ys)
+    ok = np.isfinite(front)
+    centres = bins + 0.05
+    return (np.interp(centres, centres[ok], front[ok]), np.interp(centres, centres[ok], back[ok]), centres,
+            max(c.z for c in cut))
+
+
+def meet(left, right, plane_l, plane_r, reach=0.2):
+    """Draw both halves towards the mean of their two cuts, fading out over `reach` metres, so that the join has no
+    step and no groove."""
+    fl, bl, z, top_l = outline(left, plane_l)
+    fr, br, _, top_r = outline(right, plane_r)
+    front, back, top = (fl + fr) / 2, (bl + br) / 2, (top_l + top_r) / 2
+    for ob, plane, own_f, own_b, own_top in ((left, plane_l, fl, bl, top_l), (right, plane_r, fr, br, top_r)):
+        for v in ob.data.vertices:
+            t = abs(v.co.x - plane) / reach
+            if t >= 1.0:
+                continue
+            w = 1.0 - t * t * (3 - 2 * t)
+            if v.co.y < 0:
+                v.co.y += (np.interp(v.co.z, z, front - own_f)) * w
+            else:
+                v.co.y += (np.interp(v.co.z, z, back - own_b)) * w
+            if v.co.z > 1.2:
+                v.co.z *= 1.0 + (top / own_top - 1.0) * w * min(1.0, (v.co.z - 1.2) / 1.0)
+        ob.data.update()
+
+
+def splice(high, keep):
+    """Take a slice out of the middle of the source so that `keep` metres are left, and close the gap (the two
+    halves overlap by 2 cm; the voxel remesh of the working mesh unites them)."""
+    lo, hi = extent(high)
+    drop = (hi.x - lo.x) - keep
+    x0, x1 = (lo.x + hi.x) / 2 - drop / 2, (lo.x + hi.x) / 2 + drop / 2
+    halves = []
+    for name, co, no in (("left", x0, -1.0), ("right", x1, 1.0)):
+        half = duplicate(high, name)
+        bm = bmesh.new()
+        bm.from_mesh(half.data)
+        bisect(bm, (co, 0, 0), (no, 0, 0))
+        bm.to_mesh(half.data)
+        bm.free()
+        halves.append(half)
+    halves[1].data.transform(Matrix.Translation((-drop - 0.02, 0, 0)))       # 2 cm into the left half
+    meet(halves[0], halves[1], x0, x0 - 0.02)
+    join(halves[0], halves[1:])
+    halves[0].data.transform(Matrix.Translation((drop / 2, 0, 0)))      # centred again
+    log(f"  slice of {drop:.2f} m taken out of the middle, {keep:.2f} m left")
+    return halves[0]
+
+
+# Tripo's "Gully" has a course line: a horizontal slit about 0.55 m below the crown and vertical joints above it, the
+# same on every piece, so a run of them reads as a pattern. Crevices deeper than this (m) below the local surface are
+# filled up to it, in the high mesh, so the game mesh and the normal bake lose them together.
+CREVICE_CAP = {"Gully": 0.010}
+
+
+def cap_crevices(ob, cap, z0=1.5, cell=0.04, reach=3, face=0.28):
+    """Fill narrow crevices of the wall faces above z0: where the surface lies deeper than `cap` under the median of
+    its surroundings (cells of 4 cm, 7 x 7 of them), it is brought up to nearly that depth."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    moved = 0
+    for side in (-1.0, 1.0):
+        pick = np.nonzero((co[:, 2] > z0 - 0.2) & (co[:, 1] * side > face))[0]
+        if not len(pick):
+            continue
+        d = co[pick, 1] * side                                    # how far out the surface is
+        x0 = co[pick, 0].min()
+        ix = ((co[pick, 0] - x0) / cell).astype(int)
+        iz = ((co[pick, 2] - (z0 - 0.2)) / cell).astype(int)
+        grid = np.full((iz.max() + 1, ix.max() + 1), np.nan)
+        order = np.lexsort((ix, iz))
+        key = iz * (ix.max() + 1) + ix
+        for k in np.unique(key):
+            grid[k // (ix.max() + 1), k % (ix.max() + 1)] = np.percentile(d[key == k], 80)
+        padded = np.pad(grid, reach, constant_values=np.nan)
+        stack = [padded[a:a + grid.shape[0], b:b + grid.shape[1]] for a in range(2 * reach + 1) for b in range(2 * reach + 1)]
+        ref = np.nanmedian(np.stack(stack), axis=0)
+        depth = ref[iz, ix] - d
+        fill = np.where(np.isnan(depth), 0.0, depth) > cap
+        gain = (depth[fill] - cap) * 0.9
+        co[pick[fill], 1] += side * gain
+        moved += int(fill.sum())
+        # the course line is a long ledge with overhanging flaps, not just a slit: the row of cells with the deepest
+        # average relief and a hand's width round it lose most of their relief, so no dark line runs along the wall
+        rows = np.nanmean(ref - grid, axis=1)
+        zrow = z0 - 0.2 + (np.arange(len(rows)) + 0.5) * cell
+        rows[(zrow < 1.3) | (zrow > 2.3)] = 0.0                    # the crown's own rounding is not the course line
+        log("  deepest rows: " + ", ".join(f"{zrow[i]:.2f} m {rows[i] * 100:.1f} cm" for i in np.argsort(rows)[::-1][:4]))
+        row = int(np.nanargmax(rows))
+        zc = zrow[row]
+        t = np.clip((np.abs(co[pick, 2] - zc) - 0.035) / 0.04, 0.0, 1.0)
+        weight = 1.0 - t * t * (3 - 2 * t)                       # 1 within 3.5 cm of the line, 0 beyond 7.5 cm
+        level = ref[iz, ix]
+        flat = ~np.isnan(level)
+        d_now = co[pick, 1] * side
+        d_new = np.where(flat, level + (d_now - level) * (1.0 - 0.8 * weight), d_now)
+        co[pick, 1] = side * d_new
+        log(f"  side {side:+.0f}: course line at z = {zc:.2f} m (mean relief {rows[row] * 100:.1f} cm), "
+            f"{int((weight > 0.5).sum())} points flattened")
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+    log(f"crevices capped at {cap * 100:.1f} cm: {moved} points moved")
+
+
+def load(source, height, keep=None, variant=None):
     """(low, high): the closed working mesh, and Tripo's untouched surface in the same place for the bake."""
     before = set(bpy.data.objects)
     bpy.ops.import_scene.fbx(filepath=f"{SRC}/DirtWall_{source}_src.fbx")
@@ -339,13 +468,25 @@ def load(source, height):
     mat_z = sorted(v.co.z for v in high.data.vertices if v.co.y < y0 - 0.08 * (y1 - y0) or v.co.y > y1 + 0.08 * (y1 - y0))
     # just above the mat, so Tripo's footing stones survive; without a mat only the very bottom goes
     flat = mat_z and mat_z[len(mat_z) // 2] < lo.z + 0.12 * h
-    cut = (mat_z[len(mat_z) // 2] if flat else lo.z) + 0.012 * h
+    cut = (mat_z[len(mat_z) // 2] if flat else lo.z) + 0.012 * h + (variant or {}).get("cut_up", 0.0) * h
     log(f"{source}: ground mat cut at {(cut - lo.z) / h:.3f} of the height")
     s = height / (hi.z - cut)
     log(f"{source}: body {(y1 - y0) * s:.2f} m thick at true proportions, set to {BODY} m")
     high.data.transform(Matrix.Diagonal((s, BODY / (y1 - y0), s, 1))
                         @ Matrix.Translation((-(lo.x + hi.x) / 2, -(y0 + y1) / 2, -cut)))
 
+    if variant and variant.get("mirror"):
+        high.data.transform(Matrix.Diagonal((-1, 1, 1, 1)))
+        high.data.flip_normals()
+    if variant and variant.get("turn"):
+        high.data.transform(Matrix.Rotation(math.pi, 4, "Z"))
+    if source in CREVICE_CAP:
+        cap_crevices(high, CREVICE_CAP[source])
+    if keep:
+        pieces = splice(high, keep)
+        high.data = pieces.data
+        pieces.data = bpy.data.meshes.new("unused")
+        remove(pieces)
     low = duplicate(high, "low")
     bm = bmesh.new()
     bm.from_mesh(low.data)
@@ -362,6 +503,54 @@ def load(source, height):
     bm.to_mesh(low.data)
     bm.free()
     close(low)
+    add_footing(low)
+    return low, high
+
+
+def make_plaster(name, height):
+    """(low, high) of a new plaster wall: a rounded box with the slow waviness of hand-trowelled render, a slightly
+    domed crown, and the same rubble footing as the earth walls."""
+    length = PLASTER[name]
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * length, v.co.y * PLASTER_BODY, (v.co.z + 0.5) * (height + 0.04) - 0.04))
+    edges = [e for e in bm.edges if not all(v.co.z < 0 for v in e.verts)]
+    bmesh.ops.bevel(bm, geom=edges, offset=0.045, segments=3, affect="EDGES")
+    high = new_object(f"HIGH_{name}", bm)
+    apply_modifier(high, "REMESH", mode="VOXEL", voxel_size=0.012)
+    bm = bmesh.new()
+    bm.from_mesh(high.data)
+    bm.normal_update()
+    off = Vector((len(name) * 3.7, 1.3, 8.1))
+    for v in bm.verts:
+        p = v.co
+        n = v.normal
+        wave = 0.011 * noise.noise(p * 0.55 + off) + 0.006 * noise.noise(p * 1.7 + off) + 0.0022 * noise.noise(p * 6.5 + off)
+        sweep = 0.0009 * noise.noise(p * 9.0 + off)                                         # the hand's unevenness
+        v.co += n * (wave + sweep) * min(1.0, max(0.0, p.z / 0.3 + 0.2))
+        if p.z > height - 0.14:                                                              # a slightly domed crown
+            v.co.z += 0.03 * max(0.0, 1.0 - (2 * p.y / PLASTER_BODY) ** 2) * min(1.0, (p.z - (height - 0.14)) / 0.14)
+    bm.to_mesh(high.data)
+    bm.free()
+    high.data.materials.clear()
+    low = duplicate(high, "low")
+    bm = bmesh.new()
+    bm.from_mesh(low.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1),
+                           clear_inner=True)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(low.data)
+    bm.free()
+    apply_modifier(low, "REMESH", mode="VOXEL", voxel_size=0.02)
+    keep_islands(low, 300)
+    for attr in ("stone", "straw"):
+        low.data.attributes.new(attr, "FLOAT", "POINT")
+    low.data.materials.clear()
+    low.data.materials.append(material("Outer", (0.40, 0.29, 0.18)))
+    low.data.materials.append(material("Broken", (0.23, 0.15, 0.085)))
     add_footing(low)
     return low, high
 
@@ -422,7 +611,10 @@ def prism(profile, y0, y1, name):
 
 def breach_cutter(name, height, rnd):
     """A V-shaped hole, wide enough at the bottom for a soldier with kit."""
-    if name == "XS":
+    if name == "XXS":                      # too short for a doorway: the top breaks off in a ragged line
+        line = [(-0.5 + i * 0.2, 0.55 + 1.1 * abs(i - 2.5) ** 2 / 6.25 + rnd.uniform(-0.12, 0.12)) for i in range(6)]
+        return prism(line + [(0.6, height + 0.8), (-0.6, height + 0.8)], -1.3, 1.3, "cutter"), 0.0
+    if name in ("XS", "XSB", "XSC"):
         cx, bottom, top = 0.40, 0.95, 1.05
     else:
         cx, bottom, top = rnd.uniform(-0.25, 0.25), 1.25, 2.15
@@ -732,17 +924,45 @@ def timber(name, x0, x1, y0, y1, z0, z1, rnd):
     return ob
 
 
-def gate(wall, rnd):
-    """The short wall with a doorway cut through it, timber posts and a lintel. Doors are prefab children."""
-    out = duplicate(wall, "DirtWall_Gate")
-    half = GATE_CLEAR / 2 + GATE_POST
+JAMB_RADIUS = 0.45     # m: how far from the doorway the piers are rounded
+JAMB_FLOOR = 0.60      # share of the pier thickness left at the jamb (the timber post, 0.22 m, has to stay inside)
+JAMB_DIP = 0.07        # m the pier top sinks towards the jamb
+
+
+def round_jambs(ob, half):
+    """The doorway is cut with a prism, which leaves two flat, sharp piers. Round them like the wall ends: in plan a
+    quarter circle from the full thickness down to JAMB_FLOOR at the jamb, and the top sinks a little."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    d = (np.abs(co[:, 0]) - half) / JAMB_RADIUS                 # 0 at the jamb, 1 from JAMB_RADIUS away
+    t = np.clip(d, 0.0, 1.0)
+    p = np.sqrt(1.0 - (1.0 - t) ** 2)
+    outside = np.abs(co[:, 0]) > half - 0.15                    # the piers, not anything on the far side of the doorway
+    co[outside, 1] *= (JAMB_FLOOR + (1.0 - JAMB_FLOOR) * p)[outside]
+    up = np.clip((co[:, 2] - 1.5) / 1.0, 0.0, 1.0)
+    co[outside, 2] -= (JAMB_DIP * (1.0 - p) * up * up * (3 - 2 * up))[outside]
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+
+
+def gate(wall, rnd, name="DirtWall_Gate", clear=GATE_CLEAR, post=GATE_POST, lintel=True):
+    """The wall with a doorway cut through it, timber posts and a lintel (placeholders: gate_frame.py replaces them).
+    Without a lintel (the vehicle gate) only the doorway is cut, the posts come with the frame model. Doors are
+    prefab children."""
+    out = duplicate(wall, name)
+    half = clear / 2 + post
     cutter = prism([(-half, 0.025), (half, 0.025), (half, 3.6), (-half, 3.6)], -1.3, 1.3, "cutter")
     jagged(cutter, 0.04, 0.018, 3.0)
     cutter.data.materials[0] = wall.data.materials[0]   # plastered reveals, not broken earth
     cut(out, cutter)
     keep_islands(out, 1500)
     remove(cutter)
-    inner = GATE_CLEAR / 2
+    round_jambs(out, half)
+    if not lintel:
+        return out
+    inner = clear / 2
     low, high = GATE_LINTEL
     parts = [timber("post_l", -half - 0.02, -inner, -0.12, 0.12, -0.2, low, rnd),
              timber("post_r", inner, half + 0.02, -0.12, 0.12, -0.2, low, rnd),
@@ -754,7 +974,10 @@ def gate(wall, rnd):
 # ---------------------------------------------------------------- run
 
 def prepare(name, source, height):
-    base, high = load(source, height)
+    if name in PLASTER:
+        base, high = make_plaster(name, height)
+    else:
+        base, high = load(source, height, SLICES.get(name), VARIANTS.get(name))
     if name in LENGTHS:
         lo, hi = extent(base)
         k = max(0.75, min(1.3, LENGTHS[name] / (hi.x - lo.x)))
@@ -764,6 +987,7 @@ def prepare(name, source, height):
     level((base, high), height)
     thin_out(base, PRE_TRIS)
     seal(base)
+    keep_islands(base, 2000)           # loose crumbs would hang in the air beside the wall
     mark_thin(base)
     high.name = high.data.name = f"HIGH_{name}"
     high.hide_render = True
@@ -794,6 +1018,17 @@ if not ONLY or "Gate" in ONLY:
     remove(base)
     g.location = (0, -len(WALLS) * 6.0, 0)
     log(f"{g.name}: {len(g.data.polygons)} tris, clear opening {GATE_CLEAR} m")
+
+if not ONLY or "GateWide" in ONLY:
+    rnd = random.Random(8803)
+    base, _ = prepare("GateWide", "Long", HEIGHT)
+    xs = sorted(v.co.x for v in base.data.vertices if 0.3 < v.co.z < 2.0)
+    centre = (xs[int(len(xs) * 0.005)] + xs[int(len(xs) * 0.995)]) / 2      # the wall body (as export_dirt_walls measures it)
+    base.data.transform(Matrix.Translation((-centre, 0, 0)))                # the doorway is cut at x = 0: equal piers
+    g = gate(base, rnd, "DirtWall_GateWide", GATE_WIDE_CLEAR, GATE_WIDE_POST, lintel=False)
+    remove(base)
+    g.location = (0, -(len(WALLS) + 1) * 6.0, 0)
+    log(f"{g.name}: {len(g.data.polygons)} tris, clear opening {GATE_WIDE_CLEAR} m")
 
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=f"{OUT}/DirtWall_shapes.blend")

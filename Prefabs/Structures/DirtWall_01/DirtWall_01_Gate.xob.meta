@@ -19,6 +19,10 @@ MetaFileClass {
      SourceMaterial "DirtWall_01_Gate_Timber"
      AssignedMaterial "{27A6144F826C8017}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_GateWood.emat"
     }
+    MaterialAssignClass "{B5C4906BCCAD8B34}" {
+     SourceMaterial "DirtWall_01_Gate_TimberEnd"
+     AssignedMaterial "{8CA6911032053338}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_GateWoodEnd.emat"
+    }
    }
    MeshParams {
     MeshParam DirtWall_01_Gate {

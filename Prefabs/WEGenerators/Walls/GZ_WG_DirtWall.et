@@ -6,24 +6,59 @@ WallGeneratorEntity : "{679C24CA52C90674}Prefabs/WEGenerators/Walls/WG_WallGener
  m_aWallGroups {
   WallLengthGroup "{9F81CBB9AF7D4F7C}" {
    m_aWallPrefabs {
-    WallWeightPair "{81170D925AC96336}" {
-     m_sWallAsset "{2CE66C97BF2551CB}Prefabs/Structures/DirtWall_01/DirtWall_01_Long.et"
-     m_fWeight 3
-     m_fPostPadding -0.465
-    }
-    WallWeightPair "{FA6B90AA4C7FDEDB}" {
-     m_sWallAsset "{4B949917BF35C6CE}Prefabs/Structures/DirtWall_01/DirtWall_01_Round.et"
+    WallWeightPair "{CE1D5075B7702077}" {
+     m_sWallAsset "{A7D99B05EF058AE2}Prefabs/Structures/DirtWall_01/DirtWall_01_LongL.et"
      m_fWeight 1
-     m_fPostPadding -0.62
+     m_fPostPadding -0.588
+    }
+    WallWeightPair "{1B9826A4A09F8F8A}" {
+     m_sWallAsset "{69FB4108868704FD}Prefabs/Structures/DirtWall_01/DirtWall_01_LongR.et"
+     m_fWeight 1
+     m_fPostPadding -0.604
+    }
+    WallWeightPair "{83B72C03F724BA36}" {
+     m_sWallAsset "{BF2D5DC81E434271}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBL.et"
+     m_fWeight 1
+     m_fPostPadding -0.634
+    }
+    WallWeightPair "{744D0E165C66CDCF}" {
+     m_sWallAsset "{9EEEB946B29593E9}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBR.et"
+     m_fWeight 1
+     m_fPostPadding -0.66
+    }
+    WallWeightPair "{D2EB429803A289F3}" {
+     m_sWallAsset "{88A16300D029643B}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL.et"
+     m_fWeight 1
+     m_fPostPadding -0.66
+    }
+    WallWeightPair "{49914286AC0835FF}" {
+     m_sWallAsset "{8419D92090DDFBE7}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundR.et"
+     m_fWeight 1
+     m_fPostPadding -0.66
     }
    }
   }
   WallLengthGroup "{52703D505A30A6A9}" {
    m_aWallPrefabs {
-    WallWeightPair "{6972AA2E5460E667}" {
-     m_sWallAsset "{B3A2BB365455FD48}Prefabs/Structures/DirtWall_01/DirtWall_01_Short.et"
+    WallWeightPair "{841AF93DFA0F1DF1}" {
+     m_sWallAsset "{70B764306E4CCAE2}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortL.et"
      m_fWeight 1
-     m_fPostPadding -0.62
+     m_fPostPadding -0.661
+    }
+    WallWeightPair "{A491C84B078F202C}" {
+     m_sWallAsset "{CE272D4BA1C22F39}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortR.et"
+     m_fWeight 1
+     m_fPostPadding -0.66
+    }
+    WallWeightPair "{2B8165A8945A8A70}" {
+     m_sWallAsset "{D6F01DE2C7BC4214}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortBL.et"
+     m_fWeight 1
+     m_fPostPadding -0.568
+    }
+    WallWeightPair "{D527B596EB1CF9FA}" {
+     m_sWallAsset "{0B9048723EEDCC3C}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortBR.et"
+     m_fWeight 1
+     m_fPostPadding -0.571
     }
    }
   }
@@ -32,7 +67,31 @@ WallGeneratorEntity : "{679C24CA52C90674}Prefabs/WEGenerators/Walls/WG_WallGener
     WallWeightPair "{B36E81A46B3882E0}" {
      m_sWallAsset "{04F4587C7B739D2D}Prefabs/Structures/DirtWall_01/DirtWall_01_XS.et"
      m_fWeight 1
-     m_fPostPadding -0.614
+     m_fPostPadding -0.798
+    }
+    WallWeightPair "{DC0CB8A8914E003C}" {
+     m_sWallAsset "{56E134469888A157}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB.et"
+     m_fWeight 1
+     m_fPostPadding -0.627
+    }
+    WallWeightPair "{C82CA5C4EA0BDE59}" {
+     m_sWallAsset "{A0214D6CE50BBCAB}Prefabs/Structures/DirtWall_01/DirtWall_01_XSC.et"
+     m_fWeight 1
+     m_fPostPadding -0.672
+    }
+   }
+  }
+  WallLengthGroup "{F01349ECBEF7AB8A}" {
+   m_aWallPrefabs {
+    WallWeightPair "{2EFE0628A002FAEF}" {
+     m_sWallAsset "{E0481AE65BD1B04B}Prefabs/Structures/DirtWall_01/DirtWall_01_XXS.et"
+     m_fWeight 1
+     m_fPostPadding -0.386
+    }
+    WallWeightPair "{EAA6F027B80AC55C}" {
+     m_sWallAsset "{BCF6347E55C5915C}Prefabs/Structures/DirtWall_01/DirtWall_01_XXSF.et"
+     m_fWeight 1
+     m_fPostPadding -0.386
     }
    }
   }

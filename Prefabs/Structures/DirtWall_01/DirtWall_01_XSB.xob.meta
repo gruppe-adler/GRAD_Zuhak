@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{9A0EE33BD6BF7329}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8299C00618988ECC}" {
+     SourceMaterial "DirtWall_01_XSB_Mud"
+     AssignedMaterial "{D3095BD72E1B5FFC}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XSB.emat"
+    }
+    MaterialAssignClass "{DF15DADF24893F77}" {
+     SourceMaterial "DirtWall_01_XSB_Mud2"
+     AssignedMaterial "{D3095BD72E1B5FFC}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XSB.emat"
+    }
+   }
+   MeshParams {
+    MeshParam DirtWall_01_XSB {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_DirtWall_01_XSB_Earth {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{C13ABB9C2B4FF7EC}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{26A1B16200EA3290}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{812458E5F2C3A321}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{26D166D7CEB8DE8B}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{54199EE9502C9941}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{BA887447AFEC8013}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{EC3FDD63343150F5}" {
+   }
+  }
+ }
+}

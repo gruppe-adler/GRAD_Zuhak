@@ -41,6 +41,8 @@ Status as of **2026-12-02**.
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Plates_{BCR,NMO}` (recoloured) | `mud_cracked_dry_riverbed_002` |
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Straw_{BCR,NMO}` (recoloured) | `reed_roof_03` |
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Wood_{BCR,NMO}` (bleached and desaturated, gate timber) | `rough_wood` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_WoodEnd_{BCR,NMO}` (sawn ends of the gate lintel, two cells; the rims blend into `DirtWallLayer_Wood`) | `TreeEnd004`, `TreeEnd005` (ambientCG, CC0) |
+| **`DirtWall_01`** (plaster walls, discarded 2026-12-15 and not in the addon; source kept in `staging/dirt_walls/discarded_plaster`) | `DirtWallLayer_Plaster_{BCR,NMO}` (4K, recoloured to a warm clay plaster) | `beige_wall_001` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Plaster_{BCR,NMO}`, `MosqueV5Layer_Dome_{BCR,NMO}` | `beige_wall_001` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Band_{BCR,NMO}`, `MosqueV5Layer_Rib_{BCR,NMO}` | `beige_wall_002` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Joint_{BCR,NMO}`, `MosqueV5Layer_Trim_{BCR,NMO}` | `white_stucco` |

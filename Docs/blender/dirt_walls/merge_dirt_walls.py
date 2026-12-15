@@ -13,10 +13,16 @@ WORK, *TAGS = sys.argv[sys.argv.index("--") + 1:]
 report = json.load(open(f"{WORK}/report_{TAGS[0]}.json"))
 bpy.ops.wm.open_mainfile(filepath=f"{WORK}/DirtWall_textured_{TAGS[0]}.blend")
 for tag in TAGS[1:]:
-    report["models"].update(json.load(open(f"{WORK}/report_{tag}.json"))["models"])
+    part = json.load(open(f"{WORK}/report_{tag}.json"))
+    report["models"].update(part["models"])
+    report["tile_m"].update(part["tile_m"])          # a layer added later (plaster) is only in the later reports
     with bpy.data.libraries.load(f"{WORK}/DirtWall_textured_{tag}.blend", link=False) as (src, dst):
         dst.objects = [n for n in src.objects if n.startswith("DirtWall_")]
     for o in dst.objects:
+        old = bpy.data.objects.get(o.name.split(".")[0]) if o.name.endswith(".001") else None
+        if old:                                  # a part rebuilt later replaces the model of the same name
+            bpy.data.objects.remove(old)
+            o.name = o.name[:-4]
         bpy.context.scene.collection.objects.link(o)
 missing = [n for n in report["models"] if n not in bpy.data.objects]
 assert not missing, missing

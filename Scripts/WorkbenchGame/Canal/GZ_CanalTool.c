@@ -200,8 +200,7 @@ class GZ_CanalEntry
 	string m_sLabel;
 }
 
-[WorkbenchToolAttribute(name: "Canal (hover)", description: "Lay the irrigation canal kit from its open ends: click or N picks an end, Up/Down the type, Left/Right the piece, Space places, Backspace removes. Drag between two ends to connect them. Shift+click the ground for a new start.", awesomeFontCode: 0xF773)]
-class GZ_CanalTool : WorldEditorTool
+class GZ_CanalTool : GZ_KitBase
 {
 	[Attribute("0.45", UIWidgets.EditBox, "How close, in metres, the cursor has to pass to an open end to pick it", category: "Canal")]
 	protected float m_fPickRadius;
@@ -301,6 +300,21 @@ class GZ_CanalTool : WorldEditorTool
 	protected float m_fDragY;
 
 	//------------------------------------------------------------------------------------------------
+	//! The settings live in the GZ tool: copy them over (a kit made by hand gets no attribute defaults)
+	void Take(GZ_Tool tool)
+	{
+		m_fPickRadius = tool.m_fCanalPickRadius;
+		m_fMarkerRadius = tool.m_fCanalMarkerRadius;
+		m_bFollowGround = tool.m_bCanalFollowGround;
+		m_fMaxSlope = tool.m_fCanalMaxSlope;
+		m_bChain = tool.m_bCanalChain;
+		m_bWater = tool.m_bCanalWater;
+		m_fPathGap = tool.m_fCanalPathGap;
+		m_fPathOverlap = tool.m_fCanalPathOverlap;
+		m_fPathWedge = tool.m_fCanalPathWedge;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	void ~GZ_CanalTool()
 	{
 		DeleteGhost();
@@ -308,7 +322,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnActivate()
+	override void OnActivate()
 	{
 		// nothing that needs the world here: after a script reload the tool is activated before its world exists
 		m_Hud = null;
@@ -325,7 +339,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnDeActivate()
+	override void OnDeActivate()
 	{
 		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
 		CloseMenu();
@@ -337,7 +351,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnBeforeUnloadWorld()
+	override void OnBeforeUnloadWorld()
 	{
 		CloseMenu();
 		m_Shapes.Clear();
@@ -363,7 +377,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnLeaveEvent()
+	override void OnLeaveEvent()
 	{
 		m_iHover = -1;
 		m_sHoverKey = "";
@@ -1309,7 +1323,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMouseMoveEvent(float x, float y)
+	override void OnMouseMoveEvent(float x, float y)
 	{
 		if (m_aPrefabs.IsEmpty())
 			GZ_CanalPrefabs.Fill(m_aPrefabs);
@@ -1335,7 +1349,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMousePressEvent(float x, float y, WETMouseButtonFlag buttons)
+	override void OnMousePressEvent(float x, float y, WETMouseButtonFlag buttons)
 	{
 		int flags = buttons;
 		if ((flags & 1) == 0)
@@ -1403,7 +1417,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMouseReleaseEvent(float x, float y, WETMouseButtonFlag buttons)
+	override void OnMouseReleaseEvent(float x, float y, WETMouseButtonFlag buttons)
 	{
 		if (!m_bPressed)
 			return;
@@ -1420,7 +1434,7 @@ class GZ_CanalTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
+	override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
 	{
 		if (m_aPrefabs.IsEmpty())
 			GZ_CanalPrefabs.Fill(m_aPrefabs);

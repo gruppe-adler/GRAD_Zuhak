@@ -27,3 +27,8 @@ Assets/Tunnels/Cave/*_info.json
 
 # Purchased poplar (3DShaker, no resale): its FBX stays local, everything built from it may be committed
 Prefabs/Vegetation/Tree/GZ_Poplar/**/*.fbx
+
+# Mud walls: model and texture sources stay local (staging/dirt_walls); the built .xob and .edds are committed
+Prefabs/Structures/DirtWall_01/**/*.fbx
+Prefabs/Structures/DirtWall_01/**/*.fbx.bak
+Prefabs/Structures/DirtWall_01/**/*.tif

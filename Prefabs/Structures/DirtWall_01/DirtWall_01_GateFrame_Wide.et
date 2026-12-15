@@ -1,0 +1,20 @@
+GenericEntity {
+ ID "F015505924102754"
+ components {
+  MeshObject "{D4C2C650ABAE3C3B}" {
+   Object "{2AE269E2657A026D}Prefabs/Structures/DirtWall_01/DirtWall_01_GateFrame_Wide.xob"
+  }
+  RigidBody "{2CC8808D11299D7F}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{E05722500CE33B5B}" {
+   Enabled 1
+  }
+  Hierarchy "{960C5A0029BDD682}" {
+  }
+ }
+ coords 0 0 0
+}

@@ -41,9 +41,11 @@ DIRT_OPACITY = 0.8
 HEIGHT = 2.6
 PLATES_SHARE = 0.35           # of the wall face
 # metres covered by one repeat of each layer
-TILE = {"Mud": 2.0, "Plates": 1.8, "Broken": 1.3, "Stone": 1.5, "Straw": 1.1}
+TILE = {"Mud": 2.0, "Plates": 1.2, "Broken": 1.3, "Stone": 1.5, "Straw": 1.1, "Plaster": 3.0}
 FACE_LAYERS = ("Mud", "Plates", "Stone", "Straw")
 BROKEN_LAYERS = ("Broken", None, "Stone", "Straw")
+PLASTER_LAYERS = ("Plaster", "Mud", "Stone", None)   # new render; earth only shows where it is worn through
+PLASTER_TRIS_PER_M = 17000                           # smooth surfaces need far fewer triangles
 
 
 def log(m):
@@ -67,8 +69,9 @@ def reduce(ob):
     tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
     damaged = ob.name.endswith(("_Breached", "_Rubble"))
     length = ob.dimensions.x
+    per_m = PLASTER_TRIS_PER_M if "_Plaster" in ob.name else TRIS_PER_M
     budget = min(LOD0_TRIS_DAMAGED if damaged else LOD0_TRIS,
-                 int(length * TRIS_PER_M) + (50000 if damaged else 20000))
+                 int(length * per_m) + (50000 if damaged else 20000))
     if tris > budget:
         mod = ob.modifiers.new("d", "DECIMATE")
         mod.ratio = budget / tris
@@ -230,22 +233,36 @@ def point_attribute(me, name):
     return data
 
 
+def worn_through(ob, seed):
+    """New render worn down to the earth: the splash zone at the foot, in ragged patches, and nothing higher."""
+    off = Vector((seed % 89, seed % 47, seed % 23))
+    out = np.empty(len(ob.data.vertices), np.float32)
+    for i, v in enumerate(ob.data.vertices):
+        reach = 0.20 + 0.12 * noise.noise(v.co * 4.0 + off) + 0.05 * noise.noise(v.co * 13.0 + off)
+        out[i] = min(1.0, max(0.0, (reach - v.co.z) / 0.05)) * 0.9
+    return out
+
+
 def paint_mask(ob, broken, seed, ao, path, dirt_path):
     me = ob.data
+    plaster = "_Plaster" in ob.name
     vert = np.empty(len(me.loops), np.int32)
     me.loops.foreach_get("vertex_index", vert)
     face = 1 - np.repeat(broken.astype(np.float32), 3)
     weights = np.zeros((len(me.loops), 4), np.float32)
-    weights[:, 0] = plates(ob, seed)[vert] * face
+    weights[:, 0] = (worn_through(ob, seed) if plaster else plates(ob, seed))[vert] * face
     weights[:, 1] = point_attribute(me, "stone")[vert]
-    weights[:, 2] = np.maximum(point_attribute(me, "straw") * 0.55, point_attribute(me, "thin"))[vert]
-    weights[:, 3] = weathering(ob)[vert] * face
+    if not plaster:
+        weights[:, 2] = np.maximum(point_attribute(me, "straw") * 0.55, point_attribute(me, "thin"))[vert]
+    weights[:, 3] = weathering(ob)[vert] * face * (0.5 if plaster else 1.0)
     img, _ = raster(ob, weights.reshape(-1, 3, 4), MASK, 6)
     # the crevices of the bake hold grime
     k = ao.shape[0] // MASK
     small = ao.reshape(MASK, k, MASK, k).mean(axis=(1, 3))
     dirt = np.clip(img[..., 3] * 0.75 + np.clip((0.92 - small) * 1.3, 0, 0.65), 0, 1)
     dirt *= 1 - np.clip(img[..., 2] * 1.6, 0, 1)              # straw stays pale
+    if plaster:
+        dirt *= 0.6                                             # clean render
     return save_map(ob.name + "_MASK", img[..., :3], path), save_map(ob.name + "_DIRT", dirt[..., None], dirt_path)
 
 
@@ -465,7 +482,7 @@ for ob in walls:
     mask, dirt = paint_mask(ob, slot == 1, seed, ao, f"{WORK}/{ob.name}_MASK.tif", f"{WORK}/{ob.name}_DIRT.tif")
     nmo = f"{WORK}/{ob.name}_NMO.tif"
     ob.data.materials.clear()
-    ob.data.materials.append(preview_material(ob.name, FACE_LAYERS, mask, dirt, nmo, atlas_m))
+    ob.data.materials.append(preview_material(ob.name, PLASTER_LAYERS if "_Plaster" in ob.name else FACE_LAYERS, mask, dirt, nmo, atlas_m))
     ob.data.materials.append(preview_material(ob.name + "_Broken", BROKEN_LAYERS, mask, dirt, nmo, atlas_m))
     if (slot == 2).any():
         ob.data.materials.append(bpy.data.materials["Timber"])

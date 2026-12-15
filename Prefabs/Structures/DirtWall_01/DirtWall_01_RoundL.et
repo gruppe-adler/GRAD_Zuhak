@@ -1,0 +1,67 @@
+GenericEntity {
+ ID "45B872FE3BC14EE9"
+ components {
+  MeshObject "{3250D793FD7D2B7F}" {
+   Object "{FA1709CC2CC53A98}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL.xob"
+  }
+  RigidBody "{868BCD83BB5156E5}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+  GZ_TunnelCollapseComponent "{139C65772AEA0902}" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     HZDefault 1
+     DamageThreshold 50
+     "Collision multiplier" 0
+     "Melee multiplier" 0
+     "Kinetic multiplier" 0
+     "Fragmentation multiplier" 0
+     "Explosive multiplier" 10
+     "Incendiary multiplier" 0
+    }
+   }
+   m_fBaseHealth 100000
+   m_fSkipFirstChance 0.4
+   m_iAlternativePhase 3
+   m_fAlternativeChance 0.5
+   m_fDamageThresholdMaximum 5000000
+   m_bDigWhenLast 0
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{A28F6B304A5B6A93}" {
+     m_Particle "{8BF4300C0BD96ED7}Particles/Props/Dest_ConcreteWall.ptc"
+     m_bDirectional 0
+    }
+   }
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{CCFC2EF3FB943ECA}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{72111C5EB6C9B8BB}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL_Cracked.xob"
+    }
+    SCR_DamagePhaseData "{1E467151FD4DF692}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{5EFED38568714B4A}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL_BreachedA.xob"
+    }
+    SCR_DamagePhaseData "{393153D70C5928D2}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{8B9AA4F7D883140B}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL_BreachedB.xob"
+    }
+    SCR_DamagePhaseData "{33F2EED8DCCDE533}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{7A0462F5BF6ED58D}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL_Rubble.xob"
+    }
+   }
+   m_eMaterialSoundType BREAK_ROCK
+  }
+  RplComponent "{6C0E5819810C7783}" {
+   Enabled 1
+  }
+  Hierarchy "{ECE0EE05B8EF5CEC}" {
+  }
+ }
+ coords 0 0 0
+}

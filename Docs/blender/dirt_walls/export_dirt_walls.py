@@ -18,6 +18,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dw_ends
 import gate_frame
 
 WORK = sys.argv[sys.argv.index("--") + 1]
@@ -28,7 +29,8 @@ SECTION_LIMIT = 65000
 CHUNK = 60000          # a material group is split along the wall into slots no bigger than this
 COLLIDER_TRIS = 2500
 BASE_REACH = 0.08      # m the ground mat of an intact wall may stick out past its ends
-FLIPPED = ("Long", "LongB", "Short", "ShortB", "Round")   # also exported turned round, as <name>F
+GATES = ("Gate", "GateWide")
+FLIPPED = ("Long", "LongB", "Short", "ShortB", "Round", "XXS")   # also exported turned round, as <name>F
 ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 
 
@@ -90,13 +92,16 @@ def islands(bm):
     return out
 
 
+KINDS = ("Mud", "Broken", "Timber", "TimberEnd")      # source materials of a wall; TimberEnd = sawn ends of the gate lintel
+
+
 def split_slots(me, name):
-    """Source materials 0 face, 1 broken, 2 timber -> engine slots Mud, Mud2.., Broken, Broken2.., Timber."""
+    """Source materials 0 face, 1 broken, 2 timber, 3 timber ends -> engine slots Mud, Mud2.., Broken, Broken2.., Timber."""
     old = np.array([p.material_index for p in me.polygons], np.int32)
     x = np.array([p.center.x for p in me.polygons])
     new = np.zeros(len(old), np.int32)
     slots = []
-    for source, kind in enumerate(("Mud", "Broken", "Timber")):
+    for source, kind in enumerate(KINDS):
         faces = np.nonzero(old == source)[0]
         if not len(faces):
             continue
@@ -109,6 +114,13 @@ def split_slots(me, name):
         me.materials.append(mat(f"{name}_{slot}"))
     me.polygons.foreach_set("material_index", new)
     return slots
+
+
+def source_slots(me, slots):
+    """Back from engine slots (Mud, Mud2, ..) to source materials, so the mesh can be split again."""
+    index = np.array([p.material_index for p in me.polygons], np.int32)
+    source = np.array([KINDS.index(s.rstrip("0123456789")) for s in slots], np.int32)
+    me.polygons.foreach_set("material_index", source[index])
 
 
 def body_span(me):
@@ -199,7 +211,7 @@ def box_collider(name, lo, hi):
     return o
 
 
-def colliders(src, name, timber_slot):
+def colliders(src, name, timber_slots):
     """One trimesh over the wall and heap (the loose clods stay walk-through), one box per timber."""
     out, stats = [], {}
     earth = copy(src, f"UTM_{name}_Earth")
@@ -210,7 +222,7 @@ def colliders(src, name, timber_slot):
         lo = Vector([min(v.co[i] for v in part) for i in range(3)])
         hi = Vector([max(v.co[i] for v in part) for i in range(3)])
         face = next((f for v in part for f in v.link_faces), None)
-        if face and face.material_index == timber_slot:
+        if face and face.material_index in timber_slots:
             boxes.append((lo, hi))
             drop.extend(part)
         elif (hi - lo).length < 0.9:
@@ -249,7 +261,7 @@ def colliders(src, name, timber_slot):
 bpy.ops.wm.open_mainfile(filepath=f"{WORK}/DirtWall_textured.blend")
 os.makedirs(OUT, exist_ok=True)
 atlas = json.load(open(f"{WORK}/report.json"))
-sources = sorted((o for o in bpy.data.objects if o.name.startswith("DirtWall_")), key=lambda o: o.name)
+sources = sorted((o for o in bpy.data.objects if o.name.startswith("DirtWall_") and not o.name.startswith("DirtWall_LongC")), key=lambda o: o.name)   # LongC was dropped
 for o in sources:
     o.location = (0, 0, 0)
 bpy.context.view_layer.update()            # matrix_world is stale until then
@@ -272,12 +284,25 @@ for src in sources:
     name = f"{PREFIX}_{key}"
     if key == "Gate":
         gate_frame.replace_timber(src, 2)               # before the move: the doorway is still around x = 0
+    # (the vehicle gate has no lintel and no placeholder timber: its posts come with the frame model)
     me = src.data
     me.transform(Matrix.Translation((-starts[wall], 0, 0)))
     if key == wall:
         trim_base(me, spans[wall][1] - starts[wall])
+    # the ends meet the neighbours in the generator: same crown height, faces drawn in a little (dw_ends.py)
+    if not key.startswith("Plaster"):       # the rendered walls are made straight and flush: pulling their ends in only
+        dw_ends.fix_geometry(me, 0.0, spans[wall][1] - starts[wall], 2.6)     # cuts a groove into the joint
+    if wall in ("XS", "XSB", "XSC", "XXS"):     # a column is a free-standing pier: both ends rounded, none a flat cut
+        span = spans[wall][1] - starts[wall]
+        radius = min(dw_ends.ROUND_RADIUS, 0.4 * span)
+        dw_ends.round_end(me, 0.0, 1, radius)
+        dw_ends.round_end(me, span, -1, radius)
+    if key in GATES:                            # a gate runs into its neighbours like the halves do: rounded nose, overlap 0.5 m
+        span = spans[wall][1] - starts[wall]
+        dw_ends.round_end(me, 0.0, 1)
+        dw_ends.round_end(me, span, -1)
     slots = split_slots(me, name)
-    timber_slot = slots.index("Timber") if "Timber" in slots else -1
+    timber_slots = {i for i, s in enumerate(slots) if s.startswith("Timber")}
     me = src.data
     for a in list(me.color_attributes):
         me.color_attributes.remove(a)
@@ -288,7 +313,7 @@ for src in sources:
             me.attributes.remove(me.attributes[a])
     assert len(me.uv_layers) == 1, (name, len(me.uv_layers))
 
-    cols, stats, boxes = colliders(src, name, timber_slot)
+    cols, stats, boxes = colliders(src, name, timber_slots)
     tris, lo, hi = export_fbx(name, src, len(slots), cols)
     report["models"][key] = {
         "atlas_m": atlas["models"][src.name]["atlas_m"], "slots": slots,
@@ -300,20 +325,25 @@ for src in sources:
     if key == wall and key in FLIPPED:
         # the same wall turned half round about its middle: the other face to the front, textures shared
         turned = copy(src, f"{name}F")
+        source_slots(turned.data, slots)
         turned.data.transform(Matrix.Translation((length, 0, 0)) @ Matrix.Rotation(math.pi, 4, "Z"))
         flip_slots = split_slots(turned.data, f"{name}F")
-        cols, stats, boxes = colliders(turned, f"{name}F", -1)
-        tris, lo, hi = export_fbx(f"{name}F", turned, len(flip_slots), cols)
-        report["variants"][f"{key}F"] = {"base": key, "slots": flip_slots, "lod_tris": tris, "colliders": stats,
-                                         "timber_boxes": boxes, "min": lo, "max": hi, "body_m": round(length, 3)}
+        assert flip_slots == slots, (name, flip_slots, slots)
+        t_cols, t_stats, t_boxes = colliders(turned, f"{name}F", set())
+        t_tris, t_lo, t_hi = export_fbx(f"{name}F", turned, len(flip_slots), t_cols)
+        report["variants"][f"{key}F"] = {"base": key, "slots": flip_slots, "lod_tris": t_tris, "colliders": t_stats,
+                                         "timber_boxes": t_boxes, "min": t_lo, "max": t_hi, "body_m": round(length, 3)}
         bpy.data.objects.remove(turned)
-        log(f"{name}F: LODs {tris}")
-    if key == "Gate":
-        report["gate_centre_x"] = round(-starts["Gate"], 4)     # the doorway was cut around x = 0
+        log(f"{name}F: LODs {t_tris}")
+    if key in GATES:
+        report.setdefault("gate_centre", {})[key] = round(-starts[key], 4)     # the doorway was cut around x = 0
+        if key == "Gate":
+            report["gate_centre_x"] = report["gate_centre"][key]
     log(f"{name}: LODs {tris}, collider {stats}")
 
 if any(o.name == "DirtWall_Gate" for o in sources):    # the posts and hinges, one model per door
-    report["frames"], report["door_x"] = {}, {}
+    report.setdefault("frames", {})            # the door leaves and the vehicle gate frame (export_gates.py) stay
+    report.setdefault("door_x", {})
     for prefab, door in gate_frame.DOORS.items():
         key = f"GateFrame_{door['name']}"
         name = f"{PREFIX}_{key}"

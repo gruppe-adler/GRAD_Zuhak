@@ -73,8 +73,7 @@ class GZ_HoverFoot
 	float m_fY1;
 }
 
-[WorkbenchToolAttribute(name: "Entrance Snap (hover)", description: "Grow tunnels and caves (the TT kit) from the open ends by keyboard: N picks an open end, Up/Down the type, Left/Right the turn, Space places, Backspace removes. All keys are listed on the strip at the top left.", awesomeFontCode: 0xF0C1)]
-class GZ_TunnelSnapTool : WorldEditorTool
+class GZ_TunnelSnapTool : GZ_KitBase
 {
 	[Attribute("2.5", UIWidgets.EditBox, "How close, in metres, the cursor ray has to pass to an opening to pick it", category: "Snap")]
 	protected float m_fPickRadius;
@@ -211,6 +210,21 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	protected bool m_bCalibLogged;
 
 	//------------------------------------------------------------------------------------------------
+	//! The settings live in the GZ tool: copy them over (a kit made by hand gets no attribute defaults)
+	void Take(GZ_Tool tool)
+	{
+		m_fPickRadius = tool.m_fTunnelPickRadius;
+		m_fMarkerRadius = tool.m_fTunnelMarkerRadius;
+		m_bGhost = tool.m_bTunnelGhost;
+		m_bChain = tool.m_bTunnelChain;
+		m_bHideOverlaps = tool.m_bTunnelHideOverlaps;
+		m_bFrontier = tool.m_bTunnelFrontier;
+		m_fPathGap = tool.m_fTunnelPathGap;
+		m_iPathNodes = tool.m_iTunnelPathNodes;
+		m_bPathUnderground = tool.m_bTunnelPathUnderground;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	void ~GZ_TunnelSnapTool()
 	{
 		DeleteGhost();
@@ -218,7 +232,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnActivate()
+	override void OnActivate()
 	{
 		EndDrag();
 		ForgetPath();
@@ -269,7 +283,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnDeActivate()
+	override void OnDeActivate()
 	{
 		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
 		EndDrag();
@@ -283,7 +297,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnBeforeUnloadWorld()
+	override void OnBeforeUnloadWorld()
 	{
 		EndDrag();
 		ForgetPath();
@@ -296,14 +310,14 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnLeaveEvent()
+	override void OnLeaveEvent()
 	{
 		m_iHover = -1;
 		Redraw();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMousePressEvent(float x, float y, WETMouseButtonFlag buttons)
+	override void OnMousePressEvent(float x, float y, WETMouseButtonFlag buttons)
 	{
 		int flags = buttons;
 		m_fMouseX = x;
@@ -376,7 +390,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMouseReleaseEvent(float x, float y, WETMouseButtonFlag buttons)
+	override void OnMouseReleaseEvent(float x, float y, WETMouseButtonFlag buttons)
 	{
 		if (!m_DragSrc)
 			return;
@@ -439,15 +453,14 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	[ButtonAttribute("Rebuild TT catalog")]
-	protected void ButtonRebuildTT()
+	void ButtonRebuildTT()
 	{
 		RebuildKit(GZ_TunnelCatalog.KIT_TT);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Which catalog piece a source was made from (also when from a child prefab of one): catalog number * 100000 + index, -1 if none
-	protected int PieceOfSource(IEntitySource src)
+	int PieceOfSource(IEntitySource src)
 	{
 		BaseContainer ancestor = src.GetAncestor();
 		if (!ancestor)
@@ -1676,7 +1689,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnMouseMoveEvent(float x, float y)
+	override void OnMouseMoveEvent(float x, float y)
 	{
 		m_fMouseX = x;
 		m_fMouseY = y;
@@ -2340,7 +2353,7 @@ class GZ_TunnelSnapTool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
+	override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
 	{
 		// The first keys that reach the tool are logged, to see which ones the editor keeps for itself (X and Ctrl+X are its own)
 		if (m_iKeysLogged < 60 && !isAutoRepeat)

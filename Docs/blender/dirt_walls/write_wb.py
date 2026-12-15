@@ -29,11 +29,14 @@ PARTICLE = "{8BF4300C0BD96ED7}Particles/Props/Dest_ConcreteWall.ptc"
 DOORS = {                                   # gate prefab: door, its frame model (gate_frame.py)
     "Gate": ("{8CAFE83BA58B4B6A}Prefabs/Structures/BuildingParts/Doors/Door_MetalGate_04_small_LEFT_EXT_ST_B.et",
              "GateFrame_Metal04"),
+    "Gate_Wood": (None, "GateFrame_Wood"),     # our own wooden door (gate_door.py), prefab made in stage_prefabs
     "Gate_USSR": ("{0828B7651DDBBA06}Prefabs/Structures/BuildingParts/Doors/Door_MetalGate_USSR_02/"
                   "Door_MetalGate_USSR_02_small_LEFT_EXT_COV_B_base.et", "GateFrame_USSR"),
 }
 RUST_MAT = "Assets/Props/Bamiyan/Data/Bamiyan_Rust.emat"
-WALLS = ("Long", "LongB", "Short", "ShortB", "XS", "Round")
+HALF_FAMILIES = ("Long", "LongB", "Round", "Short", "ShortB")   # each is built as a left and a right piece (the "halves")
+HALVES = tuple(f + side for f in HALF_FAMILIES for side in "LR")  # ... and used as separate wall pieces, no parent prefab
+WALLS = (*HALVES, "XS", "XSB", "XSC", "XXS")      # Plaster / PlasterS: discarded 2026-12-15, files in staging/dirt_walls/discarded_plaster
 
 WORK, TEX, STAGE = sys.argv[1], sys.argv[2], sys.argv[3]
 export = json.load(open(f"{WORK}/engine/export.json"))
@@ -68,6 +71,8 @@ def read(rel):
 def write(rel, text, keep=False):
     if keep and os.path.exists(full(rel)):
         return
+    if os.path.exists(full(rel)) and open(full(rel), encoding="utf-8").read() == text:
+        return                                  # unchanged: a touched file would be imported again
     os.makedirs(os.path.dirname(full(rel)), exist_ok=True)
     open(full(rel), "w", encoding="utf-8", newline="\n").write(text)
     print("written", rel)
@@ -94,7 +99,8 @@ def textures():
     """(resource path, source file or None for a flat colour, meta template, flat colour)"""
     out = []
     for layer, kinds in (("Mud", ("BCR", "NMO")), ("Plates", ("BCR", "NMO")), ("Broken", ("BCR", "NMO")),
-                         ("Straw", ("BCR", "NMO")), ("Stone", ("BCR",)), ("Wood", ("BCR", "NMO"))):
+                         ("Straw", ("BCR", "NMO")), ("Stone", ("BCR",)), ("Wood", ("BCR", "NMO")),
+                         ("WoodEnd", ("BCR", "NMO"))):      # the Plaster layer went with the plaster walls
         for kind in kinds:
             stem = f"DirtWallLayer_{layer}_{kind}"
             out.append((f"{REL}/_Layers/{stem}.edds", f"{TEX}/{stem}.tif", TEMPLATE[kind], None))
@@ -153,19 +159,57 @@ def all_models():
     return {**export["models"], **export["variants"], **export["frames"]}
 
 
-def wood():
-    return ref(f"{REL}/Data/{NAME}_GateWood.emat")
+def wood(layer="Wood"):
+    return ref(f"{REL}/Data/{NAME}_Gate{layer}.emat")
 
 
-def wood_emat():
+def wood_emat(layer="Wood"):
+    """The gate timber: `Wood` is the tiling side grain, `WoodEnd` the sawn ends (two unique cells, not tiling)."""
     return "\n".join(["MatPBRBasic {", ' SurfaceProperties "%s"' % WOOD_MAT,
-                      ' BCRMap "%s"' % ref(f"{REL}/_Layers/DirtWallLayer_Wood_BCR.edds"),
-                      ' NMOMap "%s"' % ref(f"{REL}/_Layers/DirtWallLayer_Wood_NMO.edds"),
+                      ' BCRMap "%s"' % ref(f"{REL}/_Layers/DirtWallLayer_{layer}_BCR.edds"),
+                      ' NMOMap "%s"' % ref(f"{REL}/_Layers/DirtWallLayer_{layer}_NMO.edds"),
                       " MetalnessScale 1.0", "}"])
+
+
+# Base game scan "Metal_Rust_Coarse01": a real rusted-steel BCR and an NMO with pitting that carries metalness and AO.
+IRON_BCR = "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+IRON_NMO = "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+IRON_TILING = 2.0      # the iron UVs repeat every 0.5 m and the scan covers 1 m: tiling 2 shows it 1:1 over 0.25 m
+IRON_NORMAL = 1.8      # relief of the pitting and scale; the scan's own normal is shallow at this size
+
+
+def iron():
+    return ref(f"{REL}/Data/{NAME}_GateIron.emat")
+
+
+IRON_BCR_2 = "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds"     # the weathering layer:
+IRON_NMO_2 = "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds"     # deep red-brown pitted rust
+IRON_MASK = "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"       # where it takes over
+IRON_BREAKUP = "{AB46D26F5C81B5A4}Assets/_SharedData/DetailMask/ST_Noise_01_Mask1.edds"         # fine break-up of that edge
+
+
+def iron_emat():
+    """Forged iron on the gates: a coarse rust scan with one weathering layer (heavier rust) over it, blended by a
+    tiling rust mask, so no two straps are rusted alike. MatPBR2Layers, the way the base game's rusted props do it."""
+    tiling = ["  TilingU %s" % number(IRON_TILING), "  TilingV %s" % number(IRON_TILING), " }"]
+    return "\n".join(["MatPBR2Layers {", ' BCRMap "%s"' % IRON_BCR, ' NMOMap "%s"' % IRON_NMO,
+                      " NormalPower %s" % number(IRON_NORMAL), " Color 0.62 0.58 0.55 1", " MetalnessScale 1.0",
+                      " RoughnessScale 1.0", " CavityFromAO 1",
+                      " GlobalMapsUVTransform MatUVTransform {", *tiling,
+                      ' MaskMap "%s"' % IRON_MASK, " MaskMapUVTransform MatUVTransform {", "  TilingU 1.3", "  TilingV 1.3", " }",
+                      " MaskScale 1.0",
+                      ' DetailMask "%s"' % IRON_BREAKUP, " DetailMaskSharpness 2", " DetailMaskOffset 0.1", " DetailMaskUVScale 4",
+                      " Color2 0.85 0.72 0.65 1", ' BCRMap2 "%s"' % IRON_BCR_2, " NormalPower2 %s" % number(IRON_NORMAL),
+                      ' NMOMap2 "%s"' % IRON_NMO_2, " RoughnessScale2 1.0", " MetalnessScale2 0.6",
+                      " BCRMap2UVTransform MatUVTransform {", *tiling, "}"])
 
 
 FACE_LAYERS = ("Mud", "Plates", "Stone", "Straw")
 BROKEN_LAYERS = ("Broken", None, "Stone", "Straw")
+PLASTER_LAYERS = ("Plaster", "Mud", "Stone", None)     # new render; the earth only shows where it is worn through
+
+
+CRACK_STRENGTH = 0.6   # DetNormal_1/2: strength of the cracked-clay relief of the Mud and Plates layers (2026-12-15: toned down)
 
 
 def emat(key, layers):
@@ -190,7 +234,10 @@ def emat(key, layers):
         if i > 1:
             lines.append(" Enabled_%d 1" % i)
         tiling = number(model["atlas_m"] / export["tile_m"][layer])
-        lines += [" Color_%d 1 1 1 1" % i,
+        lines += [" Color_%d 1 1 1 1" % i]
+        if i <= 2:
+            lines.append(" DetNormal_%d %s" % (i, number(CRACK_STRENGTH)))
+        lines += [
                   ' BCR_%d "%s"' % (i, ref(f"{REL}/_Layers/DirtWallLayer_{layer}_BCR.edds")),
                   ' NMO_%d "%s"' % (i, nmo),
                   " UVTransform_%d MatUVTransform {" % i, "  TilingU " + tiling, "  TilingV " + tiling, " }"]
@@ -206,8 +253,10 @@ def xob_meta(key):
         kind = slot.rstrip("0123456789")
         if kind == "Timber":
             material = wood()
+        elif kind == "TimberEnd":
+            material = wood("WoodEnd")
         elif kind == "Iron":
-            material = existing(RUST_MAT)
+            material = iron()
         else:
             material = ref(f"{REL}/Data/{NAME}_{model.get('base', key)}{'_Broken' if kind == 'Broken' else ''}.emat")
         assigns += ('    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s_%s_%s"\n     AssignedMaterial "%s"\n'
@@ -238,13 +287,17 @@ def stage_materials():
     for rel, *_ in textures():
         assert os.path.exists(full(rel)), "texture not built yet: " + rel
     meta_template = STAIRS + "/Data/Stairs_DesertStone_01.emat.meta"
-    rel = f"{REL}/Data/{NAME}_GateWood.emat"
-    write(rel, wood_emat())
+    for layer in ("Wood", "WoodEnd"):
+        rel = f"{REL}/Data/{NAME}_Gate{layer}.emat"
+        write(rel, wood_emat(layer))
+        write(rel + ".meta", renamed(meta_template, rel), keep=True)
+    rel = f"{REL}/Data/{NAME}_GateIron.emat"
+    write(rel, iron_emat())
     write(rel + ".meta", renamed(meta_template, rel), keep=True)
     for key in [*export["frames"], *export["variants"]]:
         write_model_meta(key)
     for key in export["models"]:
-        wanted = [("", FACE_LAYERS)]
+        wanted = [("", PLASTER_LAYERS if key.startswith("Plaster") else FACE_LAYERS)]
         if any(slot.startswith("Broken") for slot in export["models"][key]["slots"]):
             wanted.append(("_Broken", BROKEN_LAYERS))
         for suffix, layers in wanted:
@@ -260,6 +313,23 @@ def stage_materials():
         write(gate, new)
 
 
+def stage_iron():
+    """Only the gate iron: its material, and every xob.meta whose Iron slot still points to another material."""
+    meta_template = STAIRS + "/Data/Stairs_DesertStone_01.emat.meta"
+    rel = f"{REL}/Data/{NAME}_GateIron.emat"
+    write(rel, iron_emat())
+    write(rel + ".meta", renamed(meta_template, rel), keep=True)
+    for key in all_models():
+        path = full(f"{REL}/{NAME}_{key}.xob.meta")
+        if not os.path.exists(path):
+            continue
+        old = read(f"{REL}/{NAME}_{key}.xob.meta")
+        new = re.sub(r'(SourceMaterial "[^"]*_Iron"\n\s*AssignedMaterial ")[^"]*"', lambda m: m.group(1) + iron() + '"', old)
+        if new != old:
+            write(f"{REL}/{NAME}_{key}.xob.meta", new)
+            print("iron material set:", key)
+
+
 def stage_models():
     for key in all_models():
         assert os.path.exists(full(f"{REL}/{NAME}_{key}.xob.meta")), "run materials first"
@@ -268,7 +338,7 @@ def stage_models():
 
 
 # ---------------------------------------------------------------- prefabs
-def prefab(name, key, extra="", child=""):
+def prefab(name, key, extra="", child="", keep=True):
     rel = f"{REL}/{NAME}_{name}.et"
     body = """GenericEntity {
  ID "%s"
@@ -292,19 +362,141 @@ def prefab(name, key, extra="", child=""):
 %s}
 """ % (guid(rel + ":entity"), guid(rel + ":mesh"), ref(f"{REL}/{NAME}_{key}.xob"), guid(rel + ":body"), extra,
        guid(rel + ":rpl"), guid(rel + ":hierarchy"), child)
-    write(rel, body, keep=True)
+    write(rel, body, keep=keep)
     write(rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", rel), keep=True)
     print("prefab:", ref(rel))
 
 
-def destruction(name, states):
-    """One blast, one state: standing -> breached -> rubble. Only explosives count."""
+def gate_children(name, frame, centre, leaves):
+    """The frame model and the door leaves of a gate as child entities. `leaves`: (prefab ref, x, yaw degrees)."""
+    rel = f"{REL}/{NAME}_{name}.et"
+    text = """ {
+  GenericEntity : "%s" {
+   ID "%s"
+   components {
+    Hierarchy "{%s}" {
+    }
+   }
+   coords %s 0 0
+  }
+""" % (ref(f"{REL}/{NAME}_{frame}.et"), guid(rel + ":frame"), guid(f"{REL}/{NAME}_{frame}.et:hierarchy"), number(centre))
+    for i, (door, x, yaw) in enumerate(leaves):
+        suffix = ":door" if i == 0 else f":door{i}"
+        text += """  GenericEntity : "%s" {
+   ID "%s"
+   components {
+    Hierarchy "{7642683606C70747}" {
+    }
+   }
+   coords %s 0 0
+%s  }
+""" % (door, guid(rel + suffix), number(x), ("   angles 0 %d 0\n" % yaw) if yaw else "")
+    return text + " }\n"
+
+
+DOOR_BASE = "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_Base.et"
+DESTRUCTION_BASE = "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct"
+DOOR_SOUND = "{D64CF85EF22F639F}Sounds/Structures/_ShaderData/Doors/Structures_Gate_Wooden_Large_MetalHandle.acp"
+
+
+def door_prefab(key):
+    """A wooden leaf on the base game's door prefab: DoorComponent turns the whole entity about its origin (the
+    hinge), AngleRange -90 for a leaf that runs to +X; the right leaf of the vehicle gate is turned round in the gate
+    prefab and opens the other way round (+90), as the base game's DoorSets do."""
+    rel = f"{REL}/{NAME}_{key}.et"
+    xob = ref(f"{REL}/{NAME}_{key}.xob")
+    width = export["doors"][key]["width"]
+    angle = 90 if key == "Door_WideR" else -90
+    handle = number(width - 0.12)
+    points = "".join("""    SoundPointEventInfo "{%s}" {
+     Offset %s 1.2 0
+%s    }
+""" % (guid(f"{rel}:sound{i}"), handle, ev) for i, ev in enumerate(
+        ("", "     Event SOUND_OPEN_FINISH\n", "     Event SOUND_CLOSE_START\n", "     Event SOUND_CLOSE_FINISH\n")))
+    points += """    SoundPointEventInfo "{%s}" {
+     Offset 0 1.2 0
+     Event SOUND_MOVEMENT
+    }
+""" % guid(f"{rel}:sound4")
+    body = """GenericEntity : "%s" {
+ ID "0000000000000001"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundFilename "%s"
+   SoundPoints {
+%s   }
+   AngleRange %d
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "%s"
+  }
+  NavmeshCustomLinkComponent "{559E7AC91AFA25BA}" {
+   LinkType NavmeshDoorLink "{559E7AC9151D5867}" {
+    "Navmesh setting presets" {
+     NavmeshCustomLinkSetting "{5C90F7CD794C3D21}" {
+      BeginPoint %s 0 -1.5
+      EndPoint %s 0 1.5
+     }
+    }
+   }
+  }
+  RigidBody "{309366462BDAFB2D}" {
+   ResponseIndex "SmallDestructible"
+  }
+  SCR_DestructionMultiPhaseComponent "{%s}" : "%s" {
+   Enabled 1
+   m_fBaseHealth 3000
+   m_fDamageThresholdMaximum 30000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{%s}" {
+     m_ModelPrefabs {
+      "%s"
+     }
+     m_fMass 40
+     m_fDamageToImpulse 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_LARGE
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset %s 1.2 0
+     }
+    }
+   }
+  }
+ }
+}
+""" % (DOOR_BASE, DOOR_SOUND, points, angle, xob, number(width / 2), number(width / 2), guid(rel + ":destruction"),
+       DESTRUCTION_BASE, guid(rel + ":debris"), xob, handle)
+    write(rel, body, keep=False)
+    write(rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", rel), keep=True)
+    print("door prefab:", ref(rel))
+
+
+PLAIN_STATES = ("Breached", "Rubble")           # models of the walls that have no damage ladder: base_<state>
+HALF_STATES = ("Cracked", "BreachedA", "BreachedB", "Rubble")   # the halves: standing -> cracked -> breached (A or B) -> rubble
+SPLIT_STATES = ("Cracked", "BreachedA", "BreachedB", "Rubble")   # the columns: two crumbled states instead of the old Breached
+SKIP_FIRST = 0.4                                # chance that the first blast skips Cracked and opens a breach at once
+ALT_PHASE = 3                                   # phase index of the alternative breach (B), see GZ_TunnelCollapseComponent
+
+
+def destruction(name, models, alternative=False):
+    """One blast, one state: standing -> (cracked) -> breached -> rubble. Only explosives count.
+    `models` are the model keys of the phases in order; with `alternative`, the third one is a second breach that
+    the component picks at random instead of the second."""
     rel = f"{REL}/{NAME}_{name}.et"
     phases = "".join("""    SCR_DamagePhaseData "{%s}" {
      m_fPhaseHealth 100000
      m_PhaseModel "%s"
     }
-""" % (guid(f"{rel}:phase{state}"), ref(f"{REL}/{NAME}_{states}_{state}.xob")) for state in ("Breached", "Rubble"))
+""" % (guid(f"{rel}:phase{i}:{key}"), ref(f"{REL}/{NAME}_{key}.xob")) for i, key in enumerate(models, 1))
+    branch = "   m_iAlternativePhase %d\n   m_fAlternativeChance 0.5\n" % ALT_PHASE if alternative else ""
+    first = "   m_fSkipFirstChance %s\n" % number(SKIP_FIRST) if len(models) > 2 else ""
     return """  GZ_TunnelCollapseComponent "{%s}" {
    Enabled 1
    "Additional hit zones" {
@@ -320,7 +512,7 @@ def destruction(name, states):
     }
    }
    m_fBaseHealth 100000
-   m_fDamageThresholdMaximum 5000000
+%s%s   m_fDamageThresholdMaximum 5000000
    m_bDigWhenLast 0
    m_DestroySpawnObjects {
     SCR_ParticleSpawnable "{%s}" {
@@ -333,61 +525,73 @@ def destruction(name, states):
 %s   }
    m_eMaterialSoundType BREAK_ROCK
   }
-""" % (guid(rel + ":destruction"), guid(rel + ":particle"), PARTICLE, phases)
+""" % (guid(rel + ":destruction"), first, branch, guid(rel + ":particle"), PARTICLE, phases)
+
+
+SPLIT = ("XS", "XSB", "XSC", "XXS")                     # one piece, cracked + two crumbled states
 
 
 def stage_prefabs():
     for key in all_models():
         assert os.path.exists(full(f"{REL}/{NAME}_{key}.xob")), "model not built yet: " + key
     for name in WALLS:
-        prefab(name, name, extra=destruction(name, name))
+        if name in HALVES:
+            states = HALF_STATES
+        elif name in SPLIT:
+            states = SPLIT_STATES
+        else:
+            states = None
+        extra = (destruction(name, [f"{name}_{s}" for s in states], True) if states
+                 else destruction(name, [f"{name}_{s}" for s in PLAIN_STATES]))
+        prefab(name, name, extra=extra, keep=False)
     for name, model in export["variants"].items():       # turned walls blow open like the wall they came from
-        prefab(name, name, extra=destruction(name, model["base"]))
+        base = model["base"]
+        states = SPLIT_STATES if base in SPLIT else PLAIN_STATES
+        prefab(name, name, extra=destruction(name, [f"{base}_{s}" for s in states], base in SPLIT), keep=False)
     for key in export["frames"]:
-        prefab(key, key)
+        if key.startswith("Door_"):
+            door_prefab(key)
+        elif not key.endswith("_Bounds"):
+            prefab(key, key)
     for name, (door, frame) in DOORS.items():
-        rel = f"{REL}/{NAME}_{name}.et"
-        child = """ {
-  GenericEntity : "%s" {
-   ID "%s"
-   components {
-    Hierarchy "{%s}" {
-    }
-   }
-   coords %s 0 0
-  }
-  GenericEntity : "%s" {
-   ID "%s"
-   components {
-    Hierarchy "{7642683606C70747}" {
-    }
-   }
-   coords %s 0 0
-  }
- }
-""" % (ref(f"{REL}/{NAME}_{frame}.et"), guid(rel + ":frame"), guid(f"{REL}/{NAME}_{frame}.et:hierarchy"),
-       number(export["gate_centre_x"]),
-       door, guid(rel + ":door"), number(export["gate_centre_x"] + export["door_x"][name]))
-        prefab(name, "Gate", child=child)
+        if door is None:                                  # our own wooden door
+            door = ref(f"{REL}/{NAME}_Door_Wood.et")
+        centre = export["gate_centre_x"]
+        prefab(name, "Gate", child=gate_children(name, frame, centre, [(door, centre + export["door_x"][name], 0)]))
+    if "GateWide" in export["models"]:                    # the vehicle gate: two leaves hinged on the posts
+        centre = export["gate_centre"]["GateWide"]
+        pivot = export["wide_pivot"]
+        leaves = [(ref(f"{REL}/{NAME}_Door_WideL.et"), centre + pivot, 0),
+                  (ref(f"{REL}/{NAME}_Door_WideR.et"), centre - pivot, 180)]
+        prefab("GateWide", "GateWide", child=gate_children("GateWide", "GateFrame_Wide", centre, leaves))
 
 
 # ---------------------------------------------------------------- wall generator
 GENERATOR = "Prefabs/WEGenerators/Walls/GZ_WG_DirtWall.et"
+GENERATOR_PLASTER = "Prefabs/WEGenerators/Walls/GZ_WG_DirtWallPlaster.et"
+# LongC (brick top, stepped like battlements) was dropped for good: its files are in staging/dirt_walls/discarded/
 GROUPS = (                              # the longest group that still fits is used, then a wall by weight
-    (("Long", 2), ("LongF", 2), ("LongB", 2), ("LongBF", 2), ("Round", 1), ("RoundF", 1)),
-    (("Short", 1), ("ShortF", 1), ("ShortB", 1), ("ShortBF", 1)),
-    (("XS", 1),))
-JOINT = 0.3            # m neighbouring walls run into each other
+    (("LongL", 1), ("LongR", 1), ("LongBL", 1), ("LongBR", 1), ("RoundL", 1), ("RoundR", 1)),
+    (("ShortL", 1), ("ShortR", 1), ("ShortBL", 1), ("ShortBR", 1)),
+    (("XS", 1), ("XSB", 1), ("XSC", 1)),
+    (("XXS", 1), ("XXSF", 1)))           # the filler for the last gap
+JOINT = 0.5            # m neighbouring walls run into each other
 OVERSHOOT = 1.0        # m of length a segment may be given beyond its end, so no big gap stays at the corner
 
 
 def stage_generator():
+    write_generator(GENERATOR, GROUPS)
+
+
+def write_generator(path, wall_groups):
+    GENERATOR = path
     groups = ""
-    for i, group in enumerate(GROUPS):
+    for i, group in enumerate(wall_groups):
         pairs = ""
         for name, weight in group:
             model = all_models()[name]
-            padding = model["body_m"] - JOINT - (model["max"][0] - model["min"][0])   # step = body - joint
+            joint = 0.1 if name.startswith("XXS") else JOINT      # the stub fills the last gap: it must not sink into its neighbours
+            padding = model["body_m"] - joint - (model["max"][0] - model["min"][0])   # step = body - joint
             pairs += ('    WallWeightPair "{%s}" {\n     m_sWallAsset "%s"\n     m_fWeight %s\n     m_fPostPadding %s\n    }\n'
                       % (guid(f"{GENERATOR}:{name}"), ref(f"{REL}/{NAME}_{name}.et"), weight, number(padding)))
         groups += ('  WallLengthGroup "{%s}" {\n   m_aWallPrefabs {\n%s   }\n  }\n' % (guid(f"{GENERATOR}:group{i}"), pairs))
@@ -405,7 +609,7 @@ def stage_generator():
     print("generator:", ref(GENERATOR))
 
 
-{"textures": stage_textures, "check": stage_check, "materials": stage_materials,
+{"textures": stage_textures, "check": stage_check, "materials": stage_materials, "iron": stage_iron,
  "models": stage_models, "prefabs": stage_prefabs,
  "generator": stage_generator}[STAGE]()
 json.dump(guids, open(guid_file, "w"), indent=1)

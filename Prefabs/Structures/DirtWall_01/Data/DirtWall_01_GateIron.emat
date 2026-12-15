@@ -1,0 +1,33 @@
+MatPBR2Layers {
+ BCRMap "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMOMap "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ NormalPower 1.8
+ Color 0.62 0.58 0.55 1
+ MetalnessScale 1.0
+ RoughnessScale 1.0
+ CavityFromAO 1
+ GlobalMapsUVTransform MatUVTransform {
+  TilingU 2
+  TilingV 2
+ }
+ MaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskMapUVTransform MatUVTransform {
+  TilingU 1.3
+  TilingV 1.3
+ }
+ MaskScale 1.0
+ DetailMask "{AB46D26F5C81B5A4}Assets/_SharedData/DetailMask/ST_Noise_01_Mask1.edds"
+ DetailMaskSharpness 2
+ DetailMaskOffset 0.1
+ DetailMaskUVScale 4
+ Color2 0.85 0.72 0.65 1
+ BCRMap2 "{8CE83192FC9A6EBD}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_BCR.edds"
+ NormalPower2 1.8
+ NMOMap2 "{B4308A0025ED3C23}Assets/_SharedData/Metal/ST_Metal_Rust_Rough01_1m_NMO.edds"
+ RoughnessScale2 1.0
+ MetalnessScale2 0.6
+ BCRMap2UVTransform MatUVTransform {
+  TilingU 2
+  TilingV 2
+ }
+}

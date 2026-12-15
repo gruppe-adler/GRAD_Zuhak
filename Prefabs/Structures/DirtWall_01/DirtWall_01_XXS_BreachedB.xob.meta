@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{E2D4B922B9624DED}Prefabs/Structures/DirtWall_01/DirtWall_01_XXS_BreachedB.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8928317543487769}" {
+     SourceMaterial "DirtWall_01_XXS_BreachedB_Mud"
+     AssignedMaterial "{073EB45AB213557D}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XXS_BreachedB.emat"
+    }
+    MaterialAssignClass "{791118472EFA8F5E}" {
+     SourceMaterial "DirtWall_01_XXS_BreachedB_Broken"
+     AssignedMaterial "{7519605525A3638D}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XXS_BreachedB_Broken.emat"
+    }
+   }
+   MeshParams {
+    MeshParam DirtWall_01_XXS_BreachedB {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_DirtWall_01_XXS_BreachedB_Earth {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{31805EA77451CAA0}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E0F0ACCDF82F7920}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{61A76FD20790352F}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{25622EAC89E459A4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{52EFD98B29D7EB06}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6F4DB18BBEEE5995}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{DFCBDD413A6FC752}" {
+   }
+  }
+ }
+}

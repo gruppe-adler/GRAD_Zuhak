@@ -1,0 +1,38 @@
+GenericEntity {
+ ID "001C03D03A218356"
+ components {
+  MeshObject "{6CEE3C633B5576B2}" {
+   Object "{2C4E81B19D8C28E8}Prefabs/Structures/DirtWall_01/DirtWall_01_Gate.xob"
+  }
+  RigidBody "{5564A586CBE89123}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{B35C3E1B718062BB}" {
+   Enabled 1
+  }
+  Hierarchy "{C6A97105FAB338ED}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{3EC6B284AFB34B88}Prefabs/Structures/DirtWall_01/DirtWall_01_GateFrame_Wood.et" {
+   ID "D39539EF5A1441DC"
+   components {
+    Hierarchy "{A7545E964FF2C53A}" {
+    }
+   }
+   coords 1.52 0 0
+  }
+  GenericEntity : "{72FBFA56227ED73D}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood.et" {
+   ID "429E808B829A053C"
+   components {
+    Hierarchy "{7642683606C70747}" {
+    }
+   }
+   coords 0.855 0 0
+  }
+ }
+}

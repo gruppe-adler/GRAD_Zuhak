@@ -1,0 +1,49 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ MaskMap "{BC4B34AB244ED329}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB_Rubble_MASK.edds"
+ GlobalNMOMap "{6D543318DCF68639}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB_Rubble_NMO.edds"
+ VFXMap "{34DDC0EF8DE04664}Prefabs/Structures/DirtWall_01/DirtWall_01_Flat_VFX.edds"
+ DirtOpacity 0.8
+ DirtLayerSharpness 1
+ DirtColor 0.105 0.068 0.038 1
+ DirtRoughness 0.95
+ DirtBCRMap "{5744C221089BF8CC}Prefabs/Structures/DirtWall_01/DirtWall_01_Dirt_BCR.edds"
+ DirtMaskMap "{18215CB7AB06ECB9}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB_Rubble_DIRT.edds"
+ DirtUVTransform MatUVTransform {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 1 1 1 1
+ DetNormal_1 0.6
+ BCR_1 "{8696E4B22CABBB49}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_BCR.edds"
+ NMO_1 "{D7520BF984631329}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_NMO.edds"
+ UVTransform_1 MatUVTransform {
+  TilingU 4.0115
+  TilingV 4.0115
+ }
+ Enabled_2 1
+ Color_2 1 1 1 1
+ DetNormal_2 0.6
+ BCR_2 "{4434F27C851F7539}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_BCR.edds"
+ NMO_2 "{5857E65FC209F8D2}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_NMO.edds"
+ UVTransform_2 MatUVTransform {
+  TilingU 6.6859
+  TilingV 6.6859
+ }
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{D12B923551D157C1}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Stone_BCR.edds"
+ NMO_3 "{5187E3089CC1CEC7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_StoneDark_NMO.edds"
+ UVTransform_3 MatUVTransform {
+  TilingU 5.3487
+  TilingV 5.3487
+ }
+ Enabled_4 1
+ Color_4 1 1 1 1
+ BCR_4 "{372D0F205BD32627}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Straw_BCR.edds"
+ NMO_4 "{4C5F7B1F87BDE065}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Straw_NMO.edds"
+ UVTransform_4 MatUVTransform {
+  TilingU 7.2937
+  TilingV 7.2937
+ }
+}

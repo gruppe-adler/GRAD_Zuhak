@@ -25,6 +25,9 @@ GenericEntity {
     }
    }
    m_fBaseHealth 100000
+   m_fSkipFirstChance 0.4
+   m_iAlternativePhase 3
+   m_fAlternativeChance 0.5
    m_fDamageThresholdMaximum 5000000
    m_bDigWhenLast 0
    m_DestroySpawnObjects {
@@ -35,11 +38,19 @@ GenericEntity {
    }
    m_bDeleteAfterFinalPhase 0
    m_aDamagePhases {
-    SCR_DamagePhaseData "{DADE8D64E15A4D38}" {
+    SCR_DamagePhaseData "{A16B21CE913628CE}" {
      m_fPhaseHealth 100000
-     m_PhaseModel "{04C556B8AE781482}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_Breached.xob"
+     m_PhaseModel "{71D7ED789E46CF54}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_Cracked.xob"
     }
-    SCR_DamagePhaseData "{A20C1A2751F3C0EC}" {
+    SCR_DamagePhaseData "{403C97FE52A60233}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{09B316A656116EEE}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_BreachedA.xob"
+    }
+    SCR_DamagePhaseData "{31C22D1040928C8E}" {
+     m_fPhaseHealth 100000
+     m_PhaseModel "{1FD156F1AAD530BE}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_BreachedB.xob"
+    }
+    SCR_DamagePhaseData "{E57460F56BB6D41B}" {
      m_fPhaseHealth 100000
      m_PhaseModel "{601EFE317420FA56}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_Rubble.xob"
     }

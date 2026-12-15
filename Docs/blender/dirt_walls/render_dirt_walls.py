@@ -89,6 +89,37 @@ for s in SHOTS:
         shot("close_face", [o], [(0, 0, 0)], (0.45, -0.95, 1.55), (0.35, -0.45, 1.5), 28, (1100, 800))
         b = walls["DirtWall_Long_Breached"]
         shot("close_breach", [b], [(0, 0, 0)], (0.1, -2.3, 1.65), (-0.1, 0.0, 0.8), 28, (1100, 800))
+    elif s == "close_plaster":                       # 40 cm from the face, the foot and the crown
+        o = walls["DirtWall_Plaster"]
+        shot("close_plaster_foot", [o], [(0, 0, 0)], (0.4, -1.0, 0.55), (0.3, -0.4, 0.25), 28, (1100, 800))
+        shot("close_plaster_crown", [o], [(0, 0, 0)], (0.5, -1.2, 2.3), (0.3, -0.4, 2.3), 28, (1100, 800))
+    elif s == "top":                                 # the crown from above, 80 cm away
+        o = walls["DirtWall_Long"]
+        shot("top_long", [o], [(0, 0, 0)], (1.2, -0.25, 3.35), (1.2, 0.0, 2.5), 28, (1400, 900))
+        shot("top_plaster", [walls["DirtWall_Plaster"]], [(0, 0, 0)], (1.2, -0.25, 3.25), (1.2, 0.0, 2.45), 28, (1400, 900))
+        shot("top_long_b", [walls["DirtWall_LongB"]], [(0, 0, 0)], (1.2, -0.25, 3.35), (1.2, 0.0, 2.5), 28, (1400, 900))
+    elif s.startswith("top:"):                       # top:<model name> - any model's crown from above
+        n = s[4:]
+        shot("top_" + n, [walls["DirtWall_" + n]], [(0, 0, 0)], (1.0, -0.25, 3.35), (1.0, 0.0, 2.5), 28, (1400, 900))
+    elif s.startswith("joint:"):                     # joint:<family>:<overlap m> - the two halves, front and top view of the joint
+        fam, ov = s.split(":")[1], float(s.split(":")[2])
+        left, right = walls[f"DirtWall_{fam}L"], walls[f"DirtWall_{fam}R"]
+        xl = max(v.co.x for v in left.data.vertices if v.co.z > 0.3 and v.co.z < 2.0)
+        for o in walls.values():
+            o.hide_render = o not in (left, right)
+        left.location = (0, 0, 0)
+        right.location = (xl - ov, 0, 0)
+        cam.data.lens = 28
+        sc.render.resolution_x, sc.render.resolution_y = 1400, 900
+        for tag, eye, target in (("front", (xl, -1.1, 1.5), (xl, 0, 1.4)), ("top", (xl, -0.3, 3.2), (xl, 0, 2.5))):
+            cam.location = eye
+            cam.rotation_euler = (Vector(target) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
+            sc.render.filepath = f"{OUT}/joint_{fam}_{ov}_{tag}.png"
+            bpy.ops.render.render(write_still=True)
+    elif s.startswith("front:"):                     # front:<model name> - the whole piece from the front
+        o = walls["DirtWall_" + s[6:]]
+        w = o.dimensions.x
+        shot("front_" + s[6:], [o], [(0, 0, 0)], (w * 0.5, -4.2, 1.5), (w * 0.5, 0, 1.3), 40, (1700, 800))
     elif s == "Gate":
         o = walls["DirtWall_Gate"]
         shot(s, [o], [(0, 0, 0)], (-3.0, -5.2, 2.1), (0, 0, 1.25), 45, (1100, 850))

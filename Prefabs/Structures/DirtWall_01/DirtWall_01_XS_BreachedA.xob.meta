@@ -1,0 +1,64 @@
+MetaFileClass {
+ Name "{09B316A656116EEE}Prefabs/Structures/DirtWall_01/DirtWall_01_XS_BreachedA.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8463D4D7C88551AD}" {
+     SourceMaterial "DirtWall_01_XS_BreachedA_Mud"
+     AssignedMaterial "{51E8D81DFF6EEF34}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XS_BreachedA.emat"
+    }
+    MaterialAssignClass "{1109EBEBEB37BE50}" {
+     SourceMaterial "DirtWall_01_XS_BreachedA_Mud2"
+     AssignedMaterial "{51E8D81DFF6EEF34}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XS_BreachedA.emat"
+    }
+    MaterialAssignClass "{4E08236FF9F1E75F}" {
+     SourceMaterial "DirtWall_01_XS_BreachedA_Broken"
+     AssignedMaterial "{44214F9127945315}Prefabs/Structures/DirtWall_01/Data/DirtWall_01_XS_BreachedA_Broken.emat"
+    }
+   }
+   MeshParams {
+    MeshParam DirtWall_01_XS_BreachedA {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_DirtWall_01_XS_BreachedA_Earth {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{3F68F87C4899055D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{0407A6289D58F927}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{2CE5E9F5742B08AE}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{4FA154840BD87218}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{BC0F40E378E006B3}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{DE67B74C39B18A61}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{205ABDBC6D34D0D5}" {
+   }
+  }
+ }
+}
