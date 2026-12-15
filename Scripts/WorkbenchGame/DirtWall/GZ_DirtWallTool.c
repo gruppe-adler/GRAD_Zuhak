@@ -313,9 +313,24 @@ class GZ_DirtWallTool : GZ_KitBase
 		if (!m_Ghost)
 			return;
 
-		// deleting only the entity leaves its child entities (the gate's frame and doors) standing
-		SCR_EntityHelper.DeleteEntityAndChildren(m_Ghost);
+		// the children first (the gate's frame and doors): RplComponent.DeleteRplEntity left the local copy standing
+		// in the viewport, so the ghost stayed behind when the cursor left and a second one came on the way back
+		DeleteTree(m_Ghost);
 		m_Ghost = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void DeleteTree(IEntity entity)
+	{
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			IEntity next = child.GetSibling();
+			DeleteTree(child);
+			child = next;
+		}
+
+		delete entity;
 	}
 
 	//================================================================================================

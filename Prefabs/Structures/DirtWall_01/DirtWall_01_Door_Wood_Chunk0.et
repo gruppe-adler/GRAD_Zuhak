@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "0000000000000001"
+ components {
+  MeshObject "{C392B0C7C08A1F41}" {
+   Object "{4B222708308E8283}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood_Chunk0.xob"
+  }
+  RigidBody "{0ABFED8F77BB0FBE}" {
+   Mass 22
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 0
+  }
+  RplComponent "{B2DACFBA1F1C7A0A}" {
+   Enabled 1
+  }
+ }
+}

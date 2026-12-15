@@ -64,7 +64,7 @@ def box_collider(name, lo, hi):
     return o
 
 
-def export_fbx(name, src, slot_count, cols):
+def export_fbx(name, src, slot_count, cols, fname=None):
     lods = []
     for i, ratio in enumerate(LOD_RATIO):
         o = copy(src, f"{name}_LOD{i}")
@@ -86,7 +86,7 @@ def export_fbx(name, src, slot_count, cols):
     for o in lods + cols:
         o.select_set(True)
     bpy.context.view_layer.objects.active = lods[0]
-    bpy.ops.export_scene.fbx(filepath=f"{OUT}/{name}.fbx", use_selection=True, object_types={"MESH"},
+    bpy.ops.export_scene.fbx(filepath=f"{OUT}/{fname or name}.fbx", use_selection=True, object_types={"MESH"},
                              use_mesh_modifiers=True, mesh_smooth_type="EDGE", add_leaf_bones=False,
                              bake_anim=False, path_mode="AUTO", use_custom_props=True)
     lo = [round(min(v.co[i] for v in lods[0].data.vertices), 3) for i in range(3)]
@@ -97,7 +97,7 @@ def export_fbx(name, src, slot_count, cols):
     return tris, lo, hi
 
 
-def finish(o, key, slots, boxes):
+def finish(o, key, slots, boxes, fname=None):
     name = f"{PREFIX}_{key}"
     for i, slot in enumerate(slots):
         o.data.materials[i] = mat(f"{name}_{slot}")
@@ -106,7 +106,7 @@ def finish(o, key, slots, boxes):
     col = o.data.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
     col.data.foreach_set("color", [1.0] * (len(o.data.loops) * 4))
     cols = [box_collider(f"UCX_{name}_Timber{i:02d}", lo, hi) for i, (lo, hi) in enumerate(boxes)]
-    tris, lo, hi = export_fbx(name, o, len(slots), cols)
+    tris, lo, hi = export_fbx(name, o, len(slots), cols, fname)
     log(f"{name}: LODs {tris}, size {[round(h - l, 2) for l, h in zip(lo, hi)]}")
     bpy.data.objects.remove(o)
     return {"slots": slots, "lod_tris": tris, "colliders": {}, "timber_boxes": len(boxes), "min": lo, "max": hi}
@@ -121,6 +121,16 @@ for key, leaf_key in (("Door_Wood", "Wood"), ("Door_WideL", "WideL"), ("Door_Wid
     o, bounds = gate_door.leaf(leaf_key, f"{PREFIX}_{key}", flip_y=(leaf_key == "WideR"))
     report["frames"][key] = finish(o, key, ["Timber", "Iron", "TimberEnd"], [bounds])
     report["doors"][key] = {"width": gate_door.LEAVES[leaf_key]["width"]}
+# The fallen leaves: the same models under the same names, but with the collider box inset at both side edges. The
+# box of the standing leaf touches the frame post on the hinge side; a leaf that falls out of the frame with that box
+# jams against the posts and the rough earth jambs ("glued to the bottom corner").
+FALLEN_INSET = 0.05
+for key, leaf_key in (("Door_Wood", "Wood"), ("Door_WideL", "WideL"), ("Door_WideR", "WideR")):
+    o, bounds = gate_door.leaf(leaf_key, f"{PREFIX}_{key}", flip_y=(leaf_key == "WideR"))
+    lo, hi = list(bounds[0]), list(bounds[1])
+    lo[0] += FALLEN_INSET
+    hi[0] -= FALLEN_INSET
+    finish(o, key, ["Timber", "Iron", "TimberEnd"], [(lo, hi)], fname=f"{PREFIX}_{key}_Fallen")
 o, bounds = gate_door.frame_wide(f"{PREFIX}_GateFrame_Wide")
 report["frames"]["GateFrame_Wide"] = finish(o, "GateFrame_Wide", ["Timber", "Iron", "TimberEnd"], bounds)
 report["wide_pivot"] = round(gate_door.wide_pivot(), 4)

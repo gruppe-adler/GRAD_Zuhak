@@ -156,7 +156,7 @@ def number(v):
 
 def all_models():
     """The walls and the gate frames."""
-    return {**export["models"], **export["variants"], **export["frames"]}
+    return {**export["models"], **export["variants"], **export["frames"], **export.get("chunks", {})}
 
 
 def wood(layer="Wood"):
@@ -313,6 +313,70 @@ def stage_materials():
         write(gate, new)
 
 
+def fallen_model(key):
+    """The model of the fallen door: the leaf's FBX under another name, with its colliders on the dynamic layer
+    (the leaf itself is a static building part, and a static layer does not fall onto the terrain)."""
+    xob, text = xob_meta(key)
+    new = xob.replace(f"{NAME}_{key}.xob", f"{NAME}_{key}_Fallen.xob")
+    text = re.sub(r'(Name )"\{[0-9A-F]+\}[^"]*"', lambda m: '%s"{%s}%s"' % (m.group(1), guid(new), new), text, count=1)
+    text = text.replace('LayerPreset "BuildingFireView"', 'LayerPreset "PropFireView"')
+    count = iter(range(40))
+    text = re.sub(r'(TXOCommonClass )"\{[0-9A-F]+\}"', lambda m: '%s"{%s}"' % (m.group(1), guid(f"{new}:txo{next(count)}")), text)
+    text = re.sub(r'MaterialAssignClass "\{[0-9A-F]+\}" \{\n(\s+)SourceMaterial "([^"]+)"',
+                  lambda m: 'MaterialAssignClass "{%s}" {\n%sSourceMaterial "%s"' % (guid(f"{new}:{m.group(2)}"), m.group(1), m.group(2)), text)
+    write(new + ".meta", text, keep=False)
+    src = f"{WORK}/engine/{NAME}_{key}_Fallen.fbx"      # export_gates.py: the same leaf, collider inset at the side edges
+    if not os.path.exists(src):
+        src = f"{WORK}/engine/{NAME}_{key}.fbx"
+    copy(src, full(f"{REL}/{NAME}_{key}_Fallen.fbx"))
+
+
+def chunk_prefab(ckey, model, width):
+    """One piece of a broken leaf: a free rigid body, the mass its share of the leaf's mass."""
+    rel = f"{REL}/{NAME}_{ckey}.et"
+    xob = ref(f"{REL}/{NAME}_{ckey}.xob")
+    mass = max(6, round(DOOR_KG_PER_M * width * model["share"]))
+    body = """GenericEntity {
+ ID "0000000000000001"
+ components {
+  MeshObject "{%s}" {
+   Object "%s"
+  }
+  RigidBody "{%s}" {
+   Mass %d
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 0
+  }
+  RplComponent "{%s}" {
+   Enabled 1
+  }
+ }
+}
+""" % (guid(rel + ":mesh"), xob, guid(rel + ":body"), mass, guid(rel + ":rpl"))
+    write(rel, body, keep=False)
+    write(rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", rel), keep=True)
+    print("piece prefab:", ref(rel), mass, "kg")
+
+
+def stage_chunks():
+    """The pieces of the three leaves: metas and prefabs first, then the door prefabs that spawn them, the FBX last."""
+    for ckey, model in export["chunks"].items():
+        xob, text = xob_meta(ckey)
+        write(xob + ".meta", text.replace('LayerPreset "BuildingFireView"', 'LayerPreset "PropFireView"'), keep=False)
+        chunk_prefab(ckey, model, export["doors"][model["door"]]["width"])
+    for key in export["doors"]:
+        door_prefab(key)
+    for ckey in export["chunks"]:
+        copy(f"{WORK}/engine/{NAME}_{ckey}.fbx", full(f"{REL}/{NAME}_{ckey}.fbx"))
+
+
+def stage_doors():
+    for key in export["doors"]:
+        fallen_model(key)          # metas first, the FBX last (it is imported as soon as it is there)
+        door_prefab(key)
+
+
 def stage_iron():
     """Only the gate iron: its material, and every xob.meta whose Iron slot still points to another material."""
     meta_template = STAIRS + "/Data/Stairs_DesertStone_01.emat.meta"
@@ -405,6 +469,8 @@ def door_prefab(key):
     prefab and opens the other way round (+90), as the base game's DoorSets do."""
     rel = f"{REL}/{NAME}_{key}.et"
     xob = ref(f"{REL}/{NAME}_{key}.xob")
+    rel_fallen = f"{REL}/{NAME}_{key}_Fallen.et"
+    fallen = ref(rel_fallen)
     width = export["doors"][key]["width"]
     angle = 90 if key == "Door_WideR" else -90
     handle = number(width - 0.12)
@@ -448,14 +514,13 @@ def door_prefab(key):
    m_fBaseHealth 3000
    m_fDamageThresholdMaximum 30000
    m_DestroySpawnObjects {
-    SCR_DebrisSpawnable "{%s}" {
-     m_ModelPrefabs {
+    GZ_FallenDoorSpawnable "{%s}" {
+     m_Prefabs {
       "%s"
      }
-     m_fMass 40
-     m_fDamageToImpulse 2
-     m_fRandomVelocityLinear 2
-     m_eMaterialSoundType WOOD_PLANK_LARGE
+     m_fDamageToImpulse 0.05
+     m_fRandomVelocityLinear 0.25
+     m_fRandomVelocityAngular 20
     }
    }
    m_eMaterialSoundType BREAK_WOOD_SOLID
@@ -472,10 +537,59 @@ def door_prefab(key):
  }
 }
 """ % (DOOR_BASE, DOOR_SOUND, points, angle, xob, number(width / 2), number(width / 2), guid(rel + ":destruction"),
-       DESTRUCTION_BASE, guid(rel + ":debris"), xob, handle)
+       DESTRUCTION_BASE, guid(rel + ":debris"), fallen, handle)
+    pieces = chunk_keys(key)
+    if pieces:                  # the leaf breaks into its pieces (export_door_chunks.py)
+        entries = "".join('      "%s"\n' % ref(f"{REL}/{NAME}_{c}.et") for c in pieces)
+        assert '      "%s"\n' % fallen in body
+        body = body.replace('      "%s"\n' % fallen, entries)
+        offsets = "".join('      "%s"\n' % " ".join(number(v) for v in export["chunks"][c]["offset"]) for c in pieces)
+        body = body.replace("     m_fRandomVelocityAngular 20\n",
+                            "     m_fRandomVelocityAngular 20\n     m_bChunks 1\n     m_PieceOffsets {\n%s     }\n" % offsets)
+    elif key in SCRIPTED_FALL:
+        body = body.replace("     m_fRandomVelocityAngular 20\n", "     m_fRandomVelocityAngular 20\n     m_bScriptedFall 1\n")
     write(rel, body, keep=False)
     write(rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", rel), keep=True)
     print("door prefab:", ref(rel))
+    fallen_prefab(key, rel_fallen, ref(f"{REL}/{NAME}_{key}_Fallen.xob"), width)
+
+
+def chunk_keys(door):
+    """The pieces a leaf breaks into: Door_Wood -> Wood_Chunk0..."""
+    return [k for k, m in export.get("chunks", {}).items() if m["door"] == door]
+
+
+# the wide gate's leaves jammed against the frame when simulated: GZ_FallenDoorFall tips them over by script, so
+# their fallen model is a static body
+SCRIPTED_FALL = ("Door_WideL", "Door_WideR")
+DOOR_KG_PER_M = 74      # 4.4 cm of weathered oak planks over 2.3 m (650 kg/m3), plus battens, brace and iron
+
+
+def fallen_prefab(key, rel, xob, width):
+    """What is left when a leaf is destroyed: the same model as a free rigid body that falls to the ground and stays
+    there (the debris of the base game is deleted after 5-10 s). Mass from the real volume of the planks, so it
+    topples and lands like a door would; the centre of mass comes from the collider boxes."""
+    body = """GenericEntity {
+ ID "0000000000000001"
+ components {
+  MeshObject "{%s}" {
+   Object "%s"
+  }
+  RigidBody "{%s}" {
+   Mass %d
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static %d
+  }
+  RplComponent "{%s}" {
+   Enabled 1
+  }
+ }
+}
+""" % (guid(rel + ":mesh"), xob, guid(rel + ":body"), round(DOOR_KG_PER_M * width), 1 if key in SCRIPTED_FALL else 0, guid(rel + ":rpl"))
+    write(rel, body, keep=False)
+    write(rel + ".meta", renamed("Prefabs/Structures/Mosque_01.et.meta", rel), keep=True)
+    print("fallen door prefab:", ref(rel))
 
 
 PLAIN_STATES = ("Breached", "Rubble")           # models of the walls that have no damage ladder: base_<state>
@@ -609,7 +723,7 @@ def write_generator(path, wall_groups):
     print("generator:", ref(GENERATOR))
 
 
-{"textures": stage_textures, "check": stage_check, "materials": stage_materials, "iron": stage_iron,
+{"textures": stage_textures, "check": stage_check, "materials": stage_materials, "iron": stage_iron, "doors": stage_doors, "chunks": stage_chunks,
  "models": stage_models, "prefabs": stage_prefabs,
  "generator": stage_generator}[STAGE]()
 json.dump(guids, open(guid_file, "w"), indent=1)

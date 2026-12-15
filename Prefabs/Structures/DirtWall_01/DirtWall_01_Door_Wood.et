@@ -47,14 +47,23 @@ GenericEntity : "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_B
    m_fBaseHealth 3000
    m_fDamageThresholdMaximum 30000
    m_DestroySpawnObjects {
-    SCR_DebrisSpawnable "{A8289B2D97A74C5A}" {
-     m_ModelPrefabs {
-      "{03F3551064F95F88}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood.xob"
+    GZ_FallenDoorSpawnable "{A8289B2D97A74C5A}" {
+     m_Prefabs {
+      "{B9A27E43AEAC3175}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood_Chunk0.et"
+      "{0B65DB220854AC51}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood_Chunk1.et"
+      "{7785178A8753EE9D}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood_Chunk2.et"
+      "{15F039806709A9D7}Prefabs/Structures/DirtWall_01/DirtWall_01_Door_Wood_Chunk3.et"
      }
-     m_fMass 40
-     m_fDamageToImpulse 2
-     m_fRandomVelocityLinear 2
-     m_eMaterialSoundType WOOD_PLANK_LARGE
+     m_fDamageToImpulse 0.05
+     m_fRandomVelocityLinear 0.25
+     m_fRandomVelocityAngular 20
+     m_bChunks 1
+     m_PieceOffsets {
+      "0.68 1.6306 -0.018"
+      "0.68 0.5023 -0.018"
+      "0.68 1.1433 -0.018"
+      "0.68 2.1646 -0.018"
+     }
     }
    }
    m_eMaterialSoundType BREAK_WOOD_SOLID
