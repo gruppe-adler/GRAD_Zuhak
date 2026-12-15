@@ -1,0 +1,79 @@
+Building {
+ ID "317EE9C223BAF08D"
+ UndergroundStructure 1
+ components {
+  MeshObject "{3B6E92D04BCD31A6}" {
+   Object "{40D0F8694B675B89}Prefabs/Structures/AfghanHouses/TT_Entry_AfghanHouse_04.xob"
+  }
+  RigidBody "{64BC9F1A0C43EA00}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{E86DF786F6B54E66}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GenericEntity : "{7A8CA7C744CACAF5}Prefabs/Structures/AfghanHouses/AfghanHouse_04_FrontDoor.et" {
+   ID "16F0164138F5F8D8"
+   coords -2.82 0.16 -4.05
+  }
+  GenericEntity : "{38E549B7DC82609D}Prefabs/Structures/AfghanHouses/AfghanHouse_04_Trapdoor.et" {
+   ID "C88183BACE98327D"
+   coords 1.55 0.165 2.00
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "644D35BDB6397D6B"
+   coords 1.00 -0.95 1.95
+   LVReflectionBrightness -4
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -4
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D36FD0C50C004E64"
+     Box BoundingVolume "{60D7A14BEBE00135}" {
+      Size 1.8 2.4 2.8
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "6E84DF9EE12EE056"
+   coords 0.30 -2.65 -1.40
+   LVReflectionBrightness -10
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -10
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "4831225143695899"
+     Box BoundingVolume "{C564EE5AD10A485A}" {
+      Size 3.2 2.6 3.6
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "E4F54AF7C72C76DD"
+   coords -2.10 -2.85 -2.25
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D9647DFA48E6A4BB"
+     Box BoundingVolume "{488B02F35DF46617}" {
+      Size 4.6 2.8 3.2
+     }
+    }
+   }
+  }
+ }
+}

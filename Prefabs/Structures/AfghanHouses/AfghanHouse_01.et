@@ -1,0 +1,13 @@
+Building {
+ ID "05C333DA4B25CFDE"
+ components {
+  MeshObject "{7F22C4454CF8DAFF}" {
+   Object "{E2C3BFFE191FC6C4}Prefabs/Structures/AfghanHouses/AfghanHouse_01.xob"
+  }
+  RigidBody "{B2584F97460B4F99}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

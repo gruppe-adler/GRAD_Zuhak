@@ -1,0 +1,93 @@
+MetaFileClass {
+ Name "{40D0F8694B675B89}Prefabs/Structures/AfghanHouses/TT_Entry_AfghanHouse_04.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{FF832B6B9613CB02}" {
+     SourceMaterial "AfghanHouse_04_Wall"
+     AssignedMaterial "{F4CD8E6AE8BA849D}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_04_Wall.emat"
+    }
+    MaterialAssignClass "{A7905BEF152A1C37}" {
+     SourceMaterial "AfghanHouse_04_WoodPlanks"
+     AssignedMaterial "{09A15102E05B54D6}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_WoodPlanks.emat"
+    }
+    MaterialAssignClass "{D16485E720DFEC10}" {
+     SourceMaterial "AfghanHouse_04_WoodLogs"
+     AssignedMaterial "{9F1042E2EE9D8E21}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_WoodLogs.emat"
+    }
+    MaterialAssignClass "{E11F40F8395D24D3}" {
+     SourceMaterial "AfghanHouse_InteriorClay"
+     AssignedMaterial "{28456A551E05C7BA}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_InteriorClay.emat"
+    }
+    MaterialAssignClass "{10D89B82F7D2AE0C}" {
+     SourceMaterial "AfghanHouse_InteriorBrick"
+     AssignedMaterial "{BFE4BB9FCAC13DAA}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_InteriorBrick.emat"
+    }
+    MaterialAssignClass "{413781BEA6E760C5}" {
+     SourceMaterial "AfghanHouse_InteriorStone"
+     AssignedMaterial "{A1D80DFAA6252E7B}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_InteriorStone.emat"
+    }
+    MaterialAssignClass "{BBBCBB47259F35D9}" {
+     SourceMaterial "AfghanHouse_ReedCeiling"
+     AssignedMaterial "{33B1EC7D1819C03C}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_ReedCeiling.emat"
+    }
+    MaterialAssignClass "{FD9179DD7D152805}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{FD73310DECF039D0}Assets/Tunnels/TT/Data/TT_Earth_Entrance.emat"
+    }
+    MaterialAssignClass "{A4E98D9EE94D69F1}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{21C9EDC5B7985B58}Assets/Tunnels/TT/Data/TT_Ground.emat"
+    }
+    MaterialAssignClass "{8C8A695F689346A4}" {
+     SourceMaterial "AfghanHouse_04_WallB"
+     AssignedMaterial "{F4CD8E6AE8BA849D}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_04_Wall.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Entry_AfghanHouse_04 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TT_Entry_AfghanHouse_04 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{389A89F1331CA4FF}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{73689A3F3A65ECCD}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{4F15088D1EA58069}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{9A9993E13AD04A95}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{B325BA8B40FD6F2A}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{004F765699350F3B}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{95E02496E2994221}" {
+   }
+  }
+ }
+}

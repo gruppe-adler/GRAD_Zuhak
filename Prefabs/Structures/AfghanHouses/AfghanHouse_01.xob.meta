@@ -1,0 +1,65 @@
+MetaFileClass {
+ Name "{E2C3BFFE191FC6C4}Prefabs/Structures/AfghanHouses/AfghanHouse_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{9D9290F4070EE992}" {
+     SourceMaterial "AfghanHouse_01_Wall"
+     AssignedMaterial "{E0EF84DFC8F0AA82}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_01_Wall.emat"
+    }
+    MaterialAssignClass "{EB40E210A28D733A}" {
+     SourceMaterial "AfghanHouse_01_WoodPlanks"
+     AssignedMaterial "{09A15102E05B54D6}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_WoodPlanks.emat"
+    }
+    MaterialAssignClass "{2EFF2BA92D203DC9}" {
+     SourceMaterial "AfghanHouse_01_WoodLogs"
+     AssignedMaterial "{9F1042E2EE9D8E21}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_WoodLogs.emat"
+    }
+   }
+   MeshParams {
+    MeshParam AfghanHouse_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_AfghanHouse_01_Wall {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{DA996FEB90D0318E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.2.2 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{3B4E160884FC8AF6}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{736C765E0807D832}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{B3027929BB7DCAD2}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{806E8BD834D2C62E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{F36230069F4571F1}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{05790683D115F7DF}" {
+   }
+  }
+ }
+}

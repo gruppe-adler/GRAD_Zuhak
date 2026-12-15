@@ -1,0 +1,38 @@
+GenericEntity {
+ ID "A835F06D012D458A"
+ components {
+  MeshObject "{9811CEC71D0FB100}" {
+   Object "{93D9236F12C2CB50}Prefabs/Structures/AfghanHouses/AfghanHouse_04_Trapdoor.xob"
+  }
+  RigidBody "{E7C8738EB441CCBB}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  RplComponent "{AEE32B8E7320CE39}" {
+  }
+  GZ_TrapdoorComponent "{DF216D55EE3A3E3E}" {
+   m_fOpenAngleDeg 98
+   m_vHingeAxis "0 0 -1"
+  }
+  ActionsManagerComponent "{5819C6AC41634AF4}" {
+   ActionContexts {
+    UserActionContext "{6FD112485FBCD500}" {
+     Position PointInfo "{F456517076EA4111}" {
+      Offset -0.85 0.05 0
+     }
+    }
+   }
+   additionalActions {
+    GZ_TrapdoorUserAction "{0E6E2493D85E1E4D}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{E997A180182C62DA}" {
+      Name "Open trapdoor"
+     }
+    }
+   }
+  }
+ }
+}

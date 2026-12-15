@@ -1,0 +1,86 @@
+Building {
+ ID "F90419044D5CAD56"
+ UndergroundStructure 1
+ components {
+  MeshObject "{A6E5C7E9EAF5B4E7}" {
+   Object "{8CDBFFEF27F61394}Prefabs/Structures/AfghanHouses/TT_Entry_AfghanHouse_02.xob"
+  }
+  RigidBody "{8E832D87EFF6B4E1}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  LadderComponent "{EE72D4E94E436A51}" {
+  }
+  GZ_TunnelExposureComponent "{5C0D92A6B74BD2E0}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GenericEntity : "{471BBDAD4946D5C9}Prefabs/Structures/AfghanHouses/AfghanHouse_02_FrontDoor.et" {
+   ID "703071237C28FD0D"
+   coords -1.05 0.14 -1.80
+  }
+  GenericEntity : "{7BE2213CE606E496}Prefabs/Structures/AfghanHouses/AfghanHouse_02_Trapdoor.et" {
+   ID "F5C855831416C188"
+   coords 0.76 0.145 1.80
+  }
+  GenericEntity : "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et" {
+   ID "7C91BB993CA970AF"
+   coords 1.16 -4.95 1.26
+   angles 0 -90 0
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "A726D5E1FF36BA9B"
+   coords 0.76 -1.10 1.26
+   LVReflectionBrightness -4
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -4
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "3B25BBD02485A9C0"
+     Box BoundingVolume "{31BC9539B0896C82}" {
+      Size 1.8 2.4 1.8
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "DE9341C3EC7E6421"
+   coords 0.76 -2.60 1.26
+   LVReflectionBrightness -10
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -10
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "89B8E75270A7CFD6"
+     Box BoundingVolume "{A87CF643CEC0F29A}" {
+      Size 1.8 2.0 1.8
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "259CFA7467CCD6BB"
+   coords 0.70 -3.80 1.30
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "80BC8556DBFA3C81"
+     Box BoundingVolume "{1085E9A2A8C2DC93}" {
+      Size 3.2 2.8 5.6
+     }
+    }
+   }
+  }
+ }
+}
