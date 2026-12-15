@@ -235,6 +235,7 @@ class GZ_Tool : WorldEditorTool
 	protected override void OnDeActivate()
 	{
 		m_bActive = false;
+		Print("GZ tool: deactivated (kit started: " + m_bStarted.ToString() + ")");
 		if (!m_bStarted)
 			return;
 
@@ -246,6 +247,7 @@ class GZ_Tool : WorldEditorTool
 	//------------------------------------------------------------------------------------------------
 	protected override void OnBeforeUnloadWorld()
 	{
+		Print("GZ tool: world unloading (kit started: " + m_bStarted.ToString() + ")");
 		if (!m_bStarted)
 			return;
 
