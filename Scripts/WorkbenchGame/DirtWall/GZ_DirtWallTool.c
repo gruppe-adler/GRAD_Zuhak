@@ -651,7 +651,10 @@ class GZ_DirtWallTool : GZ_KitBase
 			endZ = last.m_vEnd[2] * 10;
 		}
 
-		return string.Format("%1:%2:%3:%4:%5:%6:%7:%8:%9|%10", m_aChain.Count(), endX, endZ, m_iHoverNode, m_iNodeVersion, cellX, cellZ, m_bDragging, m_bHaveCursor, m_sRunKey);
+		// string.Format takes at most nine arguments: two parts
+		string chainPart = string.Format("%1:%2:%3:%4:%5", m_aChain.Count(), endX, endZ, m_iHoverNode, m_iNodeVersion);
+		string viewPart = string.Format("%1:%2:%3:%4", cellX, cellZ, m_bDragging, m_bHaveCursor);
+		return chainPart + ":" + viewPart + "|" + m_sRunKey;
 	}
 
 	//------------------------------------------------------------------------------------------------
