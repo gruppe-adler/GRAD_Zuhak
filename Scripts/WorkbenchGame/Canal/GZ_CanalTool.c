@@ -8,186 +8,14 @@
 //! Drag from one open end to another (or Shift+Click both) to run straights and curves between them.
 //! Shift+Click on bare ground puts down a new start piece, heading away from the camera, in the width chosen with 1 / 2 / 3.
 //! The water is a river laid along the pieces (GZ_CanalWater), renewed as the tool changes them; M lays it for every canal.
-//! Pieces grown from a piece keep its width. With "Follow the ground" each one is pitched so its far end lands on the terrain.
+//! Arrows show which way it runs, coloured by the ground under them: green falls, blue is level, red rises (nothing is
+//! moved for you). The ghost carries the same arrow. Point at a canal and press PageUp or PageDown to turn that stretch (up to the next
+//! junction or end) round. L shapes the ground from the selected piece on, so the water has nowhere to climb.
+//! After sculpting the terrain, tick "Re-seat this canal" on any piece's GZ_CanalPieceComponent (GZ_CanalNet.Reseat).
+//! Pieces grown from a piece keep its width; the adapters (type "Adapter") go one width up or down. With "Follow the ground" each one is pitched so its far end lands on the terrain.
 //!
 //! The pieces' geometry (GZ_CanalKit) is that of Docs/blender/irrigation/canal_build.py: +Z along the canal the way the water
 //! runs, +X to the right, pivot at the entry. The prefab list is written by canal_install.py.
-
-//! What the kit's pieces are made of
-class GZ_CanalKit
-{
-	static const int STRAIGHT = 0;
-	static const int CURVE_FIRST = 1;	// 5L, 5R, 10L, 10R, 15L, 15R
-	static const int CURVE_LAST = 6;
-	static const int OUTLET_L = 7;
-	static const int OUTLET_R = 8;
-	static const int TEE = 9;
-	static const int START = 10;
-	static const int END = 11;
-	static const int BRIDGE = 12;
-	static const int COUNT = 13;
-	static const int WIDTHS = 3;
-	static const string FOLDER = "Structures/Irrigation/Canal/GZ_Canal_";
-
-	//------------------------------------------------------------------------------------------------
-	static string NameOf(int kind)
-	{
-		array<string> names = {"Straight_1", "Curve_5_L", "Curve_5_R", "Curve_10_L", "Curve_10_R", "Curve_15_L", "Curve_15_R", "Outlet_L", "Outlet_R", "T", "Start", "End", "Bridge_1"};
-		return names[kind];
-	}
-
-	//------------------------------------------------------------------------------------------------
-	static string WidthName(int width)
-	{
-		array<string> names = {"0.15 m", "0.25 m", "0.35 m"};
-		return names[width];
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! width * COUNT + kind of a prefab of the kit, -1 for anything else
-	static int CodeOf(string path)
-	{
-		string folder = FOLDER;
-		string widths = "SML";
-		int at = path.IndexOf(folder);
-		if (at < 0 || !path.EndsWith(".et"))
-			return -1;
-
-		int from = at + folder.Length();
-		int width = widths.IndexOf(path.Substring(from, 1));
-		if (width < 0)
-			return -1;
-
-		string name = path.Substring(from + 2, path.Length() - from - 5);
-		for (int kind = 0; kind < COUNT; kind++)
-		{
-			if (NameOf(kind) == name)
-				return width * COUNT + kind;
-		}
-
-		return -1;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Degrees a curve turns the way the water runs, right positive
-	static float TurnOf(int kind)
-	{
-		if (kind < CURVE_FIRST || kind > CURVE_LAST)
-			return 0;
-
-		int step = (kind - CURVE_FIRST) / 2 + 1;
-		float degrees = step * 5;
-		if ((kind - CURVE_FIRST) % 2 == 0)
-			return -degrees;
-
-		return degrees;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	static int PortCount(int kind)
-	{
-		if (kind == TEE)
-			return 3;
-
-		if (kind == START || kind == END)
-			return 1;
-
-		return 2;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Where an end of the piece is, from its pivot
-	static vector PortPos(int kind, int width, int port)
-	{
-		if (kind == TEE)
-		{
-			if (port == 1)
-				return "0 0 2";
-
-			if (port == 2)
-				return Vector(0.95 + 0.05 * width, 0, 1);
-
-			return vector.Zero;
-		}
-
-		if (kind == START)
-			return "0 0 1.2";
-
-		if (port == 0)
-			return vector.Zero;
-
-		return GZ_CanalPath.Chord(TurnOf(kind));
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Heading out of the piece at that end, degrees
-	static float PortYaw(int kind, int port)
-	{
-		if (kind == START)
-			return 0;
-
-		if (port == 0)
-			return 180;
-
-		if (kind == TEE)
-		{
-			if (port == 2)
-				return 90;
-
-			return 0;
-		}
-
-		return TurnOf(kind);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Does the water leave the piece there?
-	static bool IsExit(int kind, int port)
-	{
-		return kind == START || port > 0;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! The point the slope is measured to when joined by this end: the far end (a start or an end: its closed head)
-	static vector FarPoint(int kind, int width, int port)
-	{
-		if (kind == START)
-			return vector.Zero;
-
-		if (kind == END)
-			return "0 0 1.2";
-
-		vector from = PortPos(kind, width, port);
-		vector best = from;
-		for (int p = 0; p < PortCount(kind); p++)
-		{
-			vector at = PortPos(kind, width, p);
-			if (Math.AbsFloat(at[2] - from[2]) > Math.AbsFloat(best[2] - from[2]))
-				best = at;
-		}
-
-		return best;
-	}
-}
-
-//! A canal piece that stands in the world
-class GZ_CanalPiece
-{
-	IEntitySource m_Src;
-	int m_iKind;
-	int m_iWidth;
-}
-
-//! One end of a piece in the world, with where it is right now
-class GZ_CanalPort
-{
-	int m_iWorld;		// index in the tool's piece list
-	int m_iPort;
-	int m_iWidth;
-	bool m_bExit;
-	vector m_vPos;
-	vector m_vDir;		// out of the piece, flat
-}
 
 //! One piece offered at an open end
 class GZ_CanalEntry
@@ -195,6 +23,7 @@ class GZ_CanalEntry
 	int m_iGroup;
 	int m_iKind;
 	int m_iPort;		// the end it is joined by
+	int m_iWidth;		// of the piece itself: an adapter's differs from the open end's when joined by its other end
 	float m_fTurn;		// degrees to the far end as seen from the open end, right positive (channel pieces)
 	bool m_bAgainst;	// the water of the two pieces would run against each other
 	string m_sLabel;
@@ -220,6 +49,12 @@ class GZ_CanalTool : GZ_KitBase
 	[Attribute("1", UIWidgets.CheckBox, "Lay the water: a river along the pieces of every canal the tool changes. M lays it for all canals at once", category: "Canal")]
 	protected bool m_bWater;
 
+	[Attribute("0.5", UIWidgets.EditBox, "Flow arrows: ground that falls or rises less than this, centimetres per metre, counts as level", category: "Canal")]
+	protected float m_fLevelWithin;
+
+	[Attribute("1.5", UIWidgets.EditBox, "L, shape the ground: the most any place may be cut or filled, metres. Needs more: nothing is changed", category: "Canal")]
+	protected float m_fDeepest;
+
 	[Attribute("0.03", UIWidgets.EditBox, "Connecting two ends: the most one joint of the run may be off, metres", category: "Connect")]
 	protected float m_fPathGap;
 
@@ -233,15 +68,22 @@ class GZ_CanalTool : GZ_KitBase
 	protected static const int GROUP_OUTLET = 1;
 	protected static const int GROUP_TEE = 2;
 	protected static const int GROUP_BRIDGE = 3;
-	protected static const int GROUP_END = 4;
-	protected static const int GROUP_START = 5;
-	protected static const int GROUP_COUNT = 6;
+	protected static const int GROUP_ADAPTER = 4;
+	protected static const int GROUP_END = 5;
+	protected static const int GROUP_START = 6;
+	protected static const int GROUP_COUNT = 7;
 
 	protected static const int COL_HOVER = 0xFFFFFF00;
 	protected static const int COL_PICK = 0xFF00FFFF;
 	protected static const int COL_OPEN_IN = 0xCCFF2020;
 	protected static const int COL_OPEN_OUT = 0xCC3080FF;
 	protected static const int COL_GHOST = 0xFFFF55FF;
+	protected static const int COL_FALLS = 0xFF30E050;
+	protected static const int COL_LEVEL = 0xFF3090FF;
+	protected static const int COL_RISES = 0xFFFF3030;
+	protected static const int WATER_WAIT_MS = 700;			// after placing, the water waits for this long a pause
+	protected static const int REDRAW_INTERVAL_MS = 500;	// so sculpting the terrain shows on the arrows
+	protected static const float FLOW_WITHIN = 40;		// metres from the camera
 	protected static const float OCCUPIED_WITHIN = 0.25;
 	protected static const float MARKER_LIFT = 0.1;
 	protected static const float DRAG_PIXELS = 12;
@@ -260,6 +102,8 @@ class GZ_CanalTool : GZ_KitBase
 	protected ref array<ref GZ_CanalPort> m_aAll = {};
 	protected ref array<ref GZ_CanalPort> m_aOpen = {};
 	protected ref array<IEntitySource> m_aWater = {};	// the polylines of the canal's rivers
+	protected ref array<vector> m_aUnlaid = {};			// places where pieces were added and the water has not followed yet
+	protected int m_iUnlaidSince;						// when the last of them was added
 	protected int m_iEntityCount = -1;
 	protected int m_iLastRefresh;
 	protected int m_iLastHover;
@@ -287,6 +131,9 @@ class GZ_CanalTool : GZ_KitBase
 	protected int m_iEndCycle;
 
 	protected int m_iWidth = 1;			// of a new start piece
+	protected float m_fMouseX;
+	protected float m_fMouseY;
+	protected int m_iLastDraw;
 	protected float m_fYawSign = 1;		// which way the editor turns / tips an entity; read back after placing
 	protected float m_fPitchSign = 1;
 
@@ -309,9 +156,13 @@ class GZ_CanalTool : GZ_KitBase
 		m_fMaxSlope = tool.m_fCanalMaxSlope;
 		m_bChain = tool.m_bCanalChain;
 		m_bWater = tool.m_bCanalWater;
+		m_fLevelWithin = tool.m_fCanalLevelWithin;
+		m_fDeepest = tool.m_fCanalDeepestCut;
 		m_fPathGap = tool.m_fCanalPathGap;
 		m_fPathOverlap = tool.m_fCanalPathOverlap;
 		m_fPathWedge = tool.m_fCanalPathWedge;
+		GZ_CanalNet.s_fMaxSlope = m_fMaxSlope;		// for the re-seat boxes on the pieces
+		GZ_CanalNet.s_bWater = m_bWater;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -361,6 +212,7 @@ class GZ_CanalTool : GZ_KitBase
 		m_aAll.Clear();
 		m_aOpen.Clear();
 		m_aWater.Clear();
+		m_aUnlaid.Clear();
 		m_iEntityCount = -1;
 		m_iHover = -1;
 		m_sHoverKey = "";
@@ -409,54 +261,12 @@ class GZ_CanalTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! width * COUNT + kind of what an entity was made from (also a child prefab of a kit prefab), -1 for anything else
-	protected int CodeOfSource(IEntitySource src)
-	{
-		BaseContainer ancestor = src.GetAncestor();
-		for (int depth = 0; depth < 6 && ancestor; depth++)
-		{
-			string path = ancestor.GetResourceName();
-			int code = GZ_CanalKit.CodeOf(path);
-			if (code >= 0)
-				return code;
-
-			ancestor = ancestor.GetAncestor();
-		}
-
-		return -1;
-	}
-
-	//------------------------------------------------------------------------------------------------
 	protected void RefreshWorld()
 	{
 		int started = System.GetTickCount();
-		m_aWorld.Clear();
-		m_aWater.Clear();
-		int count = m_API.GetEditorEntityCount();
-		m_iEntityCount = count;
+		m_iEntityCount = m_API.GetEditorEntityCount();
 		m_iLastRefresh = started;
-		for (int i = 0; i < count; i++)
-		{
-			IEntitySource src = m_API.GetEditorEntity(i);
-			if (!src || src.GetParent())
-				continue;
-
-			int code = CodeOfSource(src);
-			if (code < 0)
-			{
-				if (src.GetName().StartsWith(GZ_CanalRiver.NAME))
-					m_aWater.Insert(src);
-
-				continue;
-			}
-
-			GZ_CanalPiece piece = new GZ_CanalPiece();
-			piece.m_Src = src;
-			piece.m_iKind = code % GZ_CanalKit.COUNT;
-			piece.m_iWidth = code / GZ_CanalKit.COUNT;
-			m_aWorld.Insert(piece);
-		}
-
+		GZ_CanalNet.Pieces(m_API, m_aWorld, m_aWater);
 		GatherPorts();
 	}
 
@@ -465,13 +275,55 @@ class GZ_CanalTool : GZ_KitBase
 	protected void Water(notnull array<vector> at, bool everything = false)
 	{
 		if (!m_bWater && !everything)
+		{
+			m_aUnlaid.Clear();
 			return;
+		}
 
+		array<vector> where = {};
+		foreach (vector asked : at)
+		{
+			where.Insert(asked);
+		}
+
+		foreach (vector waiting : m_aUnlaid)
+		{
+			where.Insert(waiting);
+		}
+
+		m_aUnlaid.Clear();
+		int started = System.GetTickCount();
 		m_API.BeginEntityAction("Canal: water");
-		int laid = GZ_CanalWater.Sync(m_API, m_aWorld, m_aAll, m_aWater, at, everything);
+		int laid = GZ_CanalWater.Sync(m_API, m_aWorld, m_aAll, m_aWater, where, everything);
 		m_API.EndEntityAction();
 		m_iEntityCount = m_API.GetEditorEntityCount();
-		Print(string.Format("GZ_CanalTool: %1 river(s) laid", laid));
+		Print(string.Format("GZ_CanalTool: %1 river(s) laid in %2 ms", laid, System.GetTickCount() - started));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lays the water that placing left for later: once there has been a pause, or at once (`now`)
+	void LayWaiting(bool now)
+	{
+		if (m_aUnlaid.IsEmpty() || (!now && System.GetTickCount() - m_iUnlaidSince < WATER_WAIT_MS))
+			return;
+
+		RefreshWorld();
+		array<vector> nothingElse = {};
+		Water(nothingElse);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A piece the tool has just made joins the list, without going through every entity of the world again
+	protected void AddToWorld(IEntitySource src, int kind, int width)
+	{
+		GZ_CanalPiece piece = new GZ_CanalPiece();
+		piece.m_Src = src;
+		piece.m_iKind = kind;
+		piece.m_iWidth = width;
+		m_aWorld.Insert(piece);
+		m_iEntityCount = m_API.GetEditorEntityCount();
+		m_iLastRefresh = System.GetTickCount();
+		GatherPorts();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -489,86 +341,10 @@ class GZ_CanalTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected int CellKey(int x, int z)
-	{
-		return (x * 73856093) ^ (z * 19349663);
-	}
-
-	//------------------------------------------------------------------------------------------------
 	//! Every end of every piece as the pieces stand now, and which of them are open
 	protected void GatherPorts()
 	{
-		m_aAll.Clear();
-		m_aOpen.Clear();
-		map<int, ref array<int>> cells = new map<int, ref array<int>>();
-		foreach (int w, GZ_CanalPiece piece : m_aWorld)
-		{
-			IEntity entity = m_API.SourceToEntity(piece.m_Src);
-			if (!entity)
-				continue;
-
-			vector mat[4];
-			entity.GetWorldTransform(mat);
-			for (int p = 0; p < GZ_CanalKit.PortCount(piece.m_iKind); p++)
-			{
-				vector local = GZ_CanalKit.PortPos(piece.m_iKind, piece.m_iWidth, p);
-				vector heading = GZ_TunnelGrower.Rot("0 0 1", GZ_CanalKit.PortYaw(piece.m_iKind, p));
-				vector dir = mat[0] * heading[0] + mat[2] * heading[2];
-				dir[1] = 0;
-				GZ_CanalPort port = new GZ_CanalPort();
-				port.m_iWorld = w;
-				port.m_iPort = p;
-				port.m_iWidth = piece.m_iWidth;
-				port.m_bExit = GZ_CanalKit.IsExit(piece.m_iKind, p);
-				port.m_vPos = mat[3] + mat[0] * local[0] + mat[1] * local[1] + mat[2] * local[2];
-				port.m_vDir = dir.Normalized();
-
-				int cellX = Math.Floor(port.m_vPos[0]);
-				int cellZ = Math.Floor(port.m_vPos[2]);
-				int key = CellKey(cellX, cellZ);
-				array<int> cell;
-				if (!cells.Find(key, cell))
-				{
-					cell = new array<int>();
-					cells.Insert(key, cell);
-				}
-
-				cell.Insert(m_aAll.Count());
-				m_aAll.Insert(port);
-			}
-		}
-
-		foreach (GZ_CanalPort open : m_aAll)
-		{
-			if (IsFree(open, cells))
-				m_aOpen.Insert(open);
-		}
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! No end of another piece sits here
-	protected bool IsFree(GZ_CanalPort port, map<int, ref array<int>> cells)
-	{
-		int x = Math.Floor(port.m_vPos[0]);
-		int z = Math.Floor(port.m_vPos[2]);
-		for (int dx = -1; dx <= 1; dx++)
-		{
-			for (int dz = -1; dz <= 1; dz++)
-			{
-				array<int> cell;
-				if (!cells.Find(CellKey(x + dx, z + dz), cell))
-					continue;
-
-				foreach (int i : cell)
-				{
-					GZ_CanalPort other = m_aAll[i];
-					if (other.m_iWorld != port.m_iWorld && vector.Distance(other.m_vPos, port.m_vPos) < OCCUPIED_WITHIN)
-						return false;
-				}
-			}
-		}
-
-		return true;
+		GZ_CanalNet.Ports(m_API, m_aWorld, m_aAll, m_aOpen);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -686,8 +462,8 @@ class GZ_CanalTool : GZ_KitBase
 	protected void ApplyPose(IEntitySource src, vector origin, float yaw, float pitch)
 	{
 		m_API.SetVariableValue(src, null, "coords", origin.ToString(false));
-		m_API.SetVariableValue(src, null, "angleX", (pitch * m_fPitchSign).ToString());
-		m_API.SetVariableValue(src, null, "angleY", (yaw * m_fYawSign).ToString());
+		vector angles = Vector(pitch * m_fPitchSign, yaw * m_fYawSign, 0);
+		m_API.SetVariableValue(src, null, "angles", angles.ToString(false));
 	}
 
 	//================================================================================================
@@ -701,6 +477,7 @@ class GZ_CanalTool : GZ_KitBase
 		entry.m_iGroup = group;
 		entry.m_iKind = kind;
 		entry.m_iPort = port;
+		entry.m_iWidth = m_Target.m_iWidth - GZ_CanalKit.WidthStep(kind, port);
 		entry.m_bAgainst = GZ_CanalKit.IsExit(kind, port) == m_Target.m_bExit;
 		entry.m_sLabel = label;
 		m_aEntries.Insert(entry);
@@ -722,25 +499,32 @@ class GZ_CanalTool : GZ_KitBase
 		if (flow == 1)
 			way = -1;
 
-		for (int t = -3; t <= 3; t++)
+		array<int> turns = {-30, -15, -10, -5, 0, 5, 10, 15, 30};
+		foreach (int degrees : turns)
 		{
-			float turn = t * 5;
+			float turn = degrees;
+			// the curve as built: walking upstream it turns the other way
+			float built = turn * way;
+			int size = Math.AbsInt(degrees);
 			int kind = GZ_CanalKit.STRAIGHT;
-			if (t != 0)
+			if (size == 30)
 			{
-				float built = turn * way;
-				int step = Math.AbsInt(t);
-				kind = GZ_CanalKit.CURVE_FIRST + (step - 1) * 2;
+				kind = GZ_CanalKit.CURVE_30_L;
+				if (built > 0)
+					kind = GZ_CanalKit.CURVE_30_R;
+			}
+			else if (size != 0)
+			{
+				kind = GZ_CanalKit.CURVE_FIRST + (size / 5 - 1) * 2;
 				if (built > 0)
 					kind++;
 			}
 
 			string label = "straight";
-			int degrees = Math.AbsInt(t) * 5;
-			if (t < 0)
-				label = degrees.ToString() + " left";
-			else if (t > 0)
-				label = degrees.ToString() + " right";
+			if (degrees < 0)
+				label = size.ToString() + " left";
+			else if (degrees > 0)
+				label = size.ToString() + " right";
 
 			GZ_CanalEntry channel = AddEntry(GROUP_CHANNEL, kind, flow, label);
 			channel.m_fTurn = turn;
@@ -763,6 +547,29 @@ class GZ_CanalTool : GZ_KitBase
 
 		AddEntry(GROUP_BRIDGE, GZ_CanalKit.BRIDGE, flow, "crossing");
 		AddEntry(GROUP_BRIDGE, GZ_CanalKit.BRIDGE, 1 - flow, "crossing, other face first");
+
+		AddEntry(GROUP_BRIDGE, GZ_CanalKit.CAR_BRIDGE, flow, "car crossing");
+		AddEntry(GROUP_BRIDGE, GZ_CanalKit.CAR_BRIDGE, 1 - flow, "car crossing, other face first");
+
+		// "narrower" and "wider" as seen walking away from the end. Walking upstream, the other piece does that
+		int width = m_Target.m_iWidth;
+		if (width > 0)
+		{
+			int down = GZ_CanalKit.NARROW;
+			if (flow == 1)
+				down = GZ_CanalKit.WIDEN;
+
+			AddEntry(GROUP_ADAPTER, down, flow, "narrower, to " + GZ_CanalKit.WidthName(width - 1));
+		}
+
+		if (width < GZ_CanalKit.WIDTHS - 1)
+		{
+			int up = GZ_CanalKit.WIDEN;
+			if (flow == 1)
+				up = GZ_CanalKit.NARROW;
+
+			AddEntry(GROUP_ADAPTER, up, flow, "wider, to " + GZ_CanalKit.WidthName(width + 1));
+		}
 
 		AddEntry(GROUP_END, GZ_CanalKit.END, 0, "closed end");
 		AddEntry(GROUP_START, GZ_CanalKit.START, 0, "start with pipe");
@@ -861,14 +668,14 @@ class GZ_CanalTool : GZ_KitBase
 		if (!entry)
 			return;
 
-		Resource resource = Resource.Load(m_aPrefabs[m_Target.m_iWidth * GZ_CanalKit.COUNT + entry.m_iKind]);
+		Resource resource = Resource.Load(m_aPrefabs[entry.m_iWidth * GZ_CanalKit.COUNT + entry.m_iKind]);
 		ArmaReforgerScripted game = GetGame();
 		if (!resource || !resource.IsValid() || !game)
 			return;
 
 		vector origin, right, up, forward;
 		float yaw, pitch;
-		PoseAt(entry.m_iKind, m_Target.m_iWidth, entry.m_iPort, m_Target, origin, yaw, pitch);
+		PoseAt(entry.m_iKind, entry.m_iWidth, entry.m_iPort, m_Target, origin, yaw, pitch);
 		Axes(yaw, pitch, right, up, forward);
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
@@ -891,7 +698,7 @@ class GZ_CanalTool : GZ_KitBase
 		int kind = entry.m_iKind;
 		int group = entry.m_iGroup;
 		float turn = entry.m_fTurn;
-		int width = m_Target.m_iWidth;
+		int width = entry.m_iWidth;
 		vector heading = m_Target.m_vDir;
 		vector joint = m_Target.m_vPos;
 		vector origin;
@@ -899,6 +706,8 @@ class GZ_CanalTool : GZ_KitBase
 		PoseAt(kind, width, entry.m_iPort, m_Target, origin, yaw, pitch);
 		CloseMenu();
 
+		int started = System.GetTickCount();
+		bool listCurrent = m_API.GetEditorEntityCount() == m_iEntityCount;	// nothing else came or went
 		m_API.BeginEntityAction("Canal: add piece");
 		IEntitySource src = Create(kind, width, origin, yaw, pitch);
 		m_API.EndEntityAction();
@@ -919,9 +728,23 @@ class GZ_CanalTool : GZ_KitBase
 		m_iLastGroup = group;
 		m_fLastTurn = turn;
 		m_bCycling = false;
-		RefreshWorld();
-		Water(EndsOf(src));
-		Print(string.Format("GZ_CanalTool: placed %1 (%2), slope %3 deg", GZ_CanalKit.NameOf(kind), GZ_CanalKit.WidthName(width), pitch.ToString(-1, 1)));
+		if (listCurrent)
+			AddToWorld(src, kind, width);
+		else
+			RefreshWorld();
+
+		// the water follows when the placing pauses (LayWaiting): laying it again for every piece is what was slow
+		if (m_bWater)
+		{
+			foreach (vector end : EndsOf(src))
+			{
+				m_aUnlaid.Insert(end);
+			}
+
+			m_iUnlaidSince = System.GetTickCount();
+		}
+
+		Print(string.Format("GZ_CanalTool: placed %1 (%2), slope %3 deg, in %4 ms (world searched: %5)", GZ_CanalKit.NameOf(kind), GZ_CanalKit.WidthName(width), pitch.ToString(-1, 1), System.GetTickCount() - started, !listCurrent));
 
 		// carry on from the open end of the new piece that best keeps the heading
 		GZ_CanalPort next;
@@ -1011,7 +834,7 @@ class GZ_CanalTool : GZ_KitBase
 		for (int i = 0; i < selected; i++)
 		{
 			IEntitySource src = m_API.GetSelectedEntity(i);
-			if (src && !src.GetParent() && CodeOfSource(src) >= 0)
+			if (src && !src.GetParent() && GZ_CanalNet.CodeOfSource(src) >= 0)
 				doomed.Insert(src);
 		}
 
@@ -1149,7 +972,7 @@ class GZ_CanalTool : GZ_KitBase
 
 		if (from.m_iWidth != to.m_iWidth)
 		{
-			SetHud("Connect: the two ends have different widths");
+			SetHud("Connect: the two ends have different widths. Put an adapter on one of them first");
 			return;
 		}
 
@@ -1275,6 +1098,86 @@ class GZ_CanalTool : GZ_KitBase
 	}
 
 	//================================================================================================
+	// Which way the water runs
+	//================================================================================================
+
+	//------------------------------------------------------------------------------------------------
+	//! PageUp / PageDown: the stretch under the cursor, up to the next junction or end, runs the other way from now on
+	protected void TurnWater()
+	{
+		vector traceStart, traceEnd, traceDir;
+		bool hit = m_API.TraceWorldPos(m_fMouseX, m_fMouseY, TraceFlags.WORLD | TraceFlags.ENTS, traceStart, traceEnd, traceDir);
+		Print(string.Format("GZ_CanalTool: turn water, cursor %1 %2, hit %3 at %4", m_fMouseX, m_fMouseY, hit, traceEnd));
+		if (!hit)
+		{
+			SetHud("Point at a canal and press PageUp/PageDown to turn its water round");
+			return;
+		}
+
+		CloseMenu();
+		RefreshWorld();
+		array<vector> nodes = {};
+		if (!GZ_CanalWater.Turn(m_API, m_aWorld, m_aAll, traceEnd, nodes))
+		{
+			Redraw();
+			ShowHint();
+			SetHud("Point at a canal and press PageUp/PageDown to turn its water round");
+			return;
+		}
+
+		RefreshWorld();
+		Water(nodes);
+		Redraw();
+		ShowHint();
+		SetHud("Water turned round on this stretch");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! L: from the selected piece on, the way the water runs, the ground is shaped so it never climbs
+	protected void ShapeGround()
+	{
+		IEntitySource picked;
+		if (m_API.GetSelectedEntitiesCount() > 0)
+			picked = m_API.GetSelectedEntity(0);
+
+		while (picked && picked.GetParent())
+		{
+			picked = picked.GetParent();
+		}
+
+		CloseMenu();
+		RefreshWorld();
+		int at = -1;
+		foreach (int w, GZ_CanalPiece piece : m_aWorld)
+		{
+			if (piece.m_Src == picked)
+				at = w;
+		}
+
+		Print(string.Format("GZ_CanalTool: shape ground, selected piece %1 of %2", at, m_aWorld.Count()));
+		if (at < 0)
+		{
+			Redraw();
+			ShowHint();
+			SetHud("Select the canal piece to start from, then press L");
+			return;
+		}
+
+		GZ_CanalTerrain ground = new GZ_CanalTerrain();
+		if (ground.Run(m_API, m_aWorld, m_aAll, at, m_fDeepest))
+		{
+			m_API.BeginEntityAction("Canal: back on the ground");
+			GZ_CanalNet.Reseat(m_API, picked, false, ground.m_aPlanned);
+			m_API.EndEntityAction();
+			RefreshWorld();
+		}
+
+		Redraw();
+		ShowHint();
+		SetHud(ground.m_sResult);
+	}
+
+	//================================================================================================
 	// Input
 	//================================================================================================
 
@@ -1325,6 +1228,8 @@ class GZ_CanalTool : GZ_KitBase
 	//------------------------------------------------------------------------------------------------
 	override void OnMouseMoveEvent(float x, float y)
 	{
+		m_fMouseX = x;
+		m_fMouseY = y;
 		if (m_aPrefabs.IsEmpty())
 			GZ_CanalPrefabs.Fill(m_aPrefabs);
 
@@ -1346,6 +1251,8 @@ class GZ_CanalTool : GZ_KitBase
 
 		m_iLastHover = now;
 		UpdateHover(x, y);
+		if (now - m_iLastDraw > REDRAW_INTERVAL_MS)
+			Redraw();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1459,6 +1366,16 @@ class GZ_CanalTool : GZ_KitBase
 			ShowHint();
 			SetHud("Water laid along every canal");
 		}
+		else if (key == KeyCode.KC_PRIOR || key == KeyCode.KC_NEXT)
+		{
+			if (!isAutoRepeat)
+				TurnWater();
+		}
+		else if (key == KeyCode.KC_L)
+		{
+			if (!isAutoRepeat)
+				ShapeGround();
+		}
 		else if (key == KeyCode.KC_BACK)
 		{
 			if (m_bMenuOpen)
@@ -1524,6 +1441,7 @@ class GZ_CanalTool : GZ_KitBase
 
 		m_iEntry = next;
 		ShowGhost();
+		Redraw();
 		ShowHint();
 	}
 
@@ -1541,6 +1459,7 @@ class GZ_CanalTool : GZ_KitBase
 
 		m_iEntry = entry;
 		ShowGhost();
+		Redraw();
 		ShowHint();
 	}
 
@@ -1554,6 +1473,8 @@ class GZ_CanalTool : GZ_KitBase
 		m_Shapes.Clear();
 		ShapeFlags flags = ShapeFlags.NOOUTLINE | ShapeFlags.NOZBUFFER;
 		vector lift = Vector(0, MARKER_LIFT, 0);
+		DrawFlow(flags, lift);
+		DrawGhostFlow(flags, lift);
 		int shown = 0;
 		foreach (GZ_CanalPort port : m_aOpen)
 		{
@@ -1584,6 +1505,71 @@ class GZ_CanalTool : GZ_KitBase
 			if (m_bDragging)
 				m_Shapes.AddLine(m_vDragFrom + lift, over, COL_GHOST, flags);
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! An arrow on each metre or so of canal near the camera, pointing the way the water runs, coloured by the ground
+	protected void DrawFlow(ShapeFlags flags, vector lift)
+	{
+		m_iLastDraw = System.GetTickCount();
+		if (!m_API.GetWorld() || m_aWorld.IsEmpty())
+			return;
+
+		vector camera[4];
+		m_API.GetWorld().GetCamera(m_API.GetWorld().GetCurrentCameraId(), camera);
+		array<vector> from = {};
+		array<vector> to = {};
+		GZ_CanalWater.Flow(m_API, m_aWorld, m_aAll, camera[3], FLOW_WITHIN, from, to);
+		foreach (int i, vector tail : from)
+		{
+			if (i >= MARKERS_MAX)
+				break;
+
+			m_Shapes.AddArrow(tail + lift, to[i] + lift, 0.1, SlopeColour(tail, to[i]), flags);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! By the terrain from `from` to `to`, the way the water runs: falls, level or rises
+	protected int SlopeColour(vector from, vector to)
+	{
+		float run = vector.DistanceXZ(from, to);
+		float rise = Ground(to, to[1]) - Ground(from, from[1]);
+		float level = m_fLevelWithin * 0.01 * run;
+		if (rise > level)
+			return COL_RISES;
+
+		if (rise < -level)
+			return COL_FALLS;
+
+		return COL_LEVEL;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The same arrow for the piece being chosen, over the whole of it
+	protected void DrawGhostFlow(ShapeFlags flags, vector lift)
+	{
+		GZ_CanalEntry entry = Selected();
+		if (!entry)
+			return;
+
+		vector origin, right, up, forward;
+		float yaw, pitch;
+		PoseAt(entry.m_iKind, entry.m_iWidth, entry.m_iPort, m_Target, origin, yaw, pitch);
+		Axes(yaw, pitch, right, up, forward);
+		// from the end it is joined by to its far end; the water goes that way if the open end lets water out
+		vector local = GZ_CanalKit.FarPoint(entry.m_iKind, entry.m_iWidth, entry.m_iPort);
+		vector far = origin + right * local[0] + up * local[1] + forward * local[2];
+		vector from = m_Target.m_vPos;
+		vector to = far;
+		if (!m_Target.m_bExit)
+		{
+			from = far;
+			to = m_Target.m_vPos;
+		}
+
+		vector over = lift * 2;
+		m_Shapes.AddArrow(from + over, to + over, 0.2, SlopeColour(from, to), flags);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1647,14 +1633,16 @@ class GZ_CanalTool : GZ_KitBase
 			AddChip("Shift+Click ground", "new start", false);
 			AddChip("1/2/3", "width of a new start: " + GZ_CanalKit.WidthName(m_iWidth), false);
 			AddChip("Backspace", "remove selected", false);
+			AddChip("PgUp/PgDn", "turn the water round", false);
 			AddChip("M", "water for all canals", false);
+			AddChip("L", "shape ground downstream of the selected piece", false);
 			AddChip("Esc", "clear", false);
 			return;
 		}
 
 		NewRow("TYPE");
 		AddChip("Up/Down", "type", false);
-		array<string> groups = {"Channel", "Outlet", "T junction", "Crossing", "End", "Start"};
+		array<string> groups = {"Channel", "Outlet", "T junction", "Crossing", "Adapter", "End", "Start"};
 		for (int g = 0; g < GROUP_COUNT; g++)
 		{
 			AddChip("", groups[g], g == current.m_iGroup);
@@ -1673,6 +1661,7 @@ class GZ_CanalTool : GZ_KitBase
 		AddChip("Backspace", "remove this end's piece", false);
 		AddChip("N/B", string.Format("other open end (%1)", m_aOpen.Count()), false);
 		AddChip("Drag / Shift+Click two", "connect them", false);
+		AddChip("PgUp/PgDn", "turn the water round", false);
 		AddChip("Esc", "close", false);
 	}
 

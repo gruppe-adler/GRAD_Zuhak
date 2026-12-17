@@ -224,6 +224,70 @@
   ]
  },
  {
+  "name": "GZ_Canal_S_Curve_30_L",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": 30.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Curve_30_R",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": -30.0
+   }
+  ]
+ },
+ {
   "name": "GZ_Canal_S_Outlet_L",
   "width": 0.15,
   "tris": [
@@ -331,15 +395,17 @@
   "name": "GZ_Canal_S_Start",
   "width": 0.15,
   "tris": [
-   2454,
-   1038,
-   533,
-   503
+   2414,
+   1014,
+   519,
+   493
   ],
   "materials": [
    "Graben_Ground",
    "Canal_Water",
-   "Canal_Pipe"
+   "Canal_Pipe",
+   "Canal_PipeShade",
+   "Canal_Dark"
   ],
   "ends": [
    {
@@ -397,6 +463,71 @@
    "Graben_Ground",
    "Canal_Water",
    "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_CarBridge",
+  "width": 0.15,
+  "tris": [
+   10314,
+   3344,
+   1316,
+   1278
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     3.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_S_Widen",
+  "width": 0.15,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
   ],
   "ends": [
    {
@@ -642,6 +773,70 @@
   ]
  },
  {
+  "name": "GZ_Canal_M_Curve_30_L",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": 30.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Curve_30_R",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": -30.0
+   }
+  ]
+ },
+ {
   "name": "GZ_Canal_M_Outlet_L",
   "width": 0.25,
   "tris": [
@@ -749,15 +944,17 @@
   "name": "GZ_Canal_M_Start",
   "width": 0.25,
   "tris": [
-   2454,
-   1038,
-   533,
-   503
+   2414,
+   1014,
+   519,
+   493
   ],
   "materials": [
    "Graben_Ground",
    "Canal_Water",
-   "Canal_Pipe"
+   "Canal_Pipe",
+   "Canal_PipeShade",
+   "Canal_Dark"
   ],
   "ends": [
    {
@@ -815,6 +1012,103 @@
    "Graben_Ground",
    "Canal_Water",
    "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_CarBridge",
+  "width": 0.25,
+  "tris": [
+   10784,
+   3688,
+   1521,
+   1483
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     3.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Widen",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_M_Narrow",
+  "width": 0.25,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
   ],
   "ends": [
    {
@@ -1060,6 +1354,70 @@
   ]
  },
  {
+  "name": "GZ_Canal_L_Curve_30_L",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     -0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": 30.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Curve_30_R",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.25587,
+     0.95493,
+     0.0
+    ],
+    "heading": -30.0
+   }
+  ]
+ },
+ {
   "name": "GZ_Canal_L_Outlet_L",
   "width": 0.35,
   "tris": [
@@ -1167,15 +1525,17 @@
   "name": "GZ_Canal_L_Start",
   "width": 0.35,
   "tris": [
-   2454,
-   1038,
-   533,
-   503
+   2414,
+   1014,
+   519,
+   493
   ],
   "materials": [
    "Graben_Ground",
    "Canal_Water",
-   "Canal_Pipe"
+   "Canal_Pipe",
+   "Canal_PipeShade",
+   "Canal_Dark"
   ],
   "ends": [
    {
@@ -1233,6 +1593,71 @@
    "Graben_Ground",
    "Canal_Water",
    "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_CarBridge",
+  "width": 0.35,
+  "tris": [
+   10938,
+   3618,
+   1521,
+   1483
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water",
+   "Canal_Pipe"
+  ],
+  "ends": [
+   {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "heading": 0.0
+   },
+   {
+    "pos": [
+     0.0,
+     3.0,
+     0.0
+    ],
+    "heading": 0.0
+   }
+  ]
+ },
+ {
+  "name": "GZ_Canal_L_Narrow",
+  "width": 0.35,
+  "tris": [
+   1164,
+   324,
+   100,
+   60
+  ],
+  "materials": [
+   "Graben_Ground",
+   "Canal_Water"
   ],
   "ends": [
    {

@@ -3,6 +3,14 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{AC56751763601D28}" {
+     SourceMaterial "Canal_Dark"
+     AssignedMaterial "{A5AD745CE95988C5}Assets/Structures/Irrigation/Canal/Data/Canal_Dark.emat"
+    }
+    MaterialAssignClass "{DA04C5C1BDD06E84}" {
+     SourceMaterial "Canal_PipeShade"
+     AssignedMaterial "{723499F7187EA842}Assets/Structures/Irrigation/Canal/Data/Canal_PipeShade.emat"
+    }
     MaterialAssignClass "{74FEB23595C7BB56}" {
      SourceMaterial "Graben_Ground"
      AssignedMaterial "{12363E81A173F35C}Assets/Structures/Irrigation/Graben/Data/Graben_Ground.emat"

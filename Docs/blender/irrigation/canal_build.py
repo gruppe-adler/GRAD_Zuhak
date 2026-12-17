@@ -3,15 +3,17 @@
   blender --factory-startup -b --python-exit-code 1 --python canal_build.py -- <staging dir> [preview]
 
 Writes for the widths S, M, L (0.15, 0.25, 0.35 m of water) one FBX (LOD0-2 + UTM_ collider, triangles only) per piece:
-straight 1 m, curves of 5, 10 and 15 degrees to either side (1 m along the middle), a T junction (2 m, branch to the
+straight 1 m, curves of 5, 10, 15 and 30 degrees to either side (1 m along the middle), a T junction (2 m, branch to the
 right), a 1 m piece with an outlet to the left or right, a start (1.2 m, a buried pipe spilling into the closed head),
-an end (1.2 m, closed) and a 1 m crossing: the water runs through a pipe with packed earth over it. canal_pieces.json (beside this script) lists the pieces and
+an end (1.2 m, closed), a 1 m crossing: the water runs through a pipe with packed earth over it, a 3 m crossing for cars
+(about 2 m of deck with ramps on both sides) and 1 m adapters to the next width up and down (S-M, M-L). canal_pieces.json (beside this script) lists the pieces and
 their ends. With 'preview' also renders of all pieces of each width joined up, and a check of the joints.
 
 Piece axes: +Y along the canal (water flows that way), +X to the right, pivot at the entry, z 0 = ground.
 
 Materials: Graben_Ground (the berms' terrain-blend material, vertex colour R 0 as on them: the ground's texture) and
-Canal_Water (Canal/Data/Canal_Water.emat) and on the pipes Canal_Pipe (Bamiyan_Rust.emat).
+Canal_Water (Canal/Data/Canal_Water.emat) and on the pipes Canal_Pipe (Bamiyan_Rust.emat). Inside the start's pipe
+Canal_PipeShade (the rust without ambient light) and Canal_Dark (black), so it reads as a hole going on.
 
 Joints: every end has the same cross section, mirrored left to right, so any end fits any end of the same width. The
 lumps of the banks repeat every metre along the canal; between the ends each piece has its own.
@@ -55,6 +57,10 @@ HEAD_LENGTH = 1.2       # start and end pieces
 BRIDGE_PIPE = {0.15: (0.060, 0.110), 0.25: (0.075, 0.125), 0.35: (0.090, 0.135)}
 SPRING_PIPE = {0.15: 0.045, 0.25: 0.055, 0.35: 0.065}      # start: radius of the pipe
 PIPE_WALL = 0.011
+SPRING_SUBMERGED = 0.4     # start: share of the pipe's inner height under water
+SPRING_PLUG_Y = 0.40       # start: where the pipe ends in black. No further back, or the head's bank shows inside it
+SPRING_DEPTH = 0.065       # start: from the mouth in to the black
+SPRING_RUST, SPRING_SHADE = 0.014, 0.034     # start: lit rust up to here from the mouth, shaded rust up to here
 NOTCH_LINES = [(0.0, 0.04, 0.07, 0.10, 0.13, 0.17, 0.22, 0.28), (0.0, 0.07, 0.13, 0.22), (0.0, 0.07)]
 
 
@@ -133,6 +139,7 @@ class Path:
     """A piece along one centre line: straight, a curve (turn in degrees, left positive) or a straight with an outlet
     (outlet -1 left, +1 right). surface(u, s): u across (right positive), s metres along the middle"""
     kind = 'path'
+    LENGTH = 1.0
 
     def __init__(self, w, variant, turn=0.0, outlet=0):
         self.w, self.variant, self.k, self.outlet = w, variant, math.radians(turn), outlet
@@ -203,13 +210,13 @@ class Path:
 
     def ends(self):
         """(centre, heading) of the entry and the exit; heading in radians, anticlockwise from +Y"""
-        pos, _, psi = self.frame(1.0)
+        pos, _, psi = self.frame(self.LENGTH)
         return [(Vector((0.0, 0.0, 0.0)), 0.0), (pos, psi)]
 
     def cap_lines(self, lod):
         us = self.w.offsets(lod)
         return [([(u, 0.0) for u in us], Vector((0, -1, 0))),
-                ([(u, 1.0) for u in us], Vector((-math.sin(self.k), math.cos(self.k), 0)))]
+                ([(u, self.LENGTH) for u in us], Vector((-math.sin(self.k), math.cos(self.k), 0)))]
 
     def water(self, lod):
         """quads as lists of (position, uv)"""
@@ -217,7 +224,7 @@ class Path:
         steps = max(1, {0: 8, 1: 4, 2: 2}[lod]) if self.k else 1
         quads = []
         for j in range(steps):
-            a, b = j / steps, (j + 1) / steps
+            a, b = j / steps * self.LENGTH, (j + 1) / steps * self.LENGTH
             quads.append([(self.place(u, s, WATER_Z), (u + hw, s)) for u, s in ((-hw, a), (hw, a), (hw, b), (-hw, b))])
         if self.outlet:
             ds = [hw] + [x + w.delta for x in SPILL_ROWS]
@@ -248,9 +255,10 @@ def add_sheet(data, a, b, out, mat=0):
         data.quad([data.vert(v, out) for v in quad], [(v.dot(across), v.z) for v in quad], mat)
 
 
-def add_pipe(data, p0, p1, radius, rim_back=True, sides=28, seed=0.0):
+def add_pipe(data, p0, p1, radius, rim_back=True, sides=28, seed=0.0, dark=0.0):
     """open pipe from p0 to p1 (the mouth): outside, inside and the rims. A little out of round and dented, with a
-    rolled lip at each open end"""
+    rolled lip at each open end. dark: the inside goes on only this far from the mouth, turning black, and is closed
+    there"""
     axis = (p1 - p0).normalized()
     x = axis.cross(Vector((0, 0, 1))).normalized()
     y = x.cross(axis)
@@ -260,6 +268,9 @@ def add_pipe(data, p0, p1, radius, rim_back=True, sides=28, seed=0.0):
     stations = [(0.0, lip if rim_back else 0.0), (width, lip if rim_back else 0.0), (width + 0.002, 0.0)]
     stations += [(length * k / 6, 0.0) for k in range(1, 6)]
     stations += [(length - width - 0.002, 0.0), (length - width, lip), (length, lip)]
+    if dark:
+        stations += [(length - v, 0.0) for v in (dark, SPRING_SHADE, SPRING_RUST)]
+        stations = sorted(stations, key=lambda v: v[0])
 
     def point(i, j, outer):
         """(position, direction outwards, angle) of side i at station j"""
@@ -274,13 +285,29 @@ def add_pipe(data, p0, p1, radius, rim_back=True, sides=28, seed=0.0):
     for j in range(len(stations) - 1):
         for i in range(sides):
             for outer, sign in ((True, 1.0), (False, -1.0)):
+                mat = 2
+                if dark and not outer:
+                    depth = length - (stations[j][0] + stations[j + 1][0]) / 2
+                    if depth > dark:
+                        continue
+                    mat = 4 if depth > SPRING_SHADE else 3 if depth > SPRING_RUST else 2
                 corners = [(point(i, j, outer), i, j), (point(i + 1, j, outer), i + 1, j),
                            (point(i + 1, j + 1, outer), i + 1, j + 1), (point(i, j + 1, outer), i, j + 1)]
                 vals = [(c, out * sign, (2 * math.pi * radius * ii / sides, stations[jj][0]))
                         for (c, out, _), ii, jj in corners]
                 if (vals[1][0] - vals[0][0]).cross(vals[2][0] - vals[0][0]).dot(vals[0][1]) < 0:
                     vals.reverse()
-                data.quad([data.vert(c, n) for c, n, _ in vals], [uv for _, _, uv in vals], 2)
+                data.quad([data.vert(c, n) for c, n, _ in vals], [uv for _, _, uv in vals], mat)
+    if dark:
+        a = length - dark
+        centre = p0 + axis * a
+        for i in range(sides):
+            rim = [centre + (x * math.cos(v) + y * math.sin(v)) * (inner * 1.03)
+                   for v in (2 * math.pi * i / sides, 2 * math.pi * (i + 1) / sides)]
+            tri = [centre] + rim
+            if (tri[1] - tri[0]).cross(tri[2] - tri[0]).dot(axis) < 0:
+                tri.reverse()
+            data.face([data.vert(c, axis) for c in tri], [(c.dot(x), c.dot(y)) for c in tri], 4)
     for j, way in ((len(stations) - 1, axis), (0, -axis)):
         if j == 0 and not rim_back:
             continue
@@ -301,6 +328,7 @@ class Bridge(Path):
     SKEW = 0.11                 # along the canal per metre across
     FOOT = {-1: 0.245, 1: 0.185}        # half length of the earth at the near and far mouth
     STICK = {-1: 0.085, 1: 0.050}       # how far the pipe sticks out of each face
+    ROWS = [(10, 12, 6), (4, 5, 3), (2, 2, 2)]      # per LOD: rows of bank, earth top, face
 
     def __init__(self, w, variant):
         super().__init__(w, variant)
@@ -310,21 +338,21 @@ class Bridge(Path):
         self.lod = 0
 
     def inner(self, s):
-        return 1.0 - ramp(s, 0.03, 0.17) * (1.0 - ramp(s, 0.83, 0.97))
+        return 1.0 - ramp(s, 0.03, 0.17) * (1.0 - ramp(s, self.LENGTH - 0.17, self.LENGTH - 0.03))
 
     def rough(self, a, b, seed):
         return max(-1.0, min(1.0, 1.7 * noise.noise(Vector((a + seed, b - seed, seed * 0.31)))))
 
     def axis(self, s):
         """the pipe's centre line: it lies a little askew"""
-        k = (s - 0.5) / 0.5
+        k = (s - self.LENGTH / 2) / (self.LENGTH / 2)
         return 0.002 + 0.028 * k, self.centre + 0.008 * k
 
     def foot(self, u, end):
         """where the face toward the near (-1) or far (1) mouth stands, along the canal"""
-        s = (0.5 + end * self.FOOT[end] + self.SKEW * u + 0.032 * self.rough(u * 5.0, 0.0, 2.0 + end * 7)
+        s = (self.LENGTH / 2 + end * self.FOOT[end] + self.SKEW * u + 0.032 * self.rough(u * 5.0, 0.0, 2.0 + end * 7)
              + 0.014 * self.rough(u * 17.0, 0.0, 5.0 + end * 3))
-        return min(0.93, max(0.07, s))
+        return min(self.LENGTH - 0.07, max(0.07, s))
 
     def earth(self, u, s):
         d, side = abs(u), 1.0 if u >= 0 else -1.0
@@ -348,8 +376,16 @@ class Bridge(Path):
                 return Path.surface(self, a, s).lerp(Path.surface(self, b, s), (u - a) / (b - a))
         return Path.surface(self, u, s)
 
+    def base(self, u, s):
+        """what the earth lies on"""
+        return self.surface(u, s)
+
+    def deck_columns(self, lod):
+        """columns of the earth's top and faces"""
+        return self.columns(lod)
+
     def heaped(self, u, s):
-        v = self.surface(u, s)
+        v = self.base(u, s)
         earth = self.earth(u, s)
         if earth > 0.0 and v.z > BOTTOM + 0.001:     # without earth the buried skirt stays below ground
             k = 0.022 * min(1.0, earth / 0.03)      # rounds off the line where the heap runs into the bank
@@ -360,7 +396,7 @@ class Bridge(Path):
     def batter(self, u, end):
         """how far the face leans back from its foot: more the higher it is"""
         s = self.foot(u, end)
-        rise = max(0.0, self.earth(u, s) - self.surface(u, s).z)
+        rise = max(0.0, self.earth(u, s) - self.base(u, s).z)
         return min(0.095, rise * (0.85 + 0.35 * self.rough(u * 7.0, end, 29.0)))
 
     def edge(self, u, end):
@@ -400,7 +436,7 @@ class Bridge(Path):
                 continue
             a, b = self.foot(v.x, -1), self.foot(v.x, 1)
             weight[i] = ramp(v.y, a - 0.11, a - 0.02) * (1.0 - ramp(v.y, b + 0.02, b + 0.11)) * ramp(v.y, 0.02, 0.07) * (
-                1.0 - ramp(v.y, 0.93, 0.98))
+                1.0 - ramp(v.y, self.LENGTH - 0.07, self.LENGTH - 0.02))
         # smooth and swell back in turn, so the heap keeps its size
         for k in range(rounds * 2):
             step = 0.6 if k % 2 == 0 else -0.45
@@ -428,7 +464,7 @@ class Bridge(Path):
             index[i] = len(verts)
             verts.append(co[i])
             # end vertices keep the normal they share with the next piece
-            on_end = co[i].y < 0.002 or co[i].y > 0.998
+            on_end = co[i].y < 0.002 or co[i].y > self.LENGTH - 0.002
             normals.append(data.normals[i] if on_end else normal[i].normalized())
         data.verts, data.normals = verts, normals
         data.faces, data.uvs, data.mats = [[index[i] for i in f] for f in faces], uvs, mats
@@ -458,27 +494,36 @@ class Bridge(Path):
     def face_point(self, u, w, end):
         """w 0 at the foot, 1 at the earth's edge: a quarter round"""
         angle = w * math.pi / 2
+        out, up = self.profile(u, w)
         foot, lean = self.foot(u, end), self.batter(u, end)
-        s = foot - end * lean * (1.0 - math.cos(angle))
+        s = foot - end * lean * out
         cx, zc = self.axis(foot)
         off = abs(u - cx)
-        low = zc + math.sqrt(max(0.0, self.radius ** 2 - off ** 2)) if off <= self.radius + 1e-6 else self.surface(u, foot).z
+        low = zc + math.sqrt(max(0.0, self.radius ** 2 - off ** 2)) if off <= self.radius + 1e-6 else self.base(u, foot).z
         high = max(low, self.heaped(u, foot - end * lean).z)
-        belly = math.sin(2 * angle) * min(1.0, (high - low) / 0.03)
+        belly = math.sin(2 * angle) * min(1.0, (high - low) / 0.03) * (1.0 - self.shoulder(u))
         s += end * 0.012 * belly * self.rough(u * 23.0, w * 3.0, 31.0 + end)
-        return Vector((self.surface(u, s).x, s, low + (high - low) * math.sin(angle)))
+        return Vector((self.base(u, s).x, s, low + (high - low) * up))
+
+    def shoulder(self, u):
+        """0 where the face is a wall round the pipe's mouth, 1 where it is a slope to roll over"""
+        return 0.0
+
+    def profile(self, u, w):
+        """the face's shape at w (0 foot, 1 top): share of the way in, share of the way up. A quarter round"""
+        return 1.0 - math.cos(w * math.pi / 2), math.sin(w * math.pi / 2)
 
     def parts(self, lod):
         self.lod = lod
-        us = self.columns(lod)
-        n_bank, n_top, n_face = [(10, 12, 6), (4, 5, 3), (2, 2, 2)][lod]
+        us, deck = self.columns(lod), self.deck_columns(lod)
+        n_bank, n_top, n_face = self.ROWS[lod]
 
         def near(u, t):
             return self.surface(u, t * self.foot(u, -1))
 
         def far(u, t):
             foot = self.foot(u, 1)
-            return self.surface(u, foot + t * (1.0 - foot))
+            return self.surface(u, foot + t * (self.LENGTH - foot))
 
         def top(u, t):
             a = self.edge(u, -1)
@@ -495,7 +540,7 @@ class Bridge(Path):
 
         def far_uv(u, t):
             foot = self.foot(u, 1)
-            return u, foot + t * (1.0 - foot)
+            return u, foot + t * (self.LENGTH - foot)
 
         def top_uv(u, t):
             a = self.edge(u, -1)
@@ -509,9 +554,9 @@ class Bridge(Path):
             return uv
 
         return [(grid(us, n_bank), None, near, near_uv), (grid(us, n_bank), None, far, far_uv),
-                (grid(us, n_top), None, top, top_uv),
-                (grid(us, n_face), None, face(-1), 'auto', face_uv(-1)),
-                (grid(us[::-1], n_face), None, face(1), 'auto', face_uv(1))]
+                (grid(deck, n_top), None, top, top_uv),
+                (grid(deck, n_face), None, face(-1), 'auto', face_uv(-1)),
+                (grid(deck[::-1], n_face), None, face(1), 'auto', face_uv(1))]
 
     def extras(self, data, lod, collider):
         r = self.radius
@@ -529,6 +574,110 @@ class Bridge(Path):
             cx, zc = self.axis(s)
             ends.append(Vector((cx, s, zc)))
         add_pipe(data, ends[0], ends[1], r, sides=[28, 16, 10][lod], seed=1.7)
+
+
+class CarBridge(Bridge):
+    """The crossing made wide enough for a car: about 2 m of deck along the canal, and the earth running out in a long
+    ramp on both sides of it so wheels roll up. The car drives across the canal, along the piece's X axis"""
+    LENGTH = 3.0                # whole metres: the noise along the canal matches the next piece only there
+    SKEW = 0.04
+    FOOT = {-1: 1.11, 1: 1.05}
+    SPREAD = 0.22               # beyond the canal the slope's foot stands this much further out, as far as it is high
+    CORNER = 0.24               # and the four corners are drawn in this much, so the plan is no square
+    ROWS = [(10, 44, 7), (5, 16, 4), (3, 7, 2)]
+    FLAT = 0.30                 # level out to here from the centre line (of the 0.25 m canal) ...
+    RAMP_END = 1.05             # ... and down to the ground by here
+    GROUND = -0.015             # just under the terrain, beyond the canal's own banks
+
+    def reach(self):
+        return self.w.delta + self.RAMP_END + 0.06
+
+    def shoulder(self, u):
+        return ramp(abs(u) - self.w.delta, 0.10, 0.42)
+
+    def foot(self, u, end):
+        high = min(1.0, self.earth(u, self.LENGTH / 2) / self.height)
+        corner = ramp(abs(u) - self.w.delta, 0.55, self.RAMP_END + 0.05)
+        s = super().foot(u, end) + end * (self.SPREAD * self.shoulder(u) * high - self.CORNER * corner * corner)
+        return min(self.LENGTH - 0.07, max(0.07, s))
+
+    def batter(self, u, end):
+        s = self.foot(u, end)
+        rise = max(0.0, self.earth(u, s) - self.base(u, s).z)
+        t = self.shoulder(u)
+        return min(0.095 + 0.235 * t, rise * (0.85 + 1.45 * t + 0.35 * self.rough(u * 7.0, end, 29.0)))
+
+    def profile(self, u, w):
+        t = self.shoulder(u)
+        out, up = super().profile(u, w)
+        return out + (w - out) * t, up + (w * w * (3 - 2 * w) - up) * t
+
+    def limit(self):
+        """the outermost point of the cross section that is not the buried skirt"""
+        return self.w.half[-2][0]
+
+    def base(self, u, s):
+        limit = self.limit()
+        if abs(u) <= limit:
+            return self.surface(u, s)
+        side = math.copysign(1.0, u)
+        v = self.surface(side * limit, s)
+        v.x += u - side * limit
+        v.z = self.GROUND
+        return v
+
+    def earth(self, u, s):
+        d, side = abs(u), 1.0 if u >= 0 else -1.0
+        wander = 0.045 * self.rough(s * 3.0, side * 3.0, 9.0)
+        across = 1.0 - ramp(d - self.w.delta, self.FLAT + wander * 0.4, self.RAMP_END + wander)
+        if across <= 0.0:
+            return 0.0
+        height = self.height * (1.0 + 0.06 * self.rough(u * 6.0, s * 3.0, 13.0))
+        if d < self.radius + 0.01:
+            height = max(height, self.centre + self.radius + 0.011)
+        lumps = 0.004 * self.rough(u * 9.0, s * 9.0, 17.0)
+        return max(0.0, height * across + lumps * min(1.0, across * 2.0))
+
+    def deck_columns(self, lod):
+        limit, reach = self.limit(), self.reach()
+        columns = [u for u in self.columns(lod) if abs(u) <= limit + 1e-6]
+        step = [0.07, 0.14, 0.24][lod]
+        n = max(1, math.ceil((reach - limit) / step))
+        out = [limit + (reach - limit) * i / n for i in range(1, n + 1)]
+        return [-u for u in reversed(out)] + columns + out
+
+
+class Adapter(Path):
+    """1 m from one width to another: the banks move apart or together on the way. u is measured on the entry's cross
+    section"""
+
+    def __init__(self, w, to, variant):
+        super().__init__(w, variant)
+        self.entry, self.exit = w, to
+
+    def at(self, s):
+        """the width s metres along"""
+        return Width(self.entry.water + (self.exit.water - self.entry.water) * ramp(s, 0.0, 1.0))
+
+    def surface(self, u, s):
+        here = self.at(s)
+        if u:
+            u += math.copysign(1.0, u) * (here.delta - self.entry.delta) * min(1.0, abs(u) / self.entry.half[1][0])
+        self.w = here
+        try:
+            return Path.surface(self, u, s)
+        finally:
+            self.w = self.entry
+
+    def water(self, lod):
+        steps = [8, 4, 2][lod]
+        quads = []
+        for j in range(steps):
+            a, b = j / steps, (j + 1) / steps
+            ha, hb = self.at(a).half_water, self.at(b).half_water
+            quads.append([(Vector((x, y, WATER_Z)), (x + h, y)) for x, y, h in
+                          ((-ha, a, ha), (ha, a, ha), (hb, b, hb), (-hb, b, hb))])
+        return quads
 
 
 class Head:
@@ -575,9 +724,10 @@ class Head:
     def pipe(self):
         """radius, mouth, buried end (centres)"""
         radius = SPRING_PIPE[self.w.water]
-        mouth_y = HEAD_LENGTH - self.straight - 0.05       # just over the water at the head
-        zc = 0.078 + radius - PIPE_WALL                    # inner bottom 8 cm up, 2.5 cm over the water
-        return radius, Vector((0, mouth_y, zc)), Vector((0, mouth_y - 0.25, zc - 0.028))
+        inner = radius - PIPE_WALL
+        mouth_y = SPRING_PLUG_Y + SPRING_DEPTH
+        zc = WATER_Z + inner * (1.0 - 2.0 * SPRING_SUBMERGED)
+        return radius, Vector((0, mouth_y, zc)), Vector((0, mouth_y - 0.25, zc - 0.006))
 
     def mound(self, x, y):
         radius, mouth, back = self.pipe()
@@ -619,29 +769,16 @@ class Head:
         if not self.start:
             return
         radius, mouth, back = self.pipe()
-        add_pipe(data, back, mouth, radius, rim_back=False, sides=[28, 16, 10][lod], seed=0.6)
+        add_pipe(data, back, mouth, radius, rim_back=False, sides=[28, 16, 10][lod], seed=0.6, dark=SPRING_DEPTH)
         if collider:
             return
-        # water lying in the mouth, then falling into the head
+        # black where the water would stand inside: hides the bed and whatever else lies below
         inner = radius - PIPE_WALL
-        depth = 0.012
-        chord = math.sqrt(inner * inner - (inner - depth) ** 2)
-        z0 = mouth.z - inner + depth
-        axis = (mouth - back).normalized()
-        path = [(mouth.y - 0.16, z0 - 0.16 * axis.z / axis.y, chord)]
-        steps = [6, 4, 2][lod]
-        path += [(mouth.y + 0.075 * i / steps, z0 - (z0 - WATER_Z) * (i / steps) ** 2, chord * (1 + 0.35 * i / steps))
-                 for i in range(steps + 1)]
-        run = 0.0
-        for (y0, a0, h0), (y1, a1, h1) in zip(path, path[1:]):
-            next_run = run + math.hypot(y1 - y0, a1 - a0)
-            quad = [Vector((-h0, y0, a0)), Vector((h0, y0, a0)), Vector((h1, y1, a1)), Vector((-h1, y1, a1))]
-            normal = (quad[2] - quad[0]).cross(quad[3] - quad[1]).normalized()
-            if normal.z < 0:
-                normal = -normal
-            uvs = [(-h0, run), (h0, run), (h1, next_run), (-h1, next_run)]
-            data.quad([data.vert(v, normal) for v in quad], uvs, 1)
-            run = next_run
+        off = WATER_Z - mouth.z
+        half = math.sqrt(inner * inner - off * off) + 0.002
+        z, y0, y1 = WATER_Z - 0.001, mouth.y - SPRING_DEPTH, mouth.y - 0.001
+        quad = [Vector((-half, y0, z)), Vector((half, y0, z)), Vector((half, y1, z)), Vector((-half, y1, z))]
+        data.quad([data.vert(v, Vector((0, 0, 1))) for v in quad], [(v.x, v.y) for v in quad], 4)
 
 
 class Tee:
@@ -818,12 +955,21 @@ def pieces():
         for turn in (5, 10, 15):
             kit.append(('Curve_%d_L' % turn, Path(w, turn // 5, turn=turn)))
             kit.append(('Curve_%d_R' % turn, Path(w, turn // 5 + 3, turn=-turn)))
+        kit.append(('Curve_30_L', Path(w, 16, turn=30)))
+        kit.append(('Curve_30_R', Path(w, 17, turn=-30)))
         kit.append(('Outlet_L', Path(w, 7, outlet=-1)))
         kit.append(('Outlet_R', Path(w, 8, outlet=1)))
         kit.append(('T', Tee(w, 9)))
         kit.append(('Start', Head(w, 10, start=True)))
         kit.append(('End', Head(w, 11)))
         kit.append(('Bridge_1', Bridge(w, 12)))
+        kit.append(('CarBridge', CarBridge(w, 15)))
+        sizes = list(WIDTHS)
+        at = sizes.index(size)
+        if at + 1 < len(sizes):
+            kit.append(('Widen', Adapter(w, Width(WIDTHS[sizes[at + 1]]), 13)))
+        if at > 0:
+            kit.append(('Narrow', Adapter(w, Width(WIDTHS[sizes[at - 1]]), 14)))
         for short, piece in kit:
             yield size, short, piece
 
@@ -897,7 +1043,14 @@ def check_joints(objects, joints, label):
 
 def preview(mats, lod0, kits):
     scene = bpy.context.scene
-    soil, water, rust = mats
+    soil, water, rust, shade, black = mats
+    sb = node(shade, 'BSDF_PRINCIPLED')
+    sb.inputs['Base Color'].default_value = (0.02, 0.01, 0.006, 1)
+    sb.inputs['Roughness'].default_value = 1.0
+    kb = node(black, 'BSDF_PRINCIPLED')
+    kb.inputs['Base Color'].default_value = (0.001, 0.001, 0.001, 1)
+    kb.inputs['Roughness'].default_value = 1.0
+    kb.inputs['Specular IOR Level'].default_value = 0.0
     img = rust.node_tree.nodes.new('ShaderNodeTexImage')
     img.image = bpy.data.images.load(os.path.join(ADDON, 'Assets/Props/Bamiyan/Textures/Bamiyan_RustCoarse_BCR.tif'))
     img.image.alpha_mode = 'CHANNEL_PACKED'
@@ -984,6 +1137,40 @@ def preview(mats, lod0, kits):
             shot('bridge_top', mid_of + Vector((0, -0.01, 3)), mid_of, 50, (1280, 900), ortho=2.4)
             shot('bridge_close', mid_of + turned((-0.20, -0.55, 0.30)), mid_of + turned((0.0, -0.22, 0.02)), 30, (1280, 900))
             shot('bridge_side', mid_of + turned((-1.15, 0.05, 0.55)), mid_of, 35, (1280, 900))
+    # the adapters and car crossings: one run from S up to L and back
+    run = [('S', 'Start'), ('S', 'Widen'), ('M', 'Straight_1'), ('M', 'Widen'), ('L', 'Straight_1'), ('L', 'CarBridge'),
+           ('L', 'Narrow'), ('M', 'CarBridge'), ('M', 'Narrow'), ('S', 'CarBridge'), ('S', 'End')]
+    pos, psi = Vector((12.0, 0.0, 0.0)), 0.0
+    objects, joints, spots = [], [], {}
+    for i, (size, short) in enumerate(run):
+        ob = bpy.data.objects.new('run_%s_%s' % (size, short), lod0[size, short])
+        ob.location = pos
+        scene.collection.objects.link(ob)
+        objects.append(ob)
+        spots.setdefault((size, short), pos.copy())
+        if i:
+            joints.append((i - 1, i, pos.copy(), psi))
+        ends = kits[size][short].ends()
+        if len(ends) > 1:
+            pos = pos + ends[1][0]
+    bpy.context.view_layer.update()
+    check_joints(objects, joints, 'S-L-S')
+    mid = Vector((12.0, pos.y / 2, 0.0))
+    shot('new_run', mid + Vector((0, -0.01, 20)), mid, 50, (600, 1700), ortho=pos.y + 2.0)
+    at = spots['L', 'CarBridge']
+    target = at + Vector((0.0, 1.5, 0.05))
+    shot('new_car', target + Vector((3.2, -2.4, 2.0)), target, 35, (1600, 1000))
+    shot('new_car_side', target + Vector((2.6, 0.0, 0.55)), target, 40, (1600, 800))
+    target = at + Vector((0.05, 0.42, 0.08))
+    shot('new_car_close', target + Vector((0.28, -0.36, 0.22)), target, 30, (1280, 900))
+    target = spots['M', 'Widen'] + Vector((0.0, 0.5, 0.05))
+    shot('new_adapter', target + Vector((0.95, -0.85, 0.95)), target, 35, (1280, 900))
+    target = spots['S', 'Widen'] + Vector((0.1, 0.5, 0.05))
+    shot('new_adapter_close', target + Vector((0.30, -0.30, 0.30)), target, 30, (1280, 900))
+    for tag, size in (('new_start_s', 'S'), ('new_start_m', 'M'), ('new_start_l', 'L')):
+        cx, pl = chains[size]
+        mouth = pl[0][1] + Vector((cx, 0.465, 0.065))
+        shot(tag, mouth + Vector((0.10, 0.34, 0.17)), mouth, 45, (900, 700))
     base = placed[-1]
     end_at = base[1] + Vector((x, 0, 0))
     c, s = math.cos(base[2]), math.sin(base[2])
@@ -996,7 +1183,8 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     os.makedirs(OUT, exist_ok=True)
-    mats = (material('Graben_Ground'), material('Canal_Water'), material('Canal_Pipe'))
+    mats = (material('Graben_Ground'), material('Canal_Water'), material('Canal_Pipe'), material('Canal_PipeShade'),
+            material('Canal_Dark'))
     listing, lod0, kits = [], {}, {}
     for size, short, piece in pieces():
         name = 'GZ_Canal_%s_%s' % (size, short)
@@ -1012,7 +1200,7 @@ def main():
         top = max(v.co.z for o in objs for v in o.data.vertices)
         tris = [len(o.data.polygons) for o in objs]
         print('CANAL %s tris %s top %.3f' % (name, tris, top))
-        assert top <= TOP + 1e-4 or short in ('Start', 'Bridge_1'), (name, top)
+        assert top <= TOP + 1e-4 or short in ('Start', 'Bridge_1', 'CarBridge'), (name, top)
         lod0[size, short] = objs[0].data
         kits.setdefault(size, {})[short] = piece
         listing.append(dict(name=name, width=WIDTHS[size], tris=tris, materials=[m.name for m in objs[0].data.materials],

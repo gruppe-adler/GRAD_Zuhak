@@ -18,6 +18,11 @@ class GZ_CanalPrefabs
 		prefabs.Insert("{4F494DD4FB013E7A}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_Start.et");
 		prefabs.Insert("{DC17EAE7CD96D638}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_End.et");
 		prefabs.Insert("{90E2EB3AC381C01E}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_Bridge_1.et");
+		prefabs.Insert("{3652D67AC4541273}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_Widen.et");
+		prefabs.Insert(ResourceName.Empty);
+		prefabs.Insert("{F865A3C578474331}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_CarBridge.et");
+		prefabs.Insert("{A0B675885DF182AA}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_Curve_30_L.et");
+		prefabs.Insert("{5DD9D467FC68304C}Prefabs/Structures/Irrigation/Canal/GZ_Canal_S_Curve_30_R.et");
 		prefabs.Insert("{75C20EAB923201C4}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Straight_1.et");
 		prefabs.Insert("{509EA7F1A0D8D214}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Curve_5_L.et");
 		prefabs.Insert("{63DAC42790E54358}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Curve_5_R.et");
@@ -31,6 +36,11 @@ class GZ_CanalPrefabs
 		prefabs.Insert("{D2682C7DF4A7ECF4}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Start.et");
 		prefabs.Insert("{B7D3586279BBA99C}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_End.et");
 		prefabs.Insert("{F29D31C85364D09C}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Bridge_1.et");
+		prefabs.Insert("{A06FC623CF36BCB6}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Widen.et");
+		prefabs.Insert("{1BB3A618B129643F}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Narrow.et");
+		prefabs.Insert("{F30189BE3244B0F1}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_CarBridge.et");
+		prefabs.Insert("{0039DDF9B62BB599}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Curve_30_L.et");
+		prefabs.Insert("{21D8B083C93DA5E7}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Curve_30_R.et");
 		prefabs.Insert("{F78D04D3359C516A}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Straight_1.et");
 		prefabs.Insert("{7E3946215A8FFAE6}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_5_L.et");
 		prefabs.Insert("{8D8F408D7E969AA7}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_5_R.et");
@@ -44,6 +54,11 @@ class GZ_CanalPrefabs
 		prefabs.Insert("{6A21A6FB12ACE88C}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Start.et");
 		prefabs.Insert("{180C761192400167}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_End.et");
 		prefabs.Insert("{2C6001F3A4B8090F}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Bridge_1.et");
+		prefabs.Insert(ResourceName.Empty);
+		prefabs.Insert("{37C8ADD9CD27C465}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Narrow.et");
+		prefabs.Insert("{4122AEF1D314647B}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_CarBridge.et");
+		prefabs.Insert("{1D224B1360945B6E}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_30_L.et");
+		prefabs.Insert("{C81DB1B849DA3027}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_30_R.et");
 	}
 }
 #endif

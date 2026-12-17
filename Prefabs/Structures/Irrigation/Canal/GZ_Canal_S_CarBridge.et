@@ -1,0 +1,22 @@
+GenericEntity {
+ ID "599144111451CEDE"
+ components {
+  GZ_CanalPieceComponent "{27E7AA73A5A461DB}" {
+   m_fLength 3
+  }
+  MeshObject "{CC9769CB601421F8}" {
+   Object "{B74195D6112AC68C}Assets/Structures/Irrigation/Canal/GZ_Canal_S_CarBridge.xob"
+   Materials {
+    MaterialAssignClass "{7F18D86F8F74857C}" {
+     SourceMaterial "Canal_Water"
+     AssignedMaterial "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    }
+   }
+  }
+  RigidBody "{53A3FAE350A37C0E}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

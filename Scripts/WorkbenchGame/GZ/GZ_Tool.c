@@ -25,6 +25,12 @@ class GZ_Tool : WorldEditorTool
 	[Attribute("1", UIWidgets.CheckBox, "Lay the water: a river along the pieces of every canal the tool changes. M lays it for all canals at once", category: "Canal")]
 	bool m_bCanalWater;
 
+	[Attribute("0.5", UIWidgets.EditBox, "Flow arrows: ground that falls or rises less than this, centimetres per metre, counts as level (blue). Green falls, red rises", category: "Canal")]
+	float m_fCanalLevelWithin;
+
+	[Attribute("1.5", UIWidgets.EditBox, "L, shape the ground: the most any place may be cut or filled, metres. Needs more: nothing is changed", category: "Canal")]
+	float m_fCanalDeepestCut;
+
 	[Attribute("0.03", UIWidgets.EditBox, "Connecting two ends: the most one joint of the run may be off, metres", category: "Canal - Connect")]
 	float m_fCanalPathGap;
 
@@ -269,6 +275,8 @@ class GZ_Tool : WorldEditorTool
 	protected override void OnMouseMoveEvent(float x, float y)
 	{
 		Start();
+		GZ_CanalNet.RunAsked(m_API);		// a canal piece's re-seat box
+		m_Canal.LayWaiting(false);			// water of pieces placed just before
 		WatchSelection();
 		Kit(m_iKit).OnMouseMoveEvent(x, y);
 	}
@@ -277,6 +285,7 @@ class GZ_Tool : WorldEditorTool
 	protected override void OnMousePressEvent(float x, float y, WETMouseButtonFlag buttons)
 	{
 		Start();
+		m_Canal.LayWaiting(true);
 		WatchSelection();
 		int flags = buttons;
 		if ((flags & 1) != 0 && PickOtherKit(x, y))
@@ -320,6 +329,7 @@ class GZ_Tool : WorldEditorTool
 	protected override void OnKeyPressEvent(KeyCode key, bool isAutoRepeat)
 	{
 		Start();
+		GZ_CanalNet.RunAsked(m_API);
 		if (key == KeyCode.KC_HOME)
 		{
 			if (!isAutoRepeat)

@@ -12,6 +12,18 @@ class GZ_CanalPieceComponent : ScriptComponent
 	[Attribute("0", UIWidgets.EditBox, "Degrees a channel turns the way the water runs, right positive")]
 	protected float m_fTurn;
 
+	[Attribute("1", UIWidgets.EditBox, "Length of a straight channel piece, metres")]
+	protected float m_fLength;
+
+	[Attribute("0", UIWidgets.EditBox, "Water turned round, a bit per arm (T junction: 3 arms). Set with PageUp/PageDown in the canal tool")]
+	protected int m_iTurned;
+
+	[Attribute("0", UIWidgets.CheckBox, "Click after editing the terrain: every piece joined to this one goes back on the ground, its water is laid again. Each click does it, ticking or unticking. Runs when the mouse next moves over the view with the GZ tool active")]
+	protected bool m_bReseatCanal;
+
+	[Attribute("0", UIWidgets.CheckBox, "Click: the same for every canal in the world (pieces raised or lowered by hand go back on the ground too). Each click does it. Runs when the mouse next moves over the view with the GZ tool active")]
+	protected bool m_bReseatAllCanals;
+
 #ifdef WORKBENCH
 	//------------------------------------------------------------------------------------------------
 	//! The centre lines of the piece's water, in its own space (as GZ_CanalKit has the ends)
@@ -40,13 +52,41 @@ class GZ_CanalPieceComponent : ScriptComponent
 				float share = i * 0.25;
 				float turned = m_fTurn * share * Math.DEG2RAD;
 				if (Math.AbsFloat(turned) < 0.001)
-					main.Insert(Vector(0, 0, share));
+					main.Insert(Vector(0, 0, share * m_fLength));
 				else
 					main.Insert(Vector((1 - Math.Cos(turned)) / turned * share, 0, Math.Sin(turned) / turned * share));
 			}
 		}
 
 		lines.Insert(main);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The re-seat boxes are used as buttons: every click counts. Nothing is changed from here: a write to this piece
+	//! re-creates its components, and the editor cannot delete the one that is running (Workbench then crashes). The GZ
+	//! tool does the work on its next mouse or key event
+	override bool _WB_OnKeyChanged(IEntity owner, BaseContainer src, string key, BaseContainerList ownerContainers, IEntity parent)
+	{
+		super._WB_OnKeyChanged(owner, src, key, ownerContainers, parent);
+		bool everything = key == "m_bReseatAllCanals";
+		if (!everything && key != "m_bReseatCanal")
+			return false;
+
+		GenericEntity generic = GenericEntity.Cast(owner);
+		if (!generic)
+			return false;
+
+		WorldEditorAPI api = generic._WB_GetEditorAPI();
+		if (!api || api.UndoOrRedoIsRestoring())
+			return false;
+
+		IEntitySource source = api.EntityToSource(owner);
+		if (!source)
+			return false;
+
+		GZ_CanalNet.Ask(source, everything);
+		Print("GZ canal: re-seat asked for. It runs when the mouse next moves over the view with the GZ tool active");
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------

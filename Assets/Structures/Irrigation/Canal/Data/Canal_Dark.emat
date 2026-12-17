@@ -1,0 +1,10 @@
+MatPBRBasic {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ Color 0.004 0.003 0.002 1
+ MetalnessScale 0
+ RoughnessScale 1
+ Cull none
+ DisableFog 1
+}

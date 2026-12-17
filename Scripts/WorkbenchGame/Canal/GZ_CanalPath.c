@@ -39,11 +39,7 @@ class GZ_CanalPath
 	//! Where a piece of that turn ends, from its entry, heading +Z
 	static vector Chord(float turn)
 	{
-		if (Math.AbsFloat(turn) < 0.1)
-			return "0 0 1";
-
-		float r = turn * Math.DEG2RAD;
-		return Vector((1 - Math.Cos(r)) / r, 0, Math.Sin(r) / r);
+		return GZ_CanalKit.Chord(turn);
 	}
 
 	//------------------------------------------------------------------------------------------------

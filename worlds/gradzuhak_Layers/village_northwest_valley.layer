@@ -13,7 +13,7 @@ $grp PolylineShapeEntity {
   coords 432.621 -31.384 528.854
   Points {
    ShapePoint "{6B1E1071938743AF}" {
-    Position 0 0 0
+    Position -0.217 0.001 0.408
    }
    ShapePoint "{6B1E107193874BD7}" {
     Position 11.072 -0.053 -20.856
@@ -46,500 +46,421 @@ $grp PolylineShapeEntity {
     Position 28.454 0 23.507
    }
    ShapePoint "{6B1E1071BF18A541}" {
-    Position 24.472 0 16.879
-   }
-   ShapePoint "{6B1E1071BFA282E5}" {
-    Position 21.437 0 12.046
-   }
-   ShapePoint "{6B1E1071B9A051AD}" {
-    Position 15.63 0 7.392
-   }
-   ShapePoint "{6B1E1071B8ED6C85}" {
-    Position 6.668 0 3.922
-   }
-   ShapePoint "{6B1E1071BB3901EE}" {
-    Position 0.547 0 0.797
+    Position 21.071 0 12.143
    }
   }
   LineColor 0 0 0 0
   {
    WallGeneratorEntity : "{E38AD35571449668}Prefabs/WEGenerators/Walls/GZ_WG_DirtWall.et" {
     Flags 0x100003 0
-    coords 0 0 0
-    m_iSeed 10076
+    m_iSeed 31379
     {
      GenericEntity : "{04F4587C7B739D2D}Prefabs/Structures/DirtWall_01/DirtWall_01_XS.et" {
-      coords 7.068 -0.089 4.075
-      angles 0 -200.884 0
-     }
-     $grp GenericEntity : "{0B9048723EEDCC3C}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortBR.et" {
-      {
-       coords 14.378 0.636 -18.373
-       angles 0 -40.373 0
-      }
-      {
-       coords 15.531 0.525 -14.556
-       angles 0 -88.26 0
-      }
-      {
-       coords 29.897 1.061 -12.381
-       angles 0 -3.102 0
-      }
-      {
-       coords 29.401 -0.282 24.334
-       angles 0 -221.114 0
-      }
-      {
-       coords 24.984 -0.137 17.783
-       angles 0 -240.454 0
-      }
+      coords 14.72 0.605 -18.111
+      angles 0 -43.549 0
      }
      $grp GenericEntity : "{69FB4108868704FD}Prefabs/Structures/DirtWall_01/DirtWall_01_LongR.et" {
       {
-       coords 0.679 0.016 -1.279
-       angles 0 62.037 0
+       coords 12.5 0.814 -20.221
+       angles 0 -43.549 0
       }
       {
-       coords 4.24 0.203 -7.987
-       angles 0 62.037 0
+       coords 27.354 0.97 -12.543
+       angles 0 -3.484 0
       }
       {
-       coords 13.278 0.77 -19.307
-       angles 0 -40.373 0
+       coords 34.571 1.221 -12.782
+       angles 0 9.253 0
       }
       {
-       coords 17.02 0.61 -13.079
-       angles 0 -3.102 0
+       coords 39.215 1.254 -10.267
+       angles 0 -85.731 0
       }
       {
-       coords 19.907 0.705 -12.923
-       angles 0 -3.102 0
+       coords 39.556 0.965 -3.474
+       angles 0 -87.993 0
       }
       {
-       coords 38.947 1.312 -12.185
-       angles 0 -83.917 0
+       coords 39.904 0.34 10.196
+       angles 0 -89.023 0
       }
       {
-       coords 39.1 1.27 -10.75
-       angles 0 -83.917 0
+       coords 36.003 -0.281 27.554
+       angles 0 -182.408 0
       }
       {
-       coords 39.615 0.889 -1.795
-       angles 0 -87.999 0
+       coords 26.541 -0.201 20.799
+       angles 0 -237.705 0
       }
       {
-       coords 39.807 0.605 4.451
-       angles 0 -89.026 0
+       coords 25.77 -0.181 19.578
+       angles 0 -237.705 0
       }
       {
-       coords 40.12 -0.117 22.839
-       angles 0 -89.026 0
-      }
-      {
-       coords 40.145 -0.16 24.282
-       angles 0 -89.026 0
-      }
-      {
-       coords 25.696 -0.168 19.039
-       angles 0 -240.454 0
-      }
-      {
-       coords 23.428 -0.073 15.196
-       angles 0 -237.699 0
-      }
-      {
-       coords 15.499 -0.012 7.291
-       angles 0 -200.884 0
-      }
-      {
-       coords 11.281 -0.055 5.682
-       angles 0 -200.884 0
-      }
-      {
-       coords 9.932 -0.065 5.167
-       angles 0 -200.884 0
-      }
-      {
-       coords 3.745 -0.082 2.466
-       angles 0 -207.557 0
-      }
-      {
-       coords 2.465 -0.071 1.798
-       angles 0 -207.557 0
+       coords 22.668 -0.074 14.671
+       angles 0 -237.705 0
       }
      }
-     $grp GenericEntity : "{70B764306E4CCAE2}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortL.et" {
-      {
-       coords 37.373 1.296 -13.247
-       angles 0 8.801 0
-      }
-      {
-       coords 21.966 -0.033 12.883
-       angles 0 -237.699 0
-      }
+     GenericEntity : "{70B764306E4CCAE2}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortL.et" {
+      coords 15.518 0.514 -14.714
+      angles 0 -87.777 0
      }
      $grp GenericEntity : "{8419D92090DDFBE7}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundR.et" {
       {
-       coords 2.721 0.11 -5.125
+       coords 8.257 0.548 -15.553
        angles 0 62.037 0
       }
       {
-       coords 4.917 0.25 -9.262
-       angles 0 62.037 0
+       coords 11.327 0.855 -21.336
+       angles 0 -43.549 0
       }
       {
-       coords 8.857 0.586 -16.684
-       angles 0 62.037 0
+       coords 17.192 0.617 -13.162
+       angles 0 -3.484 0
       }
       {
-       coords 10.222 0.725 -19.255
-       angles 0 62.037 0
+       coords 39.499 1.053 -5.092
+       angles 0 -87.993 0
       }
       {
-       coords 21.349 0.741 -12.844
-       angles 0 -3.102 0
+       coords 39.657 0.843 -0.585
+       angles 0 -87.993 0
       }
       {
-       coords 34.171 1.21 -12.751
-       angles 0 8.801 0
+       coords 39.78 0.68 2.928
+       angles 0 -89.023 0
       }
       {
-       coords 35.772 1.252 -12.999
-       angles 0 8.801 0
+       coords 38.913 -0.267 27.676
+       angles 0 -182.408 0
       }
       {
-       coords 39.665 0.834 -0.353
-       angles 0 -87.999 0
-      }
-      {
-       coords 39.878 0.41 8.632
-       angles 0 -89.026 0
-      }
-      {
-       coords 39.906 0.338 10.252
-       angles 0 -89.026 0
-      }
-      {
-       coords 40.024 0.068 17.191
-       angles 0 -89.026 0
-      }
-      {
-       coords 37.3 -0.277 27.715
-       angles 0 -183.888 0
-      }
-      {
-       coords 27.294 -0.226 21.858
-       angles 0 -240.454 0
-      }
-      {
-       coords 26.495 -0.192 20.448
-       angles 0 -240.454 0
+       coords 31.967 -0.29 26.575
+       angles 0 -221.128 0
       }
      }
      $grp GenericEntity : "{88A16300D029643B}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL.et" {
       {
-       coords 1.356 0.046 -2.554
+       coords 3.563 0.158 -6.711
        angles 0 62.037 0
       }
       {
-       coords 3.48 0.152 -6.556
+       coords 4.323 0.206 -8.142
        angles 0 62.037 0
       }
       {
-       coords 6.887 0.422 -12.973
-       angles 0 62.037 0
+       coords 13.546 0.761 -19.227
+       angles 0 -43.549 0
       }
       {
-       coords 15.482 0.614 -16.176
-       angles 0 -88.26 0
+       coords 15.575 0.571 -13.261
+       angles 0 -3.484 0
       }
       {
-       coords 24.255 0.8 -12.687
-       angles 0 -3.102 0
+       coords 18.808 0.673 -13.064
+       angles 0 -3.484 0
       }
       {
-       coords 32.57 1.156 -12.503
-       angles 0 8.801 0
+       coords 20.426 0.719 -12.965
+       angles 0 -3.484 0
       }
       {
-       coords 39.401 1.171 -7.926
-       angles 0 -87.999 0
+       coords 31.541 1.118 -12.288
+       angles 0 9.253 0
       }
       {
-       coords 39.508 1.042 -4.86
-       angles 0 -87.999 0
+       coords 35.996 1.26 -13.014
+       angles 0 9.253 0
       }
       {
-       coords 40.206 -0.268 27.913
-       angles 0 -183.888 0
+       coords 38.974 1.346 -13.499
+       angles 0 -85.731 0
       }
       {
-       coords 32.936 -0.3 27.419
-       angles 0 -221.114 0
+       coords 39.094 1.304 -11.883
+       angles 0 -85.731 0
       }
       {
-       coords 30.623 -0.276 25.4
-       angles 0 -221.114 0
+       coords 39.832 0.529 5.995
+       angles 0 -89.023 0
       }
       {
-       coords 24.295 -0.1 16.566
-       angles 0 -237.699 0
+       coords 39.973 0.176 14.22
+       angles 0 -89.023 0
       }
       {
-       coords 12.795 -0.046 6.26
-       angles 0 -200.884 0
+       coords 40.025 0.064 17.288
+       angles 0 -89.023 0
       }
       {
-       coords 8.583 -0.073 4.653
-       angles 0 -200.884 0
+       coords 34.56 -0.29 27.493
+       angles 0 -182.408 0
+      }
+      {
+       coords 23.534 -0.097 16.041
+       angles 0 -237.705 0
       }
      }
      $grp GenericEntity : "{9EEEB946B29593E9}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBR.et" {
       {
-       coords 5.676 0.31 -10.692
+       coords 1.142 0.034 -2.151
        angles 0 62.037 0
       }
       {
-       coords 8.252 0.548 -15.544
+       coords 2.352 0.092 -4.431
        angles 0 62.037 0
       }
       {
-       coords 9.617 0.64 -18.115
+       coords 2.958 0.12 -5.571
        angles 0 62.037 0
       }
       {
-       coords 15.443 0.656 -17.467
-       angles 0 -88.26 0
+       coords 6.367 0.375 -11.993
+       angles 0 62.037 0
       }
       {
-       coords 38.81 1.338 -13.469
-       angles 0 -83.917 0
+       coords 9.695 0.653 -18.263
+       angles 0 62.037 0
       }
       {
-       coords 39.856 0.468 7.342
-       angles 0 -89.026 0
+       coords 15.412 0.653 -17.453
+       angles 0 -87.777 0
       }
       {
-       coords 39.977 0.167 14.452
-       angles 0 -89.026 0
+       coords 22.043 0.768 -12.867
+       angles 0 -3.484 0
       }
       {
-       coords 40.073 -0.028 20.101
-       angles 0 -89.026 0
+       coords 28.795 1.039 -12.456
+       angles 0 -3.484 0
+      }
+      {
+       coords 39.409 1.161 -7.671
+       angles 0 -87.993 0
+      }
+      {
+       coords 39.454 1.11 -6.382
+       angles 0 -87.993 0
+      }
+      {
+       coords 39.86 0.456 7.615
+       angles 0 -89.023 0
+      }
+      {
+       coords 40.174 -0.217 25.991
+       angles 0 -89.023 0
+      }
+      {
+       coords 40.203 -0.263 27.73
+       angles 0 -182.408 0
+      }
+      {
+       coords 24.224 -0.118 17.133
+       angles 0 -237.705 0
+      }
+      {
+       coords 21.897 -0.051 13.45
+       angles 0 -237.705 0
       }
      }
      GenericEntity : "{A0214D6CE50BBCAB}Prefabs/Structures/DirtWall_01/DirtWall_01_XSC.et" {
-      coords 16.064 -0.01 7.724
-      angles 0 -217.475 0
+      coords 39.322 1.203 -8.828
+      angles 0 -85.731 0
      }
      $grp GenericEntity : "{A7D99B05EF058AE2}Prefabs/Structures/DirtWall_01/DirtWall_01_LongL.et" {
       {
-       coords 0 0 0
+       coords -0.217 -0.006 0.408
        angles 0 62.037 0
       }
       {
-       coords 12.175 0.813 -20.245
-       angles 0 -40.373 0
+       coords 0.462 0.009 -0.871
+       angles 0 62.037 0
       }
       {
-       coords 15.574 0.572 -13.157
-       angles 0 -3.102 0
+       coords 5.082 0.264 -9.573
+       angles 0 62.037 0
       }
       {
-       coords 18.461 0.659 -13.001
-       angles 0 -3.102 0
+       coords 6.972 0.43 -13.133
+       angles 0 62.037 0
       }
       {
-       coords 25.873 0.906 -12.599
-       angles 0 -3.102 0
+       coords 9.016 0.593 -16.984
+       angles 0 62.037 0
       }
       {
-       coords 39.457 1.107 -6.307
-       angles 0 -87.999 0
+       coords 15.462 0.613 -16.163
+       angles 0 -87.777 0
       }
       {
-       coords 39.565 0.953 -3.242
-       angles 0 -87.999 0
+       coords 24.62 0.825 -12.71
+       angles 0 -3.484 0
       }
       {
-       coords 39.783 0.677 3.003
-       angles 0 -89.026 0
+       coords 33.141 1.164 -12.549
+       angles 0 9.253 0
       }
       {
-       coords 39.832 0.535 5.894
-       angles 0 -89.026 0
+       coords 39.606 0.9 -2.032
+       angles 0 -87.993 0
       }
       {
-       coords 39.999 0.119 15.743
-       angles 0 -89.026 0
+       coords 39.714 0.772 1.032
+       angles 0 -87.993 0
       }
       {
-       coords 40.095 -0.074 21.391
-       angles 0 -89.026 0
+       coords 39.808 0.6 4.547
+       angles 0 -89.023 0
       }
       {
-       coords 31.715 -0.288 26.353
-       angles 0 -221.114 0
+       coords 40 0.116 15.84
+       angles 0 -89.023 0
       }
       {
-       coords 28.009 -0.268 23.118
-       angles 0 -240.454 0
+       coords 40.075 -0.031 20.199
+       angles 0 -89.023 0
       }
       {
-       coords 14.15 -0.027 6.777
-       angles 0 -200.884 0
+       coords 40.099 -0.082 21.647
+       angles 0 -89.023 0
       }
       {
-       coords 6.175 -0.093 3.734
-       angles 0 -207.557 0
+       coords 40.124 -0.125 23.095
+       angles 0 -89.023 0
+      }
+      {
+       coords 40.149 -0.169 24.543
+       angles 0 -89.023 0
+      }
+      {
+       coords 29.774 -0.273 24.659
+       angles 0 -221.128 0
+      }
+      {
+       coords 27.316 -0.232 22.024
+       angles 0 -237.705 0
+      }
+      {
+       coords 24.998 -0.151 18.358
+       angles 0 -237.705 0
       }
      }
      $grp GenericEntity : "{BCF6347E55C5915C}Prefabs/Structures/DirtWall_01/DirtWall_01_XXSF.et" {
       {
-       coords 10.981 0.814 -20.685
-       angles 0 62.037 0
+       coords 39.375 1.178 -8.119
+       angles 0 -85.731 0
       }
       {
-       coords 15.56 0.568 -13.606
-       angles 0 -88.26 0
+       coords 39.764 0.7 2.479
+       angles 0 -87.993 0
       }
       {
-       coords 38.367 1.317 -13.401
-       angles 0 8.801 0
+       coords 40.196 -0.249 27.282
+       angles 0 -89.023 0
       }
       {
-       coords 39.353 1.186 -8.372
-       angles 0 -83.917 0
+       coords 28.682 -0.279 23.706
+       angles 0 -221.128 0
       }
       {
-       coords 39.767 0.697 2.555
-       angles 0 -87.999 0
+       coords 28.344 -0.274 23.411
+       angles 0 -221.128 0
       }
       {
-       coords 40.191 -0.242 27.016
-       angles 0 -89.026 0
-      }
-      {
-       coords 21.429 -0.031 12.033
-       angles 0 -237.699 0
-      }
-      {
-       coords 6.595 -0.091 3.894
-       angles 0 -200.884 0
+       coords 21.207 -0.043 12.359
+       angles 0 -237.705 0
       }
      }
      $grp GenericEntity : "{BF2D5DC81E434271}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBL.et" {
       {
-       coords 2.116 0.077 -3.985
+       coords 1.747 0.062 -3.291
        angles 0 62.037 0
       }
       {
-       coords 6.282 0.367 -11.832
+       coords 5.762 0.316 -10.853
        angles 0 62.037 0
       }
       {
-       coords 7.647 0.492 -14.404
+       coords 7.651 0.493 -14.413
        angles 0 62.037 0
       }
       {
-       coords 11.192 0.839 -21.082
-       angles 0 -40.373 0
+       coords 10.301 0.732 -19.403
+       angles 0 62.037 0
       }
       {
-       coords 22.966 0.787 -12.757
-       angles 0 -3.102 0
+       coords 23.331 0.802 -12.788
+       angles 0 -3.484 0
       }
       {
-       coords 27.319 0.969 -12.521
-       angles 0 -3.102 0
+       coords 26.066 0.916 -12.622
+       angles 0 -3.484 0
       }
       {
-       coords 28.608 1.03 -12.451
-       angles 0 -3.102 0
+       coords 39.882 0.398 8.905
+       angles 0 -89.023 0
       }
       {
-       coords 31.294 1.109 -12.306
-       angles 0 8.801 0
+       coords 39.929 0.276 11.639
+       angles 0 -89.023 0
       }
       {
-       coords 39.722 0.761 1.265
-       angles 0 -87.999 0
+       coords 39.951 0.226 12.929
+       angles 0 -89.023 0
       }
       {
-       coords 39.934 0.268 11.871
-       angles 0 -89.026 0
+       coords 40.053 0.011 18.908
+       angles 0 -89.023 0
       }
       {
-       coords 39.955 0.215 13.161
-       angles 0 -89.026 0
+       coords 37.294 -0.273 27.608
+       angles 0 -182.408 0
       }
       {
-       coords 40.052 0.015 18.81
-       angles 0 -89.026 0
+       coords 32.94 -0.3 27.425
+       angles 0 -221.128 0
       }
       {
-       coords 40.169 -0.209 25.725
-       angles 0 -89.026 0
+       coords 30.747 -0.277 25.509
+       angles 0 -221.128 0
       }
       {
-       coords 38.589 -0.272 27.803
-       angles 0 -183.888 0
-      }
-      {
-       coords 35.683 -0.285 27.605
-       angles 0 -183.888 0
-      }
-      {
-       coords 22.657 -0.056 13.975
-       angles 0 -237.699 0
-      }
-      {
-       coords 4.89 -0.093 3.063
-       angles 0 -207.557 0
+       coords 28.006 -0.268 23.115
+       angles 0 -237.705 0
       }
      }
-     $grp GenericEntity : "{CE272D4BA1C22F39}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortR.et" {
-      {
-       coords 34.394 -0.292 27.518
-       angles 0 -183.888 0
-      }
-      {
-       coords 1.185 -0.039 1.13
-       angles 0 -207.557 0
-      }
+     GenericEntity : "{CE272D4BA1C22F39}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortR.et" {
+      coords 30.083 1.069 -12.377
+      angles 0 -3.484 0
      }
      GenericEntity : "{D6F01DE2C7BC4214}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortBL.et" {
-      coords 39.253 1.221 -9.315
-      angles 0 -83.917 0
+      coords 37.595 1.296 -13.275
+      angles 0 9.253 0
      }
      $grp GenericEntity : "{E0481AE65BD1B04B}Prefabs/Structures/DirtWall_01/DirtWall_01_XXS.et" {
       {
-       coords 15.101 0.627 -17.758
-       angles 0 -40.373 0
+       coords 10.906 0.804 -20.544
+       angles 0 62.037 0
       }
       {
-       coords 30.846 1.099 -12.33
-       angles 0 -3.102 0
+       coords 11.117 0.831 -20.94
+       angles 0 62.037 0
       }
       {
-       coords 40.199 -0.255 27.464
-       angles 0 -89.026 0
+       coords 15.087 0.626 -17.762
+       angles 0 -43.549 0
       }
       {
-       coords 33.384 -0.298 27.449
-       angles 0 -183.888 0
+       coords 15.557 0.567 -13.709
+       angles 0 -87.777 0
       }
       {
-       coords 28.685 -0.279 23.709
-       angles 0 -221.114 0
+       coords 31.094 1.105 -12.316
+       angles 0 -3.484 0
       }
       {
-       coords 28.347 -0.274 23.414
-       angles 0 -221.114 0
-      }
-      {
-       coords 24.516 -0.11 16.956
-       angles 0 -240.454 0
+       coords 38.531 1.325 -13.427
+       angles 0 9.253 0
       }
      }
     }
@@ -557,6 +478,3344 @@ $grp PolylineShapeEntity {
    }
   }
   LineColor 0 0 0 0
+ }
+ {
+  coords 432.621 -31.384 528.854
+  Points {
+   ShapePoint "{6B1E1071B9A051AD}" {
+    Position 15.63 0 7.392
+   }
+   ShapePoint "{6B1E1071B8ED6C85}" {
+    Position 6.668 0 3.922
+   }
+   ShapePoint "{6B1E1071BB3901EE}" {
+    Position -0.191 0 0.42
+   }
+  }
+  LineColor 0 0 0 0
+  {
+   WallGeneratorEntity : "{E38AD35571449668}Prefabs/WEGenerators/Walls/GZ_WG_DirtWall.et" {
+    Flags 0x100003 0
+    m_iSeed 18635
+    {
+     GenericEntity : "{04F4587C7B739D2D}Prefabs/Structures/DirtWall_01/DirtWall_01_XS.et" {
+      coords 7.028 -0.089 4.061
+      angles 0 -201.166 0
+     }
+     GenericEntity : "{69FB4108868704FD}Prefabs/Structures/DirtWall_01/DirtWall_01_LongR.et" {
+      coords 1.123 -0.038 1.105
+      angles 0 -207.515 0
+     }
+     $grp GenericEntity : "{8419D92090DDFBE7}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundR.et" {
+      {
+       coords 15.63 -0.01 7.392
+       angles 0 -201.166 0
+      }
+      {
+       coords 12.607 -0.051 6.222
+       angles 0 -201.166 0
+      }
+      {
+       coords 2.56 -0.072 1.853
+       angles 0 -207.515 0
+      }
+     }
+     $grp GenericEntity : "{88A16300D029643B}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundL.et" {
+      {
+       coords 14.119 -0.028 6.807
+       angles 0 -201.166 0
+      }
+      {
+       coords 11.096 -0.058 5.636
+       angles 0 -201.166 0
+      }
+     }
+     GenericEntity : "{9EEEB946B29593E9}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBR.et" {
+      coords 4.991 -0.094 3.12
+      angles 0 -207.515 0
+     }
+     $grp GenericEntity : "{A7D99B05EF058AE2}Prefabs/Structures/DirtWall_01/DirtWall_01_LongL.et" {
+      {
+       coords 9.584 -0.063 5.051
+       angles 0 -201.166 0
+      }
+      {
+       coords 3.846 -0.082 2.523
+       angles 0 -207.515 0
+      }
+     }
+     GenericEntity : "{BCF6347E55C5915C}Prefabs/Structures/DirtWall_01/DirtWall_01_XXSF.et" {
+      coords -0.157 -0.007 0.438
+      angles 0 -207.515 0
+     }
+     $grp GenericEntity : "{BF2D5DC81E434271}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBL.et" {
+      {
+       coords 8.233 -0.077 4.528
+       angles 0 -201.166 0
+      }
+      {
+       coords 6.137 -0.093 3.716
+       angles 0 -207.515 0
+      }
+     }
+     GenericEntity : "{E0481AE65BD1B04B}Prefabs/Structures/DirtWall_01/DirtWall_01_XXS.et" {
+      coords 6.555 -0.091 3.878
+      angles 0 -201.166 0
+     }
+    }
+   }
+  }
+ }
+ "GZ_CanalBed_660627_-12906" {
+  coords 1.359 -26.767 315.575
+  Points {
+   ShapePoint "{6B22D72494ABBDA7}" {
+   }
+   ShapePoint "{6B22D72494AB9C6E}" {
+    Position 0.724 0 0.263
+   }
+   ShapePoint "{6B22D72494AB9701}" {
+    Position 1.664 0 0.603
+   }
+   ShapePoint "{6B22D72494AB8E9E}" {
+    Position 2.604 0 0.945
+   }
+   ShapePoint "{6B22D72494AB8878}" {
+    Position 3.543 0 1.285
+   }
+   ShapePoint "{6B22D72494AB83AF}" {
+    Position 4.483 0 1.626
+   }
+   ShapePoint "{6B22D72494AC7D0A}" {
+    Position 5.423 0 1.967
+   }
+   ShapePoint "{6B22D72494AC7725}" {
+    Position 6.362 0 2.308
+   }
+   ShapePoint "{6B22D72494AC7147}" {
+    Position 7.304 0 2.649
+   }
+   ShapePoint "{6B22D72494AC6B96}" {
+    Position 8.244 0 2.99
+   }
+   ShapePoint "{6B22D72494AC65C2}" {
+    Position 9.183 0 3.331
+   }
+   ShapePoint "{6B22D72494AC5E23}" {
+    Position 9.65 0 3.512
+   }
+   ShapePoint "{6B22D72494AC5806}" {
+    Position 10.107 0 3.713
+   }
+   ShapePoint "{6B22D72494AC522D}" {
+    Position 11.014 0 4.134
+   }
+   ShapePoint "{6B22D72494AC4C3D}" {
+    Position 11.921 0 4.556
+   }
+   ShapePoint "{6B22D72494AC4654}" {
+    Position 12.827 0 4.977
+   }
+   ShapePoint "{6B22D72494AC4085}" {
+    Position 13.733 0 5.399
+   }
+   ShapePoint "{6B22D72494AC3AC2}" {
+    Position 14.19 0 5.6
+   }
+   ShapePoint "{6B22D72494AC34FC}" {
+    Position 14.656 0 5.781
+   }
+   ShapePoint "{6B22D72494AC3123}" {
+    Position 15.13 0 5.941
+   }
+   ShapePoint "{6B22D72494AC2B42}" {
+    Position 15.611 0 6.08
+   }
+   ShapePoint "{6B22D72494AC2576}" {
+    Position 16.097 0 6.198
+   }
+   ShapePoint "{6B22D72494AC1FC8}" {
+    Position 16.587 0 6.295
+   }
+   ShapePoint "{6B22D72494AC1804}" {
+    Position 17.572 0 6.468
+   }
+   ShapePoint "{6B22D72494AC1239}" {
+    Position 18.557 0 6.641
+   }
+   ShapePoint "{6B22D72494AC0C2F}" {
+    Position 19.048 0 6.738
+   }
+   ShapePoint "{6B22D72494AC0689}" {
+    Position 19.533 0 6.856
+   }
+   ShapePoint "{6B22D72494AC0087}" {
+    Position 20.5 0 7.114
+   }
+   ShapePoint "{6B22D72494ACFAF1}" {
+    Position 21.466 0 7.371
+   }
+   ShapePoint "{6B22D72494ACF75A}" {
+    Position 22.432 0 7.629
+   }
+   ShapePoint "{6B22D72494ACF1D4}" {
+    Position 23.398 0 7.887
+   }
+   ShapePoint "{6B22D72494ACEA48}" {
+    Position 24.364 0 8.145
+   }
+   ShapePoint "{6B22D72494ACE465}" {
+    Position 25.331 0 8.403
+   }
+   ShapePoint "{6B22D72494ACDF9E}" {
+    Position 26.297 0 8.66
+   }
+   ShapePoint "{6B22D72494ACD99B}" {
+    Position 27.264 0 8.918
+   }
+   ShapePoint "{6B22D72494ACD3EC}" {
+    Position 28.231 0 9.177
+   }
+   ShapePoint "{6B22D72494ACCC3F}" {
+    Position 29.195 0 9.434
+   }
+   ShapePoint "{6B22D72494ACC7F9}" {
+    Position 30.16 0 9.691
+   }
+   ShapePoint "{6B22D72494ACBFAF}" {
+    Position 31.126 0 9.949
+   }
+   ShapePoint "{6B22D72494ACB92B}" {
+    Position 31.614 0 10.057
+   }
+   ShapePoint "{6B22D72494ACB0F7}" {
+    Position 32.111 0 10.121
+   }
+   ShapePoint "{6B22D72494ACAD54}" {
+    Position 32.611 0 10.142
+   }
+   ShapePoint "{6B22D72494ACA464}" {
+    Position 33.11 0 10.12
+   }
+   ShapePoint "{6B22D72494AC9EC1}" {
+    Position 34.105 0 10.032
+   }
+   ShapePoint "{6B22D72494AC9828}" {
+    Position 34.602 0 9.977
+   }
+   ShapePoint "{6B22D72494AC93BC}" {
+    Position 35.096 0 9.901
+   }
+   ShapePoint "{6B22D72494AC8D99}" {
+    Position 36.08 0 9.725
+   }
+   ShapePoint "{6B22D72494AC87B6}" {
+    Position 36.577 0 9.671
+   }
+   ShapePoint "{6B22D72494AC8002}" {
+    Position 37.077 0 9.681
+   }
+   ShapePoint "{6B22D72494AD7A27}" {
+    Position 37.571 0 9.757
+   }
+   ShapePoint "{6B22D72494AD72B9}" {
+    Position 38.052 0 9.897
+   }
+   ShapePoint "{6B22D72494AD6CE8}" {
+    Position 38.518 0 10.077
+   }
+   ShapePoint "{6B22D72494AD691E}" {
+    Position 38.976 0 10.278
+   }
+   ShapePoint "{6B22D72494AD6358}" {
+    Position 39.881 0 10.699
+   }
+   ShapePoint "{6B22D72494AD5D57}" {
+    Position 40.788 0 11.121
+   }
+   ShapePoint "{6B22D72494AD577F}" {
+    Position 41.695 -0.159 11.542
+   }
+  }
+  {
+   RoadGeneratorEntity {
+    coords 0 0 0
+    AdjustHeightMap 1
+    AdjustHeightMapPriority 60
+    GenerateRoad 0
+    RoadClearance 0
+    RoadWidth 1.2
+    FalloffStartWidth 0.6
+    RoadFalloffWidth 1.5
+   }
+  }
+ }
+ "GZ_CanalWater_248164_-31186" {
+  coords 0.811 -25.864 271.965
+  Points {
+   ShapePoint "{6B22DBE78E82970D}" {
+   }
+   ShapePoint "{6B22DBE78E828FA5}" {
+    Position 0.59 -0.017 0.494
+   }
+   ShapePoint "{6B22DBE78E828A0A}" {
+    Position 0.967 -0.029 0.823
+   }
+   ShapePoint "{6B22DBE78E828923}" {
+    Position 1.328 -0.042 1.169
+   }
+   ShapePoint "{6B22DBE78E828432}" {
+    Position 1.674 -0.054 1.53
+   }
+   ShapePoint "{6B22DBE78E828372}" {
+    Position 2.004 -0.066 1.905
+   }
+   ShapePoint "{6B22DBE78E837E95}" {
+    Position 2.647 -0.092 2.67
+   }
+   ShapePoint "{6B22DBE78E837DDD}" {
+    Position 3.291 -0.119 3.435
+   }
+   ShapePoint "{6B22DBE78E837B1C}" {
+    Position 3.934 -0.147 4.199
+   }
+   ShapePoint "{6B22DBE78E837642}" {
+    Position 4.578 -0.174 4.965
+   }
+   ShapePoint "{6B22DBE78E837582}" {
+    Position 5.221 -0.2 5.73
+   }
+   ShapePoint "{6B22DBE78E8370C8}" {
+    Position 5.865 -0.225 6.495
+   }
+   ShapePoint "{6B22DBE78E836E16}" {
+    Position 6.508 -0.251 7.26
+   }
+   ShapePoint "{6B22DBE78E836D45}" {
+    Position 7.152 -0.277 8.025
+   }
+   ShapePoint "{6B22DBE78E83687C}" {
+    Position 7.796 -0.307 8.791
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7256732308700038"
+   }
+  }
+ }
+ GZ_CanalWater_214016_6750 {
+  coords 214.915 -28.249 376.231
+  Points {
+   ShapePoint "{6B22DE5762F82122}" {
+   }
+   ShapePoint "{6B22DE5762F80EB8}" {
+    Position -0.708 0.018 -0.706
+   }
+   ShapePoint "{6B22DE5762F80A7D}" {
+    Position -1.415 0.035 -1.413
+   }
+   ShapePoint "{6B22DE5762F806BD}" {
+    Position -1.761 0.042 -1.774
+   }
+   ShapePoint "{6B22DE5762F80537}" {
+    Position -2.091 0.049 -2.15
+   }
+   ShapePoint "{6B22DE5762F801AC}" {
+    Position -2.735 0.062 -2.914
+   }
+   ShapePoint "{6B22DE5762F8FC4A}" {
+    Position -3.048 0.069 -3.304
+   }
+   ShapePoint "{6B22DE5762F8F8C5}" {
+    Position -3.344 0.077 -3.707
+   }
+   ShapePoint "{6B22DE5762F8F76C}" {
+    Position -3.918 0.093 -4.525
+   }
+   ShapePoint "{6B22DE5762F8F3EE}" {
+    Position -4.492 0.113 -5.343
+   }
+   ShapePoint "{6B22DE5762F8EE81}" {
+    Position -5.067 0.131 -6.162
+   }
+   ShapePoint "{6B22DE5762F8ED06}" {
+    Position -5.372 0.14 -6.558
+   }
+   ShapePoint "{6B22DE5762F8E9BE}" {
+    Position -5.71 0.149 -6.926
+   }
+   ShapePoint "{6B22DE5762F8E430}" {
+    Position -6.078 0.158 -7.264
+   }
+   ShapePoint "{6B22DE5762F8E0E0}" {
+    Position -6.475 0.166 -7.568
+   }
+   ShapePoint "{6B22DE5762F8DF43}" {
+    Position -6.897 0.173 -7.836
+   }
+   ShapePoint "{6B22DE5762F8DBD0}" {
+    Position -7.34 0.181 -8.066
+   }
+   ShapePoint "{6B22DE5762F8D67B}" {
+    Position -7.798 0.189 -8.267
+   }
+   ShapePoint "{6B22DE5762F96E5E}" {
+    Position -8.264 0.197 -8.448
+   }
+   ShapePoint "{6B22DE5762F96ABF}" {
+    Position -9.204 0.215 -8.789
+   }
+   ShapePoint "{6B22DE5762F96920}" {
+    Position -10.144 0.234 -9.13
+   }
+   ShapePoint "{6B22DE5762F965C1}" {
+    Position -11.084 0.249 -9.471
+   }
+   ShapePoint "{6B22DE5762F96034}" {
+    Position -11.557 0.257 -9.632
+   }
+   ShapePoint "{6B22DE5762F95CEE}" {
+    Position -12.037 0.265 -9.771
+   }
+   ShapePoint "{6B22DE5762F95B67}" {
+    Position -12.522 0.277 -9.889
+   }
+   ShapePoint "{6B22DE5762F95607}" {
+    Position -13.012 0.288 -9.986
+   }
+   ShapePoint "{6B22DE5762F95286}" {
+    Position -13.507 0.297 -10.061
+   }
+   ShapePoint "{6B22DE5762F9513D}" {
+    Position -14.004 0.308 -10.115
+   }
+   ShapePoint "{6B22DE5762F94DBD}" {
+    Position -14.503 0.314 -10.148
+   }
+   ShapePoint "{6B22DE5762F949FE}" {
+    Position -15.003 0.321 -10.158
+   }
+   ShapePoint "{6B22DE5762F944AB}" {
+    Position -15.503 0.325 -10.146
+   }
+   ShapePoint "{6B22DE5762F9432E}" {
+    Position -16.002 0.329 -10.113
+   }
+   ShapePoint "{6B22DE5762F93FCB}" {
+    Position -16.997 0.334 -10.024
+   }
+   ShapePoint "{6B22DE5762F93A18}" {
+    Position -17.994 0.333 -9.936
+   }
+   ShapePoint "{6B22DE5762F936AA}" {
+    Position -18.991 0.323 -9.848
+   }
+   ShapePoint "{6B22DE5762F93533}" {
+    Position -19.987 0.311 -9.76
+   }
+   ShapePoint "{6B22DE5762F931D2}" {
+    Position -20.983 0.298 -9.671
+   }
+   ShapePoint "{6B22DE5762F92C6E}" {
+    Position -21.979 0.292 -9.583
+   }
+   ShapePoint "{6B22DE5762F92B1B}" {
+    Position -22.973 0.3 -9.495
+   }
+   ShapePoint "{6B22DE5762F927A9}" {
+    Position -23.969 0.32 -9.408
+   }
+   ShapePoint "{6B22DE5762F9224B}" {
+    Position -24.965 0.341 -9.319
+   }
+   ShapePoint "{6B22DE5762F91EA0}" {
+    Position -25.462 0.348 -9.264
+   }
+   ShapePoint "{6B22DE5762F91D3A}" {
+    Position -25.956 0.356 -9.187
+   }
+   ShapePoint "{6B22DE5762F919AF}" {
+    Position -26.446 0.361 -9.09
+   }
+   ShapePoint "{6B22DE5762F9142F}" {
+    Position -26.932 0.365 -8.97
+   }
+   ShapePoint "{6B22DE5762F91068}" {
+    Position -27.898 0.376 -8.71
+   }
+   ShapePoint "{6B22DE5762F90D8A}" {
+    Position -28.862 0.389 -8.45
+   }
+   ShapePoint "{6B22DE5762F909F9}" {
+    Position -29.828 0.401 -8.19
+   }
+   ShapePoint "{6B22DE5762F90474}" {
+    Position -30.794 0.411 -7.93
+   }
+   ShapePoint "{6B22DE5762F90323}" {
+    Position -31.76 0.419 -7.67
+   }
+   ShapePoint "{6B22DE5762F9FFB5}" {
+    Position -32.725 0.426 -7.411
+   }
+   ShapePoint "{6B22DE5762F9FA0E}" {
+    Position -33.213 0.432 -7.302
+   }
+   ShapePoint "{6B22DE5762F9F675}" {
+    Position -33.708 0.437 -7.236
+   }
+   ShapePoint "{6B22DE5762F9F18E}" {
+    Position -34.207 0.446 -7.213
+   }
+   ShapePoint "{6B22DE5762F9EC0F}" {
+    Position -34.706 0.455 -7.235
+   }
+   ShapePoint "{6B22DE5762F9E852}" {
+    Position -35.202 0.466 -7.289
+   }
+   ShapePoint "{6B22DE5762F9E4EA}" {
+    Position -35.697 0.476 -7.364
+   }
+   ShapePoint "{6B22DE5762F9E372}" {
+    Position -36.188 0.487 -7.46
+   }
+   ShapePoint "{6B22DE5762F9DE0C}" {
+    Position -36.674 0.498 -7.579
+   }
+   ShapePoint "{6B22DE5762F9DA87}" {
+    Position -37.639 0.52 -7.837
+   }
+   ShapePoint "{6B22DE5762F9D910}" {
+    Position -38.605 0.54 -8.094
+   }
+   ShapePoint "{6B22DE5762F9D532}" {
+    Position -39.572 0.559 -8.352
+   }
+   ShapePoint "{6B22DE5762F9D1D8}" {
+    Position -40.052 0.569 -8.492
+   }
+   ShapePoint "{6B22DE5762F9CC54}" {
+    Position -40.525 0.579 -8.652
+   }
+   ShapePoint "{6B22DE5762F9C8F7}" {
+    Position -40.991 0.589 -8.832
+   }
+   ShapePoint "{6B22DE5762F9C745}" {
+    Position -41.448 0.6 -9.033
+   }
+   ShapePoint "{6B22DE5762F9C3C0}" {
+    Position -41.897 0.611 -9.254
+   }
+   ShapePoint "{6B22DE5762F9BE4A}" {
+    Position -42.336 0.622 -9.494
+   }
+   ShapePoint "{6B22DE5762F9BAEB}" {
+    Position -42.763 0.634 -9.753
+   }
+   ShapePoint "{6B22DE5762F9B969}" {
+    Position -43.179 0.646 -10.03
+   }
+   ShapePoint "{6B22DE5762F9B5EB}" {
+    Position -43.582 0.659 -10.325
+   }
+   ShapePoint "{6B22DE5762F9B045}" {
+    Position -43.972 0.672 -10.637
+   }
+   ShapePoint "{6B22DE5762F9AC94}" {
+    Position -44.739 0.697 -11.279
+   }
+   ShapePoint "{6B22DE5762F9A9F5}" {
+    Position -45.505 0.72 -11.921
+   }
+   ShapePoint "{6B22DE5762F9A45A}" {
+    Position -46.271 0.743 -12.563
+   }
+   ShapePoint "{6B22DE5762F9A0F9}" {
+    Position -47.038 0.765 -13.205
+   }
+   ShapePoint "{6B22DE5762F99F31}" {
+    Position -47.805 0.784 -13.847
+   }
+   ShapePoint "{6B22DE5762F99BA0}" {
+    Position -48.195 0.793 -14.16
+   }
+   ShapePoint "{6B22DE5762F99626}" {
+    Position -48.598 0.801 -14.455
+   }
+   ShapePoint "{6B22DE5762F992C7}" {
+    Position -49.014 0.81 -14.733
+   }
+   ShapePoint "{6B22DE5762F9914B}" {
+    Position -49.441 0.818 -14.991
+   }
+   ShapePoint "{6B22DE5762F98DDC}" {
+    Position -49.88 0.828 -15.231
+   }
+   ShapePoint "{6B22DE5762F98834}" {
+    Position -50.329 0.838 -15.452
+   }
+   ShapePoint "{6B22DE5762F9849C}" {
+    Position -50.787 0.845 -15.653
+   }
+   ShapePoint "{6B22DE5762F98305}" {
+    Position -51.253 0.853 -15.834
+   }
+   ShapePoint "{6B22DE5762FA7FA8}" {
+    Position -51.726 0.86 -15.994
+   }
+   ShapePoint "{6B22DE5762FA78E0}" {
+    Position -52.206 0.865 -16.133
+   }
+   ShapePoint "{6B22DE5762FA7485}" {
+    Position -52.692 0.868 -16.252
+   }
+   ShapePoint "{6B22DE5762FA7093}" {
+    Position -53.183 0.871 -16.349
+   }
+   ShapePoint "{6B22DE5762FA6F09}" {
+    Position -53.677 0.872 -16.424
+   }
+   ShapePoint "{6B22DE5762FA6B9D}" {
+    Position -54.174 0.873 -16.478
+   }
+   ShapePoint "{6B22DE5762FA6610}" {
+    Position -54.674 0.873 -16.511
+   }
+   ShapePoint "{6B22DE5762FA62A1}" {
+    Position -55.173 0.874 -16.521
+   }
+   ShapePoint "{6B22DE5762FA5DF4}" {
+    Position -56.173 0.873 -16.52
+   }
+   ShapePoint "{6B22DE5762FA59A9}" {
+    Position -57.173 0.87 -16.52
+   }
+   ShapePoint "{6B22DE5762FA55F7}" {
+    Position -58.173 0.866 -16.519
+   }
+   ShapePoint "{6B22DE5762FA5073}" {
+    Position -58.673 0.863 -16.529
+   }
+   ShapePoint "{6B22DE5762FA4CE3}" {
+    Position -59.172 0.86 -16.561
+   }
+   ShapePoint "{6B22DE5762FA4B47}" {
+    Position -59.669 0.857 -16.615
+   }
+   ShapePoint "{6B22DE5762FA47BC}" {
+    Position -60.163 0.854 -16.69
+   }
+   ShapePoint "{6B22DE5762FA423C}" {
+    Position -60.653 0.852 -16.788
+   }
+   ShapePoint "{6B22DE5762FA3EAF}" {
+    Position -61.139 0.85 -16.906
+   }
+   ShapePoint "{6B22DE5762FA3D39}" {
+    Position -62.105 0.845 -17.164
+   }
+   ShapePoint "{6B22DE5762FA3995}" {
+    Position -63.072 0.84 -17.422
+   }
+   ShapePoint "{6B22DE5762FA340B}" {
+    Position -64.038 0.833 -17.68
+   }
+   ShapePoint "{6B22DE5762FA308A}" {
+    Position -65.004 0.826 -17.938
+   }
+   ShapePoint "{6B22DE5762FA2CEE}" {
+    Position -65.97 0.804 -18.195
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7838271940810145"
+   }
+  }
+ }
+ GZ_CanalWater_214031_33177 {
+  coords 214.207 -28.231 375.524
+  Points {
+   ShapePoint "{6B22DE5762FAF2E4}" {
+   }
+   ShapePoint "{6B22DE5762FAEE95}" {
+    Position -0.742 0 0.743
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7762057340918623"
+   }
+  }
+ }
+ GZ_CanalWater_214032_47431 {
+  coords 150.876 -27.416 358.551
+  Points {
+   ShapePoint "{6B22DE5762FACF67}" {
+   }
+   ShapePoint "{6B22DE5762FACB87}" {
+    Position -0.271 0 1.015
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7399161269270770"
+   }
+  }
+ }
+ GZ_CanalWater_214037_61553 {
+  coords 100.292 -27.41 335.168
+  Points {
+   ShapePoint "{6B22DE5762FBE75C}" {
+   }
+   ShapePoint "{6B22DE5762FBE360}" {
+    Position -0.94 0.019 -0.341
+   }
+   ShapePoint "{6B22DE5762FBDFEE}" {
+    Position -1.298 0.019 0.646
+   }
+   ShapePoint "{6B22DE5762FBDA75}" {
+    Position -1.637 -0.028 1.563
+   }
+   ShapePoint "{6B22DE5762FBD920}" {
+    Position -1.978 -0.072 2.477
+   }
+   ShapePoint "{6B22DE5762FBD5BE}" {
+    Position -2.321 -0.109 3.391
+   }
+   ShapePoint "{6B22DE5762FBD06F}" {
+    Position -2.664 -0.139 4.305
+   }
+   ShapePoint "{6B22DE5762FBCCFA}" {
+    Position -2.82 -0.152 4.754
+   }
+   ShapePoint "{6B22DE5762FBCB98}" {
+    Position -2.964 -0.165 5.233
+   }
+   ShapePoint "{6B22DE5762FBC636}" {
+    Position -3.08 -0.177 5.694
+   }
+   ShapePoint "{6B22DE5762FBC075}" {
+    Position -3.18 -0.19 6.184
+   }
+   ShapePoint "{6B22DE5762FBBC74}" {
+    Position -3.242 -0.201 6.656
+   }
+   ShapePoint "{6B22DE5762FBBB09}" {
+    Position -3.265 -0.213 7.155
+   }
+   ShapePoint "{6B22DE5762FBB7A7}" {
+    Position -3.254 -0.224 7.631
+   }
+   ShapePoint "{6B22DE5762FBB25D}" {
+    Position -3.223 -0.234 8.106
+   }
+   ShapePoint "{6B22DE5762FBB10B}" {
+    Position -3.167 -0.247 8.603
+   }
+   ShapePoint "{6B22DE5762FBAD95}" {
+    Position -3.091 -0.259 9.097
+   }
+   ShapePoint "{6B22DE5762FBA83D}" {
+    Position -2.916 -0.28 10.081
+   }
+   ShapePoint "{6B22DE5762FBA4B6}" {
+    Position -2.741 -0.304 11.065
+   }
+   ShapePoint "{6B22DE5762FBA35A}" {
+    Position -2.664 -0.315 11.559
+   }
+   ShapePoint "{6B22DE5762FB9FA5}" {
+    Position -2.609 -0.327 12.056
+   }
+   ShapePoint "{6B22DE5762FB9A5E}" {
+    Position -2.576 -0.335 12.554
+   }
+   ShapePoint "{6B22DE5762FB96E2}" {
+    Position -2.564 -0.343 13.054
+   }
+   ShapePoint "{6B22DE5762FB8E8C}" {
+    Position -2.575 -0.352 13.554
+   }
+   ShapePoint "{6B22DE5762FB8D24}" {
+    Position -2.607 -0.36 14.053
+   }
+   ShapePoint "{6B22DE5762FB89C8}" {
+    Position -2.693 -0.38 15.049
+   }
+   ShapePoint "{6B22DE5762FB846A}" {
+    Position -2.779 -0.394 16.045
+   }
+   ShapePoint "{6B22DE5762FB80FA}" {
+    Position -2.864 -0.406 17.041
+   }
+   ShapePoint "{6B22DE5762FC7F95}" {
+    Position -2.95 -0.428 18.038
+   }
+   ShapePoint "{6B22DE5762FC7A3D}" {
+    Position -3.036 -0.446 19.034
+   }
+   ShapePoint "{6B22DE5762FC7643}" {
+    Position -3.122 -0.462 20.03
+   }
+   ShapePoint "{6B22DE5762FC72B7}" {
+    Position -3.208 -0.477 21.026
+   }
+   ShapePoint "{6B22DE5762FC716B}" {
+    Position -3.294 -0.498 22.022
+   }
+   ShapePoint "{6B22DE5762FC6DE6}" {
+    Position -3.38 -0.512 23.018
+   }
+   ShapePoint "{6B22DE5762FC6864}" {
+    Position -3.465 -0.518 24.014
+   }
+   ShapePoint "{6B22DE5762FCF45E}" {
+    Position -3.551 -0.519 25.01
+   }
+   ShapePoint "{6B22DE5762FCF07A}" {
+    Position -3.641 -0.519 26.056
+   }
+   ShapePoint "{6B22DE5762FCECC1}" {
+    Position -2.645 -0.528 26.142
+   }
+   ShapePoint "{6B22DE5762FCEB1E}" {
+    Position -1.649 -0.527 26.228
+   }
+   ShapePoint "{6B22DE5762FCE7A1}" {
+    Position -1.152 -0.524 26.282
+   }
+   ShapePoint "{6B22DE5762FCE210}" {
+    Position -0.658 -0.521 26.357
+   }
+   ShapePoint "{6B22DE5762FCDE9C}" {
+    Position -0.167 -0.522 26.454
+   }
+   ShapePoint "{6B22DE5762FCDAEA}" {
+    Position 0.319 -0.523 26.572
+   }
+   ShapePoint "{6B22DE5762FCD977}" {
+    Position 0.799 -0.524 26.712
+   }
+   ShapePoint "{6B22DE5762FCD5F2}" {
+    Position 1.273 -0.525 26.872
+   }
+   ShapePoint "{6B22DE5762FCD09B}" {
+    Position 1.735 -0.532 27.062
+   }
+   ShapePoint "{6B22DE5762FCCF02}" {
+    Position 2.179 -0.539 27.293
+   }
+   ShapePoint "{6B22DE5762FCCBA9}" {
+    Position 2.606 -0.541 27.551
+   }
+   ShapePoint "{6B22DE5762FCC628}" {
+    Position 3.022 -0.542 27.829
+   }
+   ShapePoint "{6B22DE5762FCC2CA}" {
+    Position 3.843 -0.559 28.402
+   }
+   ShapePoint "{6B22DE5762FCC133}" {
+    Position 4.258 -0.562 28.678
+   }
+   ShapePoint "{6B22DE5762FCBDA3}" {
+    Position 4.686 -0.564 28.937
+   }
+   ShapePoint "{6B22DE5762FCB82D}" {
+    Position 5.552 -0.565 29.436
+   }
+   ShapePoint "{6B22DE5762FCB459}" {
+    Position 6.419 -0.577 29.935
+   }
+   ShapePoint "{6B22DE5762FCB0E5}" {
+    Position 7.286 -0.583 30.434
+   }
+   ShapePoint "{6B22DE5762FCAF6F}" {
+    Position 8.153 -0.604 30.933
+   }
+   ShapePoint "{6B22DE5762FCABB1}" {
+    Position 9.019 -0.622 31.432
+   }
+   ShapePoint "{6B22DE5762FCA618}" {
+    Position 9.886 -0.645 31.931
+   }
+   ShapePoint "{6B22DE5762FCA246}" {
+    Position 10.752 -0.667 32.429
+   }
+   ShapePoint "{6B22DE5762FC9EDA}" {
+    Position 11.618 -0.669 32.928
+   }
+   ShapePoint "{6B22DE5762FC9D7D}" {
+    Position 12.485 -0.685 33.427
+   }
+   ShapePoint "{6B22DE5762FC99EC}" {
+    Position 13.352 -0.7 33.926
+   }
+   ShapePoint "{6B22DE5762FC947D}" {
+    Position 14.218 -0.713 34.425
+   }
+   ShapePoint "{6B22DE5762FC90FA}" {
+    Position 14.646 -0.723 34.683
+   }
+   ShapePoint "{6B22DE5762FC8F69}" {
+    Position 15.062 -0.733 34.961
+   }
+   ShapePoint "{6B22DE5762FC8BEB}" {
+    Position 15.466 -0.746 35.256
+   }
+   ShapePoint "{6B22DE5762FC8674}" {
+    Position 15.856 -0.76 35.568
+   }
+   ShapePoint "{6B22DE5762FC82F1}" {
+    Position 16.232 -0.767 35.897
+   }
+   ShapePoint "{6B22DE5762FC8126}" {
+    Position 16.593 -0.773 36.242
+   }
+   ShapePoint "{6B22DE5762FD7DC8}" {
+    Position 17.302 -0.799 36.949
+   }
+   ShapePoint "{6B22DE5762FD783A}" {
+    Position 18.009 -0.813 37.655
+   }
+   ShapePoint "{6B22DE5762FD74C5}" {
+    Position 18.717 -0.843 38.361
+   }
+   ShapePoint "{6B22DE5762FD7334}" {
+    Position 19.425 -0.866 39.067
+   }
+   ShapePoint "{6B22DE5762FD6FD9}" {
+    Position 20.132 -0.871 39.772
+   }
+   ShapePoint "{6B22DE5762FD6A49}" {
+    Position 20.84 -0.89 40.479
+   }
+   ShapePoint "{6B22DE5762FD66AD}" {
+    Position 21.202 -0.906 40.825
+   }
+   ShapePoint "{6B22DE5762FD62D6}" {
+    Position 21.578 -0.923 41.154
+   }
+   ShapePoint "{6B22DE5762FD6152}" {
+    Position 22.344 -0.93 41.795
+   }
+   ShapePoint "{6B22DE5762FD5DC9}" {
+    Position 23.111 -0.937 42.436
+   }
+   ShapePoint "{6B22DE5762FD584F}" {
+    Position 23.877 -0.927 43.077
+   }
+   ShapePoint "{6B22DE5762FD54BA}" {
+    Position 24.645 -0.941 43.72
+   }
+   ShapePoint "{6B22DE5762FD534B}" {
+    Position 25.412 -0.991 44.362
+   }
+   ShapePoint "{6B22DE5762FD4FAB}" {
+    Position 26.175 -0.953 45.001
+   }
+   ShapePoint "{6B22DE5762FD4A11}" {
+    Position 26.942 -0.928 45.643
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7712348659708832"
+   }
+  }
+ }
+ GZ_CanalWater_214054_44403 {
+  coords 52.091 -27.318 346.633
+  Points {
+   ShapePoint "{6B22DE5762FE6A65}" {
+   }
+   ShapePoint "{6B22DE5762FE660B}" {
+    Position 0.644 0.005 0.765
+   }
+   ShapePoint "{6B22DE5762FE6261}" {
+    Position 0.989 0.014 1.125
+   }
+   ShapePoint "{6B22DE5762FE5EEA}" {
+    Position 1.38 0.024 1.438
+   }
+   ShapePoint "{6B22DE5762FE5D7B}" {
+    Position 1.801 0.034 1.706
+   }
+   ShapePoint "{6B22DE5762FE59B1}" {
+    Position 2.245 0.044 1.936
+   }
+   ShapePoint "{6B22DE5762FE5436}" {
+    Position 3.151 0.053 2.357
+   }
+   ShapePoint "{6B22DE5762FE50CE}" {
+    Position 4.058 0.066 2.778
+   }
+   ShapePoint "{6B22DE5762FE4F68}" {
+    Position 4.966 0.073 3.2
+   }
+   ShapePoint "{6B22DE5762FE4BB9}" {
+    Position 5.873 0.077 3.621
+   }
+   ShapePoint "{6B22DE5762FE465E}" {
+    Position 6.779 0.089 4.043
+   }
+   ShapePoint "{6B22DE5762FE42FC}" {
+    Position 7.686 0.09 4.464
+   }
+   ShapePoint "{6B22DE5762FE41A7}" {
+    Position 8.593 0.094 4.886
+   }
+   ShapePoint "{6B22DE5762FE3C47}" {
+    Position 9.5 0.097 5.307
+   }
+   ShapePoint "{6B22DE5762FE38E8}" {
+    Position 10.407 0.097 5.729
+   }
+   ShapePoint "{6B22DE5762FE3756}" {
+    Position 11.314 0.094 6.151
+   }
+   ShapePoint "{6B22DE5762FE33F9}" {
+    Position 12.221 0.087 6.572
+   }
+   ShapePoint "{6B22DE5762FE2E5D}" {
+    Position 13.128 0.079 6.994
+   }
+   ShapePoint "{6B22DE5762FE2AD9}" {
+    Position 14.035 0.069 7.415
+   }
+   ShapePoint "{6B22DE5762FE297F}" {
+    Position 14.942 0.055 7.837
+   }
+   ShapePoint "{6B22DE5762FE25F7}" {
+    Position 15.849 0.041 8.258
+   }
+   ShapePoint "{6B22DE5762FE20AE}" {
+    Position 16.756 0.022 8.68
+   }
+   ShapePoint "{6B22DE5762FE1F21}" {
+    Position 17.662 -0.001 9.101
+   }
+   ShapePoint "{6B22DE5762FE1BC6}" {
+    Position 18.569 -0.021 9.522
+   }
+   ShapePoint "{6B22DE5762FE1652}" {
+    Position 19.476 -0.045 9.944
+   }
+   ShapePoint "{6B22DE5762FE12F3}" {
+    Position 20.382 -0.075 10.365
+   }
+   ShapePoint "{6B22DE5762FE1167}" {
+    Position 21.289 -0.098 10.786
+   }
+   ShapePoint "{6B22DE5762FE0C14}" {
+    Position 22.195 -0.123 11.208
+   }
+   ShapePoint "{6B22DE5762FE08B9}" {
+    Position 23.102 -0.154 11.629
+   }
+   ShapePoint "{6B22DE5762FE04F2}" {
+    Position 24.008 -0.185 12.05
+   }
+   ShapePoint "{6B22DE5762FE039F}" {
+    Position 24.915 -0.214 12.472
+   }
+   ShapePoint "{6B22DE5762FEFE29}" {
+    Position 25.821 -0.241 12.893
+   }
+   ShapePoint "{6B22DE5762FEFAB5}" {
+    Position 26.279 -0.252 13.093
+   }
+   ShapePoint "{6B22DE5762FEF94D}" {
+    Position 26.745 -0.263 13.274
+   }
+   ShapePoint "{6B22DE5762FEF5ED}" {
+    Position 27.219 -0.277 13.434
+   }
+   ShapePoint "{6B22DE5762FEF1E2}" {
+    Position 27.699 -0.291 13.573
+   }
+   ShapePoint "{6B22DE5762FEEC74}" {
+    Position 28.184 -0.308 13.691
+   }
+   ShapePoint "{6B22DE5762FEE8E9}" {
+    Position 28.675 -0.325 13.788
+   }
+   ShapePoint "{6B22DE5762FEE772}" {
+    Position 29.168 -0.338 13.863
+   }
+   ShapePoint "{6B22DE5762FEE203}" {
+    Position 29.665 -0.351 13.917
+   }
+   ShapePoint "{6B22DE5762FEDE93}" {
+    Position 30.164 -0.363 13.949
+   }
+   ShapePoint "{6B22DE5762FEDD03}" {
+    Position 30.663 -0.375 13.959
+   }
+   ShapePoint "{6B22DE5762FED9A4}" {
+    Position 31.163 -0.386 13.948
+   }
+   ShapePoint "{6B22DE5762FED5A4}" {
+    Position 31.662 -0.397 13.914
+   }
+   ShapePoint "{6B22DE5762FED020}" {
+    Position 32.658 -0.425 13.826
+   }
+   ShapePoint "{6B22DE5762FECCCB}" {
+    Position 33.653 -0.442 13.738
+   }
+   ShapePoint "{6B22DE5762FECB33}" {
+    Position 34.649 -0.464 13.649
+   }
+   ShapePoint "{6B22DE5762FEC794}" {
+    Position 35.645 -0.479 13.561
+   }
+   ShapePoint "{6B22DE5762FEC216}" {
+    Position 36.144 -0.487 13.528
+   }
+   ShapePoint "{6B22DE5762FEBE72}" {
+    Position 36.644 -0.495 13.516
+   }
+   ShapePoint "{6B22DE5762FEBAC6}" {
+    Position 37.144 -0.506 13.526
+   }
+   ShapePoint "{6B22DE5762FEB907}" {
+    Position 37.642 -0.517 13.558
+   }
+   ShapePoint "{6B22DE5762FEB527}" {
+    Position 38.139 -0.525 13.612
+   }
+   ShapePoint "{6B22DE5762FEB1C9}" {
+    Position 38.633 -0.533 13.688
+   }
+   ShapePoint "{6B22DE5762FEAC2F}" {
+    Position 39.618 -0.546 13.86
+   }
+   ShapePoint "{6B22DE5762FEA8B4}" {
+    Position 40.603 -0.558 14.032
+   }
+   ShapePoint "{6B22DE5762FEA73A}" {
+    Position 41.588 -0.574 14.205
+   }
+   ShapePoint "{6B22DE5762FF3461}" {
+    Position 42.573 -0.59 14.377
+   }
+   ShapePoint "{6B22DE5762FF318E}" {
+    Position 43.067 -0.596 14.452
+   }
+   ShapePoint "{6B22DE5762FF2A4C}" {
+    Position 43.564 -0.603 14.506
+   }
+   ShapePoint "{6B22DE5762FF269B}" {
+    Position 44.56 -0.612 14.592
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7897120481933701"
+   }
+  }
+ }
+ "GZ_CanalWater_214063_-30607" {
+  coords 52.091 -27.318 346.633
+  Points {
+   ShapePoint "{6B22DE5762FFF939}" {
+   }
+   ShapePoint "{6B22DE5762FFF525}" {
+    Position -0.644 -0.005 -0.765
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7710498410107340"
+   }
+  }
+ }
+ GZ_CanalWater_214064_31500 {
+  coords 52.091 -27.318 346.633
+  Points {
+   ShapePoint "{6B22DE5762FFD28A}" {
+   }
+   ShapePoint "{6B22DE5762FFCEAA}" {
+    Position -0.803 0 0.676
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7070064525029326"
+   }
+  }
+ }
+ "GZ_CanalWater_214073_-23769" {
+  coords 1.358 -26.71 315.575
+  Points {
+   ShapePoint "{6B22DE5762F08325}" {
+   }
+   ShapePoint "{6B22DE5762F17C24}" {
+    Position 0.724 0 0.263
+   }
+   ShapePoint "{6B22DE5762F17875}" {
+    Position 1.664 0 0.603
+   }
+   ShapePoint "{6B22DE5762F174AA}" {
+    Position 2.604 0 0.944
+   }
+   ShapePoint "{6B22DE5762F17329}" {
+    Position 3.543 0 1.285
+   }
+   ShapePoint "{6B22DE5762F16FC9}" {
+    Position 4.483 0 1.626
+   }
+   ShapePoint "{6B22DE5762F16A45}" {
+    Position 5.423 0 1.967
+   }
+   ShapePoint "{6B22DE5762F166EE}" {
+    Position 6.363 0 2.308
+   }
+   ShapePoint "{6B22DE5762F165A9}" {
+    Position 7.304 0 2.649
+   }
+   ShapePoint "{6B22DE5762F1604E}" {
+    Position 8.244 0 2.99
+   }
+   ShapePoint "{6B22DE5762F15F0A}" {
+    Position 9.184 0 3.331
+   }
+   ShapePoint "{6B22DE5762F15B96}" {
+    Position 9.65 0 3.512
+   }
+   ShapePoint "{6B22DE5762F15610}" {
+    Position 10.108 0 3.713
+   }
+   ShapePoint "{6B22DE5762F152A2}" {
+    Position 11.014 0 4.134
+   }
+   ShapePoint "{6B22DE5762F1D448}" {
+    Position 11.921 0 4.556
+   }
+   ShapePoint "{6B22DE5762F1D031}" {
+    Position 12.828 0 4.977
+   }
+   ShapePoint "{6B22DE5762F1CCBC}" {
+    Position 13.734 0 5.399
+   }
+   ShapePoint "{6B22DE5762F1CB31}" {
+    Position 14.192 0 5.6
+   }
+   ShapePoint "{6B22DE5762F1C7CE}" {
+    Position 14.658 0 5.781
+   }
+   ShapePoint "{6B22DE5762F1C246}" {
+    Position 15.131 0 5.942
+   }
+   ShapePoint "{6B22DE5762F1BE37}" {
+    Position 15.612 0 6.08
+   }
+   ShapePoint "{6B22DE5762F1BABD}" {
+    Position 16.097 0 6.199
+   }
+   ShapePoint "{6B22DE5762F1B933}" {
+    Position 16.588 0 6.296
+   }
+   ShapePoint "{6B22DE5762F1B5D5}" {
+    Position 17.573 0 6.468
+   }
+   ShapePoint "{6B22DE5762F1B057}" {
+    Position 18.558 0 6.641
+   }
+   ShapePoint "{6B22DE5762F1ACFD}" {
+    Position 19.048 0 6.738
+   }
+   ShapePoint "{6B22DE5762F1AB7E}" {
+    Position 19.534 0 6.857
+   }
+   ShapePoint "{6B22DE5762F1A616}" {
+    Position 20.501 0 7.114
+   }
+   ShapePoint "{6B22DE5762F1A2AE}" {
+    Position 21.467 0 7.371
+   }
+   ShapePoint "{6B22DE5762F1A14B}" {
+    Position 22.433 0 7.629
+   }
+   ShapePoint "{6B22DE5762F19DB4}" {
+    Position 23.399 0 7.887
+   }
+   ShapePoint "{6B22DE5762F19851}" {
+    Position 24.365 0 8.145
+   }
+   ShapePoint "{6B22DE5762F194CD}" {
+    Position 25.332 0 8.403
+   }
+   ShapePoint "{6B22DE5762F19353}" {
+    Position 26.298 0 8.66
+   }
+   ShapePoint "{6B22DE5762F18FD0}" {
+    Position 27.264 0 8.918
+   }
+   ShapePoint "{6B22DE5762F18A76}" {
+    Position 28.23 0 9.176
+   }
+   ShapePoint "{6B22DE5762F18901}" {
+    Position 29.196 0 9.434
+   }
+   ShapePoint "{6B22DE5762F182E0}" {
+    Position 30.162 0 9.691
+   }
+   ShapePoint "{6B22DE5762F1815E}" {
+    Position 31.128 0 9.949
+   }
+   ShapePoint "{6B22DE5762F27DD0}" {
+    Position 31.616 0 10.057
+   }
+   ShapePoint "{6B22DE5762F2786C}" {
+    Position 32.112 0 10.121
+   }
+   ShapePoint "{6B22DE5762F274E2}" {
+    Position 32.611 0 10.143
+   }
+   ShapePoint "{6B22DE5762F27385}" {
+    Position 33.111 0 10.12
+   }
+   ShapePoint "{6B22DE5762F26E1D}" {
+    Position 34.106 0 10.032
+   }
+   ShapePoint "{6B22DE5762F26A8B}" {
+    Position 34.603 0 9.977
+   }
+   ShapePoint "{6B22DE5762F266FD}" {
+    Position 35.097 0 9.901
+   }
+   ShapePoint "{6B22DE5762F26579}" {
+    Position 35.583 0 9.835
+   }
+   ShapePoint "{6B22DE5762F261D7}" {
+    Position 36.082 0 9.811
+   }
+   ShapePoint "{6B22DE5762F25C57}" {
+    Position 36.571 0 9.83
+   }
+   ShapePoint "{6B22DE5762F258D7}" {
+    Position 37.058 0 9.889
+   }
+   ShapePoint "{6B22DE5762F25764}" {
+    Position 37.549 0 9.983
+   }
+   ShapePoint "{6B22DE5762F253EB}" {
+    Position 38.036 0 10.097
+   }
+   ShapePoint "{6B22DE5762F24E43}" {
+    Position 38.507 0 10.23
+   }
+   ShapePoint "{6B22DE5762F24AD3}" {
+    Position 38.982 0 10.386
+   }
+   ShapePoint "{6B22DE5762F2490B}" {
+    Position 39.441 -0 10.558
+   }
+   ShapePoint "{6B22DE5762F24560}" {
+    Position 39.901 -0.001 10.754
+   }
+   ShapePoint "{6B22DE5762F2EC7C}" {
+    Position 40.804 -0.003 11.161
+   }
+   ShapePoint "{6B22DE5762F2E8CA}" {
+    Position 41.698 -0.01 11.561
+   }
+   ShapePoint "{6B22DE5762F2E70C}" {
+    Position 42.61 -0.15 11.971
+   }
+   ShapePoint "{6B22DE5762F2E390}" {
+    Position 43.513 -0.224 12.387
+   }
+   ShapePoint "{6B22DE5762F2DE1C}" {
+    Position 44.416 -0.235 12.808
+   }
+   ShapePoint "{6B22DE5762F2DA9C}" {
+    Position 45.322 -0.231 13.229
+   }
+   ShapePoint "{6B22DE5762F2D903}" {
+    Position 46.229 -0.24 13.651
+   }
+   ShapePoint "{6B22DE5762F2D590}" {
+    Position 46.667 -0.248 13.891
+   }
+   ShapePoint "{6B22DE5762F2D009}" {
+    Position 47.071 -0.258 14.186
+   }
+   ShapePoint "{6B22DE5762F2CC98}" {
+    Position 47.432 -0.268 14.531
+   }
+   ShapePoint "{6B22DE5762F2CB09}" {
+    Position 47.745 -0.278 14.92
+   }
+   ShapePoint "{6B22DE5762F2C774}" {
+    Position 48.058 -0.287 15.309
+   }
+   ShapePoint "{6B22DE5762F2C3D6}" {
+    Position 48.419 -0.296 15.654
+   }
+   ShapePoint "{6B22DE5762F2BE10}" {
+    Position 48.822 -0.302 15.949
+   }
+   ShapePoint "{6B22DE5762F2BA97}" {
+    Position 49.261 -0.308 16.189
+   }
+   ShapePoint "{6B22DE5762F2B6C1}" {
+    Position 49.727 -0.311 16.369
+   }
+   ShapePoint "{6B22DE5762F2B54A}" {
+    Position 50.212 -0.314 16.488
+   }
+   ShapePoint "{6B22DE5762F2B1B8}" {
+    Position 50.706 -0.316 16.563
+   }
+   ShapePoint "{6B22DE5762F2AC2B}" {
+    Position 51.202 -0.318 16.617
+   }
+   ShapePoint "{6B22DE5762F2A887}" {
+    Position 52.199 -0.32 16.703
+   }
+   ShapePoint "{6B22DE5762F2A71B}" {
+    Position 53.195 -0.322 16.789
+   }
+   ShapePoint "{6B22DE5762F2A363}" {
+    Position 54.192 -0.33 16.875
+   }
+   ShapePoint "{6B22DE5762F29FD4}" {
+    Position 55.188 -0.338 16.961
+   }
+   ShapePoint "{6B22DE5762F29A46}" {
+    Position 56.184 -0.339 17.047
+   }
+   ShapePoint "{6B22DE5762F296C9}" {
+    Position 57.18 -0.335 17.134
+   }
+   ShapePoint "{6B22DE5762F2951C}" {
+    Position 57.679 -0.332 17.166
+   }
+   ShapePoint "{6B22DE5762F29170}" {
+    Position 58.179 -0.329 17.176
+   }
+   ShapePoint "{6B22DE5762F28C0A}" {
+    Position 58.679 -0.328 17.165
+   }
+   ShapePoint "{6B22DE5762F2887A}" {
+    Position 59.178 -0.328 17.131
+   }
+   ShapePoint "{6B22DE5762F284FD}" {
+    Position 59.675 -0.328 17.076
+   }
+   ShapePoint "{6B22DE5762F2835F}" {
+    Position 60.169 -0.328 17
+   }
+   ShapePoint "{6B22DE5762F37FD5}" {
+    Position 60.659 -0.329 16.902
+   }
+   ShapePoint "{6B22DE5762F37BF7}" {
+    Position 61.145 -0.33 16.782
+   }
+   ShapePoint "{6B22DE5762F37689}" {
+    Position 62.11 -0.33 16.522
+   }
+   ShapePoint "{6B22DE5762F372EB}" {
+    Position 63.075 -0.33 16.262
+   }
+   ShapePoint "{6B22DE5762F37129}" {
+    Position 64.041 -0.333 16.002
+   }
+   ShapePoint "{6B22DE5762F36D86}" {
+    Position 65.007 -0.337 15.743
+   }
+   ShapePoint "{6B22DE5762F3680C}" {
+    Position 65.972 -0.337 15.483
+   }
+   ShapePoint "{6B22DE5762F36469}" {
+    Position 66.457 -0.334 15.363
+   }
+   ShapePoint "{6B22DE5762F360ED}" {
+    Position 66.948 -0.332 15.266
+   }
+   ShapePoint "{6B22DE5762F35F24}" {
+    Position 67.442 -0.331 15.189
+   }
+   ShapePoint "{6B22DE5762F35B9D}" {
+    Position 67.939 -0.33 15.134
+   }
+   ShapePoint "{6B22DE5762F35605}" {
+    Position 68.438 -0.33 15.101
+   }
+   ShapePoint "{6B22DE5762F35271}" {
+    Position 68.938 -0.331 15.089
+   }
+   ShapePoint "{6B22DE5762F35109}" {
+    Position 69.938 -0.332 15.088
+   }
+   ShapePoint "{6B22DE5762F34D61}" {
+    Position 70.938 -0.334 15.087
+   }
+   ShapePoint "{6B22DE5762F349E1}" {
+    Position 71.438 -0.336 15.097
+   }
+   ShapePoint "{6B22DE5762F34436}" {
+    Position 71.937 -0.338 15.129
+   }
+   ShapePoint "{6B22DE5762F340DD}" {
+    Position 72.933 -0.347 15.215
+   }
+   ShapePoint "{6B22DE5762F33CFC}" {
+    Position 73.929 -0.355 15.302
+   }
+   ShapePoint "{6B22DE5762F33B7F}" {
+    Position 74.926 -0.365 15.388
+   }
+   ShapePoint "{6B22DE5762F337E8}" {
+    Position 75.922 -0.373 15.474
+   }
+   ShapePoint "{6B22DE5762F33268}" {
+    Position 76.42 -0.377 15.506
+   }
+   ShapePoint "{6B22DE5762F32F4D}" {
+    Position 76.92 -0.381 15.516
+   }
+   ShapePoint "{6B22DE5762F32BB7}" {
+    Position 77.42 -0.386 15.494
+   }
+   ShapePoint "{6B22DE5762F32611}" {
+    Position 77.915 -0.391 15.429
+   }
+   ShapePoint "{6B22DE5762F3225C}" {
+    Position 78.403 -0.396 15.32
+   }
+   ShapePoint "{6B22DE5762F31EC8}" {
+    Position 78.879 -0.401 15.169
+   }
+   ShapePoint "{6B22DE5762F31D31}" {
+    Position 79.352 -0.401 15.008
+   }
+   ShapePoint "{6B22DE5762F319CA}" {
+    Position 79.832 -0.402 14.868
+   }
+   ShapePoint "{6B22DE5762F3143A}" {
+    Position 80.317 -0.397 14.748
+   }
+   ShapePoint "{6B22DE5762F310B5}" {
+    Position 80.807 -0.392 14.65
+   }
+   ShapePoint "{6B22DE5762F30F1F}" {
+    Position 81.301 -0.385 14.573
+   }
+   ShapePoint "{6B22DE5762F30BA2}" {
+    Position 81.797 -0.379 14.518
+   }
+   ShapePoint "{6B22DE5762F3B5C4}" {
+    Position 82.297 -0.378 14.485
+   }
+   ShapePoint "{6B22DE5762F3B1F6}" {
+    Position 82.797 -0.376 14.474
+   }
+   ShapePoint "{6B22DE5762F3AC09}" {
+    Position 83.297 -0.381 14.484
+   }
+   ShapePoint "{6B22DE5762F3A88B}" {
+    Position 83.796 -0.385 14.516
+   }
+   ShapePoint "{6B22DE5762F3A4EC}" {
+    Position 84.294 -0.393 14.57
+   }
+   ShapePoint "{6B22DE5762F3A335}" {
+    Position 84.788 -0.401 14.646
+   }
+   ShapePoint "{6B22DE5762F39FB4}" {
+    Position 85.278 -0.411 14.743
+   }
+   ShapePoint "{6B22DE5762F39A13}" {
+    Position 85.763 -0.421 14.861
+   }
+   ShapePoint "{6B22DE5762F39693}" {
+    Position 86.243 -0.431 15
+   }
+   ShapePoint "{6B22DE5762F392EA}" {
+    Position 86.717 -0.441 15.161
+   }
+   ShapePoint "{6B22DE5762F3916B}" {
+    Position 87.656 -0.464 15.502
+   }
+   ShapePoint "{6B22DE5762F38DB0}" {
+    Position 88.596 -0.49 15.843
+   }
+   ShapePoint "{6B22DE5762F3883F}" {
+    Position 89.536 -0.512 16.184
+   }
+   ShapePoint "{6B22DE5762F38491}" {
+    Position 90.476 -0.527 16.525
+   }
+   ShapePoint "{6B22DE5762F38312}" {
+    Position 91.416 -0.543 16.866
+   }
+   ShapePoint "{6B22DE5762F47F8D}" {
+    Position 92.356 -0.564 17.207
+   }
+   ShapePoint "{6B22DE5762F47BF7}" {
+    Position 93.296 -0.593 17.548
+   }
+   ShapePoint "{6B22DE5762F4763C}" {
+    Position 94.236 -0.623 17.889
+   }
+   ShapePoint "{6B22DE5762F4728A}" {
+    Position 95.175 -0.648 18.23
+   }
+   ShapePoint "{6B22DE5762F46E83}" {
+    Position 96.114 -0.658 18.57
+   }
+   ShapePoint "{6B22DE5762F46AEB}" {
+    Position 97.053 -0.661 18.911
+   }
+   ShapePoint "{6B22DE5762F4695D}" {
+    Position 97.994 -0.681 19.253
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7891513973726805"
+   }
+  }
+ }
+ "GZ_CanalWater_214124_-27892" {
+  coords 214.914 -28.249 376.23
+  Points {
+   ShapePoint "{6B22DE5762C8C2C5}" {
+   }
+   ShapePoint "{6B22DE5762C8BD69}" {
+    Position 0.708 -0.011 0.706
+   }
+   ShapePoint "{6B22DE5762C8B939}" {
+    Position 1.416 -0.024 1.412
+   }
+   ShapePoint "{6B22DE5762C8B592}" {
+    Position 2.123 -0.038 2.119
+   }
+   ShapePoint "{6B22DE5762C8B1F9}" {
+    Position 2.831 -0.051 2.825
+   }
+   ShapePoint "{6B22DE5762C8AC8C}" {
+    Position 3.539 -0.064 3.532
+   }
+   ShapePoint "{6B22DE5762C8A8F7}" {
+    Position 4.247 -0.077 4.238
+   }
+   ShapePoint "{6B22DE5762C8A788}" {
+    Position 4.954 -0.091 4.944
+   }
+   ShapePoint "{6B22DE5762C8A3C4}" {
+    Position 5.662 -0.105 5.651
+   }
+   ShapePoint "{6B22DE5762C89E36}" {
+    Position 6.37 -0.117 6.357
+   }
+   ShapePoint "{6B22DE5762C89A90}" {
+    Position 7.078 -0.13 7.063
+   }
+   ShapePoint "{6B22DE5762C89931}" {
+    Position 7.785 -0.143 7.77
+   }
+   ShapePoint "{6B22DE5762C895B5}" {
+    Position 8.493 -0.156 8.476
+   }
+   ShapePoint "{6B22DE5762C89035}" {
+    Position 9.201 -0.167 9.182
+   }
+   ShapePoint "{6B22DE5762C88C5A}" {
+    Position 9.909 -0.177 9.889
+   }
+   ShapePoint "{6B22DE5762C888C4}" {
+    Position 10.616 -0.187 10.595
+   }
+   ShapePoint "{6B22DE5762C88767}" {
+    Position 11.324 -0.197 11.301
+   }
+   ShapePoint "{6B22DE5762C883F4}" {
+    Position 12.032 -0.209 12.008
+   }
+   ShapePoint "{6B22DE5762C97EAE}" {
+    Position 12.74 -0.22 12.714
+   }
+   ShapePoint "{6B22DE5762C97D2D}" {
+    Position 13.447 -0.231 13.421
+   }
+   ShapePoint "{6B22DE5762C979BC}" {
+    Position 14.155 -0.243 14.127
+   }
+   ShapePoint "{6B22DE5762C97427}" {
+    Position 14.863 -0.256 14.833
+   }
+   ShapePoint "{6B22DE5762C970C0}" {
+    Position 15.571 -0.27 15.54
+   }
+   ShapePoint "{6B22DE5762C96F4F}" {
+    Position 16.278 -0.282 16.246
+   }
+   ShapePoint "{6B22DE5762C96BE9}" {
+    Position 16.986 -0.293 16.952
+   }
+   ShapePoint "{6B22DE5762C9644E}" {
+    Position 17.694 -0.304 17.659
+   }
+   ShapePoint "{6B22DE5762C961FD}" {
+    Position 18.402 -0.311 18.365
+   }
+   ShapePoint "{6B22DE5762C95C56}" {
+    Position 19.109 -0.317 19.072
+   }
+   ShapePoint "{6B22DE5762C958D1}" {
+    Position 19.817 -0.322 19.778
+   }
+   ShapePoint "{6B22DE5762C95774}" {
+    Position 20.525 -0.327 20.484
+   }
+   ShapePoint "{6B22DE5762C95200}" {
+    Position 21.233 -0.329 21.191
+   }
+   ShapePoint "{6B22DE5762C94E5B}" {
+    Position 21.94 -0.329 21.897
+   }
+   ShapePoint "{6B22DE5762C94AA0}" {
+    Position 22.648 -0.333 22.604
+   }
+   ShapePoint "{6B22DE5762C9494C}" {
+    Position 23.356 -0.343 23.31
+   }
+   ShapePoint "{6B22DE5762C945C3}" {
+    Position 24.064 -0.357 24.016
+   }
+   ShapePoint "{6B22DE5762C94066}" {
+    Position 24.771 -0.37 24.723
+   }
+   ShapePoint "{6B22DE5762C93CED}" {
+    Position 25.479 -0.382 25.429
+   }
+   ShapePoint "{6B22DE5762C93B74}" {
+    Position 26.187 -0.394 26.135
+   }
+   ShapePoint "{6B22DE5762C937FD}" {
+    Position 26.895 -0.408 26.842
+   }
+   ShapePoint "{6B22DE5762C9328A}" {
+    Position 27.602 -0.424 27.548
+   }
+   ShapePoint "{6B22DE5762C92ECA}" {
+    Position 28.31 -0.441 28.254
+   }
+   ShapePoint "{6B22DE5762C92D47}" {
+    Position 29.018 -0.458 28.961
+   }
+   ShapePoint "{6B22DE5762C9C5EE}" {
+    Position 29.726 -0.473 29.667
+   }
+   ShapePoint "{6B22DE5762C9C1F3}" {
+    Position 30.433 -0.489 30.373
+   }
+   ShapePoint "{6B22DE5762C9BC7C}" {
+    Position 31.141 -0.506 31.08
+   }
+   ShapePoint "{6B22DE5762C9B8E3}" {
+    Position 31.849 -0.523 31.786
+   }
+   ShapePoint "{6B22DE5762C9B722}" {
+    Position 32.556 -0.54 32.492
+   }
+   ShapePoint "{6B22DE5762C9B391}" {
+    Position 33.264 -0.556 33.198
+   }
+   ShapePoint "{6B22DE5762C9AFC4}" {
+    Position 33.61 -0.564 33.559
+   }
+   ShapePoint "{6B22DE5762C9AA4E}" {
+    Position 33.94 -0.572 33.935
+   }
+   ShapePoint "{6B22DE5762C9A6E8}" {
+    Position 34.583 -0.589 34.7
+   }
+   ShapePoint "{6B22DE5762C9A55E}" {
+    Position 34.913 -0.597 35.076
+   }
+   ShapePoint "{6B22DE5762C9A1E5}" {
+    Position 35.259 -0.604 35.437
+   }
+   ShapePoint "{6B22DE5762C99C78}" {
+    Position 35.967 -0.618 36.143
+   }
+   ShapePoint "{6B22DE5762C99B0A}" {
+    Position 36.675 -0.631 36.849
+   }
+   ShapePoint "{6B22DE5762C9978F}" {
+    Position 37.383 -0.644 37.555
+   }
+   ShapePoint "{6B22DE5762C9920D}" {
+    Position 38.09 -0.657 38.262
+   }
+   ShapePoint "{6B22DE5762C98E9D}" {
+    Position 38.798 -0.67 38.968
+   }
+   ShapePoint "{6B22DE5762C98AF0}" {
+    Position 39.506 -0.682 39.674
+   }
+   ShapePoint "{6B22DE5762C98986}" {
+    Position 40.214 -0.692 40.381
+   }
+   ShapePoint "{6B22DE5762C982F8}" {
+    Position 40.921 -0.701 41.087
+   }
+   ShapePoint "{6B22DE5762CA7FCA}" {
+    Position 41.629 -0.71 41.794
+   }
+   ShapePoint "{6B22DE5762CA7B4F}" {
+    Position 42.337 -0.719 42.5
+   }
+   ShapePoint "{6B22DE5762CA74BB}" {
+    Position 43.045 -0.726 43.206
+   }
+   ShapePoint "{6B22DE5762CA7059}" {
+    Position 43.752 -0.732 43.913
+   }
+   ShapePoint "{6B22DE5762CA6DD9}" {
+    Position 44.46 -0.738 44.619
+   }
+   ShapePoint "{6B22DE5762CA69B0}" {
+    Position 45.168 -0.747 45.326
+   }
+   ShapePoint "{6B22DE5762CA6441}" {
+    Position 45.876 -0.755 46.032
+   }
+   ShapePoint "{6B22DE5762CA60A5}" {
+    Position 46.222 -0.758 46.393
+   }
+   ShapePoint "{6B22DE5762CA5F35}" {
+    Position 46.552 -0.76 46.768
+   }
+   ShapePoint "{6B22DE5762CA5BA8}" {
+    Position 46.882 -0.761 47.143
+   }
+   ShapePoint "{6B22DE5762CA561D}" {
+    Position 47.228 -0.761 47.505
+   }
+   ShapePoint "{6B22DE5762CA53ED}" {
+    Position 47.589 -0.761 47.85
+   }
+   ShapePoint "{6B22DE5762CA4E5B}" {
+    Position 47.965 -0.761 48.179
+   }
+   ShapePoint "{6B22DE5762CA4AD3}" {
+    Position 48.731 -0.76 48.82
+   }
+   ShapePoint "{6B22DE5762CA495C}" {
+    Position 49.499 -0.76 49.463
+   }
+   ShapePoint "{6B22DE5762CA45C5}" {
+    Position 50.266 -0.761 50.105
+   }
+   ShapePoint "{6B22DE5762CA41EB}" {
+    Position 50.656 -0.762 50.417
+   }
+   ShapePoint "{6B22DE5762CA3C3D}" {
+    Position 51.059 -0.762 50.712
+   }
+   ShapePoint "{6B22DE5762CA3881}" {
+    Position 51.879 -0.764 51.286
+   }
+   ShapePoint "{6B22DE5762CA3009}" {
+    Position 52.699 -0.766 51.859
+   }
+   ShapePoint "{6B22DE5762CA2C4D}" {
+    Position 53.518 -0.768 52.432
+   }
+   ShapePoint "{6B22DE5762CA286B}" {
+    Position 54.338 -0.77 53.004
+   }
+   ShapePoint "{6B22DE5762CA24B8}" {
+    Position 55.158 -0.773 53.577
+   }
+   ShapePoint "{6B22DE5762CA2320}" {
+    Position 55.977 -0.775 54.15
+   }
+   ShapePoint "{6B22DE5762CA1F88}" {
+    Position 56.797 -0.774 54.722
+   }
+   ShapePoint "{6B22DE5762CA1BDE}" {
+    Position 57.617 -0.772 55.294
+   }
+   ShapePoint "{6B22DE5762CA162E}" {
+    Position 58.02 -0.772 55.59
+   }
+   ShapePoint "{6B22DE5762CA1289}" {
+    Position 58.411 -0.771 55.903
+   }
+   ShapePoint "{6B22DE5762CA0EC6}" {
+    Position 58.787 -0.771 56.232
+   }
+   ShapePoint "{6B22DE5762CA0D22}" {
+    Position 59.148 -0.771 56.578
+   }
+   ShapePoint "{6B22DE5762CA09A7}" {
+    Position 59.855 -0.772 57.284
+   }
+   ShapePoint "{6B22DE5762CA05F2}" {
+    Position 60.564 -0.774 57.991
+   }
+   ShapePoint "{6B22DE5762CA0065}" {
+    Position 60.932 -0.775 58.328
+   }
+   ShapePoint "{6B22DE5762CAFCC0}" {
+    Position 61.33 -0.776 58.632
+   }
+   ShapePoint "{6B22DE5762CAFB18}" {
+    Position 61.746 -0.778 58.909
+   }
+   ShapePoint "{6B22DE5762CAF768}" {
+    Position 62.173 -0.78 59.168
+   }
+   ShapePoint "{6B22DE5762CAF382}" {
+    Position 62.611 -0.782 59.408
+   }
+   ShapePoint "{6B22DE5762CAEFCE}" {
+    Position 63.06 -0.784 59.628
+   }
+   ShapePoint "{6B22DE5762CAEB8C}" {
+    Position 63.967 -0.789 60.051
+   }
+   ShapePoint "{6B22DE5762CAE794}" {
+    Position 64.874 -0.793 60.472
+   }
+   ShapePoint "{6B22DE5762CAE3E3}" {
+    Position 65.78 -0.799 60.894
+   }
+   ShapePoint "{6B22DE5762CADE57}" {
+    Position 66.687 -0.805 61.316
+   }
+   ShapePoint "{6B22DE5762CADAAD}" {
+    Position 67.594 -0.812 61.738
+   }
+   ShapePoint "{6B22DE5762CAD90F}" {
+    Position 68.501 -0.818 62.159
+   }
+   ShapePoint "{6B22DE5762CAD568}" {
+    Position 69.407 -0.825 62.581
+   }
+   ShapePoint "{6B22DE5762CB7F58}" {
+    Position 70.314 -0.833 63.003
+   }
+   ShapePoint "{6B22DE5762CB78F4}" {
+    Position 71.221 -0.842 63.424
+   }
+   ShapePoint "{6B22DE5762CB749B}" {
+    Position 72.127 -0.853 63.846
+   }
+   ShapePoint "{6B22DE5762CB702A}" {
+    Position 73.034 -0.864 64.268
+   }
+   ShapePoint "{6B22DE5762CB6DD1}" {
+    Position 73.941 -0.877 64.69
+   }
+   ShapePoint "{6B22DE5762CB65A8}" {
+    Position 74.847 -0.889 65.111
+   }
+   ShapePoint "{6B22DE5762CB614F}" {
+    Position 75.754 -0.901 65.533
+   }
+   ShapePoint "{6B22DE5762CB5AD1}" {
+    Position 76.212 -0.906 65.734
+   }
+   ShapePoint "{6B22DE5762CB56AA}" {
+    Position 76.678 -0.911 65.915
+   }
+   ShapePoint "{6B22DE5762CB52FE}" {
+    Position 77.152 -0.916 66.075
+   }
+   ShapePoint "{6B22DE5762CB4EFA}" {
+    Position 77.631 -0.922 66.214
+   }
+   ShapePoint "{6B22DE5762CB4D5E}" {
+    Position 78.117 -0.927 66.332
+   }
+   ShapePoint "{6B22DE5762CB49AE}" {
+    Position 78.608 -0.933 66.43
+   }
+   ShapePoint "{6B22DE5762CB4407}" {
+    Position 79.102 -0.938 66.505
+   }
+   ShapePoint "{6B22DE5762CB4052}" {
+    Position 79.599 -0.944 66.559
+   }
+   ShapePoint "{6B22DE5762CB3DCD}" {
+    Position 80.595 -0.955 66.645
+   }
+   ShapePoint "{6B22DE5762CB3944}" {
+    Position 81.591 -0.966 66.732
+   }
+   ShapePoint "{6B22DE5762CB3590}" {
+    Position 82.587 -0.977 66.818
+   }
+   ShapePoint "{6B22DE5762CB31ED}" {
+    Position 83.584 -0.987 66.904
+   }
+   ShapePoint "{6B22DE5762CB2DE4}" {
+    Position 84.081 -0.993 66.958
+   }
+   ShapePoint "{6B22DE5762CB296D}" {
+    Position 84.575 -0.998 67.034
+   }
+   ShapePoint "{6B22DE5762CB22F1}" {
+    Position 85.066 -1.005 67.131
+   }
+   ShapePoint "{6B22DE5762CBBE4F}" {
+    Position 85.551 -1.012 67.249
+   }
+   ShapePoint "{6B22DE5762CBBA36}" {
+    Position 86.032 -1.021 67.388
+   }
+   ShapePoint "{6B22DE5762CBB690}" {
+    Position 86.505 -1.029 67.549
+   }
+   ShapePoint "{6B22DE5762CBB2D0}" {
+    Position 87.445 -1.049 67.89
+   }
+   ShapePoint "{6B22DE5762CBB121}" {
+    Position 88.385 -1.07 68.231
+   }
+   ShapePoint "{6B22DE5762CBAD0C}" {
+    Position 89.325 -1.093 68.572
+   }
+   ShapePoint "{6B22DE5762CBA955}" {
+    Position 90.265 -1.128 68.913
+   }
+   ShapePoint "{6B22DE5762CBA595}" {
+    Position 91.204 -1.164 69.254
+   }
+   ShapePoint "{6B22DE5762CBA1F8}" {
+    Position 92.144 -1.182 69.595
+   }
+   ShapePoint "{6B22DE5762CB9C3D}" {
+    Position 93.083 -1.204 69.936
+   }
+   ShapePoint "{6B22DE5762CB989C}" {
+    Position 94.023 -1.231 70.277
+   }
+   ShapePoint "{6B22DE5762CB94C1}" {
+    Position 94.962 -1.267 70.617
+   }
+   ShapePoint "{6B22DE5762CB90FC}" {
+    Position 95.901 -1.304 70.958
+   }
+   ShapePoint "{6B22DE5762CB8F3A}" {
+    Position 96.841 -1.336 71.299
+   }
+   ShapePoint "{6B22DE5762CB8B9F}" {
+    Position 97.781 -1.368 71.64
+   }
+   ShapePoint "{6B22DE5762CB87D5}" {
+    Position 98.72 -1.404 71.981
+   }
+   ShapePoint "{6B22DE5762CB8211}" {
+    Position 99.66 -1.443 72.322
+   }
+   ShapePoint "{6B22DE5762CC7FC1}" {
+    Position 100.599 -1.482 72.663
+   }
+   ShapePoint "{6B22DE5762CC7B09}" {
+    Position 101.539 -1.521 73.004
+   }
+   ShapePoint "{6B22DE5762CC74A8}" {
+    Position 102.478 -1.563 73.344
+   }
+   ShapePoint "{6B22DE5762CC70DE}" {
+    Position 103.417 -1.61 73.686
+   }
+   ShapePoint "{6B22DE5762CC6F27}" {
+    Position 104.356 -1.658 74.026
+   }
+   ShapePoint "{6B22DE5762CC6B14}" {
+    Position 105.295 -1.704 74.366
+   }
+   ShapePoint "{6B22DE5762CC6763}" {
+    Position 106.234 -1.748 74.707
+   }
+   ShapePoint "{6B22DE5762CC63A9}" {
+    Position 106.707 -1.77 74.868
+   }
+   ShapePoint "{6B22DE5762CC5FF2}" {
+    Position 107.187 -1.793 75.007
+   }
+   ShapePoint "{6B22DE5762CC5A10}" {
+    Position 108.152 -1.833 75.264
+   }
+   ShapePoint "{6B22DE5762CC5679}" {
+    Position 108.631 -1.849 75.403
+   }
+   ShapePoint "{6B22DE5762CC52AA}" {
+    Position 109.104 -1.865 75.564
+   }
+   ShapePoint "{6B22DE5762CC4EFC}" {
+    Position 110.044 -1.894 75.905
+   }
+   ShapePoint "{6B22DE5762CC4D20}" {
+    Position 110.983 -1.929 76.246
+   }
+   ShapePoint "{6B22DE5762CC4953}" {
+    Position 111.923 -1.969 76.586
+   }
+   ShapePoint "{6B22DE5762CC459B}" {
+    Position 112.862 -2.01 76.927
+   }
+   ShapePoint "{6B22DE5762CC41B9}" {
+    Position 113.802 -2.05 77.268
+   }
+   ShapePoint "{6B22DE5762CC3DF0}" {
+    Position 114.741 -2.089 77.609
+   }
+   ShapePoint "{6B22DE5762CC39F3}" {
+    Position 115.68 -2.129 77.95
+   }
+   ShapePoint "{6B22DE5762CC3437}" {
+    Position 116.619 -2.164 78.291
+   }
+   ShapePoint "{6B22DE5762CC3071}" {
+    Position 117.558 -2.193 78.632
+   }
+   ShapePoint "{6B22DE5762CC2CDF}" {
+    Position 118.498 -2.217 78.973
+   }
+   ShapePoint "{6B22DE5762CC28B5}" {
+    Position 119.438 -2.237 79.314
+   }
+   ShapePoint "{6B22DE5762CC24ED}" {
+    Position 120.378 -2.257 79.655
+   }
+   ShapePoint "{6B22DE5762CC2305}" {
+    Position 121.317 -2.278 79.996
+   }
+   ShapePoint "{6B22DE5762CCA2B5}" {
+    Position 122.257 -2.296 80.337
+   }
+   ShapePoint "{6B22DE5762CC9CFE}" {
+    Position 122.73 -2.303 80.497
+   }
+   ShapePoint "{6B22DE5762CC9877}" {
+    Position 123.21 -2.31 80.636
+   }
+   ShapePoint "{6B22DE5762CC948A}" {
+    Position 123.696 -2.314 80.754
+   }
+   ShapePoint "{6B22DE5762CC90AD}" {
+    Position 124.186 -2.318 80.852
+   }
+   ShapePoint "{6B22DE5762CC8CCC}" {
+    Position 124.68 -2.322 80.927
+   }
+   ShapePoint "{6B22DE5762CC88E5}" {
+    Position 125.177 -2.325 80.981
+   }
+   ShapePoint "{6B22DE5762CC873E}" {
+    Position 125.676 -2.329 81.013
+   }
+   ShapePoint "{6B22DE5762CC835D}" {
+    Position 126.176 -2.333 81.024
+   }
+   ShapePoint "{6B22DE5762CD7F7D}" {
+    Position 126.676 -2.336 81.012
+   }
+   ShapePoint "{6B22DE5762CD7B9B}" {
+    Position 127.175 -2.339 80.979
+   }
+   ShapePoint "{6B22DE5762CD77DC}" {
+    Position 127.672 -2.341 80.924
+   }
+   ShapePoint "{6B22DE5762CD7200}" {
+    Position 128.166 -2.344 80.848
+   }
+   ShapePoint "{6B22DE5762CD6E47}" {
+    Position 128.656 -2.345 80.749
+   }
+   ShapePoint "{6B22DE5762CD6A08}" {
+    Position 129.141 -2.346 80.631
+   }
+   ShapePoint "{6B22DE5762CD6630}" {
+    Position 129.62 -2.346 80.49
+   }
+   ShapePoint "{6B22DE5762CD61ED}" {
+    Position 130.095 -2.347 80.329
+   }
+   ShapePoint "{6B22DE5762CD5BBF}" {
+    Position 130.56 -2.346 80.147
+   }
+   ShapePoint "{6B22DE5762CD52EC}" {
+    Position 131.017 -2.344 79.946
+   }
+   ShapePoint "{6B22DE5762CD4DD7}" {
+    Position 131.466 -2.341 79.724
+   }
+   ShapePoint "{6B22DE5762CD47A1}" {
+    Position 131.903 -2.339 79.483
+   }
+   ShapePoint "{6B22DE5762CD3EB7}" {
+    Position 132.341 -2.337 79.242
+   }
+   ShapePoint "{6B22DE5762CD384D}" {
+    Position 132.789 -2.335 79.021
+   }
+   ShapePoint "{6B22DE5762CD3218}" {
+    Position 133.247 -2.334 78.819
+   }
+   ShapePoint "{6B22DE5762CD2C0C}" {
+    Position 133.713 -2.332 78.637
+   }
+   ShapePoint "{6B22DE5762CD27E4}" {
+    Position 134.187 -2.331 78.476
+   }
+   ShapePoint "{6B22DE5762CD21EC}" {
+    Position 134.666 -2.33 78.336
+   }
+   ShapePoint "{6B22DE5762CD1BB5}" {
+    Position 135.152 -2.328 78.216
+   }
+   ShapePoint "{6B22DE5762CD15CE}" {
+    Position 135.641 -2.325 78.118
+   }
+   ShapePoint "{6B22DE5762CD0FA7}" {
+    Position 136.135 -2.322 78.041
+   }
+   ShapePoint "{6B22DE5762CD09C7}" {
+    Position 136.632 -2.318 77.987
+   }
+   ShapePoint "{6B22DE5762CD008F}" {
+    Position 137.131 -2.313 77.953
+   }
+   ShapePoint "{6B22DE5762CDFA76}" {
+    Position 137.631 -2.309 77.942
+   }
+   ShapePoint "{6B22DE5762CDF460}" {
+    Position 138.131 -2.304 77.952
+   }
+   ShapePoint "{6B22DE5762CDEE53}" {
+    Position 138.63 -2.299 77.984
+   }
+   ShapePoint "{6B22DE5762CDE86A}" {
+    Position 139.626 -2.287 78.071
+   }
+   ShapePoint "{6B22DE5762CDE21B}" {
+    Position 140.622 -2.274 78.157
+   }
+   ShapePoint "{6B22DE5762CDDC02}" {
+    Position 141.618 -2.26 78.243
+   }
+   ShapePoint "{6B22DE5762CDD7A5}" {
+    Position 142.615 -2.246 78.329
+   }
+   ShapePoint "{6B22DE5762CDD1CA}" {
+    Position 143.611 -2.231 78.415
+   }
+   ShapePoint "{6B22DE5762CDCBBD}" {
+    Position 144.607 -2.214 78.502
+   }
+   ShapePoint "{6B22DE5762CDC5B1}" {
+    Position 145.603 -2.196 78.588
+   }
+   ShapePoint "{6B22DE5762CDBF77}" {
+    Position 146.1 -2.188 78.641
+   }
+   ShapePoint "{6B22DE5762CDB986}" {
+    Position 146.594 -2.18 78.717
+   }
+   ShapePoint "{6B22DE5762CDB377}" {
+    Position 147.084 -2.171 78.814
+   }
+   ShapePoint "{6B22DE5762CDAD8D}" {
+    Position 147.57 -2.162 78.933
+   }
+   ShapePoint "{6B22DE5762CDA77C}" {
+    Position 148.046 -2.151 79.082
+   }
+   ShapePoint "{6B22DE5762CDA100}" {
+    Position 148.508 -2.142 79.273
+   }
+   ShapePoint "{6B22DE5762CD99C7}" {
+    Position 148.951 -2.134 79.504
+   }
+   ShapePoint "{6B22DE5762CD93AE}" {
+    Position 149.374 -2.126 79.771
+   }
+   ShapePoint "{6B22DE5762CD8DDB}" {
+    Position 149.777 -2.12 80.066
+   }
+   ShapePoint "{6B22DE5762CD87D3}" {
+    Position 150.167 -2.115 80.379
+   }
+   ShapePoint "{6B22DE5762CD800F}" {
+    Position 150.543 -2.112 80.709
+   }
+   ShapePoint "{6B22DE5762CE7BFB}" {
+    Position 150.905 -2.108 81.054
+   }
+   ShapePoint "{6B22DE5762CE7596}" {
+    Position 151.251 -2.104 81.415
+   }
+   ShapePoint "{6B22DE5762CE6F35}" {
+    Position 151.581 -2.101 81.791
+   }
+   ShapePoint "{6B22DE5762CE6914}" {
+    Position 152.225 -2.092 82.555
+   }
+   ShapePoint "{6B22DE5762CE60FA}" {
+    Position 152.539 -2.089 82.945
+   }
+   ShapePoint "{6B22DE5762CE5AF6}" {
+    Position 152.835 -2.086 83.348
+   }
+   ShapePoint "{6B22DE5762CE5739}" {
+    Position 153.409 -2.083 84.168
+   }
+   ShapePoint "{6B22DE5762CE4EFF}" {
+    Position 153.984 -2.083 84.986
+   }
+   ShapePoint "{6B22DE5762CE486A}" {
+    Position 154.558 -2.083 85.805
+   }
+   ShapePoint "{6B22DE5762CE4259}" {
+    Position 155.132 -2.084 86.623
+   }
+   ShapePoint "{6B22DE5762CE3C48}" {
+    Position 155.707 -2.087 87.442
+   }
+   ShapePoint "{6B22DE5762CEC44C}" {
+    Position 156.281 -2.097 88.261
+   }
+   ShapePoint "{6B22DE5762CEC14A}" {
+    Position 156.855 -2.114 89.079
+   }
+   ShapePoint "{6B22DE5762CEBAEC}" {
+    Position 157.429 -2.129 89.897
+   }
+   ShapePoint "{6B22DE5762CEB6F9}" {
+    Position 158.004 -2.134 90.716
+   }
+   ShapePoint "{6B22DE5762CEB2D0}" {
+    Position 158.578 -2.133 91.534
+   }
+   ShapePoint "{6B22DE5762CEAECE}" {
+    Position 159.152 -2.138 92.353
+   }
+   ShapePoint "{6B22DE5762CEAAC8}" {
+    Position 159.448 -2.144 92.756
+   }
+   ShapePoint "{6B22DE5762CEA6D0}" {
+    Position 159.762 -2.15 93.145
+   }
+   ShapePoint "{6B22DE5762CEA2AA}" {
+    Position 160.092 -2.157 93.521
+   }
+   ShapePoint "{6B22DE5762CE9EBE}" {
+    Position 160.438 -2.165 93.882
+   }
+   ShapePoint "{6B22DE5762CE9AAE}" {
+    Position 161.145 -2.18 94.588
+   }
+   ShapePoint "{6B22DE5762CE96D9}" {
+    Position 161.853 -2.193 95.294
+   }
+   ShapePoint "{6B22DE5762CE92C7}" {
+    Position 162.561 -2.205 96.001
+   }
+   ShapePoint "{6B22DE5762CE8ECD}" {
+    Position 163.268 -2.221 96.707
+   }
+   ShapePoint "{6B22DE5762CE8AD2}" {
+    Position 163.976 -2.243 97.413
+   }
+   ShapePoint "{6B22DE5762CE86DF}" {
+    Position 164.685 -2.268 98.119
+   }
+   ShapePoint "{6B22DE5762CE82B7}" {
+    Position 165.046 -2.277 98.465
+   }
+   ShapePoint "{6B22DE5762CF7E7D}" {
+    Position 165.421 -2.286 98.794
+   }
+   ShapePoint "{6B22DE5762CF7BB6}" {
+    Position 165.811 -2.289 99.106
+   }
+   ShapePoint "{6B22DE5762CF77B9}" {
+    Position 166.214 -2.292 99.401
+   }
+   ShapePoint "{6B22DE5762CF73C6}" {
+    Position 166.63 -2.293 99.678
+   }
+   ShapePoint "{6B22DE5762CF6FC1}" {
+    Position 167.057 -2.294 99.937
+   }
+   ShapePoint "{6B22DE5762CFEBC8}" {
+    Position 167.916 -2.303 100.432
+   }
+   ShapePoint "{6B22DE5762CFE4EE}" {
+    Position 168.783 -2.319 100.931
+   }
+   ShapePoint "{6B22DE5762CFE092}" {
+    Position 169.641 -2.334 101.425
+   }
+   ShapePoint "{6B22DE5762CFDC8B}" {
+    Position 170.079 -2.337 101.665
+   }
+   ShapePoint "{6B22DE5762CFD87E}" {
+    Position 170.528 -2.34 101.885
+   }
+   ShapePoint "{6B22DE5762CFD45C}" {
+    Position 170.983 -2.34 102.085
+   }
+   ShapePoint "{6B22DE5762CFD036}" {
+    Position 171.45 -2.341 102.266
+   }
+   ShapePoint "{6B22DE5762CFCC4F}" {
+    Position 172.389 -2.347 102.607
+   }
+   ShapePoint "{6B22DE5762CFC84E}" {
+    Position 173.329 -2.352 102.948
+   }
+   ShapePoint "{6B22DE5762CFC406}" {
+    Position 174.268 -2.34 103.288
+   }
+   ShapePoint "{6B22DE5762CFC1E5}" {
+    Position 175.206 -2.316 103.629
+   }
+   ShapePoint "{6B22DE5762CFBC05}" {
+    Position 175.673 -2.308 103.81
+   }
+   ShapePoint "{6B22DE5762CFB9EA}" {
+    Position 176.131 -2.299 104.011
+   }
+   ShapePoint "{6B22DE5762CFB561}" {
+    Position 176.58 -2.294 104.231
+   }
+   ShapePoint "{6B22DE5762CFB16E}" {
+    Position 177.018 -2.289 104.471
+   }
+   ShapePoint "{6B22DE5762CFAD7E}" {
+    Position 177.446 -2.282 104.729
+   }
+   ShapePoint "{6B22DE5762CFA962}" {
+    Position 177.862 -2.275 105.006
+   }
+   ShapePoint "{6B22DE5762CFA578}" {
+    Position 178.681 -2.26 105.579
+   }
+   ShapePoint "{6B22DE5762CFA16A}" {
+    Position 179.501 -2.248 106.152
+   }
+   ShapePoint "{6B22DE5762CF9D6B}" {
+    Position 179.917 -2.243 106.43
+   }
+   ShapePoint "{6B22DE5762CF995D}" {
+    Position 180.345 -2.238 106.688
+   }
+   ShapePoint "{6B22DE5762CF9519}" {
+    Position 180.783 -2.227 106.928
+   }
+   ShapePoint "{6B22DE5762CF9124}" {
+    Position 181.232 -2.215 107.148
+   }
+   ShapePoint "{6B22DE5762CF8D38}" {
+    Position 181.688 -2.195 107.348
+   }
+   ShapePoint "{6B22DE5762CF8945}" {
+    Position 182.154 -2.175 107.529
+   }
+   ShapePoint "{6B22DE5762CF854F}" {
+    Position 182.625 -2.152 107.689
+   }
+   ShapePoint "{6B22DE5762CF816B}" {
+    Position 183.105 -2.13 107.828
+   }
+   ShapePoint "{6B22DE5762C07D62}" {
+    Position 183.578 -2.114 107.988
+   }
+   ShapePoint "{6B22DE5762C07986}" {
+    Position 184.026 -2.099 108.208
+   }
+   ShapePoint "{6B22DE5762C07590}" {
+    Position 184.448 -2.088 108.476
+   }
+   ShapePoint "{6B22DE5762C07140}" {
+    Position 184.845 -2.078 108.78
+   }
+   ShapePoint "{6B22DE5762C06AF4}" {
+    Position 185.215 -2.067 109.117
+   }
+   ShapePoint "{6B22DE5762C06902}" {
+    Position 185.553 -2.057 109.485
+   }
+   ShapePoint "{6B22DE5762C06501}" {
+    Position 185.866 -2.048 109.874
+   }
+   ShapePoint "{6B22DE5762C06128}" {
+    Position 186.162 -2.039 110.277
+   }
+   ShapePoint "{6B22DE5762C05D16}" {
+    Position 186.736 -2.022 111.095
+   }
+   ShapePoint "{6B22DE5762C05914}" {
+    Position 187.04 -2.009 111.49
+   }
+   ShapePoint "{6B22DE5762C05525}" {
+    Position 187.378 -1.996 111.858
+   }
+   ShapePoint "{6B22DE5762C05125}" {
+    Position 187.747 -1.978 112.195
+   }
+   ShapePoint "{6B22DE5762C04D05}" {
+    Position 188.143 -1.96 112.499
+   }
+   ShapePoint "{6B22DE5762C046D7}" {
+    Position 188.558 -1.938 112.776
+   }
+   ShapePoint "{6B22DE5762C042B8}" {
+    Position 188.986 -1.916 113.035
+   }
+   ShapePoint "{6B22DE5762C0D608}" {
+    Position 189.423 -1.892 113.274
+   }
+   ShapePoint "{6B22DE5762C0D36A}" {
+    Position 189.872 -1.867 113.494
+   }
+   ShapePoint "{6B22DE5762C0CF33}" {
+    Position 190.778 -1.815 113.915
+   }
+   ShapePoint "{6B22DE5762C0CB40}" {
+    Position 191.683 -1.766 114.335
+   }
+   ShapePoint "{6B22DE5762C0C735}" {
+    Position 192.132 -1.744 114.556
+   }
+   ShapePoint "{6B22DE5762C0C0DD}" {
+    Position 192.57 -1.723 114.795
+   }
+   ShapePoint "{6B22DE5762C0BC70}" {
+    Position 192.997 -1.706 115.054
+   }
+   ShapePoint "{6B22DE5762C0B86D}" {
+    Position 193.413 -1.688 115.331
+   }
+   ShapePoint "{6B22DE5762C0B46F}" {
+    Position 193.811 -1.676 115.635
+   }
+   ShapePoint "{6B22DE5762C0B020}" {
+    Position 194.18 -1.663 115.973
+   }
+   ShapePoint "{6B22DE5762C0AC1C}" {
+    Position 194.518 -1.655 116.34
+   }
+   ShapePoint "{6B22DE5762C0A80B}" {
+    Position 194.823 -1.647 116.736
+   }
+   ShapePoint "{6B22DE5762C0A40C}" {
+    Position 195.398 -1.647 117.555
+   }
+   ShapePoint "{6B22DE5762C0A1B5}" {
+    Position 195.973 -1.647 118.373
+   }
+   ShapePoint "{6B22DE5762C09DBE}" {
+    Position 196.549 -1.657 119.192
+   }
+   ShapePoint "{6B22DE5762C09941}" {
+    Position 197.122 -1.663 120.011
+   }
+   ShapePoint "{6B22DE5762C09526}" {
+    Position 197.697 -1.67 120.829
+   }
+   ShapePoint "{6B22DE5762C09107}" {
+    Position 198.273 -1.683 121.647
+   }
+   ShapePoint "{6B22DE5762C08AFA}" {
+    Position 198.847 -1.701 122.467
+   }
+   ShapePoint "{6B22DE5762C0869F}" {
+    Position 199.422 -1.722 123.285
+   }
+   ShapePoint "{6B22DE5762C08273}" {
+    Position 199.996 -1.744 124.103
+   }
+   ShapePoint "{6B22DE5762C17E5A}" {
+    Position 200.275 -1.758 124.518
+   }
+   ShapePoint "{6B22DE5762C17BBF}" {
+    Position 200.534 -1.772 124.945
+   }
+   ShapePoint "{6B22DE5762C177BA}" {
+    Position 200.775 -1.789 125.383
+   }
+   ShapePoint "{6B22DE5762C1739D}" {
+    Position 200.997 -1.807 125.831
+   }
+   ShapePoint "{6B22DE5762C16F86}" {
+    Position 201.42 -1.845 126.737
+   }
+   ShapePoint "{6B22DE5762C16B42}" {
+    Position 201.844 -1.888 127.642
+   }
+   ShapePoint "{6B22DE5762C16730}" {
+    Position 202.267 -1.931 128.547
+   }
+   ShapePoint "{6B22DE5762C1630B}" {
+    Position 202.69 -1.976 129.452
+   }
+   ShapePoint "{6B22DE5762C15C53}" {
+    Position 203.114 -2.024 130.357
+   }
+   ShapePoint "{6B22DE5762C156C3}" {
+    Position 203.537 -2.074 131.262
+   }
+   ShapePoint "{6B22DE5762C15285}" {
+    Position 203.96 -2.124 132.166
+   }
+   ShapePoint "{6B22DE5762C14E6C}" {
+    Position 204.383 -2.17 133.07
+   }
+   ShapePoint "{6B22DE5762C14A56}" {
+    Position 204.623 -2.19 133.507
+   }
+   ShapePoint "{6B22DE5762C14634}" {
+    Position 204.919 -2.21 133.909
+   }
+   ShapePoint "{6B22DE5762C14232}" {
+    Position 205.266 -2.227 134.269
+   }
+   ShapePoint "{6B22DE5762C13E2F}" {
+    Position 205.656 -2.243 134.581
+   }
+   ShapePoint "{6B22DE5762C13BCD}" {
+    Position 206.082 -2.256 134.839
+   }
+   ShapePoint "{6B22DE5762C1379A}" {
+    Position 206.54 -2.267 135.039
+   }
+   ShapePoint "{6B22DE5762C13320}" {
+    Position 207.019 -2.274 135.178
+   }
+   ShapePoint "{6B22DE5762C12F21}" {
+    Position 207.513 -2.28 135.253
+   }
+   ShapePoint "{6B22DE5762C128E6}" {
+    Position 208.012 -2.282 135.263
+   }
+   ShapePoint "{6B22DE5762C124F8}" {
+    Position 208.509 -2.283 135.207
+   }
+   ShapePoint "{6B22DE5762C120CA}" {
+    Position 208.993 -2.279 135.088
+   }
+   ShapePoint "{6B22DE5762C11CCF}" {
+    Position 209.459 -2.276 134.906
+   }
+   ShapePoint "{6B22DE5762C118AB}" {
+    Position 209.907 -2.269 134.685
+   }
+   ShapePoint "{6B22DE5762C11493}" {
+    Position 210.345 -2.263 134.444
+   }
+   ShapePoint "{6B22DE5762C11026}" {
+    Position 211.21 -2.251 133.942
+   }
+   ShapePoint "{6B22DE5762C10D55}" {
+    Position 212.075 -2.239 133.44
+   }
+   ShapePoint "{6B22DE5762C10913}" {
+    Position 212.94 -2.218 132.94
+   }
+   ShapePoint "{6B22DE5762C1050F}" {
+    Position 213.803 -2.194 132.439
+   }
+   ShapePoint "{6B22DE5762C1FEEB}" {
+    Position 214.668 -2.17 131.938
+   }
+   ShapePoint "{6B22DE5762C1FAC9}" {
+    Position 215.533 -2.141 131.436
+   }
+   ShapePoint "{6B22DE5762C1F6B4}" {
+    Position 216.397 -2.11 130.935
+   }
+   ShapePoint "{6B22DE5762C1F297}" {
+    Position 217.262 -2.082 130.434
+   }
+   ShapePoint "{6B22DE5762C1EEAF}" {
+    Position 218.127 -2.06 129.933
+   }
+   ShapePoint "{6B22DE5762C1EA19}" {
+    Position 218.993 -2.046 129.431
+   }
+   ShapePoint "{6B22DE5762C1E7CD}" {
+    Position 219.59 -2.043 129.085
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7832841132114542"
+   }
+  }
+ }
+ "GZ_CanalWater_214189_-60422" {
+  coords 100.292 -27.41 335.168
+  Points {
+   ShapePoint "{6B22DE5762C2C92C}" {
+   }
+   ShapePoint "{6B22DE5762C2C07B}" {
+    Position 0.94 -0.01 0.341
+   }
+   ShapePoint "{6B22DE5762C2BC25}" {
+    Position 1.88 -0.024 0.682
+   }
+   ShapePoint "{6B22DE5762C2B88E}" {
+    Position 2.82 -0.038 1.023
+   }
+   ShapePoint "{6B22DE5762C2B4E4}" {
+    Position 3.76 -0.052 1.365
+   }
+   ShapePoint "{6B22DE5762C2B32F}" {
+    Position 4.226 -0.058 1.546
+   }
+   ShapePoint "{6B22DE5762C341A7}" {
+    Position 4.684 -0.064 1.747
+   }
+   ShapePoint "{6B22DE5762C33DB8}" {
+    Position 5.589 -0.067 2.167
+   }
+   ShapePoint "{6B22DE5762C339F2}" {
+    Position 6.495 -0.072 2.589
+   }
+   ShapePoint "{6B22DE5762C33460}" {
+    Position 7.402 -0.077 3.01
+   }
+   ShapePoint "{6B22DE5762C330D5}" {
+    Position 8.309 -0.097 3.432
+   }
+   ShapePoint "{6B22DE5762C32F1F}" {
+    Position 9.216 -0.109 3.854
+   }
+   ShapePoint "{6B22DE5762C32BAD}" {
+    Position 10.123 -0.112 4.276
+   }
+   ShapePoint "{6B22DE5762C327E9}" {
+    Position 11.028 -0.11 4.698
+   }
+   ShapePoint "{6B22DE5762C3226B}" {
+    Position 11.935 -0.109 5.119
+   }
+   ShapePoint "{6B22DE5762C31E48}" {
+    Position 12.842 -0.11 5.541
+   }
+   ShapePoint "{6B22DE5762C31ADD}" {
+    Position 13.291 -0.111 5.762
+   }
+   ShapePoint "{6B22DE5762C31958}" {
+    Position 13.73 -0.111 6.002
+   }
+   ShapePoint "{6B22DE5762C315E0}" {
+    Position 14.595 -0.111 6.501
+   }
+   ShapePoint "{6B22DE5762C31047}" {
+    Position 15.462 -0.11 7
+   }
+   ShapePoint "{6B22DE5762C30CDD}" {
+    Position 16.329 -0.111 7.499
+   }
+   ShapePoint "{6B22DE5762C309F1}" {
+    Position 17.196 -0.113 7.998
+   }
+   ShapePoint "{6B22DE5762C3041F}" {
+    Position 18.062 -0.113 8.498
+   }
+   ShapePoint "{6B22DE5762C3008D}" {
+    Position 18.5 -0.113 8.738
+   }
+   ShapePoint "{6B22DE5762C3FCFE}" {
+    Position 18.949 -0.112 8.958
+   }
+   ShapePoint "{6B22DE5762C3FB81}" {
+    Position 19.407 -0.111 9.159
+   }
+   ShapePoint "{6B22DE5762C3F619}" {
+    Position 19.873 -0.111 9.339
+   }
+   ShapePoint "{6B22DE5762C3F29C}" {
+    Position 20.812 -0.11 9.681
+   }
+   ShapePoint "{6B22DE5762C3931A}" {
+    Position 21.753 -0.106 10.022
+   }
+   ShapePoint "{6B22DE5762C38F3C}" {
+    Position 22.692 -0.097 10.363
+   }
+   ShapePoint "{6B22DE5762C38B8D}" {
+    Position 23.632 -0.086 10.704
+   }
+   ShapePoint "{6B22DE5762C3860F}" {
+    Position 24.098 -0.082 10.884
+   }
+   ShapePoint "{6B22DE5762C3820E}" {
+    Position 24.556 -0.079 11.086
+   }
+   ShapePoint "{6B22DE5762C47E85}" {
+    Position 25.005 -0.079 11.307
+   }
+   ShapePoint "{6B22DE5762C47AF7}" {
+    Position 25.444 -0.079 11.547
+   }
+   ShapePoint "{6B22DE5762C47971}" {
+    Position 25.866 -0.085 11.815
+   }
+   ShapePoint "{6B22DE5762C475D4}" {
+    Position 26.263 -0.091 12.119
+   }
+   ShapePoint "{6B22DE5762C47035}" {
+    Position 27.029 -0.112 12.761
+   }
+   ShapePoint "{6B22DE5762C46CC8}" {
+    Position 27.419 -0.121 13.073
+   }
+   ShapePoint "{6B22DE5762C46B2D}" {
+    Position 27.823 -0.13 13.368
+   }
+   ShapePoint "{6B22DE5762C46798}" {
+    Position 28.239 -0.13 13.645
+   }
+   ShapePoint "{6B22DE5762C463F5}" {
+    Position 28.666 -0.131 13.904
+   }
+   ShapePoint "{6B22DE5762C45E8A}" {
+    Position 29.103 -0.124 14.143
+   }
+   ShapePoint "{6B22DE5762C45AE8}" {
+    Position 29.552 -0.116 14.364
+   }
+   ShapePoint "{6B22DE5762C45961}" {
+    Position 30.459 -0.101 14.785
+   }
+   ShapePoint "{6B22DE5762C455D8}" {
+    Position 31.365 -0.096 15.208
+   }
+   ShapePoint "{6B22DE5762C4501D}" {
+    Position 32.272 -0.097 15.63
+   }
+   ShapePoint "{6B22DE5762C44C68}" {
+    Position 33.18 -0.097 16.051
+   }
+   ShapePoint "{6B22DE5762C448ED}" {
+    Position 34.085 -0.098 16.473
+   }
+   ShapePoint "{6B22DE5762C444DD}" {
+    Position 34.993 -0.1 16.895
+   }
+   ShapePoint "{6B22DE5762C44355}" {
+    Position 35.899 -0.099 17.317
+   }
+   ShapePoint "{6B22DE5762C43FC5}" {
+    Position 36.805 -0.095 17.738
+   }
+   ShapePoint "{6B22DE5762C43A4A}" {
+    Position 37.254 -0.096 17.958
+   }
+   ShapePoint "{6B22DE5762C436D5}" {
+    Position 37.693 -0.097 18.199
+   }
+   ShapePoint "{6B22DE5762C43558}" {
+    Position 38.56 -0.101 18.698
+   }
+   ShapePoint "{6B22DE5762C431CB}" {
+    Position 39.425 -0.098 19.197
+   }
+   ShapePoint "{6B22DE5762C42DFE}" {
+    Position 40.291 -0.091 19.696
+   }
+   ShapePoint "{6B22DE5762C42835}" {
+    Position 41.158 -0.09 20.195
+   }
+   ShapePoint "{6B22DE5762C424AA}" {
+    Position 42.025 -0.094 20.694
+   }
+   ShapePoint "{6B22DE5762C42324}" {
+    Position 42.463 -0.093 20.934
+   }
+   ShapePoint "{6B22DE5762C41F97}" {
+    Position 42.911 -0.093 21.155
+   }
+   ShapePoint "{6B22DE5762C41A29}" {
+    Position 43.369 -0.087 21.355
+   }
+   ShapePoint "{6B22DE5762C4168A}" {
+    Position 43.835 -0.08 21.535
+   }
+   ShapePoint "{6B22DE5762C412F4}" {
+    Position 44.308 -0.072 21.696
+   }
+   ShapePoint "{6B22DE5762C41153}" {
+    Position 44.788 -0.064 21.835
+   }
+   ShapePoint "{6B22DE5762C40DD9}" {
+    Position 45.755 -0.052 22.094
+   }
+   ShapePoint "{6B22DE5762C409BC}" {
+    Position 46.721 -0.04 22.352
+   }
+   ShapePoint "{6B22DE5762C405C4}" {
+    Position 47.688 -0.038 22.61
+   }
+   ShapePoint "{6B22DE5762C40025}" {
+    Position 48.654 -0.035 22.868
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7502708055184232"
+   }
+  }
+ }
+ "GZ_CanalWater_214203_-37439" {
+  coords 135.862 -28.199 385.252
+  Points {
+   ShapePoint "{6B22DE5762C49273}" {
+   }
+   ShapePoint "{6B22DE5762C5150D}" {
+    Position -0.708 -0.002 -0.706
+   }
+   ShapePoint "{6B22DE5762C50BDC}" {
+    Position -1.085 -0.012 -1.036
+   }
+   ShapePoint "{6B22DE5762C50609}" {
+    Position -1.5 -0.022 -1.313
+   }
+   ShapePoint "{6B22DE5762C50255}" {
+    Position -1.949 -0.035 -1.533
+   }
+   ShapePoint "{6B22DE5762C5FEB6}" {
+    Position -2.422 -0.049 -1.693
+   }
+   ShapePoint "{6B22DE5762C5FD1F}" {
+    Position -2.913 -0.064 -1.789
+   }
+   ShapePoint "{6B22DE5762C5F9BA}" {
+    Position -3.411 -0.079 -1.821
+   }
+   ShapePoint "{6B22DE5762C5F5EA}" {
+    Position -3.91 -0.089 -1.842
+   }
+   ShapePoint "{6B22DE5762C5F05D}" {
+    Position -4.405 -0.099 -1.907
+   }
+   ShapePoint "{6B22DE5762C5ECA2}" {
+    Position -4.893 -0.105 -2.015
+   }
+   ShapePoint "{6B22DE5762C5EB32}" {
+    Position -5.37 -0.112 -2.164
+   }
+   ShapePoint "{6B22DE5762C5E7BF}" {
+    Position -5.832 -0.124 -2.355
+   }
+   ShapePoint "{6B22DE5762C5E22C}" {
+    Position -6.276 -0.136 -2.585
+   }
+   ShapePoint "{6B22DE5762C5DE0A}" {
+    Position -6.697 -0.147 -2.854
+   }
+   ShapePoint "{6B22DE5762C5DA7F}" {
+    Position -7.094 -0.158 -3.157
+   }
+   ShapePoint "{6B22DE5762C5D906}" {
+    Position -7.86 -0.149 -3.798
+   }
+   ShapePoint "{6B22DE5762C5D59B}" {
+    Position -8.626 -0.139 -4.44
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7084562479186402"
+   }
+  }
+ }
+ GZ_CanalWater_214211_44316 {
+  coords 135.861 -28.199 385.251
+  Points {
+   ShapePoint "{6B22DE5762C66AA9}" {
+   }
+   ShapePoint "{6B22DE5762C666DB}" {
+    Position 0.708 0.019 0.706
+   }
+   ShapePoint "{6B22DE5762C66549}" {
+    Position 1.416 0.038 1.412
+   }
+   ShapePoint "{6B22DE5762C661DD}" {
+    Position 2.124 0.046 2.119
+   }
+   ShapePoint "{6B22DE5762C65C7D}" {
+    Position 2.428 0.048 2.514
+   }
+   ShapePoint "{6B22DE5762C65B08}" {
+    Position 2.62 0.05 2.974
+   }
+   ShapePoint "{6B22DE5762C65755}" {
+    Position 2.88 0.069 3.939
+   }
+   ShapePoint "{6B22DE5762C653CA}" {
+    Position 3.14 0.062 4.906
+   }
+   ShapePoint "{6B22DE5762C64E54}" {
+    Position 3.4 0.063 5.871
+   }
+   ShapePoint "{6B22DE5762C64AEB}" {
+    Position 3.509 0.053 6.36
+   }
+   ShapePoint "{6B22DE5762C64969}" {
+    Position 3.575 0.043 6.855
+   }
+   ShapePoint "{6B22DE5762C645F6}" {
+    Position 3.597 0.052 7.353
+   }
+   ShapePoint "{6B22DE5762C64071}" {
+    Position 3.576 0.06 7.852
+   }
+   ShapePoint "{6B22DE5762C63CA1}" {
+    Position 3.565 0.06 8.352
+   }
+   ShapePoint "{6B22DE5762C63B2C}" {
+    Position 3.62 0.061 8.849
+   }
+   ShapePoint "{6B22DE5762C63793}" {
+    Position 3.74 0.062 9.334
+   }
+   ShapePoint "{6B22DE5762C6322C}" {
+    Position 3.921 0.063 9.8
+   }
+   ShapePoint "{6B22DE5762C62ECF}" {
+    Position 4.162 0.069 10.237
+   }
+   ShapePoint "{6B22DE5762C62AF6}" {
+    Position 4.458 0.075 10.639
+   }
+   ShapePoint "{6B22DE5762C6292A}" {
+    Position 5.102 0.083 11.405
+   }
+   ShapePoint "{6B22DE5762C62583}" {
+    Position 5.745 0.092 12.17
+   }
+   ShapePoint "{6B22DE5762C62023}" {
+    Position 6.05 0.09 12.567
+   }
+   ShapePoint "{6B22DE5762C61CBC}" {
+    Position 6.319 0.089 12.988
+   }
+   ShapePoint "{6B22DE5762C61B57}" {
+    Position 6.551 0.089 13.431
+   }
+   ShapePoint "{6B22DE5762C617B4}" {
+    Position 6.743 0.089 13.892
+   }
+   ShapePoint "{6B22DE5762C6124A}" {
+    Position 6.893 0.088 14.369
+   }
+   ShapePoint "{6B22DE5762C60EEC}" {
+    Position 7.002 0.088 14.857
+   }
+   ShapePoint "{6B22DE5762C60D56}" {
+    Position 7.068 0.086 15.353
+   }
+   ShapePoint "{6B22DE5762C609CA}" {
+    Position 7.091 0.084 15.852
+   }
+   ShapePoint "{6B22DE5762C6040A}" {
+    Position 7.069 0.083 16.351
+   }
+   ShapePoint "{6B22DE5762C6005D}" {
+    Position 7.005 0.082 16.847
+   }
+   ShapePoint "{6B22DE5762C6FCDB}" {
+    Position 6.832 0.072 17.832
+   }
+   ShapePoint "{6B22DE5762C6FB67}" {
+    Position 6.66 0.062 18.817
+   }
+   ShapePoint "{6B22DE5762C6F7F8}" {
+    Position 6.487 0.046 19.802
+   }
+   ShapePoint "{6B22DE5762C6F284}" {
+    Position 6.315 0.033 20.787
+   }
+   ShapePoint "{6B22DE5762C6F107}" {
+    Position 6.142 0.017 21.772
+   }
+   ShapePoint "{6B22DE5762C6EDA9}" {
+    Position 5.97 0.007 22.757
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7723654435204942"
+   }
+  }
+ }
+ "GZ_CanalWater_214215_-19831" {
+  coords 136.569 -28.18 385.958
+  Points {
+   ShapePoint "{6B22DE5762C6C52A}" {
+   }
+   ShapePoint "{6B22DE5762C6BE08}" {
+    Position 0.742 0 -0.743
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7164359393211675"
+   }
+  }
+ }
+ "GZ_CanalWater_214216_-3079" {
+  coords 410.313 -29.896 493.785
+  Points {
+   ShapePoint "{6B22DE5762C6A1B6}" {
+   }
+   ShapePoint "{6B22DE5762C69DB5}" {
+    Position 0.859 0 -0.603
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7754253349433813"
+   }
+  }
+ }
+ GZ_CanalWater_214217_18773 {
+  coords 305.179 -29.377 445.144
+  Points {
+   ShapePoint "{6B22DE5762C77EBE}" {
+   }
+   ShapePoint "{6B22DE5762C77ABC}" {
+    Position 0.358 0 -0.987
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7643000530601258"
+   }
+  }
+ }
+ GZ_CanalWater_214218_44713 {
+  coords 147.979 -27.448 357.778
+  Points {
+   ShapePoint "{6B22DE5762C75F87}" {
+   }
+   ShapePoint "{6B22DE5762C75B9F}" {
+    Position 0.271 0 -1.015
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7327172553134108"
+   }
+  }
+ }
+ GZ_CanalWater_214219_21032 {
+  coords 106.787 -27.482 337.757
+  Points {
+   ShapePoint "{6B22DE5762C73C20}" {
+   }
+   ShapePoint "{6B22DE5762C73820}" {
+    Position 0.443 0 -0.952
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7926024166091554"
+   }
+  }
+ }
+ "GZ_CanalWater_214224_-43303" {
+  coords 53.557 -27.03 332.278
+  Points {
+   ShapePoint "{6B22DE5762D87EF0}" {
+   }
+   ShapePoint "{6B22DE5762D87A1F}" {
+    Position -0.09 0 1.046
+   }
+   ShapePoint "{6B22DE5762D8774D}" {
+    Position -0.177 -0.046 2.044
+   }
+   ShapePoint "{6B22DE5762D8705A}" {
+    Position -0.263 -0.066 3.038
+   }
+   ShapePoint "{6B22DE5762D86C13}" {
+    Position -0.349 -0.087 4.034
+   }
+   ShapePoint "{6B22DE5762D869A6}" {
+    Position -0.435 -0.104 5.031
+   }
+   ShapePoint "{6B22DE5762D86554}" {
+    Position -0.489 -0.114 5.528
+   }
+   ShapePoint "{6B22DE5762D8610E}" {
+    Position -0.564 -0.125 6.022
+   }
+   ShapePoint "{6B22DE5762D85ABA}" {
+    Position -0.661 -0.134 6.512
+   }
+   ShapePoint "{6B22DE5762D85675}" {
+    Position -0.779 -0.143 6.998
+   }
+   ShapePoint "{6B22DE5762D852EF}" {
+    Position -0.919 -0.155 7.478
+   }
+   ShapePoint "{6B22DE5762D8513D}" {
+    Position -1.08 -0.166 7.952
+   }
+   ShapePoint "{6B22DE5762D84D74}" {
+    Position -1.42 -0.182 8.891
+   }
+   ShapePoint "{6B22DE5762D849F6}" {
+    Position -1.761 -0.201 9.831
+   }
+   ShapePoint "{6B22DE5762D84465}" {
+    Position -2.102 -0.223 10.771
+   }
+   ShapePoint "{6B22DE5762D840DA}" {
+    Position -2.443 -0.245 11.711
+   }
+   ShapePoint "{6B22DE5762D83F3F}" {
+    Position -2.551 -0.257 12.198
+   }
+   ShapePoint "{6B22DE5762D83841}" {
+    Position -2.528 -0.269 12.696
+   }
+   ShapePoint "{6B22DE5762D834B9}" {
+    Position -2.377 -0.281 13.171
+   }
+   ShapePoint "{6B22DE5762D83312}" {
+    Position -2.109 -0.293 13.591
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7417386611308350"
+   }
+  }
+ }
+ GZ_CanalWater_214226_9399 {
+  coords 128.002 -28.347 381.454
+  Points {
+   ShapePoint "{6B22DE5762D80E4D}" {
+   }
+   ShapePoint "{6B22DE5762D80A41}" {
+    Position -0.674 0 0.805
+   }
+  }
+  {
+   RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+    coords 0 0 0
+    Width 0.42
+    SplineOffsetUp 0
+    ReverseFlow 1
+    Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
+    GUID "7526184044503350"
+   }
+  }
  }
 }
 $grp SplineShapeEntity {
@@ -799,8 +4058,86 @@ $grp GenericEntity : "{0B9048723EEDCC3C}Prefabs/Structures/DirtWall_01/DirtWall_
 Tree : "{124518D13290A687}Prefabs/Vegetation/Bush/b_salix_cinerea_0.et" {
  coords 514.562 0 527.017
 }
+$grp GenericEntity : "{13066E9EA1DE9625}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_T.et" {
+ {
+  coords 409.738 -29.951 492.967
+  angles 0.009 35.076 0
+ }
+ {
+  coords 304.238 -29.397 444.802
+  angles -2.027 70.055 0
+ }
+ {
+  coords 214.914 -28.304 376.23
+  angles 1.015 -134.944 0
+ }
+ {
+  coords 151.843 -27.464 358.809
+  angles -0.405 -104.944 0
+ }
+ {
+  coords 147.013 -27.505 357.52
+  angles 0.141 75.056 0
+ }
+ {
+  coords 105.88 -27.532 337.335
+  angles -0.283 65.056 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{404579A4ABF6A54F}" {
+    m_iTurned 2
+   }
+  }
+  coords 100.291 -27.465 335.168
+  angles 1.116 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{404579A4ABF6A54F}" {
+    m_iTurned 3
+   }
+  }
+  coords 54.553 -27.087 332.364
+  angles 0.111 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{404579A4ABF6A54F}" {
+    m_iTurned 1
+   }
+  }
+  coords 52.735 -27.368 347.398
+  angles -0.279 -139.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{404579A4ABF6A54F}" {
+    m_iTurned 4
+   }
+  }
+  coords 95.654 -27.975 361.139
+  angles -0.515 85.074 0
+ }
+ {
+  coords 128.769 -28.412 382.096
+  angles 0.548 -129.927 0
+ }
+ {
+  coords 135.862 -28.254 385.252
+  angles 1.088 45.073 0
+ }
+}
+GenericEntity : "{180C761192400167}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_End.et" {
+ coords 433.908 -30.35 505.661
+ angles 0.235 120.098 0
+}
 Tree : "{1B72E3F82B36964B}Prefabs/Vegetation/Tree/t_salix_fragilis/t_salix_fragilis_3s.et" {
  coords 489.376 0.037 530.83
+}
+GenericEntity : "{1D224B1360945B6E}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_30_L.et" {
+ coords 137.986 -28.208 387.371
+ angles 0.245 45.073 0
 }
 Tree : "{23C0BE9D80929DBD}Prefabs/Vegetation/Bush/b_salix_cinerea_1w.et" {
  coords 526.693 0 539.263
@@ -808,6 +4145,74 @@ Tree : "{23C0BE9D80929DBD}Prefabs/Vegetation/Bush/b_salix_cinerea_1w.et" {
 StaticModelEntity : "{23D25D803133D43E}Prefabs/Structures/Bulding/HouseL/House_L_3_ruins_EP1.et.et" {
  coords 412.811 -31.118 527.665
  angles 0 32.369 0
+}
+$grp GenericEntity : "{2452CD0BCA5BE326}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_15_R.et" {
+ {
+  coords 419.296 -30.474 509.298
+  angles -2.333 25.07 0
+ }
+ {
+  coords 419.833 -30.514 510.138
+  angles -1.922 40.08 0
+ }
+ {
+  coords 420.568 -30.548 510.81
+  angles -1.361 55.092 0
+ }
+ {
+  coords 421.453 -30.571 511.269
+  angles -0.76 70.095 0
+ }
+ {
+  coords 422.427 -30.584 511.483
+  angles -0.187 85.096 0
+ }
+ {
+  coords 423.423 -30.587 511.438
+  angles 0.413 100.096 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{A5985E34E44E08F9}" {
+    m_iTurned 1
+   }
+  }
+  coords 49.103 -27.043 330.494
+  angles 1.177 -144.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{A5985E34E44E08F9}" {
+    m_iTurned 1
+   }
+  }
+  coords 48.428 -27.022 329.76
+  angles 1.008 -129.94 0
+ }
+ {
+  coords 133.441 -28.302 383.56
+  angles -1.743 -104.927 0
+ }
+ {
+  coords 134.362 -28.275 383.94
+  angles -1.562 -119.927 0
+ }
+ {
+  coords 135.154 -28.256 384.546
+  angles -1.107 -134.927 0
+ }
+ {
+  coords 139.437 -28.194 393.104
+  angles 0.034 -4.931 0
+ }
+ {
+  coords 139.482 -28.193 394.101
+  angles 0.132 10.069 0
+ }
+ {
+  coords 139.783 -28.191 395.051
+  angles 0.7 25.069 0
+ }
 }
 $grp SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/HouseL/House_L_4_EP1.et" {
  {
@@ -819,9 +4224,26 @@ $grp SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Buld
   angles 0 -113.049 0
  }
 }
+$grp GenericEntity : "{2C6001F3A4B8090F}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Bridge_1.et" {
+ {
+  coords 382.83 -30.607 476.662
+  angles -0.898 60.055 0
+ }
+ {
+  coords 274.062 -29.075 432.808
+  angles -0.066 45.056 0
+ }
+ {
+  coords 149.911 -27.478 358.293
+  angles -1.265 -104.944 0
+ }
+}
 SCR_DestructibleBuildingEntity : "{2D93D42C2F8B4F3D}Prefabs/Structures/Bulding/Favella Shed/F_Gray_Shed_05.et" {
  coords 451.372 0.5 497.752
  angles 0 -25.73 0
+}
+GenericEntity : "{2E64D491F4B08FA5}Prefabs/Structures/Infrastructure/Waterworks/WellPump_01/WellPump_01_green.et" {
+ coords 443.344 -31.371 529.838
 }
 Tree : "{3672E1C327D422D0}Prefabs/Vegetation/Bush/b_salix_cinerea_1w_aut.et" {
  coords 528.737 0.096 535.784
@@ -894,6 +4316,22 @@ $grp GenericEntity : "{69FB4108868704FD}Prefabs/Structures/DirtWall_01/DirtWall_
   coords 470.301 -30.661 530.15
  }
 }
+$grp GenericEntity : "{6A21A6FB12ACE88C}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Start.et" {
+ {
+  coords 0.954 -26.765 315.428
+  angles 0 70.062 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{525C521C35EED805}" {
+    m_iTurned 0
+    m_bReseatCanal 1
+   }
+  }
+  coords 0.48 -25.91 271.688
+  angles -1.256 50.069 0
+ }
+}
 StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/HaystackSmall_01.et" {
  coords 501.857 -28.214 500.494
  angles -7.643 -0.345 2.589
@@ -919,6 +4357,378 @@ $grp SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Buld
  {
   coords 467.993 -31.3 547.348
   angles 0 90.286 0
+ }
+}
+$grp GenericEntity : "{7E3946215A8FFAE6}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_5_L.et" {
+ {
+  coords 390.122 -30.62 479.86
+  angles 0.969 70.068 0
+ }
+ {
+  coords 391.046 -30.603 480.241
+  angles 0.566 65.067 0
+ }
+ {
+  coords 391.933 -30.593 480.701
+  angles 0.779 60.066 0
+ }
+ {
+  coords 400.468 -30.361 485.716
+  angles 1.029 40.063 0
+ }
+ {
+  coords 406.6 -30.07 490.567
+  angles 2.486 65.088 0
+ }
+ {
+  coords 407.486 -30.027 491.027
+  angles 1.997 60.083 0
+ }
+ {
+  coords 414.91 -30.048 500.332
+  angles -1.59 35.076 0
+ }
+ {
+  coords 415.448 -30.076 501.174
+  angles -1.979 30.073 0
+ }
+ {
+  coords 367.14 -30.396 458.786
+  angles 0.365 40.055 0
+ }
+ {
+  coords 365.82 -30.412 457.285
+  angles 0.415 45.055 0
+ }
+ {
+  coords 365.082 -30.419 456.61
+  angles 0.4 50.055 0
+ }
+ {
+  coords 364.289 -30.43 456.002
+  angles 0.64 55.055 0
+ }
+ {
+  coords 361.509 -30.484 454.948
+  angles 1.041 80.055 0
+ }
+ {
+  coords 360.518 -30.5 454.818
+  angles 0.945 85.055 0
+ }
+ {
+  coords 352.546 -30.613 454.172
+  angles 0.6 90.055 0
+ }
+ {
+  coords 351.547 -30.622 454.217
+  angles 0.518 95.055 0
+ }
+ {
+  coords 350.556 -30.629 454.348
+  angles 0.393 100.055 0
+ }
+ {
+  coords 349.581 -30.634 454.566
+  angles 0.266 105.055 0
+ }
+ {
+  coords 348.628 -30.636 454.867
+  angles 0.16 110.055 0
+ }
+ {
+  coords 347.704 -30.639 455.251
+  angles 0.133 115.055 0
+ }
+ {
+  coords 346.818 -30.643 455.713
+  angles 0.23 120.055 0
+ }
+ {
+  coords 323.064 -30.137 451.494
+  angles -1.827 75.055 0
+ }
+ {
+  coords 300.465 -29.316 443.479
+  angles -0.984 75.056 0
+ }
+ {
+  coords 299.489 -29.302 443.264
+  angles -0.828 80.056 0
+ }
+ {
+  coords 298.498 -29.291 443.134
+  angles -0.647 85.056 0
+ }
+ {
+  coords 273.325 -29.075 432.133
+  angles -0.034 50.056 0
+ }
+ {
+  coords 272.531 -29.076 431.525
+  angles 0.048 55.056 0
+ }
+ {
+  coords 260.79 -29.059 422.262
+  angles -0.295 45.056 0
+ }
+ {
+  coords 248.178 -28.86 409.428
+  angles -0.942 45.056 0
+ }
+ {
+  coords 213.499 -28.269 374.817
+  angles 0.785 -134.944 0
+ }
+ {
+  coords 212.179 -28.242 373.316
+  angles 0.835 -139.944 0
+ }
+ {
+  coords 180.208 -27.849 368.996
+  angles 1.205 -94.938 0
+ }
+ {
+  coords 179.216 -27.828 368.867
+  angles 1.263 -99.939 0
+ }
+ {
+  coords 175.342 -27.745 367.878
+  angles 1.162 -104.94 0
+ }
+ {
+  coords 174.389 -27.725 367.579
+  angles 1.18 -109.942 0
+ }
+ {
+  coords 173.465 -27.704 367.197
+  angles 1.247 -114.943 0
+ }
+ {
+  coords 172.578 -27.682 366.736
+  angles 1.392 -119.944 0
+ }
+ {
+  coords 171.735 -27.658 366.2
+  angles 1.481 -124.946 0
+ }
+ {
+  coords 156.742 -27.438 359.712
+  angles -0.351 -89.944 0
+ }
+ {
+  coords 155.743 -27.444 359.67
+  angles -0.332 -94.944 0
+ }
+ {
+  coords 154.752 -27.45 359.54
+  angles -0.257 -99.944 0
+ }
+ {
+  coords 137.097 -27.56 352.906
+  angles -0.099 65.056 0
+ }
+ {
+  coords 124.848 -27.544 346.254
+  angles -0.012 65.056 0
+ }
+ {
+  coords 123.924 -27.551 345.872
+  angles 0.414 70.056 0
+ }
+ {
+  coords 113.134 -27.575 340.709
+  angles -0.077 65.056 0
+ }
+ {
+  coords 104.051 -27.517 336.533
+  angles -0.681 70.056 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 78.278 -27.146 331.091
+  angles 0.462 -89.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 62.503 -27.095 332.357
+  angles 0.118 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 61.527 -27.093 332.574
+  angles 0.018 -79.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 60.536 -27.092 332.706
+  angles -0.139 -84.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 59.537 -27.095 332.751
+  angles -0.266 -89.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 52.561 -27.083 332.192
+  angles 0.232 -94.938 0
+ }
+ {
+  coords 19.916 -26.765 322.216
+  angles 0 80.062 0
+ }
+ {
+  coords 10.542 -26.765 318.906
+  angles 0 70.062 0
+ }
+ {
+  coords 38.416 -26.765 325.464
+  angles 0.002 80.497 0
+ }
+ {
+  coords 39.384 -26.765 325.67
+  angles 0.002 75.59 0
+ }
+ {
+  coords 40.331 -26.765 325.957
+  angles -0.034 70.676 0
+ }
+ {
+  coords 53.122 -27.189 337.308
+  angles -1.205 -4.938 0
+ }
+ {
+  coords 52.993 -27.21 338.299
+  angles -1.044 -9.939 0
+ }
+ {
+  coords 52.777 -27.229 339.275
+  angles -1.257 -14.94 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 78.835 -27.636 359.906
+  angles 1.273 -109.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 79.788 -27.664 360.205
+  angles 1.622 -104.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 80.764 -27.698 360.42
+  angles 1.946 -99.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 81.755 -27.724 360.55
+  angles 1.485 -94.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 82.753 -27.747 360.592
+  angles 1.347 -89.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 83.752 -27.77 360.547
+  angles 1.306 -84.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 95.654 -27.975 361.139
+  angles 0.735 -94.926 0
+ }
+ {
+  coords 98.643 -27.992 361.396
+  angles 0.361 85.074 0
+ }
+ {
+  coords 99.635 -27.986 361.525
+  angles -0.139 80.074 0
+ }
+ {
+  coords 100.611 -27.988 361.741
+  angles -0.128 75.074 0
+ }
+ {
+  coords 102.47 -28.004 362.461
+  angles -0.191 60.073 0
+ }
+ {
+  coords 114.51 -28.178 369.593
+  angles -1.121 60.073 0
+ }
+ {
+  coords 115.353 -28.198 370.129
+  angles -1.574 55.072 0
+ }
+ {
+  coords 116.147 -28.225 370.736
+  angles -0.732 50.07 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{77227723B0F581A0}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.201 -27.724 344.264
+  angles 1.387 -169.923 0
  }
 }
 $grp GenericEntity : "{8419D92090DDFBE7}Prefabs/Structures/DirtWall_01/DirtWall_01_RoundR.et" {
@@ -986,6 +4796,581 @@ $grp SCR_DestructibleBuildingEntity : "{8B3C00CD3F95D17F}Prefabs/Structures/Buld
  {
   coords 453.135 -29.252 480.948
   angles 0 -111.236 0
+ }
+}
+$grp GenericEntity : "{8D8F408D7E969AA7}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_5_R.et" {
+ {
+  coords 384.555 -30.638 477.655
+  angles -0.351 60.055 0
+ }
+ {
+  coords 385.44 -30.644 478.115
+  angles -0.034 65.066 0
+ }
+ {
+  coords 394.416 -30.552 482.383
+  angles 0.563 55.063 0
+ }
+ {
+  coords 395.26 -30.542 482.919
+  angles 1.299 60.063 0
+ }
+ {
+  coords 396.147 -30.52 483.379
+  angles 2.369 65.063 0
+ }
+ {
+  coords 397.069 -30.478 483.76
+  angles 2.556 70.076 0
+ }
+ {
+  coords 403.059 -30.264 488.731
+  angles 2.51 55.078 0
+ }
+ {
+  coords 403.902 -30.22 489.266
+  angles 2.812 60.081 0
+ }
+ {
+  coords 424.374 -30.58 511.137
+  angles 0.754 115.096 0
+ }
+ {
+  coords 381.128 -30.596 475.631
+  angles -0.129 55.055 0
+ }
+ {
+  coords 380.335 -30.59 475.024
+  angles -0.349 50.055 0
+ }
+ {
+  coords 379.598 -30.572 474.349
+  angles -1.04 45.055 0
+ }
+ {
+  coords 374.676 -30.454 469.375
+  angles -0.852 40.055 0
+ }
+ {
+  coords 374.066 -30.442 468.583
+  angles -0.686 35.055 0
+ }
+ {
+  coords 345.932 -30.648 456.176
+  angles 0.289 115.055 0
+ }
+ {
+  coords 345.009 -30.651 456.559
+  angles 0.164 110.055 0
+ }
+ {
+  coords 344.055 -30.65 456.861
+  angles -0.018 105.055 0
+ }
+ {
+  coords 343.08 -30.648 457.078
+  angles -0.143 100.055 0
+ }
+ {
+  coords 342.089 -30.643 457.209
+  angles -0.262 95.055 0
+ }
+ {
+  coords 341.09 -30.637 457.254
+  angles -0.374 90.055 0
+ }
+ {
+  coords 340.091 -30.629 457.211
+  angles -0.416 85.055 0
+ }
+ {
+  coords 339.1 -30.622 457.082
+  angles -0.413 80.055 0
+ }
+ {
+  coords 338.124 -30.614 456.866
+  angles -0.501 75.055 0
+ }
+ {
+  coords 337.17 -30.6 456.567
+  angles -0.765 70.055 0
+ }
+ {
+  coords 321.146 -30.052 450.937
+  angles -2.553 70.055 0
+ }
+ {
+  coords 293.522 -29.237 442.66
+  angles -0.626 80.056 0
+ }
+ {
+  coords 292.545 -29.226 442.444
+  angles -0.62 75.056 0
+ }
+ {
+  coords 291.592 -29.215 442.145
+  angles -0.615 70.056 0
+ }
+ {
+  coords 290.668 -29.205 441.763
+  angles -0.616 65.056 0
+ }
+ {
+  coords 277.087 -29.084 435.398
+  angles -0.255 60.056 0
+ }
+ {
+  coords 276.244 -29.08 434.862
+  angles -0.182 55.056 0
+ }
+ {
+  coords 265.18 -29.065 426.335
+  angles -0.08 50.056 0
+ }
+ {
+  coords 262.142 -29.065 423.735
+  angles 0.025 45.056 0
+ }
+ {
+  coords 261.466 -29.064 422.998
+  angles -0.089 40.056 0
+ }
+ {
+  coords 249.497 -28.893 410.93
+  angles -0.871 40.056 0
+ }
+ {
+  coords 207.574 -28.123 368.164
+  angles 0.894 -114.941 0
+ }
+ {
+  coords 203.83 -28.055 366.759
+  angles 0.932 -109.941 0
+ }
+ {
+  coords 202.877 -28.038 366.46
+  angles 1.244 -104.941 0
+ }
+ {
+  coords 201.901 -28.017 366.245
+  angles 1.19 -99.938 0
+ }
+ {
+  coords 200.91 -27.996 366.115
+  angles 0.737 -94.936 0
+ }
+ {
+  coords 199.911 -27.983 366.073
+  angles 0.446 -89.936 0
+ }
+ {
+  coords 189.949 -27.963 366.912
+  angles 0.837 -84.935 0
+ }
+ {
+  coords 188.958 -27.948 367.043
+  angles 0.515 -79.935 0
+ }
+ {
+  coords 167.109 -27.52 362.383
+  angles 0.994 -129.948 0
+ }
+ {
+  coords 166.316 -27.503 361.775
+  angles 0.998 -124.947 0
+ }
+ {
+  coords 165.472 -27.485 361.239
+  angles 1.063 -119.947 0
+ }
+ {
+  coords 164.585 -27.467 360.778
+  angles 0.942 -114.945 0
+ }
+ {
+  coords 163.662 -27.45 360.397
+  angles 0.649 -109.944 0
+ }
+ {
+  coords 162.708 -27.439 360.097
+  angles 0.344 -104.944 0
+ }
+ {
+  coords 161.732 -27.433 359.882
+  angles 0.13 -99.944 0
+ }
+ {
+  coords 160.74 -27.431 359.752
+  angles 0.029 -94.944 0
+ }
+ {
+  coords 144.127 -27.545 356.704
+  angles 0.89 70.056 0
+ }
+ {
+  coords 143.203 -27.558 356.323
+  angles 0.739 65.056 0
+ }
+ {
+  coords 142.316 -27.559 355.862
+  angles 0.063 60.056 0
+ }
+ {
+  coords 128.957 -27.596 349.072
+  angles 0.848 60.056 0
+ }
+ {
+  coords 128.114 -27.595 348.536
+  angles -0.043 55.056 0
+ }
+ {
+  coords 127.32 -27.577 347.928
+  angles -1.032 50.056 0
+ }
+ {
+  coords 119.241 -27.577 344.126
+  angles 0.062 65.056 0
+ }
+ {
+  coords 118.353 -27.578 343.666
+  angles 0.049 60.056 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 88.074 -27.206 330.735
+  angles 1.148 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 87.121 -27.186 330.436
+  angles 1.122 -104.943 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 86.145 -27.166 330.22
+  angles 0.911 -99.941 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 85.154 -27.15 330.091
+  angles 0.507 -94.941 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 84.155 -27.142 330.048
+  angles -0.114 -89.94 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 83.157 -27.144 330.093
+  angles -0.722 -84.94 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 82.166 -27.156 330.225
+  angles -0.651 -79.939 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 81.19 -27.167 330.442
+  angles 0.079 -74.937 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 73.295 -27.103 330.704
+  angles 0.255 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 70.296 -27.096 330.664
+  angles 0.073 -89.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 69.297 -27.095 330.709
+  angles -0.092 -84.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 68.306 -27.097 330.84
+  angles -0.263 -79.938 0
+ }
+ {
+  coords 35.464 -26.765 325.607
+  angles 0 95.062 0
+ }
+ {
+  coords 16.97 -26.765 321.655
+  angles 0 75.062 0
+ }
+ {
+  coords 16.016 -26.765 321.356
+  angles 0 70.062 0
+ }
+ {
+  coords 15.092 -26.765 320.974
+  angles 0 65.062 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 2.814 -25.986 273.869
+  angles 1.402 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 2.138 -25.961 273.132
+  angles 1.434 -134.933 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 88.734 -27.868 360.149
+  angles 0.92 -89.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 89.732 -27.89 360.191
+  angles 1.27 -94.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 90.723 -27.906 360.32
+  angles 0.919 -99.926 0
+ }
+ {
+  coords 104.134 -28.024 363.569
+  angles -0.263 55.073 0
+ }
+ {
+  coords 121.132 -28.355 375.647
+  angles -1.886 45.07 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.685 -27.825 349.22
+  angles 0.99 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.728 -27.808 348.222
+  angles 0.914 -179.925 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{292715701F86CA42}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.683 -27.792 347.223
+  angles 1.348 -174.925 0
+ }
+ {
+  coords 97.637 -27.604 339.449
+  angles -1.527 -20.488 0
+ }
+ {
+  coords 97.334 -27.629 340.377
+  angles -1.436 -15.327 0
+ }
+ {
+  coords 97.027 -27.677 342.298
+  angles -1.312 0.021 0
+ }
+}
+$grp GenericEntity : "{9250C2C8B8C04AF5}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_10_L.et" {
+ {
+  coords 398.942 -30.403 484.439
+  angles 1.212 60.071 0
+ }
+ {
+  coords 399.761 -30.381 485.011
+  angles 1.161 50.071 0
+ }
+ {
+  coords 408.33 -29.992 491.563
+  angles 1.417 55.08 0
+ }
+ {
+  coords 409.095 -29.967 492.203
+  angles 0.956 45.076 0
+ }
+ {
+  coords 363.423 -30.446 455.504
+  angles 0.943 65.055 0
+ }
+ {
+  coords 362.485 -30.465 455.163
+  angles 1.113 75.055 0
+ }
+ {
+  coords 182.189 -27.878 368.82
+  angles 0.661 -74.934 0
+ }
+ {
+  coords 181.206 -27.867 368.995
+  angles 1.033 -84.935 0
+ }
+ {
+  coords 125.735 -27.544 346.715
+  angles -0.663 60.056 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{86AFAE149096E505}" {
+    m_iTurned 1
+   }
+  }
+  coords 80.237 -27.166 330.744
+  angles 0.599 -69.936 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{86AFAE149096E505}" {
+    m_iTurned 1
+   }
+  }
+  coords 79.273 -27.156 331.003
+  angles 0.583 -79.938 0
+ }
+ {
+  coords 36.446 -26.765 325.477
+  angles 0.002 100.249 0
+ }
+ {
+  coords 37.43 -26.765 325.386
+  angles 0.002 90.388 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{86AFAE149096E505}" {
+    m_iTurned 1
+   }
+  }
+  coords 54.337 -27.329 348.569
+  angles -1.13 -114.926 0
+ }
+ {
+  coords 101.565 -27.99 362.04
+  angles -0.784 70.074 0
+ }
+ {
+  coords 129.587 -28.39 382.667
+  angles -1.292 -119.927 0
+ }
+ {
+  coords 130.493 -28.366 383.088
+  angles -1.375 -109.927 0
+ }
+ {
+  coords 131.458 -28.353 383.345
+  angles -0.744 -99.927 0
+ }
+ {
+  coords 132.453 -28.332 383.431
+  angles -1.175 -89.927 0
+ }
+ {
+  coords 139.261 -28.191 391.123
+  angles -1.15 15.072 0
+ }
+ {
+  coords 139.436 -28.21 392.106
+  angles 0.968 5.07 0
+ }
+ {
+  coords 141.607 -28.162 397.422
+  angles -0.143 40.07 0
+ }
+ {
+  coords 142.181 -28.165 398.239
+  angles -0.036 30.07 0
+ }
+ {
+  coords 142.604 -28.165 399.144
+  angles -0.021 20.07 0
+ }
+ {
+  coords 142.864 -28.166 400.108
+  angles -0.261 10.07 0
+ }
+ {
+  coords 142.952 -28.17 401.103
+  angles -0.116 0.07 0
  }
 }
 SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Bulding/HouseL/House_L_7_EP1.et" {
@@ -1083,6 +5468,44 @@ $grp GenericEntity : "{A7D99B05EF058AE2}Prefabs/Structures/DirtWall_01/DirtWall_
 Tree : "{BA785041AC632123}Prefabs/Vegetation/Bush/b_salix_cinerea_1.et" {
  coords 525.355 0 534.24
 }
+$grp GenericEntity : "{BC7044778566B505}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_10_R.et" {
+ {
+  coords 401.651 -30.326 487.326
+  angles 1.487 35.062 0
+ }
+ {
+  coords 402.294 -30.301 488.09
+  angles 2.135 45.067 0
+ }
+ {
+  coords 275.478 -29.078 434.221
+  angles -0.13 45.056 0
+ }
+ {
+  coords 209.847 -28.173 370.068
+  angles 1.048 -144.945 0
+ }
+ {
+  coords 209.205 -28.154 369.303
+  angles 0.94 -134.943 0
+ }
+ {
+  coords 208.439 -28.138 368.662
+  angles 0.848 -124.942 0
+ }
+ {
+  coords 33.47 -26.765 325.696
+  angles 0 85.062 0
+ }
+ {
+  coords 32.486 -26.765 325.524
+  angles 0 75.062 0
+ }
+ {
+  coords 97.117 -27.654 341.327
+  angles -1.361 -10.135 0
+ }
+}
 $grp GenericEntity : "{BF2D5DC81E434271}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBL.et" {
  {
   coords 423.725 -31.195 526.938
@@ -1133,6 +5556,16 @@ GenericEntity : "{C4D83DA85AF79BCC}Prefabs/Structures/DirtWall_01/DirtWall_01_Ga
  coords 422.006 -30.945 519.294
  angles 0 -160 0
 }
+$grp GenericEntity : "{C81DB1B849DA3027}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_30_R.et" {
+ {
+  coords 51.114 -27.33 343.988
+  angles -1.434 -19.941 0
+ }
+ {
+  coords 51.029 -27.354 344.972
+  angles -1.43 10.067 0
+ }
+}
 GenericEntity : "{CE272D4BA1C22F39}Prefabs/Structures/DirtWall_01/DirtWall_01_ShortR.et" {
  coords 423.15 -31.313 533.509
  angles 0 85 0
@@ -1176,6 +5609,2151 @@ $grp SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Buld
   angles 0 -29.01 0
  }
 }
+$grp GenericEntity : "{F78D04D3359C516A}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Straight_1.et" {
+ {
+  coords 383.697 -30.622 477.161
+  angles -0.903 60.055 0
+ }
+ {
+  coords 386.363 -30.645 478.496
+  angles -0.366 70.068 0
+ }
+ {
+  coords 387.303 -30.651 478.837
+  angles -0.279 70.068 0
+ }
+ {
+  coords 388.243 -30.656 479.178
+  angles 0.709 70.068 0
+ }
+ {
+  coords 389.183 -30.644 479.519
+  angles 1.355 70.068 0
+ }
+ {
+  coords 392.776 -30.58 481.237
+  angles 0.932 55.063 0
+ }
+ {
+  coords 393.596 -30.563 481.81
+  angles 0.655 55.063 0
+ }
+ {
+  coords 401.077 -30.343 486.508
+  angles 0.965 35.062 0
+ }
+ {
+  coords 404.789 -30.171 489.726
+  angles 2.96 65.088 0
+ }
+ {
+  coords 405.694 -30.119 490.146
+  angles 2.825 65.088 0
+ }
+ {
+  coords 410.888 -29.95 494.604
+  angles -0.617 35.076 0
+ }
+ {
+  coords 411.462 -29.961 495.423
+  angles -0.364 35.076 0
+ }
+ {
+  coords 412.037 -29.967 496.241
+  angles -0.392 35.076 0
+ }
+ {
+  coords 412.612 -29.974 497.059
+  angles -0.717 35.076 0
+ }
+ {
+  coords 413.186 -29.987 497.878
+  angles -1.031 35.076 0
+ }
+ {
+  coords 413.761 -30.005 498.696
+  angles -1.19 35.076 0
+ }
+ {
+  coords 414.335 -30.026 499.514
+  angles -1.299 35.076 0
+ }
+ {
+  coords 415.91 -30.11 502.06
+  angles -2.244 25.07 0
+ }
+ {
+  coords 416.334 -30.15 502.965
+  angles -2.402 25.07 0
+ }
+ {
+  coords 416.757 -30.191 503.87
+  angles -2.509 25.07 0
+ }
+ {
+  coords 417.18 -30.235 504.775
+  angles -2.593 25.07 0
+ }
+ {
+  coords 417.604 -30.281 505.68
+  angles -2.715 25.07 0
+ }
+ {
+  coords 418.027 -30.328 506.585
+  angles -2.867 25.07 0
+ }
+ {
+  coords 418.45 -30.378 507.489
+  angles -2.879 25.07 0
+ }
+ {
+  coords 418.873 -30.428 508.394
+  angles -2.645 25.07 0
+ }
+ {
+  coords 425.26 -30.567 510.674
+  angles 0.662 120.098 0
+ }
+ {
+  coords 426.125 -30.556 510.172
+  angles 0.747 120.098 0
+ }
+ {
+  coords 426.99 -30.543 509.671
+  angles 1.199 120.098 0
+ }
+ {
+  coords 427.854 -30.522 509.17
+  angles 1.359 120.098 0
+ }
+ {
+  coords 428.719 -30.498 508.669
+  angles 1.356 120.098 0
+ }
+ {
+  coords 429.584 -30.474 508.167
+  angles 1.641 120.098 0
+ }
+ {
+  coords 430.448 -30.446 507.666
+  angles 1.822 120.098 0
+ }
+ {
+  coords 431.313 -30.414 507.165
+  angles 1.622 120.098 0
+ }
+ {
+  coords 432.178 -30.386 506.664
+  angles 1.272 120.098 0
+ }
+ {
+  coords 433.043 -30.363 506.162
+  angles 0.787 120.098 0
+ }
+ {
+  coords 381.972 -30.598 476.168
+  angles -0.47 60.055 0
+ }
+ {
+  coords 378.89 -30.547 473.643
+  angles -1.436 45.055 0
+ }
+ {
+  coords 378.182 -30.525 472.937
+  angles -1.264 45.055 0
+ }
+ {
+  coords 377.475 -30.509 472.231
+  angles -0.897 45.055 0
+ }
+ {
+  coords 376.767 -30.497 471.524
+  angles -0.695 45.055 0
+ }
+ {
+  coords 376.059 -30.484 470.818
+  angles -0.76 45.055 0
+ }
+ {
+  coords 375.352 -30.469 470.112
+  angles -0.87 45.055 0
+ }
+ {
+  coords 373.492 -30.437 467.764
+  angles -0.266 35.055 0
+ }
+ {
+  coords 372.918 -30.438 466.946
+  angles 0.065 35.055 0
+ }
+ {
+  coords 372.343 -30.433 466.127
+  angles -0.282 35.055 0
+ }
+ {
+  coords 371.769 -30.418 465.309
+  angles -0.901 35.055 0
+ }
+ {
+  coords 371.195 -30.401 464.491
+  angles -0.962 35.055 0
+ }
+ {
+  coords 370.621 -30.391 463.672
+  angles -0.559 35.055 0
+ }
+ {
+  coords 370.046 -30.388 462.853
+  angles -0.194 35.055 0
+ }
+ {
+  coords 369.472 -30.387 462.035
+  angles -0.025 35.055 0
+ }
+ {
+  coords 368.898 -30.387 461.216
+  angles -0.004 35.055 0
+ }
+ {
+  coords 368.323 -30.387 460.398
+  angles -0.004 35.055 0
+ }
+ {
+  coords 367.749 -30.389 459.579
+  angles 0.111 35.055 0
+ }
+ {
+  coords 366.496 -30.404 458.021
+  angles 0.513 40.055 0
+ }
+ {
+  coords 359.522 -30.518 454.732
+  angles 1.009 85.055 0
+ }
+ {
+  coords 358.526 -30.535 454.646
+  angles 1.003 85.055 0
+ }
+ {
+  coords 357.53 -30.55 454.56
+  angles 0.858 85.055 0
+ }
+ {
+  coords 356.533 -30.564 454.474
+  angles 0.792 85.055 0
+ }
+ {
+  coords 355.537 -30.578 454.387
+  angles 0.8 85.055 0
+ }
+ {
+  coords 354.541 -30.591 454.301
+  angles 0.749 85.055 0
+ }
+ {
+  coords 353.545 -30.603 454.215
+  angles 0.663 85.055 0
+ }
+ {
+  coords 336.23 -30.582 456.226
+  angles -1.054 70.055 0
+ }
+ {
+  coords 335.291 -30.561 455.885
+  angles -1.172 70.055 0
+ }
+ {
+  coords 334.351 -30.541 455.544
+  angles -1.158 70.055 0
+ }
+ {
+  coords 333.411 -30.521 455.203
+  angles -1.186 70.055 0
+ }
+ {
+  coords 332.471 -30.497 454.862
+  angles -1.358 70.055 0
+ }
+ {
+  coords 331.532 -30.468 454.521
+  angles -1.664 70.055 0
+ }
+ {
+  coords 330.592 -30.433 454.18
+  angles -2.009 70.055 0
+ }
+ {
+  coords 329.653 -30.393 453.839
+  angles -2.248 70.055 0
+ }
+ {
+  coords 328.714 -30.354 453.498
+  angles -2.292 70.055 0
+ }
+ {
+  coords 327.774 -30.314 453.157
+  angles -2.268 70.055 0
+ }
+ {
+  coords 326.835 -30.273 452.816
+  angles -2.333 70.055 0
+ }
+ {
+  coords 325.896 -30.233 452.476
+  angles -2.318 70.055 0
+ }
+ {
+  coords 324.957 -30.198 452.135
+  angles -2.005 70.055 0
+ }
+ {
+  coords 324.017 -30.169 451.794
+  angles -1.675 70.055 0
+ }
+ {
+  coords 322.098 -30.096 451.236
+  angles -2.324 75.055 0
+ }
+ {
+  coords 320.207 -30.008 450.596
+  angles -2.501 70.055 0
+ }
+ {
+  coords 319.268 -29.962 450.256
+  angles -2.611 70.055 0
+ }
+ {
+  coords 318.329 -29.914 449.915
+  angles -2.775 70.055 0
+ }
+ {
+  coords 317.39 -29.867 449.574
+  angles -2.698 70.055 0
+ }
+ {
+  coords 316.451 -29.825 449.234
+  angles -2.419 70.055 0
+ }
+ {
+  coords 315.511 -29.786 448.893
+  angles -2.205 70.055 0
+ }
+ {
+  coords 314.572 -29.747 448.552
+  angles -2.235 70.055 0
+ }
+ {
+  coords 313.633 -29.708 448.211
+  angles -2.265 70.055 0
+ }
+ {
+  coords 312.694 -29.672 447.87
+  angles -2.052 70.055 0
+ }
+ {
+  coords 311.754 -29.64 447.529
+  angles -1.8 70.055 0
+ }
+ {
+  coords 310.814 -29.608 447.188
+  angles -1.858 70.055 0
+ }
+ {
+  coords 309.875 -29.571 446.847
+  angles -2.116 70.055 0
+ }
+ {
+  coords 308.936 -29.535 446.507
+  angles -2.043 70.055 0
+ }
+ {
+  coords 307.996 -29.508 446.166
+  angles -1.602 70.055 0
+ }
+ {
+  coords 307.057 -29.486 445.825
+  angles -1.228 70.055 0
+ }
+ {
+  coords 306.117 -29.468 445.483
+  angles -1.065 70.055 0
+ }
+ {
+  coords 303.298 -29.374 444.461
+  angles -1.309 70.055 0
+ }
+ {
+  coords 302.358 -29.353 444.12
+  angles -1.222 70.055 0
+ }
+ {
+  coords 301.418 -29.333 443.779
+  angles -1.102 70.055 0
+ }
+ {
+  coords 297.501 -29.281 443.048
+  angles -0.564 85.056 0
+ }
+ {
+  coords 296.505 -29.27 442.962
+  angles -0.607 85.056 0
+ }
+ {
+  coords 295.509 -29.259 442.875
+  angles -0.648 85.056 0
+ }
+ {
+  coords 294.513 -29.248 442.789
+  angles -0.639 85.056 0
+ }
+ {
+  coords 289.761 -29.193 441.341
+  angles -0.644 65.056 0
+ }
+ {
+  coords 288.855 -29.181 440.92
+  angles -0.708 65.056 0
+ }
+ {
+  coords 287.948 -29.168 440.498
+  angles -0.728 65.056 0
+ }
+ {
+  coords 287.041 -29.157 440.076
+  angles -0.66 65.056 0
+ }
+ {
+  coords 286.135 -29.146 439.654
+  angles -0.589 65.056 0
+ }
+ {
+  coords 285.228 -29.137 439.233
+  angles -0.542 65.056 0
+ }
+ {
+  coords 284.321 -29.129 438.811
+  angles -0.461 65.056 0
+ }
+ {
+  coords 283.415 -29.122 438.389
+  angles -0.383 65.056 0
+ }
+ {
+  coords 282.508 -29.116 437.968
+  angles -0.365 65.056 0
+ }
+ {
+  coords 281.601 -29.109 437.546
+  angles -0.377 65.056 0
+ }
+ {
+  coords 280.694 -29.103 437.124
+  angles -0.369 65.056 0
+ }
+ {
+  coords 279.788 -29.097 436.702
+  angles -0.308 65.056 0
+ }
+ {
+  coords 278.881 -29.093 436.281
+  angles -0.259 65.056 0
+ }
+ {
+  coords 277.974 -29.088 435.859
+  angles -0.274 65.056 0
+ }
+ {
+  coords 274.77 -29.077 433.514
+  angles -0.094 45.056 0
+ }
+ {
+  coords 271.711 -29.078 430.953
+  angles 0.118 55.056 0
+ }
+ {
+  coords 270.891 -29.079 430.38
+  angles 0.042 55.056 0
+ }
+ {
+  coords 270.072 -29.077 429.807
+  angles -0.108 55.056 0
+ }
+ {
+  coords 269.252 -29.074 429.234
+  angles -0.159 55.056 0
+ }
+ {
+  coords 268.432 -29.072 428.662
+  angles -0.128 55.056 0
+ }
+ {
+  coords 267.613 -29.07 428.089
+  angles -0.108 55.056 0
+ }
+ {
+  coords 266.793 -29.068 427.516
+  angles -0.104 55.056 0
+ }
+ {
+  coords 265.973 -29.066 426.943
+  angles -0.096 55.056 0
+ }
+ {
+  coords 264.413 -29.064 425.693
+  angles -0.044 50.056 0
+ }
+ {
+  coords 263.646 -29.064 425.051
+  angles 0.011 50.056 0
+ }
+ {
+  coords 262.88 -29.065 424.409
+  angles 0.044 50.056 0
+ }
+ {
+  coords 260.082 -29.051 421.556
+  angles -0.457 45.056 0
+ }
+ {
+  coords 259.374 -29.042 420.849
+  angles -0.475 45.056 0
+ }
+ {
+  coords 258.666 -29.036 420.143
+  angles -0.392 45.056 0
+ }
+ {
+  coords 257.959 -29.03 419.436
+  angles -0.341 45.056 0
+ }
+ {
+  coords 257.251 -29.023 418.73
+  angles -0.405 45.056 0
+ }
+ {
+  coords 256.543 -29.014 418.024
+  angles -0.485 45.056 0
+ }
+ {
+  coords 255.835 -29.005 417.317
+  angles -0.503 45.056 0
+ }
+ {
+  coords 255.128 -28.996 416.611
+  angles -0.525 45.056 0
+ }
+ {
+  coords 254.42 -28.986 415.904
+  angles -0.606 45.056 0
+ }
+ {
+  coords 253.712 -28.974 415.198
+  angles -0.686 45.056 0
+ }
+ {
+  coords 253.004 -28.961 414.492
+  angles -0.721 45.056 0
+ }
+ {
+  coords 252.297 -28.948 413.785
+  angles -0.749 45.056 0
+ }
+ {
+  coords 251.589 -28.935 413.079
+  angles -0.76 45.056 0
+ }
+ {
+  coords 250.881 -28.922 412.373
+  angles -0.74 45.056 0
+ }
+ {
+  coords 250.173 -28.908 411.666
+  angles -0.771 45.056 0
+ }
+ {
+  coords 248.854 -28.877 410.165
+  angles -0.943 40.056 0
+ }
+ {
+  coords 247.47 -28.844 408.722
+  angles -0.927 45.056 0
+ }
+ {
+  coords 246.763 -28.827 408.016
+  angles -0.962 45.056 0
+ }
+ {
+  coords 246.055 -28.81 407.31
+  angles -0.997 45.056 0
+ }
+ {
+  coords 245.347 -28.793 406.603
+  angles -0.97 45.056 0
+ }
+ {
+  coords 244.64 -28.777 405.897
+  angles -0.909 45.056 0
+ }
+ {
+  coords 243.932 -28.762 405.191
+  angles -0.883 45.056 0
+ }
+ {
+  coords 243.224 -28.745 404.484
+  angles -0.935 45.056 0
+ }
+ {
+  coords 242.516 -28.728 403.778
+  angles -0.979 45.056 0
+ }
+ {
+  coords 241.809 -28.712 403.072
+  angles -0.914 45.056 0
+ }
+ {
+  coords 241.101 -28.698 402.365
+  angles -0.798 45.056 0
+ }
+ {
+  coords 240.393 -28.686 401.659
+  angles -0.722 45.056 0
+ }
+ {
+  coords 239.685 -28.674 400.953
+  angles -0.705 45.056 0
+ }
+ {
+  coords 238.978 -28.661 400.246
+  angles -0.741 45.056 0
+ }
+ {
+  coords 238.27 -28.647 399.54
+  angles -0.758 45.056 0
+ }
+ {
+  coords 237.562 -28.637 398.834
+  angles -0.595 45.056 0
+ }
+ {
+  coords 236.854 -28.633 398.127
+  angles -0.233 45.056 0
+ }
+ {
+  coords 236.147 -28.633 397.421
+  angles 0.001 45.056 0
+ }
+ {
+  coords 235.439 -28.631 396.714
+  angles -0.113 45.056 0
+ }
+ {
+  coords 234.731 -28.626 396.008
+  angles -0.298 45.056 0
+ }
+ {
+  coords 234.023 -28.621 395.302
+  angles -0.299 45.056 0
+ }
+ {
+  coords 233.316 -28.615 394.595
+  angles -0.294 45.056 0
+ }
+ {
+  coords 232.608 -28.608 393.889
+  angles -0.447 45.056 0
+ }
+ {
+  coords 231.9 -28.597 393.182
+  angles -0.599 45.056 0
+ }
+ {
+  coords 231.192 -28.586 392.476
+  angles -0.64 45.056 0
+ }
+ {
+  coords 230.485 -28.574 391.77
+  angles -0.692 45.056 0
+ }
+ {
+  coords 229.777 -28.56 391.063
+  angles -0.776 45.056 0
+ }
+ {
+  coords 229.069 -28.547 390.357
+  angles -0.773 45.056 0
+ }
+ {
+  coords 228.361 -28.535 389.651
+  angles -0.692 45.056 0
+ }
+ {
+  coords 227.654 -28.524 388.944
+  angles -0.628 45.056 0
+ }
+ {
+  coords 226.946 -28.513 388.238
+  angles -0.632 45.056 0
+ }
+ {
+  coords 226.238 -28.501 387.531
+  angles -0.647 45.056 0
+ }
+ {
+  coords 225.53 -28.491 386.825
+  angles -0.599 45.056 0
+ }
+ {
+  coords 224.823 -28.481 386.119
+  angles -0.556 45.056 0
+ }
+ {
+  coords 224.115 -28.471 385.412
+  angles -0.586 45.056 0
+ }
+ {
+  coords 223.407 -28.46 384.706
+  angles -0.659 45.056 0
+ }
+ {
+  coords 222.699 -28.447 384
+  angles -0.722 45.056 0
+ }
+ {
+  coords 221.992 -28.434 383.293
+  angles -0.739 45.056 0
+ }
+ {
+  coords 221.284 -28.421 382.587
+  angles -0.728 45.056 0
+ }
+ {
+  coords 220.576 -28.409 381.881
+  angles -0.741 45.056 0
+ }
+ {
+  coords 219.868 -28.395 381.174
+  angles -0.79 45.056 0
+ }
+ {
+  coords 219.161 -28.381 380.468
+  angles -0.797 45.056 0
+ }
+ {
+  coords 218.453 -28.368 379.762
+  angles -0.739 45.056 0
+ }
+ {
+  coords 217.745 -28.355 379.055
+  angles -0.712 45.056 0
+ }
+ {
+  coords 217.037 -28.342 378.349
+  angles -0.752 45.056 0
+ }
+ {
+  coords 216.33 -28.328 377.642
+  angles -0.8 45.056 0
+ }
+ {
+  coords 215.622 -28.315 376.936
+  angles -0.754 45.056 0
+ }
+ {
+  coords 214.914 -28.304 376.23
+  angles -0.628 45.056 0
+ }
+ {
+  coords 212.823 -28.255 374.081
+  angles 0.751 -139.944 0
+ }
+ {
+  coords 211.57 -28.228 372.523
+  angles 0.982 -144.945 0
+ }
+ {
+  coords 210.996 -28.21 371.705
+  angles 1.075 -144.945 0
+ }
+ {
+  coords 210.422 -28.192 370.886
+  angles 1.095 -144.945 0
+ }
+ {
+  coords 206.65 -28.108 367.782
+  angles 1.07 -109.941 0
+ }
+ {
+  coords 205.71 -28.089 367.441
+  angles 1.083 -109.941 0
+ }
+ {
+  coords 204.77 -28.07 367.1
+  angles 0.886 -109.941 0
+ }
+ {
+  coords 198.913 -27.975 366.118
+  angles 0.286 -84.935 0
+ }
+ {
+  coords 197.917 -27.97 366.206
+  angles -0.064 -84.935 0
+ }
+ {
+  coords 196.92 -27.972 366.294
+  angles -0.492 -84.935 0
+ }
+ {
+  coords 195.924 -27.98 366.382
+  angles -0.755 -84.935 0
+ }
+ {
+  coords 194.928 -27.993 366.471
+  angles -0.745 -84.935 0
+ }
+ {
+  coords 193.932 -28.006 366.559
+  angles -0.329 -84.935 0
+ }
+ {
+  coords 192.937 -28.012 366.647
+  angles 0.446 -84.935 0
+ }
+ {
+  coords 191.94 -28.004 366.735
+  angles 1.128 -84.935 0
+ }
+ {
+  coords 190.945 -27.985 366.824
+  angles 1.244 -84.935 0
+ }
+ {
+  coords 187.982 -27.939 367.261
+  angles 0.614 -74.934 0
+ }
+ {
+  coords 187.017 -27.928 367.521
+  angles 0.756 -74.934 0
+ }
+ {
+  coords 186.052 -27.915 367.781
+  angles 0.708 -74.934 0
+ }
+ {
+  coords 185.086 -27.903 368.041
+  angles 0.592 -74.934 0
+ }
+ {
+  coords 184.12 -27.893 368.301
+  angles 0.432 -74.934 0
+ }
+ {
+  coords 183.155 -27.885 368.56
+  angles 0.384 -74.934 0
+ }
+ {
+  coords 178.24 -27.806 368.651
+  angles 1.248 -104.94 0
+ }
+ {
+  coords 177.275 -27.784 368.394
+  angles 1.149 -104.94 0
+ }
+ {
+  coords 176.309 -27.764 368.136
+  angles 1.113 -104.94 0
+ }
+ {
+  coords 170.941 -27.632 365.593
+  angles 1.448 -129.948 0
+ }
+ {
+  coords 170.175 -27.607 364.951
+  angles 1.343 -129.948 0
+ }
+ {
+  coords 169.409 -27.583 364.309
+  angles 1.265 -129.948 0
+ }
+ {
+  coords 168.642 -27.561 363.667
+  angles 1.238 -129.948 0
+ }
+ {
+  coords 167.876 -27.54 363.025
+  angles 1.137 -129.948 0
+ }
+ {
+  coords 159.742 -27.43 359.71
+  angles -0.036 -89.944 0
+ }
+ {
+  coords 158.742 -27.431 359.71
+  angles -0.145 -89.944 0
+ }
+ {
+  coords 157.742 -27.433 359.711
+  angles -0.275 -89.944 0
+ }
+ {
+  coords 153.776 -27.455 359.325
+  angles -0.24 -104.944 0
+ }
+ {
+  coords 152.809 -27.459 359.067
+  angles -0.297 -104.944 0
+ }
+ {
+  coords 146.047 -27.517 357.262
+  angles 0.705 75.056 0
+ }
+ {
+  coords 145.08 -27.53 357.004
+  angles 0.713 75.056 0
+ }
+ {
+  coords 141.45 -27.555 355.363
+  angles -0.263 60.056 0
+ }
+ {
+  coords 140.583 -27.556 354.864
+  angles 0.108 60.056 0
+ }
+ {
+  coords 139.717 -27.563 354.365
+  angles 0.402 60.056 0
+ }
+ {
+  coords 138.851 -27.566 353.866
+  angles 0.139 60.056 0
+ }
+ {
+  coords 137.984 -27.562 353.367
+  angles -0.23 60.056 0
+ }
+ {
+  coords 136.191 -27.564 352.485
+  angles 0.216 65.056 0
+ }
+ {
+  coords 135.284 -27.565 352.063
+  angles 0.085 65.056 0
+ }
+ {
+  coords 134.377 -27.563 351.641
+  angles -0.127 65.056 0
+ }
+ {
+  coords 133.471 -27.562 351.219
+  angles -0.043 65.056 0
+ }
+ {
+  coords 132.564 -27.562 350.798
+  angles -0.026 65.056 0
+ }
+ {
+  coords 131.657 -27.561 350.376
+  angles -0.058 65.056 0
+ }
+ {
+  coords 130.751 -27.566 349.954
+  angles 0.285 65.056 0
+ }
+ {
+  coords 129.844 -27.581 349.533
+  angles 0.846 65.056 0
+ }
+ {
+  coords 126.554 -27.556 347.287
+  angles -1.215 50.056 0
+ }
+ {
+  coords 122.984 -27.562 345.531
+  angles 0.628 70.056 0
+ }
+ {
+  coords 122.045 -27.571 345.19
+  angles 0.534 70.056 0
+ }
+ {
+  coords 121.104 -27.575 344.849
+  angles 0.229 70.056 0
+ }
+ {
+  coords 120.164 -27.576 344.508
+  angles 0.064 70.056 0
+ }
+ {
+  coords 117.487 -27.578 343.166
+  angles -0.027 60.056 0
+ }
+ {
+  coords 116.62 -27.576 342.667
+  angles -0.107 60.056 0
+ }
+ {
+  coords 115.754 -27.575 342.168
+  angles -0.06 60.056 0
+ }
+ {
+  coords 114.887 -27.576 341.669
+  angles 0.041 60.056 0
+ }
+ {
+  coords 114.021 -27.576 341.17
+  angles 0.016 60.056 0
+ }
+ {
+  coords 112.227 -27.574 340.287
+  angles -0.06 65.056 0
+ }
+ {
+  coords 111.32 -27.575 339.866
+  angles 0.069 65.056 0
+ }
+ {
+  coords 110.414 -27.577 339.444
+  angles 0.105 65.056 0
+ }
+ {
+  coords 109.507 -27.574 339.022
+  angles -0.141 65.056 0
+ }
+ {
+  coords 108.6 -27.562 338.6
+  angles -0.671 65.056 0
+ }
+ {
+  coords 107.694 -27.542 338.179
+  angles -1.171 65.056 0
+ }
+ {
+  coords 104.974 -27.529 336.914
+  angles -0.158 65.056 0
+ }
+ {
+  coords 103.111 -27.503 336.191
+  angles -0.829 70.056 0
+ }
+ {
+  coords 102.171 -27.489 335.85
+  angles -0.801 70.056 0
+ }
+ {
+  coords 101.231 -27.475 335.509
+  angles -0.785 70.056 0
+ }
+ {
+  coords 100.291 -27.465 335.168
+  angles -0.592 70.056 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 98.412 -27.426 334.486
+  angles 0.148 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.472 -27.424 334.145
+  angles 0.64 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 96.532 -27.412 333.804
+  angles 1.349 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 95.592 -27.389 333.463
+  angles 1.789 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 94.653 -27.358 333.122
+  angles 1.665 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 93.713 -27.329 332.781
+  angles 1.228 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 92.773 -27.307 332.44
+  angles 0.868 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 91.833 -27.292 332.099
+  angles 0.865 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 90.893 -27.277 331.758
+  angles 1.267 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 89.953 -27.255 331.417
+  angles 1.504 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 89.014 -27.229 331.076
+  angles 1.298 -109.944 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 77.28 -27.138 331.049
+  angles 0.457 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 76.283 -27.129 330.963
+  angles 0.512 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 75.287 -27.121 330.876
+  angles 0.542 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 74.291 -27.111 330.79
+  angles 0.442 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 72.296 -27.099 330.662
+  angles 0.099 -89.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 71.296 -27.097 330.663
+  angles 0.061 -89.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 67.331 -27.101 331.058
+  angles -0.073 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 66.365 -27.102 331.317
+  angles 0.225 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 65.399 -27.098 331.577
+  angles 0.179 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 64.434 -27.095 331.837
+  angles -0.006 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 63.468 -27.095 332.097
+  angles 0.036 -74.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 58.538 -27.1 332.708
+  angles -0.232 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 57.542 -27.104 332.622
+  angles 0.085 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 56.546 -27.102 332.536
+  angles 0.398 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 55.55 -27.095 332.45
+  angles 0.47 -94.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 47.587 -27.005 329.225
+  angles 0.502 -114.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 46.68 -26.996 328.804
+  angles -0.236 -114.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 45.774 -27 328.382
+  angles 0.617 -114.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 44.867 -26.99 327.96
+  angles 4.315 -114.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 43.96 -26.914 327.539
+  angles 8 -114.027 3.303
+ }
+ {
+  coords 34.468 -26.765 325.695
+  angles 0 95.062 0
+ }
+ {
+  coords 31.52 -26.765 325.266
+  angles 0 75.062 0
+ }
+ {
+  coords 30.554 -26.765 325.009
+  angles 0 75.062 0
+ }
+ {
+  coords 29.588 -26.765 324.751
+  angles 0 75.062 0
+ }
+ {
+  coords 28.622 -26.765 324.493
+  angles 0 75.062 0
+ }
+ {
+  coords 27.656 -26.765 324.235
+  angles 0 75.062 0
+ }
+ {
+  coords 26.69 -26.765 323.978
+  angles 0 75.062 0
+ }
+ {
+  coords 25.723 -26.765 323.72
+  angles 0 75.062 0
+ }
+ {
+  coords 24.757 -26.765 323.462
+  angles 0 75.062 0
+ }
+ {
+  coords 23.791 -26.765 323.204
+  angles 0 75.062 0
+ }
+ {
+  coords 22.825 -26.765 322.946
+  angles 0 75.062 0
+ }
+ {
+  coords 21.859 -26.765 322.689
+  angles 0 75.062 0
+ }
+ {
+  coords 20.892 -26.765 322.431
+  angles 0 75.062 0
+ }
+ {
+  coords 18.931 -26.765 322.043
+  angles 0 80.062 0
+ }
+ {
+  coords 17.946 -26.765 321.87
+  angles 0 80.062 0
+ }
+ {
+  coords 14.186 -26.765 320.552
+  angles 0 65.062 0
+ }
+ {
+  coords 13.279 -26.765 320.131
+  angles 0 65.062 0
+ }
+ {
+  coords 12.372 -26.765 319.709
+  angles 0 65.062 0
+ }
+ {
+  coords 11.466 -26.765 319.288
+  angles 0 65.062 0
+ }
+ {
+  coords 9.602 -26.765 318.565
+  angles 0 70.062 0
+ }
+ {
+  coords 8.662 -26.765 318.224
+  angles 0 70.062 0
+ }
+ {
+  coords 7.721 -26.765 317.883
+  angles 0 70.062 0
+ }
+ {
+  coords 6.781 -26.765 317.542
+  angles 0 70.062 0
+ }
+ {
+  coords 5.841 -26.765 317.201
+  angles 0 70.062 0
+ }
+ {
+  coords 4.901 -26.765 316.86
+  angles 0 70.062 0
+ }
+ {
+  coords 3.962 -26.765 316.519
+  angles 0 70.062 0
+ }
+ {
+  coords 3.022 -26.765 316.178
+  angles 0 70.062 0
+ }
+ {
+  coords 2.082 -26.765 315.837
+  angles 0 70.062 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 8.605 -26.226 280.754
+  angles 1.698 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 7.961 -26.197 279.989
+  angles 1.542 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 7.318 -26.17 279.224
+  angles 1.476 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 6.674 -26.144 278.459
+  angles 1.44 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 6.031 -26.119 277.694
+  angles 1.454 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 5.387 -26.094 276.928
+  angles 1.553 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 4.744 -26.067 276.164
+  angles 1.611 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 4.1 -26.038 275.399
+  angles 1.561 -139.934 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 3.457 -26.011 274.634
+  angles 1.463 -139.934 0
+ }
+ {
+  coords 41.25 -26.765 326.325
+  angles -0.176 65.767 0
+ }
+ {
+  coords 42.152 -26.768 326.731
+  angles -0.355 65.866 0
+ }
+ {
+  coords 53.466 -27.085 333.324
+  angles -2.624 -4.938 0
+ }
+ {
+  coords 53.38 -27.131 334.319
+  angles -1.152 -4.938 0
+ }
+ {
+  coords 53.294 -27.151 335.315
+  angles -1.183 -4.938 0
+ }
+ {
+  coords 53.208 -27.171 336.311
+  angles -1.021 -4.938 0
+ }
+ {
+  coords 52.478 -27.25 340.228
+  angles -0.95 -19.941 0
+ }
+ {
+  coords 52.137 -27.267 341.168
+  angles -1.084 -19.941 0
+ }
+ {
+  coords 51.796 -27.286 342.108
+  angles -1.284 -19.941 0
+ }
+ {
+  coords 51.455 -27.308 343.048
+  angles -1.242 -19.941 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 55.243 -27.32 348.99
+  angles -0.556 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 56.15 -27.307 349.411
+  angles -0.744 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 57.057 -27.3 349.833
+  angles -0.415 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 57.964 -27.296 350.254
+  angles -0.19 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 58.871 -27.284 350.676
+  angles -0.697 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 59.777 -27.283 351.097
+  angles -0.069 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 60.684 -27.279 351.519
+  angles -0.208 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 61.591 -27.276 351.94
+  angles -0.208 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 62.498 -27.276 352.362
+  angles 0.005 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 63.405 -27.279 352.783
+  angles 0.162 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 64.312 -27.286 353.205
+  angles 0.402 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 65.219 -27.294 353.626
+  angles 0.481 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 66.125 -27.304 354.048
+  angles 0.568 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 67.032 -27.318 354.469
+  angles 0.783 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 67.939 -27.331 354.891
+  angles 0.782 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 68.846 -27.351 355.312
+  angles 1.131 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 69.752 -27.374 355.733
+  angles 1.29 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 70.659 -27.393 356.155
+  angles 1.132 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 71.565 -27.418 356.576
+  angles 1.405 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 72.472 -27.448 356.997
+  angles 1.711 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 73.378 -27.471 357.419
+  angles 1.345 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 74.285 -27.496 357.84
+  angles 1.398 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 75.191 -27.527 358.261
+  angles 1.801 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 76.098 -27.557 358.682
+  angles 1.732 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 77.004 -27.587 359.104
+  angles 1.686 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 77.911 -27.614 359.525
+  angles 1.538 -114.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 84.747 -27.798 360.459
+  angles 1.579 -84.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 85.743 -27.815 360.37
+  angles 1.009 -84.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 86.739 -27.837 360.282
+  angles 1.232 -84.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 87.735 -27.852 360.193
+  angles 0.853 -84.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 91.708 -27.919 360.492
+  angles 0.725 -99.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 92.693 -27.931 360.665
+  angles 0.7 -99.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 93.678 -27.947 360.837
+  angles 0.917 -99.926 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 94.663 -27.963 361.009
+  angles 0.909 -99.926 0
+ }
+ {
+  coords 97.647 -27.993 361.31
+  angles 0.077 85.074 0
+ }
+ {
+  coords 103.314 -28.007 362.997
+  angles -0.97 55.073 0
+ }
+ {
+  coords 104.978 -28.029 364.105
+  angles -0.075 60.073 0
+ }
+ {
+  coords 105.844 -28.03 364.604
+  angles -0.665 60.073 0
+ }
+ {
+  coords 106.711 -28.042 365.103
+  angles -0.37 60.073 0
+ }
+ {
+  coords 107.577 -28.048 365.602
+  angles -1.178 60.073 0
+ }
+ {
+  coords 108.444 -28.069 366.101
+  angles -1.017 60.073 0
+ }
+ {
+  coords 109.31 -28.087 366.6
+  angles -1.322 60.073 0
+ }
+ {
+  coords 110.177 -28.11 367.098
+  angles -1.278 60.073 0
+ }
+ {
+  coords 111.043 -28.132 367.597
+  angles -0.132 60.073 0
+ }
+ {
+  coords 111.91 -28.134 368.096
+  angles -0.893 60.073 0
+ }
+ {
+  coords 112.777 -28.15 368.595
+  angles -0.894 60.073 0
+ }
+ {
+  coords 113.643 -28.165 369.094
+  angles -0.735 60.073 0
+ }
+ {
+  coords 116.885 -28.238 371.41
+  angles -1.511 45.07 0
+ }
+ {
+  coords 117.592 -28.264 372.116
+  angles -0.786 45.07 0
+ }
+ {
+  coords 118.3 -28.278 372.822
+  angles -1.733 45.07 0
+ }
+ {
+  coords 119.008 -28.308 373.528
+  angles -1.31 45.07 0
+ }
+ {
+  coords 119.716 -28.331 374.234
+  angles -0.293 45.07 0
+ }
+ {
+  coords 120.424 -28.336 374.941
+  angles -1.075 45.07 0
+ }
+ {
+  coords 121.869 -28.388 376.321
+  angles -0.429 50.073 0
+ }
+ {
+  coords 122.636 -28.395 376.963
+  angles -0.403 50.073 0
+ }
+ {
+  coords 123.403 -28.402 377.604
+  angles 0.623 50.073 0
+ }
+ {
+  coords 124.17 -28.392 378.246
+  angles -0.824 50.073 0
+ }
+ {
+  coords 124.936 -28.406 378.888
+  angles -2.893 50.073 0
+ }
+ {
+  coords 125.702 -28.456 379.529
+  angles 2.207 50.073 0
+ }
+ {
+  coords 126.468 -28.418 380.17
+  angles 1.433 50.073 0
+ }
+ {
+  coords 135.862 -28.254 385.252
+  angles -0.141 -134.928 0
+ }
+ {
+  coords 137.278 -28.216 386.664
+  angles 0.449 45.073 0
+ }
+ {
+  coords 138.481 -28.204 388.226
+  angles 1.108 15.072 0
+ }
+ {
+  coords 138.741 -28.185 389.192
+  angles -0.411 15.072 0
+ }
+ {
+  coords 139.001 -28.192 390.157
+  angles 0.071 15.072 0
+ }
+ {
+  coords 140.319 -28.179 395.892
+  angles 0.473 40.07 0
+ }
+ {
+  coords 140.963 -28.17 396.657
+  angles 0.481 40.07 0
+ }
+ {
+  coords 142.866 -28.172 402.098
+  angles -0.569 -9.93 0
+ }
+ {
+  coords 142.694 -28.182 403.083
+  angles -0.569 -9.93 0
+ }
+ {
+  coords 142.521 -28.192 404.068
+  angles -0.89 -9.93 0
+ }
+ {
+  coords 142.349 -28.208 405.053
+  angles -0.768 -9.93 0
+ }
+ {
+  coords 142.176 -28.221 406.038
+  angles -0.905 -9.93 0
+ }
+ {
+  coords 142.004 -28.237 407.023
+  angles -0.566 -9.93 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 96.741 -27.984 360.178
+  angles 0.097 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 96.827 -27.983 359.182
+  angles 0.352 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 96.913 -27.977 358.186
+  angles 0.775 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 96.998 -27.963 357.19
+  angles 1.196 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.084 -27.942 356.194
+  angles 0.863 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.17 -27.927 355.197
+  angles 0.925 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.256 -27.911 354.201
+  angles 1.047 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.342 -27.893 353.205
+  angles 1.242 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.428 -27.871 352.209
+  angles 0.685 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.514 -27.859 351.213
+  angles 0.779 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.599 -27.845 350.216
+  angles 1.154 175.074 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.551 -27.769 346.232
+  angles 1.328 -169.923 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{90ADD65E94F64191}" {
+    m_iTurned 1
+   }
+  }
+  coords 97.376 -27.745 345.248
+  angles 1.248 -169.923 0
+ }
+ {
+  coords 99.001 -27.444 335.791
+  angles -2.808 -20.245 0
+ }
+ {
+  coords 98.664 -27.492 336.707
+  angles -2.589 -20.451 0
+ }
+ {
+  coords 98.323 -27.536 337.622
+  angles -2.185 -20.561 0
+ }
+ {
+  coords 97.98 -27.573 338.536
+  angles -1.762 -20.573 0
+ }
+}
 $grp GenericEntity : "{FA9AECE7FB03B5AE}Prefabs/Structures/DirtWall_01/DirtWall_01_Gate_USSR.et" {
  {
   coords 416.772 -31.254 537.954
@@ -1183,5 +7761,47 @@ $grp GenericEntity : "{FA9AECE7FB03B5AE}Prefabs/Structures/DirtWall_01/DirtWall_
  }
  {
   coords 457.331 -30.963 530.15
+ }
+}
+$grp GenericEntity : "{FCE7B95F2FF803B1}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_15_L.et" {
+ {
+  coords 398.021 -30.434 484.059
+  angles 1.813 75.081 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{EC47E48D56F4AFDB}" {
+    m_iTurned 1
+   }
+  }
+  coords 51.57 -27.079 332.062
+  angles 0.363 -99.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{EC47E48D56F4AFDB}" {
+    m_iTurned 1
+   }
+  }
+  coords 50.618 -27.073 331.763
+  angles 0.684 -114.938 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{EC47E48D56F4AFDB}" {
+    m_iTurned 1
+   }
+  }
+  coords 49.777 -27.061 331.228
+  angles 1.064 -129.939 0
+ }
+ {
+  components {
+   GZ_CanalPieceComponent "{EC47E48D56F4AFDB}" {
+    m_iTurned 1
+   }
+  }
+  coords 53.471 -27.349 348.07
+  angles -1.098 -124.926 0
  }
 }
