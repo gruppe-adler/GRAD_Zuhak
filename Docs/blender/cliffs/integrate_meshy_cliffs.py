@@ -693,6 +693,34 @@ def apply_clean_macro_spikey_geometry(hp, amp_scale: float = 1.0):
     log(f"  apply_clean_macro_spikey_geometry(amp={amp_scale:.2f}): {len(hp.data.polygons)} tris in {time.time()-t0:.1f}s")
 
 
+def ensure_outward(ob) -> bool:
+    """bmesh.recalc_face_normals orients an OPEN mesh arbitrarily, so a cliff can come out inside-out. The base sits at z=0, so
+    the signed volume (divergence theorem) is a reliable inside/outside test: flip the faces when it is negative.
+    An inside-out high-poly bakes an empty NMO (tangent normal blue ~ 0 = '99.8% ray miss', flat normals, white AO) because
+    the low-poly normals oppose it. Found on Cliff_RidgeCliff06 (dot with LOD0 -0.97 vs +0.98 on 05)."""
+    me = ob.data
+    mw = np.array(ob.matrix_world, dtype=np.float64)
+    co = np.empty(len(me.vertices) * 3, np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+    me.calc_loop_triangles()
+    tri = np.empty(len(me.loop_triangles) * 3, np.int64)
+    me.loop_triangles.foreach_get("vertices", tri)
+    p = co[tri.reshape(-1, 3)]
+    vol = float(np.einsum("ij,ij->i", p[:, 0], np.cross(p[:, 1], p[:, 2])).sum() / 6.0)
+    if vol >= 0.0:
+        log(f"  {ob.name}: faces point outward (signed volume {vol:.0f} m3)")
+        return False
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    log(f"  {ob.name}: was inside-out (signed volume {vol:.0f} m3) -> faces reversed")
+    return True
+
+
 def prepare_hp_mesh(spec, amp_scale: float = None):
     dp = os.path.join(spec.get("root", SOURCE_ROOT), spec["folder"])
     fbx_path = glob.glob(os.path.join(dp, "*.fbx"))[0]
@@ -776,6 +804,7 @@ def prepare_hp_mesh(spec, amp_scale: float = None):
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     hp.data.materials.append(mat)
+    ensure_outward(hp)
     return hp, dims_m
 
 
@@ -2659,6 +2688,32 @@ def prune_top_stones_et(prefab_base: str, max_count: int = 45):
     log(f"  pruned top stones: {n} -> {len(keep)}")
 
 
+def orient_like_hp(ob_lod0, hp, samples: int = 3000):
+    """Make LOD0 face outward (absolute test, see ensure_outward) and confirm it agrees with the HP. Never flips on the HP
+    comparison alone: the HP is oriented by the same test in prepare_hp_mesh, so a disagreement means a real problem."""
+    ensure_outward(ob_lod0)
+    me = ob_lod0.data
+    if not me.polygons:
+        return
+    dg = bpy.context.evaluated_depsgraph_get()
+    bvh = BVHTree.FromObject(hp, dg)
+    rng = np.random.default_rng(7)
+    idx = rng.choice(len(me.polygons), min(samples, len(me.polygons)), replace=False)
+    mw = ob_lod0.matrix_world
+    mw3 = mw.to_3x3()
+    dots = []
+    for i in idx:
+        p = me.polygons[int(i)]
+        hit = bvh.find_nearest(mw @ p.center)
+        if hit[0] is None:
+            continue
+        dots.append((mw3 @ p.normal).normalized().dot(hit[1]))
+    mean = float(np.mean(dots)) if dots else 1.0
+    if mean < 0.5:
+        raise RuntimeError(f"{ob_lod0.name}: LOD0 normals disagree with the HP (mean dot {mean:.3f}); the bake would be empty")
+    log(f"  LOD0 orientation matches HP (mean dot {mean:.3f})")
+
+
 def process_spec(spec, rebake_existing: bool = False):
     t0 = time.time()
     asset = spec["asset"]
@@ -2705,6 +2760,7 @@ def process_spec(spec, rebake_existing: bool = False):
             p.use_smooth = True
         ob_lod0.data.update()
 
+        orient_like_hp(ob_lod0, hp)
         self_ix = count_self_intersections(ob_lod0.data)
         log(f"  LOD0 self_ix={self_ix}")
         if self_ix > 25:
@@ -2730,6 +2786,7 @@ def process_spec(spec, rebake_existing: bool = False):
             for p in ob_lod0.data.polygons:
                 p.use_smooth = True
             ob_lod0.data.update()
+            orient_like_hp(ob_lod0, hp)
             self_ix = count_self_intersections(ob_lod0.data)
             log(f"  LOD0 fallback self_ix={self_ix}")
             if self_ix > 25:

@@ -8,14 +8,62 @@ class GZ_CanalRiver
 	static const ResourceName MATERIAL = "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat";
 	protected static const float ON_PIECE = 0.1;	// a stretch whose middle is this close to a piece's centre line is its water
 	protected static const int KEEP_MS = 1000;		// deleting many pieces at once looks through the world only once
+	protected static const float CORNER_DEG = 40;	// a turn sharper than this is cut (see RoundCorners)
+	protected static const float CORNER_REACH = 1.2;	// the cut starts this many river widths before the corner
 
 	protected static ref array<EntityID> s_aShapes = {};
 	protected static int s_iLooked;
 
 	//------------------------------------------------------------------------------------------------
-	//! A river along the points (world). Returns its polyline
-	static IEntitySource Lay(WorldEditorAPI api, notnull array<vector> line, float width, ResourceName material, bool reversed, int layer)
+	//! The line with its sharp corners cut: a river's spline folds over itself at a corner of about 90 degrees
+	//! ("Degenerated triangles detected" in the log, at the T-junctions of the canals). A corner turning more than
+	//! CORNER_DEG becomes two points, a little way before and after it, as far as the width and the neighbouring
+	//! segments allow
+	protected static array<vector> RoundCorners(notnull array<vector> line, float width)
 	{
+		array<vector> result = {};
+		int count = line.Count();
+		for (int i = 0; i < count; i++)
+		{
+			if (i == 0 || i == count - 1)
+			{
+				result.Insert(line[i]);
+				continue;
+			}
+
+			vector before = line[i] - line[i - 1];
+			vector after = line[i + 1] - line[i];
+			before[1] = 0;
+			after[1] = 0;
+			float lengthBefore = before.Length();
+			float lengthAfter = after.Length();
+			if (lengthBefore < 0.001 || lengthAfter < 0.001)
+			{
+				result.Insert(line[i]);
+				continue;
+			}
+
+			float cosTurn = vector.Dot(before, after) / (lengthBefore * lengthAfter);
+			float turn = Math.Acos(Math.Clamp(cosTurn, -1, 1)) * Math.RAD2DEG;
+			if (turn < CORNER_DEG)
+			{
+				result.Insert(line[i]);
+				continue;
+			}
+
+			float reach = Math.Min(width * CORNER_REACH, Math.Min(lengthBefore, lengthAfter) * 0.45);
+			result.Insert(line[i] + (line[i - 1] - line[i]) * (reach / lengthBefore));
+			result.Insert(line[i] + (line[i + 1] - line[i]) * (reach / lengthAfter));
+		}
+
+		return result;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A river along the points (world). Returns its polyline
+	static IEntitySource Lay(WorldEditorAPI api, notnull array<vector> original, float width, ResourceName material, bool reversed, int layer)
+	{
+		array<vector> line = RoundCorners(original, width);
 		vector origin = line[0];
 		string name = string.Format("%1%2_%3", NAME, System.GetTickCount(), Math.RandomInt(0, 1000000));
 		IEntitySource shape = api.CreateEntity("PolylineShapeEntity", name, layer, null, origin, vector.Zero);

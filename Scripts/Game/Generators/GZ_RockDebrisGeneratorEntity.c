@@ -37,8 +37,20 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Sink-in factor: how deep rocks are buried in the ground (scales with rock size and slope). 0 = sitting on top, 1 = natural, 3 = deeply embedded", params: "0 3 0.05")]
 	protected float m_fSinkFactor;
 
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Bury depth: share of each rock's OWN height that is sunk into the ground, on top of the sink factor. 0 = off, 0.5 = half buried, 0.95 = almost completely buried (only the top peeks out). Measured from the model bounds, so it works for small and large rocks alike", params: "0 0.98 0.01")]
+	protected float m_fSinkDepth;
+
+	[Attribute(defvalue: "0.5", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Peak avoidance: ground that is this many metres higher than the average ground on a ring around it (see Peak ring radius) counts as a peak or crest, and no rock is placed there. 0 = off", params: "0 5 0.05")]
+	protected float m_fPeakHeight;
+
+	[Attribute(defvalue: "10", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Peak ring radius [m] used by the peak avoidance. Larger = only broad summits and crests are avoided, smaller = also small bumps", params: "3 40 0.5")]
+	protected float m_fPeakRadius;
+
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Erosion factor: more rocks, and more of the big clusters, on gentle ground at the foot of steeper slopes. 0 = off. Other areas keep a base amount of rocks", params: "0 2 0.05")]
 	protected float m_fErosionFactor;
+
+	[Attribute(defvalue: "1.4", uiwidget: UIWidgets.Slider, category: "Rock Debris", desc: "Lay-down ratio: a rock whose height is more than this many times its thinnest horizontal width is laid on its broadest side instead of standing upright like a menhir (judged from the model bounds, so it works for any prefab). 0 = off", params: "0 4 0.05")]
+	protected float m_fLayDownRatio;
 
 	[Attribute(defvalue: "0", category: "Debug", desc: "Print how many cluster objects the slope rules rejected")]
 	protected bool m_bPrintTerrainStats;
@@ -985,6 +997,8 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		TraceParam traceParam = new TraceParam();
 		traceParam.Flags = TraceFlags.WORLD;
 
+		map<ResourceName, vector> rockBoundsMin = new map<ResourceName, vector>();	// local model bounds per prefab (lay-down rule)
+		map<ResourceName, vector> rockBoundsMax = new map<ResourceName, vector>();
 		map<ResourceName, ref SCR_RandomisationEditorData> randomValuesMap = new map<ResourceName, ref SCR_RandomisationEditorData>();
 		SCR_RandomisationEditorData randomisationData;
 		SCR_ForestGeneratorTreeBase baseEntry;
@@ -1001,6 +1015,9 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 				continue;
 
 			worldPos[1] = world.GetSurfaceY(worldPos[0], worldPos[2]);							// snaps to ground here
+
+			if (IsTerrainPeak(worldPos))
+				continue;
 
 			vector terrainNormal = GetGroundNormal(worldPos);
 			float slopeDeg = Math.Acos(Math.Clamp(terrainNormal[1], -1, 1)) * Math.RAD2DEG;
@@ -1044,7 +1061,8 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 
 			// vertical offset + burial along the terrain normal
 			float burial = m_fSinkFactor * scale * (BURIAL_BASE + BURIAL_SLOPE * Math.Sin(slopeDeg * Math.DEG2RAD));
-			localPos = CoordToLocal(worldPos + terrainNormal * (baseEntry.m_fVerticalOffset - burial));
+			vector placedWorld = worldPos + terrainNormal * (baseEntry.m_fVerticalOffset - burial);
+			localPos = CoordToLocal(placedWorld);
 
 			if (s_Benchmark)
 				s_Benchmark.BeginMeasure("obstacleDetection");
@@ -1180,6 +1198,37 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 				}
 			}
 
+			// slender rocks lie on their broadest side instead of standing like menhirs (after the terrain alignment, so the
+			// lying face rests on the slope)
+			bool layLaid = false;
+			string layCoords;
+			if (m_fLayDownRatio > 0 || m_fSinkDepth > 0)
+			{
+				vector layMin, layMax;
+				if (!rockBoundsMin.Find(baseEntry.m_Prefab, layMin) || !rockBoundsMax.Find(baseEntry.m_Prefab, layMax))
+				{
+					IEntity layEntity = worldEditorAPI.SourceToEntity(entitySource);
+					if (layEntity)
+						layEntity.GetBounds(layMin, layMax);
+
+					rockBoundsMin.Set(baseEntry.m_Prefab, layMin);
+					rockBoundsMax.Set(baseEntry.m_Prefab, layMax);
+				}
+
+				vector layShift;
+				float layHeight;
+				if (LayDownRock(entityMatrix, layMin, layMax, scale, layShift, layHeight))
+					layLaid = true;
+
+				// bury a share of the rock's own height, along the ground normal
+				float sinkExtra = m_fSinkDepth * layHeight * scale;
+				if (layLaid || sinkExtra > 0)
+				{
+					layLaid = true; // coords have to be written
+					layCoords = CoordToLocal(placedWorld + layShift - terrainNormal * sinkExtra).ToString(false);
+				}
+			}
+
 			vector angles = Math3D.MatrixToAngles(entityMatrix);
 
 			if (s_Benchmark)
@@ -1188,9 +1237,12 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 			if (s_Benchmark)
 				s_Benchmark.BeginMeasure("editSequence");
 
-			if (angles != vector.Zero || scale != 1)
+			if (angles != vector.Zero || scale != 1 || layLaid)
 			{
 				worldEditorAPI.BeginEditSequence(entitySource);
+
+				if (layLaid)
+					worldEditorAPI.SetVariableValue(entitySource, null, "coords", layCoords);
 
 				if (angles != vector.Zero)
 					worldEditorAPI.SetVariableValue(entitySource, null, "angles", string.Format("%1 %2 %3", angles[1], angles[0], angles[2]));
@@ -1224,6 +1276,101 @@ class GZ_RockDebrisGeneratorEntity : SCR_AreaGeneratorBaseEntity
 		}
 
 		return generatedEntitiesCount;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True on a summit or crest: the ground here is more than m_fPeakHeight above the average ground on a ring of
+	//! m_fPeakRadius around it. Flat and evenly sloping ground (and valleys) give 0 or negative values.
+	//! \param[in] pointWorld world position
+	protected bool IsTerrainPeak(vector pointWorld)
+	{
+		if (m_fPeakHeight <= 0)
+			return false;
+
+		BaseWorld peakWorld = GetWorld();
+		float ringSum;
+		float ringAngle;
+		for (int ring = 0; ring < 8; ring++)
+		{
+			ringAngle = ring * Math.PI * 0.25;
+			ringSum += peakWorld.GetSurfaceY(pointWorld[0] + Math.Cos(ringAngle) * m_fPeakRadius, pointWorld[2] + Math.Sin(ringAngle) * m_fPeakRadius);
+		}
+
+		return peakWorld.GetSurfaceY(pointWorld[0], pointWorld[2]) - ringSum * 0.125 > m_fPeakHeight;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lays a slender rock (height > m_fLayDownRatio x its thinnest horizontal width, from the local model bounds) on its
+	//! broadest side: rotates it +-90 degrees about the horizontal axis of its thinnest side, so that side becomes the height.
+	//! Call after the terrain alignment: the matrix up vector is then the ground normal.
+	//! \param[in,out] mat entity matrix (aligned to the ground)
+	//! \param[in] bMin local model bounds minimum (scale 1)
+	//! \param[in] bMax local model bounds maximum (scale 1)
+	//! \param[in] scale entity scale
+	//! \param[out] shift world offset [m] that puts the lying rock back on the ground and its middle over the planned spot
+	//! \param[out] height the rock's height as it ends up (unscaled): thinnest horizontal width when laid, else the model height
+	//! \return true when the rock was rotated
+	protected bool LayDownRock(vector mat[4], vector bMin, vector bMax, float scale, out vector shift, out float height)
+	{
+		shift = vector.Zero;
+
+		float extX = bMax[0] - bMin[0];
+		float extY = bMax[1] - bMin[1];
+		float extZ = bMax[2] - bMin[2];
+		float minHoriz = Math.Min(extX, extZ);
+		height = extY; // the rock's height as it ends up standing (unscaled)
+		if (m_fLayDownRatio <= 0 || minHoriz < 0.05 || extY <= m_fLayDownRatio * minHoriz)
+			return false;
+
+		height = minHoriz;
+
+		vector up = mat[1];
+
+		float angle = 90;
+		if (m_RandomGenerator.RandFloat01() < 0.5)
+			angle = -90;
+
+		// the thinnest horizontal axis becomes the vertical one
+		if (extZ <= extX)
+			SCR_Math3D.RotateAround(mat, mat[3], mat[0], -Math.DEG2RAD * angle, mat);
+		else
+			SCR_Math3D.RotateAround(mat, mat[3], mat[2], -Math.DEG2RAD * angle, mat);
+
+		// lowest point of the rotated bounds along the ground normal; the upright rock rests with bMin[1] at the ground
+		float lowest = 100000;
+		vector corner;
+		vector cornerWorld;
+		float cornerHeight;
+		for (int i = 0; i < 8; i++)
+		{
+			if (i & 1)
+				corner[0] = bMax[0];
+			else
+				corner[0] = bMin[0];
+
+			if (i & 2)
+				corner[1] = bMax[1];
+			else
+				corner[1] = bMin[1];
+
+			if (i & 4)
+				corner[2] = bMax[2];
+			else
+				corner[2] = bMin[2];
+
+			cornerWorld = mat[0] * corner[0] + mat[1] * corner[1] + mat[2] * corner[2];
+			cornerHeight = vector.Dot(cornerWorld, up);
+			if (cornerHeight < lowest)
+				lowest = cornerHeight;
+		}
+
+		// middle of the bounds, rotated: keep it over the planned spot (horizontal part only)
+		vector centre = (bMin + bMax) * 0.5;
+		vector centreWorld = mat[0] * centre[0] + mat[1] * centre[1] + mat[2] * centre[2];
+		vector sideways = centreWorld - up * vector.Dot(centreWorld, up);
+
+		shift = (up * (bMin[1] - lowest) - sideways) * scale;
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

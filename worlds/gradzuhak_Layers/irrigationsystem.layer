@@ -5134,29 +5134,6 @@ $grp PolylineShapeEntity {
   }
  }
 }
-SplineShapeEntity {
- coords 1.187 -28.401 463.21
- angles -0.428 0.003 -0.428
- LineColor 0 0 0 0
- {
-  WallGeneratorEntity : "{34BEFF5117BF3A30}Prefabs/WEGenerators/Irrigation/WG_GrabenBerm_R.et" {
-   Flags 0x100003 0
-   m_iSeed 19482
-  }
-  RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
-   coords 0 0 0
-   Width 0.5
-   SplineOffsetUp 0.02
-   ReverseFlow 1
-   Material "{18FB447FA0C7B8BB}Terrains/Common/Water/River/IrrigationWater.emat"
-   GUID "6AC93DCE9D149DEF"
-  }
-  WallGeneratorEntity : "{EC3D2D6DB7E02632}Prefabs/WEGenerators/Irrigation/WG_GrabenBerm_L.et" {
-   Flags 0x100003 0
-   m_iSeed 27761
-  }
- }
-}
 Tree : "{09E03E65489EEC39}Prefabs/Vegetation/Bush/b_phragmites_australis_1.et" {
  coords 1.764 0.012 464.377
 }

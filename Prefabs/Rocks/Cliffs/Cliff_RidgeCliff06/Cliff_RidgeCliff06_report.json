@@ -2,35 +2,35 @@
   "asset": "Cliff_RidgeCliff06",
   "size_m": 50.0,
   "uv": {
-    "surface_m2": 4638.6,
-    "coverage": 0.545,
-    "m_per_uv_unit": 92.26,
-    "mask4096_px_per_m": 44.4,
+    "surface_m2": 4639.2,
+    "coverage": 0.543,
+    "m_per_uv_unit": 92.41,
+    "mask4096_px_per_m": 44.3,
     "anisotropy_area_pct": {
       "1": 1.0,
       "5": 1.0,
       "50": 1.02,
       "95": 1.22,
-      "99": 1.53
+      "99": 1.54
     },
     "texel_scale_vs_median_area_pct": {
-      "1": 0.42,
+      "1": 0.41,
       "5": 0.71,
       "50": 1.08,
       "95": 1.34,
-      "99": 1.67
+      "99": 1.64
     },
-    "charts": 38,
-    "islands": 824,
+    "charts": 41,
+    "islands": 818,
     "split_rounds": [
-      42,
-      67,
-      86,
-      95,
-      106,
-      104
+      41,
+      69,
+      92,
+      96,
+      103,
+      107
     ],
-    "seam_edge_share": 0.0599
+    "seam_edge_share": 0.06
   },
   "textures": {
     "MASK": {
@@ -44,17 +44,17 @@
   },
   "mask_mean_rgb": [
     0.074,
-    0.045,
-    0.041
+    0.006,
+    0.058
   ],
   "dimensions_m": [
     47.15,
     49.99,
     16.29
   ],
-  "surface_m2": 4638.6,
-  "m_per_uv_unit": 92.26,
-  "mask_px_per_m": 44.4,
+  "surface_m2": 4639.2,
+  "m_per_uv_unit": 92.41,
+  "mask_px_per_m": 44.3,
   "global_nmo": true,
   "has_terrain_slot": true,
   "emat": [
@@ -62,8 +62,8 @@
       "slot": 1,
       "layer": "CliffLayer_CliffBlocks",
       "repeat_m": 1.5,
-      "TilingU": 14.6,
-      "TilingV": 14.6,
+      "TilingU": 14.7,
+      "TilingV": 14.7,
       "Rotation": 0,
       "texel_px_per_m_4k": 2730.7
     },
@@ -71,8 +71,8 @@
       "slot": 2,
       "layer": "CliffLayer_Sand",
       "repeat_m": 2.5,
-      "TilingU": 17.7,
-      "TilingV": 17.7,
+      "TilingU": 17.8,
+      "TilingV": 17.8,
       "Rotation": 0,
       "texel_px_per_m_4k": 1638.4
     },
@@ -96,8 +96,8 @@
     }
   ],
   "emat_default_tilings": [
-    61.5,
-    36.9,
+    61.6,
+    37.0,
     33.0,
     26.4
   ],
@@ -116,36 +116,36 @@
   },
   "slot_tris_per_lod": {
     "Cliff_RidgeCliff06_LOD0": {
-      "Cliff_RidgeCliff06": 45150,
-      "Cliff_RidgeCliff06_terrain": 19400,
-      "Cliff_RidgeCliff06_p2": 45150,
-      "Cliff_RidgeCliff06_p3": 45149,
-      "Cliff_RidgeCliff06_p4": 45149
+      "Cliff_RidgeCliff06": 45228,
+      "Cliff_RidgeCliff06_terrain": 19088,
+      "Cliff_RidgeCliff06_p2": 45228,
+      "Cliff_RidgeCliff06_p3": 45227,
+      "Cliff_RidgeCliff06_p4": 45227
     },
     "Cliff_RidgeCliff06_LOD1": {
-      "Cliff_RidgeCliff06": 45069,
-      "Cliff_RidgeCliff06_terrain": 9860,
-      "Cliff_RidgeCliff06_p2": 45069
+      "Cliff_RidgeCliff06": 45166,
+      "Cliff_RidgeCliff06_terrain": 9667,
+      "Cliff_RidgeCliff06_p2": 45165
     },
     "Cliff_RidgeCliff06_LOD2": {
-      "Cliff_RidgeCliff06": 44867,
-      "Cliff_RidgeCliff06_terrain": 5131
+      "Cliff_RidgeCliff06": 45032,
+      "Cliff_RidgeCliff06_terrain": 4966
     },
     "Cliff_RidgeCliff06_LOD3": {
-      "Cliff_RidgeCliff06": 22497,
-      "Cliff_RidgeCliff06_terrain": 2501
+      "Cliff_RidgeCliff06": 22582,
+      "Cliff_RidgeCliff06_terrain": 2416
     },
     "Cliff_RidgeCliff06_LOD4": {
-      "Cliff_RidgeCliff06": 11380,
-      "Cliff_RidgeCliff06_terrain": 1118
+      "Cliff_RidgeCliff06": 11427,
+      "Cliff_RidgeCliff06_terrain": 1071
     },
     "Cliff_RidgeCliff06_LOD5": {
-      "Cliff_RidgeCliff06": 5767,
-      "Cliff_RidgeCliff06_terrain": 481
+      "Cliff_RidgeCliff06": 5789,
+      "Cliff_RidgeCliff06_terrain": 459
     },
     "Cliff_RidgeCliff06_LOD6": {
-      "Cliff_RidgeCliff06": 2909,
-      "Cliff_RidgeCliff06_terrain": 215
+      "Cliff_RidgeCliff06": 2916,
+      "Cliff_RidgeCliff06_terrain": 208
     }
   },
   "lods": {
@@ -211,7 +211,7 @@
     "deviation_from_LOD0_m": {
       "mean": 0.016,
       "p95": 0.04,
-      "max": 0.08
+      "max": 0.096
     }
   },
   "occluder_grid": {
@@ -221,7 +221,7 @@
       100,
       33
     ],
-    "inside_voxels": 68582
+    "inside_voxels": 68627
   },
   "occluders": [
     {
@@ -231,8 +231,8 @@
         4
       ],
       "size_m": [
-        20.0,
-        14.0,
+        21.0,
+        14.5,
         6.5
       ]
     },
@@ -243,9 +243,9 @@
         4
       ],
       "size_m": [
-        27.5,
-        8.5,
-        2.5
+        23.5,
+        4.5,
+        4.5
       ]
     },
     {
