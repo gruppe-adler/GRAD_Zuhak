@@ -43,6 +43,14 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	static const float KEEP_JOINT = 1.5;		// openings this close are joined (an entry tilted 10 degrees is 0.8 m off)
 	static const int CAP_DEFAULT = 300;			// = CAP_ALL: every piece flagged (the user's choice); lower it in the diag menu to try a limit
 	protected static int s_iKeepCap = CAP_DEFAULT;
+	// true: in play mode the pieces carry the no-cull flag only while the camera is under the terrain (set when it goes
+	// UNDER_ON metres below the ground, taken off UNDER_HOLD_MS after it is back above). Above ground they are culled the
+	// standard way, and the sight rays are not cast. false: every piece flagged from spawn on, as before
+	static const bool FLAG_ONLY_UNDERGROUND = true;
+	static const float UNDER_ON = 0.5;
+	static const int UNDER_HOLD_MS = 3000;
+	protected static bool s_bUnder;
+	protected static int s_iAboveSince;
 	// who gets them: what the player can see
 	static const int SEEN_FOR_MS = 3000;		// a piece a ray has hit stays preferred this long
 	static const float SIGHT_RANGE = 150;
@@ -141,7 +149,10 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		if (m_bKeepRendered)
 		{
 			ArmaReforgerScripted running = GetGame();
-			if (!PLAY_WITHOUT_FLAG || !running || !running.InPlayMode())
+			bool playing = running && running.InPlayMode();
+			if (playing && FLAG_ONLY_UNDERGROUND)
+				m_bKept = false;		// KeepUpdate hands the flag out while the camera is under the terrain
+			else if (!PLAY_WITHOUT_FLAG || !playing)
 				owner.SetFlags(EntityFlags.FEATURE, false);
 
 			WatchFlag();
@@ -375,7 +386,12 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		if (!world)
 			return;
 
-		SightCheck(world);
+		vector view[4];
+		world.GetCurrentCamera(view);
+		UpdateUnder(view[3], world);
+		if (s_bUnder)
+			SightCheck(world);
+
 		if (s_bForceDiag)
 		{
 			s_iKeepCap = SliderValue(SCR_DebugMenuID.GZ_TUNNELS_KEEP_CAP, 0, CAP_ALL, CAP_DEFAULT);
@@ -383,9 +399,44 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			s_iViewHalf = SliderValue(SCR_DebugMenuID.GZ_TUNNELS_KEEP_FOV, 20, 180, FOV_DEFAULT);
 		}
 
-		vector view[4];
-		world.GetCurrentCamera(view);
 		KeepUpdate(view, world);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Is the camera under the terrain? On from UNDER_ON metres below the ground; off only once it has been back above for
+	//! UNDER_HOLD_MS, so a step out of an entrance and back in does not switch the flags twice
+	protected static void UpdateUnder(vector eye, BaseWorld world)
+	{
+		if (!FLAG_ONLY_UNDERGROUND)
+		{
+			s_bUnder = true;
+			return;
+		}
+
+		bool was = s_bUnder;
+		float depth = world.GetSurfaceY(eye[0], eye[2]) - eye[1];
+		if (depth > UNDER_ON)
+		{
+			s_bUnder = true;
+			s_iAboveSince = 0;
+		}
+		else if (s_bUnder)
+		{
+			int now = System.GetTickCount();
+			if (s_iAboveSince == 0)
+				s_iAboveSince = now;
+
+			if (now - s_iAboveSince > UNDER_HOLD_MS)
+				s_bUnder = false;
+		}
+
+		if (s_bUnder == was)
+			return;
+
+		if (s_bUnder)
+			Print(string.Format("GZ_TunnelKeep: camera under the terrain (%1 m deep): no-cull flag on the pieces", Math.Round(depth)));
+		else
+			Print(string.Format("GZ_TunnelKeep: camera back above the terrain (%1 m): no-cull flag off the pieces", Math.Round(-depth)));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -630,10 +681,11 @@ class GZ_TunnelExposureComponent : ScriptComponent
 
 		if (s_iKeepCap >= CAP_ALL)
 		{
+			// every piece flagged while the camera is under the terrain, none above it (FLAG_ONLY_UNDERGROUND)
 			foreach (GZ_TunnelExposureComponent whole : pieces)
 			{
-				if (!whole.m_bKept)
-					whole.SetKept(true);
+				if (whole.m_bKept != s_bUnder && !s_bFeatureOff)
+					whole.SetKept(s_bUnder);
 			}
 
 			return;
@@ -1222,7 +1274,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 
 			if (off)
 				piece.GetOwner().ClearFlags(EntityFlags.FEATURE, false);
-			else
+			else if (piece.m_bKept)
 				piece.GetOwner().SetFlags(EntityFlags.FEATURE, false);
 		}
 

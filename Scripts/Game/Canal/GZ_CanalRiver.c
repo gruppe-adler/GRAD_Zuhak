@@ -11,6 +11,8 @@ class GZ_CanalRiver
 	protected static const float CORNER_DEG = 40;	// a turn sharper than this is cut (see RoundCorners)
 	protected static const float CORNER_REACH = 1.2;	// the cut starts this many river widths before the corner
 
+	protected static const float MIN_GAP = 0.15;	// closest two points of the river's line may be
+
 	protected static ref array<EntityID> s_aShapes = {};
 	protected static int s_iLooked;
 
@@ -60,10 +62,36 @@ class GZ_CanalRiver
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! No two points closer than MIN_GAP: RoundCorners cuts two neighbouring corners (a 90 degree bend made of two
+	//! 45 degree points ~0.5 m apart) to points only ~5 cm apart, which the river turns into degenerate triangles.
+	//! The first and the last point stay
+	protected static array<vector> DropClose(notnull array<vector> line)
+	{
+		array<vector> result = {};
+		int count = line.Count();
+		for (int i = 0; i < count; i++)
+		{
+			if (!result.IsEmpty() && vector.Distance(result[result.Count() - 1], line[i]) < MIN_GAP)
+			{
+				// the end of the line wins over the point before it
+				if (i == count - 1 && result.Count() > 1)
+					result[result.Count() - 1] = line[i];
+
+				if (i < count - 1 || result.Count() > 1)
+					continue;
+			}
+
+			result.Insert(line[i]);
+		}
+
+		return result;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A river along the points (world). Returns its polyline
 	static IEntitySource Lay(WorldEditorAPI api, notnull array<vector> original, float width, ResourceName material, bool reversed, int layer)
 	{
-		array<vector> line = RoundCorners(original, width);
+		array<vector> line = DropClose(RoundCorners(original, width));
 		vector origin = line[0];
 		string name = string.Format("%1%2_%3", NAME, System.GetTickCount(), Math.RandomInt(0, 1000000));
 		IEntitySource shape = api.CreateEntity("PolylineShapeEntity", name, layer, null, origin, vector.Zero);

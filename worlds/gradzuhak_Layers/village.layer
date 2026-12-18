@@ -34786,9 +34786,6 @@ $grp SplineShapeEntity {
   }
  }
 }
-GenericEntity : "{04E5F5AB6A45AB1D}Prefabs/Rocks/Cliffs/Cliff_Base_WeatheredStone_Sandstone.et" {
- coords 564.137 -42.905 838.26
-}
 $grp SCR_DestructibleBuildingEntity : "{08E7D4A8FDE0DB6E}Prefabs/Structures/Bulding/HouseL/House_L_1_EP1_Full.et" {
  {
   coords 692.791 -17.831 998.698
@@ -34905,10 +34902,6 @@ SCR_DestructibleBuildingEntity : "{2AACDC6030C1C0EA}Prefabs/Structures/Bulding/H
  coords 569.196 -11.173 933.407
  angles 0 -37.726 0
 }
-GenericEntity : "{2B4FE1031B8AB5FE}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedCanyonWall_Sandstone.et" {
- coords 412.068 -32.123 822.653
- angles 0 33.299 0
-}
 GenericEntity : "{2EA17F3C79DF529E}Prefabs/Structures/Misc/barrel_water.et" {
  coords 802.366 -21.947 983.028
  angles 0.296 -0.009 -1.712
@@ -34984,14 +34977,6 @@ $grp SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Buld
  {
   coords 659.916 -31.299 885.362
   angles 0 78.942 0
- }
-}
-$grp GenericEntity : "{5D46AF783B52901A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonSentinel_Sandstone.et" {
- {
-  coords 552.331 -41.979 833.158
- }
- {
-  coords 438.206 -43.013 817.708
  }
 }
 SCR_DestructibleBuildingEntity : "{5D77E0AF308E0642}Prefabs/Structures/Bulding/Mosque/Minaret.et" {
@@ -35076,25 +35061,9 @@ $grp SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Buld
   angles 0 -24.127 0
  }
 }
-GenericEntity : "{7A6CC1BD51EC16C5}Prefabs/Rocks/Cliffs/Cliff_Base_DesertMesaFragment_Sandstone.et" {
- coords 463.204 -42.852 823.18
- angles 0 -0.494 0
-}
-GenericEntity : "{7ED0D2134F2C0BDA}Prefabs/Rocks/Cliffs/Cliff_Base_MesaOfStoneFaces_Sandstone.et" {
- coords 512.783 -46.897 825.989
- angles 0 -13.177 0
-}
 SCR_DestructibleBuildingEntity : "{810FC4D515FB00F2}PrefabLibrary/DefaultLibrary/Structures/Houses/Shed_02_square.et" {
  coords 1511.682 0 1189.664
  angles -2.706 -45.99 0.954
-}
-$grp GenericEntity : "{876AB60A8BF5D37B}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_Sandstone.et" {
- {
-  coords 569.153 -41.005 844.159
- }
- {
-  coords 487.789 -44.2 818.969
- }
 }
 $grp SCR_DestructibleBuildingEntity : "{89732831F26334E8}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1_Full.et" {
  {
@@ -35229,9 +35198,6 @@ SCR_DestructibleBuildingEntity : "{B8485FACC6780FEC}Prefabs/Structures/Bulding/M
  coords 26.24 -26.636 623.068
  angles 0 54.68 0
 }
-GenericEntity : "{B9658D7DBC036095}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedRedstoneMonolith_Sandstone.et" {
- coords 542.155 -43.827 833.782
-}
 $grp SCR_DestructibleEntity : "{B9CFA824C3EEA68D}Prefabs/Structures/Walls/Pipe/PipeRailing_02/PipeRailing_02_Short.et" {
  {
   coords 589.15 3.07 863.447
@@ -35275,9 +35241,6 @@ $grp SCR_DestructibleEntity : "{B9CFA824C3EEA68D}Prefabs/Structures/Walls/Pipe/P
    }
   }
  }
-}
-GenericEntity : "{BA34EEB7C77A6DF4}Prefabs/Rocks/Cliffs/Cliff_Base_DesertFortress_Sandstone.et" {
- coords 576.845 -40.11 852.667
 }
 $grp SCR_DestructibleBuildingEntity : "{BBEDB6FD36970ECA}Prefabs/Structures/PrefabComposition/afghan_garden_set.et" {
  {
@@ -35890,10 +35853,6 @@ GenericEntity : "{BFC48B664ED362EE}Prefabs/Structures/Military/Camps/Canvas_Cove
 SCR_DestructibleBuildingEntity : "{C21B5E7A4176D35E}Prefabs/Structures/Bulding/Ind/Ind_Conveyer_ep1.et" {
  coords 37.51 -9.987 691.324
  angles 0 -125.297 0
-}
-GenericEntity : "{C64E5A22FAC180D6}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_Sandstone.et" {
- coords 575.529 -43.24 852.396
- angles 0 50.08 0
 }
 $grp SCR_DestructibleBuildingEntity : "{C893F50E0B69B152}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1.et" {
  {

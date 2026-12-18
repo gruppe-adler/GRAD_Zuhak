@@ -9276,16 +9276,6 @@ $grp DecalEntity : "{104C79BFAFEE06A9}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   scale 2.6
  }
 }
-$grp GenericEntity : "{119A72D174C9DF6A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_SandstoneGrey.et" {
- {
-  coords 1747.525 -68.016 1164.57
-  angles 0 83.823 0
- }
- {
-  coords 2038.658 -71.023 1813.649
-  angles 0 -59.944 0
- }
-}
 SCR_DestructibleBuildingEntity : "{12981279D4DB92D3}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_Base.et" {
  coords 1534.056 -38.642 1336.599
  angles 0 -50.409 0
@@ -9297,19 +9287,6 @@ SCR_IndestructibleEnvironmentalEntity : "{12FCFDEE79B4BB35}Prefabs/Rocks/Desert/
 SCR_IndestructibleEnvironmentalEntity : "{1992D09E64EA7F89}Prefabs/Rocks/Desert/DesertRock_03.et" {
  coords 1716.351 -50.717 1263.313
  angles 0 67.003 0
-}
-$grp GenericEntity : "{230D977EE2257159}Prefabs/Rocks/Cliffs/Cliff_Base_WeatheredStone_SandstoneGrey.et" {
- {
-  coords 1747.741 -69.238 1174.99
-  angles 0 63.709 0
- }
- {
-  coords 1742.906 -69.095 1167.842
- }
- {
-  coords 2045.802 -55.912 1823.777
-  angles 0 63.709 0
- }
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{3065CC263BC89F1D}Prefabs/Rocks/Desert/Desert_Cluster_02.et" {
  {
@@ -9340,15 +9317,6 @@ SCR_IndestructibleEnvironmentalEntity : "{39412454BDA355FF}Prefabs/Rocks/Desert/
 SCR_IndestructibleEnvironmentalEntity : "{3EA83F7ADE809234}Prefabs/Rocks/Desert/Desert_Boulder_01.et" {
  coords 645.23 -1.425 851.456
  angles 0 -154.951 0
-}
-$grp GenericEntity : "{451ABD81F1D69ED6}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonSentinel_SandstoneGrey.et" {
- {
-  coords 1750.036 -68.317 1169.134
- }
- {
-  coords 1732.557 -71.041 1179.48
-  angles 0 40.8 0
- }
 }
 StaticModelEntity : "{528AB2322A646026}Prefabs/Terrain/Erosion/ErodedEmbankment_01/ErodedEmbankment_01_forest_wave.et" {
  coords 701.48 -39.153 872.818
@@ -9408,30 +9376,6 @@ $grp DecalEntity : "{7C184D5F132A8987}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   coords 1544.447 0.022 1348.954
   angles -90 0 43.955
   scale 3.5
- }
-}
-$grp GenericEntity : "{7E62AA0A1DF9FD78}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedRedstoneMonolith_SandstoneGrey.et" {
- {
-  coords 1741.591 -70.496 1169.726
-  angles 0 -80.8 0
- }
- {
-  coords 2047.21 -59.371 1806.728
-  angles 0 -80.8 0
- }
-}
-$grp GenericEntity : "{7F26144B98289FCD}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_SandstoneGrey.et" {
- {
-  coords 1770.334 -65.797 1141.39
-  angles -9.423 -33.539 0
- }
- {
-  coords 1749.95 -66.649 1162.838
-  angles -14.929 95.657 14.953
- }
- {
-  coords 2043.111 -60.496 1821.489
-  angles -14.929 95.657 14.953
  }
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{905AA887D4CB67CC}Prefabs/Rocks/Desert/DesertRock_01.et" {

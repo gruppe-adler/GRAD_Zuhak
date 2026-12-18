@@ -56,20 +56,6 @@ TimeAndWeatherManagerEntity : "{A3BAF78F6F03315B}Prefabs/World/Game/TimeAndWeath
 BasePreloadManager PreloadManager1 : "{104F8505FD1871EF}Prefabs/World/Game/PreloadManager.et" {
  coords 634.825 583.329 657.202
 }
-$grp GenericEntity : "{119A72D174C9DF6A}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMonolith_SandstoneGrey.et" {
- {
-  coords 2050.531 -55.606 1716.884
-  angles 0 168.251 0
- }
- {
-  coords 2051.786 -56.589 1724.581
-  angles 0 175.13 0
- }
- {
-  coords 1898.592 -59.59 1153.989
-  angles 0 -175.296 0
- }
-}
 SCR_DestructibleBuildingEntity : "{192034B00BB11182}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_01_base.et" {
  components {
   SignalsManagerComponent "{69516A5F2B04377B}" {
@@ -450,138 +436,9 @@ SCR_DestructibleBuildingEntity : "{192034B00BB11182}Prefabs/Structures/Industria
   }
  }
 }
-$grp GenericEntity : "{451ABD81F1D69ED6}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonSentinel_SandstoneGrey.et" {
- {
-  coords 1904.065 -50 1192.03
-  angles 0 110.37 0
- }
- {
-  coords 1902.697 -55.543 1185.383
-  angles 0 -75.601 0
- }
- {
-  coords 1901.883 -56.865 1177.986
-  angles 0 -72.522 0
- }
- {
-  coords 1914.182 -47.116 1176.112
-  angles 0 83.505 0
- }
- {
-  coords 1915.752 -47.928 1183.266
-  angles 0 -69.732 0
- }
- {
-  coords 1896.988 -59.309 1160.624
-  angles 0 89.064 0
- }
- {
-  coords 1898.197 -58.744 1166.106
-  angles 0 -79.155 0
- }
- {
-  coords 1914.729 -63.071 1138.547
-  angles 0 37.952 0
- }
- {
-  coords 1901.98 -62.268 1148.06
-  angles 0 -123.149 0
- }
- {
-  coords 1906.85 -62.714 1143.942
-  angles 0 -144.052 0
- }
- {
-  coords 1911.339 -62.938 1141.396
-  angles 0 -144.052 0
- }
-}
-$grp GenericEntity : "{49952399C4AAEAC1}Prefabs/Rocks/Cliffs/Cliff_Base_ErodedSandstoneWall02_SandstoneGrey.et" {
- {
-  coords 2045.935 -55.845 1611.521
-  angles 0 -84.411 0
- }
- {
-  coords 2047.9 -62.256 1758.674
-  angles 0 -84.411 0
- }
- {
-  coords 2047.663 -48.212 1573.418
-  angles 0 100.293 -0.706
- }
- {
-  components {
-   MeshObject "{D775EFD820830057}" {
-    Object "{048C232A3EFF68C7}Prefabs/Rocks/Cliffs/Cliff_ErodedSandstoneWall02/Cliff_ErodedSandstoneWall02.xob"
-    Materials {
-     MaterialAssignClass "{71801C6947EB8ECB}" {
-      SourceMaterial "Cliff_ErodedSandstoneWall02"
-      AssignedMaterial "{9E7769B10F4205B4}Prefabs/Rocks/Cliffs/Cliff_ErodedSandstoneWall02/Data/Cliff_ErodedSandstoneWall02_SandstoneGrey.emat"
-     }
-     MaterialAssignClass "{9D1A13D89A6B08A4}" {
-      SourceMaterial "Cliff_ErodedSandstoneWall02_terrain"
-      AssignedMaterial "{7F15052434B9B5DF}Prefabs/Rocks/Cliffs/Cliff_ErodedSandstoneWall02/Data/Cliff_ErodedSandstoneWall02_Sandstone_terrainGrey.emat"
-     }
-    }
-    LODFactors +{
-    }
-   }
-   RigidBody "{CC0B255BDE31A615}" {
-    LayerPreset "BuildingFireView"
-    SimState Collision
-    ModelGeometry 1
-   }
-  }
-  coords 1932.473 -51.908 1145.841
-  angles 0 63.297 0
- }
-}
-GenericEntity : "{616499C9E25A7605}Prefabs/Rocks/Cliffs/Cliff_Cut_DesertFortress_SandstoneGrey.et" {
- coords 2047.71 -47.933 1678.926
- angles 0 -93.59 0
-}
 SCR_DestructibleBuildingEntity : "{74FAABE8512145EF}Prefabs/Structures/Industrial/Repair/RampVehicle_01/RampVehicle_01_metal.et" {
  coords 1088.515 0 1027.482
  angles 0 -20.538 0
-}
-$grp GenericEntity : "{7F26144B98289FCD}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonMesaCrown_SandstoneGrey.et" {
- {
-  coords 1891.282 -37.298 1337.822
-  angles 0 -63.391 0
- }
- {
-  coords 2053.138 -52.297 1705.131
- }
- {
-  coords 2049.498 -56.148 1735.514
-  angles 0 84.446 0
- }
- {
-  coords 2043.772 -49.212 1595.396
- }
- {
-  coords 2057.959 -55.268 1694.294
-  angles 0 161.179 0
- }
- {
-  coords 2052.023 -53.607 1784.343
-  angles 0 57.76 0
- }
- {
-  coords 1921.662 -44.708 1187.598
- }
- {
-  coords 1919.905 -47.27 1156.853
-  angles 0 -145.779 0
- }
- {
-  coords 1914.716 -47.538 1163.665
-  angles 0 104.104 0
- }
- {
-  coords 1902.868 -57.3 1174.025
-  angles 0 -39.015 0
- }
 }
 SCR_DestructibleBuildingEntity : "{89732831F26334E8}Prefabs/Structures/Bulding/HouseL/House_L_8_EP1_Full.et" {
  coords 1933.394 -39.164 1123.776
@@ -608,20 +465,6 @@ $grp StaticModelEntity : "{9F9516E7AFB67010}Prefabs/Structures/Debris/DebrisPile
   coords 2040.984 -39.39 1615.213
   angles 26.441 79.386 0
   scale 1.69
- }
-}
-$grp GenericEntity : "{CA02135E92B1D3F2}Prefabs/Rocks/Cliffs/Cliff_Base_CrimsonBadlandsRidge_SandstoneGrey.et" {
- {
-  coords 2046.176 -48.041 1645.995
-  angles 0 85.485 0
- }
- {
-  coords 2047.896 -49.468 1793.642
-  angles 0 152.686 0
- }
- {
-  coords 1932.048 -34.667 1175.02
-  angles 0 -85.54 0
  }
 }
 SCR_TreeDebrisSmallEntity : "{D250C05C4F9B3809}Prefabs/Vegetation/Tree/Dst/TreeDebris_Coniferous_Large_base.et" {
