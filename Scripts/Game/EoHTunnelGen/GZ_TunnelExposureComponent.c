@@ -47,6 +47,10 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	// UNDER_ON metres below the ground, taken off UNDER_HOLD_MS after it is back above). Above ground they are culled the
 	// standard way, and the sight rays are not cast. false: every piece flagged from spawn on, as before
 	static const bool FLAG_ONLY_UNDERGROUND = true;
+	// The Keep Rendered checkbox (m_bKeepRendered) now means "flagged from spawn on, always, editor view too". With it off (the
+	// prefabs' setting) nothing is flagged in the editor, and in play every piece of the kit is flagged by the camera's depth
+	// (m_bDynamic, FLAG_ONLY_UNDERGROUND above)
+	protected bool m_bDynamic;
 	static const float UNDER_ON = 0.5;
 	static const int UNDER_HOLD_MS = 3000;
 	protected static bool s_bUnder;
@@ -146,17 +150,21 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		// The cull flag works in the editor view too (the exposure hold below does not)
-		if (m_bKeepRendered)
+		ArmaReforgerScripted running = GetGame();
+		bool playing = running && running.InPlayMode();
+		m_bDynamic = playing && FLAG_ONLY_UNDERGROUND && !m_bKeepRendered;
+		if (m_bKeepRendered || m_bDynamic)
 		{
-			ArmaReforgerScripted running = GetGame();
-			bool playing = running && running.InPlayMode();
-			if (playing && FLAG_ONLY_UNDERGROUND)
+			if (m_bDynamic)
 				m_bKept = false;		// KeepUpdate hands the flag out while the camera is under the terrain
 			else if (!PLAY_WITHOUT_FLAG || !playing)
 				owner.SetFlags(EntityFlags.FEATURE, false);
 
 			WatchFlag();
 		}
+
+		if (!playing)
+			ReportEditorFlag(owner);
 
 		ArmaReforgerScripted game = GetGame();
 		if (!game || !game.InPlayMode() || System.IsConsoleApp() || !m_bExposureControl)
@@ -174,6 +182,25 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		owner.GetBounds(m_vMins, m_vMaxs);
 		s_fGain = Math.Clamp(m_fTunnelGain, 0.0005, 2);
 		RegisterDiag();
+	}
+
+	protected static int s_iEditorSeen;
+	protected static int s_iEditorFeature;
+
+	//------------------------------------------------------------------------------------------------
+	//! In the editor: reads back whether the piece has the no-cull flag right after spawn (nothing here sets it when the
+	//! Keep Rendered checkbox is off, so a yes then means the prefab or the engine does). Logged for the first piece and
+	//! every 100th
+	protected static void ReportEditorFlag(IEntity owner)
+	{
+		s_iEditorSeen++;
+		if ((owner.GetFlags() & EntityFlags.FEATURE) != 0)
+			s_iEditorFeature++;
+
+		if (s_iEditorSeen != 1 && s_iEditorSeen % 100 != 0)
+			return;
+
+		Print(string.Format("GZ_TunnelKeep: editor spawn: %1 pieces seen, %2 of them have the no-cull flag", s_iEditorSeen, s_iEditorFeature));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -684,7 +711,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			// every piece flagged while the camera is under the terrain, none above it (FLAG_ONLY_UNDERGROUND)
 			foreach (GZ_TunnelExposureComponent whole : pieces)
 			{
-				if (whole.m_bKept != s_bUnder && !s_bFeatureOff)
+				// a piece with the checkbox on stays flagged whatever the camera does
+				if (whole.m_bDynamic && whole.m_bKept != s_bUnder && !s_bFeatureOff)
 					whole.SetKept(s_bUnder);
 			}
 
@@ -1269,7 +1297,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		s_bFeatureOff = off;
 		foreach (GZ_TunnelExposureComponent piece : s_aPieces)
 		{
-			if (!piece || !piece.m_bKeepRendered || !piece.GetOwner())
+			if (!piece || !(piece.m_bKeepRendered || piece.m_bDynamic) || !piece.GetOwner())
 				continue;
 
 			if (off)
