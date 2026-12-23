@@ -1,0 +1,12 @@
+MatPBRBasic {
+ Color 0.045 0.075 0.065 1
+ Sort translucent
+ Cull none
+ CastShadow 0
+ AddWetness 1
+ DisableFog 1
+ BlendMode AlphaBlend
+ AlphaMul 0.62
+ RoughnessScale 0.06
+ MetalnessScale 0
+}

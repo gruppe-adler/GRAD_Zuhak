@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{96C0F1AB9D6A9305}Assets/Tunnels/Cave/Deco/TT_Deco_StalagmiteE_XXL.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{76A05D83587E0492}" {
+     SourceMaterial "TT_Island"
+     AssignedMaterial "{8C505C67227E607F}Assets/Tunnels/Cave/Deco/TT_Deco_StalagmiteE.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Deco_StalagmiteE_XXL {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TT_Deco_StalagmiteE_XXL {
+     SurfaceProperties {
+      "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{BCC6A5B0A81D4087}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{B2B3BBA3460B00F5}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{B1F17DCC3F15B805}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{3DB0351F95581297}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{4DB5FA68BF629B0E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{CE264BE316499737}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{9CC868E3C26AE7FF}" {
+   }
+  }
+ }
+}

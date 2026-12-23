@@ -1,0 +1,17 @@
+MatPBRCable {
+ Color 0.037 0.037 0.037 1
+ Diffuse 0.376 0.376 0.376 1
+ DisableFog 1
+ SpecularMul 0.5
+ MetalnessScale 0
+ BCRMap "{B141E00CC94C086A}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_BCR.edds"
+ UScale 4.852
+ MinSagPerMeter 3
+ MaxSagPerMeter 7
+ "Wind power" 0
+ Swingness 0
+ Stifness 1.5
+ "Min affection" 0
+ "Swingness XZ power" 2.5
+ "Swingness Y power" 2
+}

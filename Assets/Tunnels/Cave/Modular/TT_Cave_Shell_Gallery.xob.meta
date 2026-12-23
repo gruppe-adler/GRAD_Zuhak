@@ -1,0 +1,61 @@
+MetaFileClass {
+ Name "{E5A117C6CEA3367F}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Gallery.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{BE0C6465F4C21ACD}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{C9A440F16118622C}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Gallery.emat"
+    }
+    MaterialAssignClass "{FE6863F8FFF158D1}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{C9A440F16118622C}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Gallery.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Cave_Shell_Gallery {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TT_Cave_Shell_Gallery {
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{8CAD400A193BAF18}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{843988B169002CEE}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{2786FE469CCB0516}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{E7F00FE4A949F1B1}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{4BE0DACAEF695BE5}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{F2D782FD976533B2}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{A667FB584E1B4D33}" {
+   }
+  }
+ }
+}

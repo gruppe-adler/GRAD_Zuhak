@@ -5,6 +5,10 @@ MetaFileClass {
    MaterialAssigns {
     MaterialAssignClass "{6AF688CA66339206}" {
      SourceMaterial "TT_WaterSurface"
+     AssignedMaterial "{A7C20167D0DA5E5B}Assets/Tunnels/Cave/Data/TT_Cave_Water.emat"
+    }
+    MaterialAssignClass "{E2F99A518DEF3A52}" {
+     SourceMaterial "TT_WaterFlow"
      AssignedMaterial "{225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat"
     }
    }

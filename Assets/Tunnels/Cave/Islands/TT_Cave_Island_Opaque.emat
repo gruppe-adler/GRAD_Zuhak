@@ -1,0 +1,13 @@
+MatPBRBasic {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ DielectricReflectance 0.045
+ Color 1 0.96 0.9 1
+ CastShadow 0
+ RoughnessScale 1
+ MetalnessScale 0
+ BCRMap "{E930B69F6FC02A19}Assets/Tunnels/Cave/Textures/Cave_Chalk_BCR.edds"
+ NMOMap "{D1E80D0DB6B77887}Assets/Tunnels/Cave/Textures/Cave_Chalk_NMO.edds"
+}

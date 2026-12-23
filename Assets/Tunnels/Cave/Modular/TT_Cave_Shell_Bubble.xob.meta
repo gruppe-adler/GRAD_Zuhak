@@ -1,0 +1,61 @@
+MetaFileClass {
+ Name "{B4479D24C5301201}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Bubble.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{87F8DE982B5E3195}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{4E25D1F0333DF7F6}Assets/Tunnels/Cave/Modular/TT_Cave_Shell.emat"
+    }
+    MaterialAssignClass "{53E6EDEDEA284338}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{4E25D1F0333DF7F6}Assets/Tunnels/Cave/Modular/TT_Cave_Shell.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TT_Cave_Shell_Bubble {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TT_Cave_Shell_Bubble {
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{F679C50B66A40B43}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{D9A8EDE5823CD522}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{D7997C9EA637EEE0}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{79859F92969385EA}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{9BDBB3DF18EA869C}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{966E7AC34EF4BB8F}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{36AFA7CCB1BF3F1B}" {
+   }
+  }
+ }
+}
