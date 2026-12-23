@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{4EA85CA583857670}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_06.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C59E15BF19B77846}" {
+     SourceMaterial "GZ_Potato_Foliage"
+     AssignedMaterial "{5ADF92FA845BC36E}Prefabs/Vegetation/Vegetables/Potato/Data/GZ_Potato_Foliage.emat"
+    }
+   }
+   MeshParams {
+    MeshParam GZ_Potato_06 {
+    }
+   }
+   Common TXOCommonClass "{E2C234DDC3ADB6FA}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{EA7969A87C65147C}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{9052967591504376}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{B05823EB5D77F505}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{778E7F83101FB865}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{EF871DC670802C70}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{81B87283DA692CAA}" {
+   }
+  }
+ }
+}

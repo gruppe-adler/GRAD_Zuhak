@@ -1,0 +1,25 @@
+GZ_PotatoFieldGeneratorEntity {
+ ID "448B9ED48DA99402"
+ Flags 0x100003 0
+ coords 0 0 0
+ m_aPrefabs {
+  "{5265252B535AE8F0}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_01.et"
+  "{3BC319FB9C8E8649}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_02.et"
+  "{8FA077CD13A7E0E6}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_03.et"
+  "{F8D769978F9E0414}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_04.et"
+  "{0CA2FAB3964A591C}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_05.et"
+  "{39B43436B137AB03}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_06.et"
+ }
+ m_aRidgePrefabs {
+  "{C854F1D8417E62FD}Prefabs/Vegetation/Vegetables/Potato/GZ_PotatoRidge_01.et"
+  "{D0803D0F61179DDE}Prefabs/Vegetation/Vegetables/Potato/GZ_PotatoRidge_02.et"
+  "{E55BA2DF2BFE8684}Prefabs/Vegetation/Vegetables/Potato/GZ_PotatoRidge_03.et"
+ }
+ m_fDensity 0.9
+ m_fRowSpacing 0.75
+ m_fPlantSpacing 0.4
+ m_fRowAngle -1
+ m_fLineNoise 0.25
+ m_fScaleMin 0.8
+ m_fScaleMax 1.2
+}

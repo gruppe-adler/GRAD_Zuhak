@@ -1,0 +1,27 @@
+MatPBRTreeCrown : "{43AE18CB72CB7084}Assets/Vegetation/_Data/crown_base.emat" {
+ SpecularIBL 0.433 0.456 0.346 1
+ SpecularMul 0.45
+ GlobalAOPower 0.25
+ BCRMap "{023A23104551E0CD}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_Foliage_BCR.edds"
+ OpacityMap "{D7BACE5273D1B479}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_Foliage_A.edds"
+ NormalPower 1.25
+ NTCMap "{E3EA39F91E3B7455}Prefabs/Vegetation/Vegetables/Potato/GZ_Potato_Foliage_NTC.edds"
+ WindSmoothness 1
+ WindLocalBranchLength 0.01
+ WindObjectScale 2.0
+ GeometryAOCenter 0 0.22 0
+ GeometryAOHeight 0.35
+ GeometryAOWidth 0.35
+ GeometryAODistance 0.06
+ GeometryAOOffset 0.5
+ GeometryAOIntensity 0.65
+ EllipsoidAOCenter 0 0.22 0
+ EllipsoidAOBottomScale -0.008
+ EllipsoidAOPower 0.3
+ FadeFaces 0.25
+ ThicknessScale 0.75
+ SSSIndirectionIntensity 0.85
+ SSSColor 0.52 0.56 0.36 1
+ SSSColorMultiply 1
+ ObstacleSway 0
+}

@@ -1,0 +1,146 @@
+GenericEntity {
+ ID "CED25B54BD890A22"
+ components {
+  MeshObject "{0BC965E70B65E1CE}" {
+   Object "{8F9E19EEAFC28BF1}Prefabs/Rocks/Cliffs/Cliff_Karez/Cliff_Karez.xob"
+   Materials {
+    MaterialAssignClass "{E744D24C4AAC9D96}" {
+     SourceMaterial "Cliff_Karez"
+     AssignedMaterial "{2540C9079BDEB56D}Prefabs/Rocks/Cliffs/Cliff_Karez/Data/Cliff_Karez_Sandstone.emat"
+    }
+    MaterialAssignClass "{A540DE538DCD68AA}" {
+     SourceMaterial "Cliff_Karez_p2"
+     AssignedMaterial "{2540C9079BDEB56D}Prefabs/Rocks/Cliffs/Cliff_Karez/Data/Cliff_Karez_Sandstone.emat"
+    }
+    MaterialAssignClass "{6292A95981412CD4}" {
+     SourceMaterial "Cliff_Karez_p3"
+     AssignedMaterial "{2540C9079BDEB56D}Prefabs/Rocks/Cliffs/Cliff_Karez/Data/Cliff_Karez_Sandstone.emat"
+    }
+    MaterialAssignClass "{C707E01BD60F59A9}" {
+     SourceMaterial "Cliff_Karez_terrain"
+     AssignedMaterial "{6E393D87A76CD0DD}Prefabs/Rocks/Cliffs/Cliff_Karez/Data/Cliff_Karez_Sandstone_terrain.emat"
+    }
+   }
+   LODFactors {
+    3 2.5 2 1.8 1.5 1.2 1
+   }
+  }
+  RigidBody "{C1381DA9F556FA83}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ {
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "18F7FE21CF6A8281"
+   components {
+    Hierarchy "{168326F428FCE852}" {
+    }
+   }
+   coords 6.508 5.816 -0.004
+   angles 7.8 -108.3 4.5
+   scale 1.12
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "F3DB5043ED4AC1AC"
+   components {
+    Hierarchy "{6721B0D0A468F488}" {
+    }
+   }
+   coords 3.974 5.417 1.419
+   angles -2.3 -45.5 5.6
+   scale 2.04
+  }
+  GenericEntity : "{40EC15DE74D94C83}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_Sandstone.et" {
+   ID "177EF49CA6FB0597"
+   components {
+    Hierarchy "{5D13703B29B08EB3}" {
+    }
+   }
+   coords 9.404 4.564 0.898
+   angles -3.1 77.7 3.8
+   scale 1.42
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "F0E2250A0CD1DCDC"
+   components {
+    Hierarchy "{88BD60B117FDE117}" {
+    }
+   }
+   coords 3.399 4.933 3.023
+   angles -3.9 -78.8 -0.5
+   scale 2.70
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "2DDD204E1F625503"
+   components {
+    Hierarchy "{0F0ED9EBABA414B0}" {
+    }
+   }
+   coords 7.956 4.856 1.214
+   angles -7.6 -73.2 6.0
+   scale 1.40
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "7361DE9F0F681CC2"
+   components {
+    Hierarchy "{676E0BE2DF2CFB9D}" {
+    }
+   }
+   coords 3.777 6.662 -0.954
+   angles 0.0 141.7 5.1
+   scale 1.24
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "A65304BD2FC6AAA2"
+   components {
+    Hierarchy "{0DE9DAFB66D5DBEA}" {
+    }
+   }
+   coords 3.242 6.591 -0.581
+   angles -0.2 177.8 1.5
+   scale 0.88
+  }
+  GenericEntity : "{EB8ACED1DDA088C9}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_Sandstone.et" {
+   ID "42F029E734D11269"
+   components {
+    Hierarchy "{6E28365D2C3BFAE3}" {
+    }
+   }
+   coords 3.732 4.962 3.052
+   angles -0.8 73.8 2.1
+   scale 0.82
+  }
+  GenericEntity : "{40EC15DE74D94C83}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_Sandstone.et" {
+   ID "EE4F01732BE96A1C"
+   components {
+    Hierarchy "{D39D1CACAE3A28E8}" {
+    }
+   }
+   coords 4.126 4.953 3.201
+   angles -2.7 118.4 -5.2
+   scale 1.22
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "0C2C837124A041DC"
+   components {
+    Hierarchy "{460AEBD265CFFDC0}" {
+    }
+   }
+   coords 7.995 4.909 0.933
+   angles -6.1 -150.3 4.1
+   scale 1.10
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "AB819FD387EC7A1E"
+   components {
+    Hierarchy "{0822FF2A9F72DD43}" {
+    }
+   }
+   coords 10.272 4.326 0.916
+   angles 4.5 -92.7 -1.8
+   scale 1.62
+  }
+ }
+}

@@ -28,8 +28,12 @@ GenericEntity {
    m_fSkipFirstChance 0.4
    m_iAlternativePhase 3
    m_fAlternativeChance 0.5
+   m_fWallLength 1.937
+   m_fWallSlopeFoot 1.05
+   m_fWallOverlap 0.5
    m_fDamageThresholdMaximum 5000000
    m_bDigWhenLast 0
+   m_fCollapseWoodChance 0
    m_DestroySpawnObjects {
     SCR_ParticleSpawnable "{B39339057C12D15B}" {
      m_Particle "{8BF4300C0BD96ED7}Particles/Props/Dest_ConcreteWall.ptc"

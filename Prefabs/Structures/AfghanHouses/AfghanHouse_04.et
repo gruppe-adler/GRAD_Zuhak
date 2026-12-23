@@ -1,0 +1,19 @@
+Building {
+ ID "81B35E4074BDB5F9"
+ components {
+  MeshObject "{0D028C1DF183134E}" {
+   Object "{EA295E8B10BF4D5B}Prefabs/Structures/AfghanHouses/AfghanHouse_04.xob"
+  }
+  RigidBody "{32B0D3E736D388C2}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ {
+  GenericEntity : "{7A8CA7C744CACAF5}Prefabs/Structures/AfghanHouses/AfghanHouse_04_FrontDoor.et" {
+   ID "6F5B057171C1A819"
+   coords -2.79 0.16 -4.38
+  }
+ }
+}

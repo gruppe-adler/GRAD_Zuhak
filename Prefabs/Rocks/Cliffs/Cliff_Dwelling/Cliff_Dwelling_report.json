@@ -1,0 +1,263 @@
+{
+  "asset": "Cliff_Dwelling",
+  "size_m": 39.96182632446289,
+  "uv": {
+    "surface_m2": 3090.8,
+    "coverage": 0.381,
+    "m_per_uv_unit": 90.05,
+    "mask4096_px_per_m": 45.5,
+    "anisotropy_area_pct": {
+      "1": 1.0,
+      "5": 1.0,
+      "50": 1.02,
+      "95": 1.16,
+      "99": 1.36
+    },
+    "texel_scale_vs_median_area_pct": {
+      "1": 0.56,
+      "5": 0.81,
+      "50": 1.11,
+      "95": 1.33,
+      "99": 1.64
+    },
+    "charts": 45,
+    "islands": 713,
+    "split_rounds": [
+      53,
+      69,
+      82,
+      92,
+      66,
+      45
+    ],
+    "seam_edge_share": 0.0572
+  },
+  "textures": {
+    "MASK": {
+      "file": "Cliff_Dwelling_MASK.tif",
+      "size": 4096
+    },
+    "NMO": {
+      "file": "Cliff_Dwelling_NMO.tif",
+      "size": 4096
+    }
+  },
+  "mask_mean_rgb": [
+    0.073,
+    0.021,
+    0.086
+  ],
+  "dimensions_m": [
+    39.97,
+    27.32,
+    16.33
+  ],
+  "surface_m2": 3090.8,
+  "m_per_uv_unit": 90.05,
+  "mask_px_per_m": 45.5,
+  "global_nmo": true,
+  "has_terrain_slot": true,
+  "emat": [
+    {
+      "slot": 1,
+      "layer": "CliffLayer_CliffBlocks",
+      "repeat_m": 1.5,
+      "TilingU": 14.3,
+      "TilingV": 14.3,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 2730.7
+    },
+    {
+      "slot": 2,
+      "layer": "CliffLayer_Sand",
+      "repeat_m": 2.5,
+      "TilingU": 17.3,
+      "TilingV": 17.3,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1638.4
+    },
+    {
+      "slot": 3,
+      "layer": "CliffLayer_Scree",
+      "repeat_m": 2.8,
+      "TilingU": 32.2,
+      "TilingV": 32.2,
+      "Rotation": 0,
+      "texel_px_per_m_4k": 1462.9
+    },
+    {
+      "slot": 4,
+      "layer": "CliffLayer_SandstonePale",
+      "repeat_m": 3.5,
+      "TilingU": 23.4,
+      "TilingV": 23.4,
+      "Rotation": 90,
+      "texel_px_per_m_4k": 1170.3
+    }
+  ],
+  "emat_default_tilings": [
+    60.0,
+    36.0,
+    32.2,
+    25.7
+  ],
+  "emat_tone_factors": [
+    0.238,
+    0.481,
+    1.0,
+    0.912
+  ],
+  "extra_material_slots": {
+    "Cliff_Dwelling": [
+      "Cliff_Dwelling_p2",
+      "Cliff_Dwelling_p3"
+    ]
+  },
+  "slot_tris_per_lod": {
+    "Cliff_Dwelling_LOD0": {
+      "Cliff_Dwelling": 56748,
+      "Cliff_Dwelling_terrain": 9758,
+      "Cliff_Dwelling_p2": 56747,
+      "Cliff_Dwelling_p3": 56747
+    },
+    "Cliff_Dwelling_LOD1": {
+      "Cliff_Dwelling": 42579,
+      "Cliff_Dwelling_terrain": 4842,
+      "Cliff_Dwelling_p2": 42579
+    },
+    "Cliff_Dwelling_LOD2": {
+      "Cliff_Dwelling": 42425,
+      "Cliff_Dwelling_terrain": 2575
+    },
+    "Cliff_Dwelling_LOD3": {
+      "Cliff_Dwelling": 21190,
+      "Cliff_Dwelling_terrain": 1310
+    },
+    "Cliff_Dwelling_LOD4": {
+      "Cliff_Dwelling": 10631,
+      "Cliff_Dwelling_terrain": 619
+    },
+    "Cliff_Dwelling_LOD5": {
+      "Cliff_Dwelling": 5372,
+      "Cliff_Dwelling_terrain": 252
+    },
+    "Cliff_Dwelling_LOD6": {
+      "Cliff_Dwelling": 2690,
+      "Cliff_Dwelling_terrain": 122
+    }
+  },
+  "lods": {
+    "Cliff_Dwelling_LOD0": {
+      "tris": 180000,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD1": {
+      "tris": 90000,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD2": {
+      "tris": 45000,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD3": {
+      "tris": 22500,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD4": {
+      "tris": 11250,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD5": {
+      "tris": 5624,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    },
+    "Cliff_Dwelling_LOD6": {
+      "tris": 2812,
+      "material": "Cliff_Dwelling",
+      "uv_sets": [
+        "UVMap"
+      ]
+    }
+  },
+  "collider": {
+    "name": "UTM_Cliff_Dwelling",
+    "path": "decimate",
+    "tris": 18000,
+    "boundary_edges": 0,
+    "duplicate_faces": 0,
+    "pieces": 1,
+    "nonmanifold_edges": 0,
+    "usage": "RockFireView",
+    "deviation_from_LOD0_m": {
+      "mean": 0.012,
+      "p95": 0.03,
+      "max": 0.085
+    }
+  },
+  "occluder_grid": {
+    "voxel_m": 0.5,
+    "shape": [
+      80,
+      55,
+      33
+    ],
+    "inside_voxels": 37475
+  },
+  "occluders": [
+    {
+      "name": "OCC_Cliff_Dwelling_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        25.0,
+        4.0,
+        4.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_Dwelling_02",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        12.0,
+        7.5,
+        3.5
+      ]
+    },
+    {
+      "name": "OCC_Cliff_Dwelling_03",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        16.5,
+        3.5,
+        3.5
+      ]
+    }
+  ],
+  "fbx": "Cliff_Dwelling.fbx"
+}

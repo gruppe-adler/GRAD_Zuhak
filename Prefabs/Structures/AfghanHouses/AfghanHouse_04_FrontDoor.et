@@ -1,0 +1,22 @@
+GenericEntity : "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_Base.et" {
+ ID "B40F7488874820C6"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundFilename "{167024357EF80532}Sounds/Structures/_ShaderData/Doors/Structures_Gate_Wooden_Large_Old_NoHandle.acp"
+   TestContacts 1
+   TestCollider "UCX_AfghanHouse_04_FrontDoor"
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{C965AD3DCC574915}Prefabs/Structures/AfghanHouses/AfghanHouse_04_FrontDoor.xob"
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset 0.54 0.94 0
+     }
+    }
+   }
+  }
+ }
+}

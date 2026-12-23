@@ -1,0 +1,51 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ MaskMap "{19E94720FAE03E93}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_04_Wall_MASK.edds"
+ GlobalNMOMap "{BF22CCF7F7CD4AC1}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_04_Wall_NMO.edds"
+ VFXMap "{411024D9B6B874ED}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_Flat_VFX.edds"
+ DirtOpacity 0.72
+ DirtLayerSharpness 1
+ DirtColor 0.098 0.062 0.033 1
+ DirtRoughness 0.96
+ DirtBCRMap "{44921BBFA7FE7FA5}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_Dirt_BCR.edds"
+ DirtMaskMap "{25F9B47A58814086}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_04_Wall_DirtMASK.edds"
+ DirtUVTransform MatUVTransform "{B73C56DDD3EFD236}" {
+  TilingU 1
+  TilingV 1
+ }
+ Color_1 1 1 1 1
+ BCR_1 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
+ NMO_1 "{0296560C63886F14}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_NMO.edds"
+ DetNormal_1 1.15
+ UVTransform_1 MatUVTransform "{F634CA4632B4EEAF}" {
+  TilingU 25.29
+  TilingV 25.29
+ }
+ Enabled_2 1
+ Color_2 1 1 1 1
+ BCR_2 "{F251D131B59F84C4}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_MudBrick_BCR.edds"
+ NMO_2 "{2C2FD4BDED886085}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_MudBrick_NMO.edds"
+ DetNormal_2 1.15
+ UVTransform_2 MatUVTransform "{B7A2BCE80FE6757B}" {
+  TilingU 27.82
+  TilingV 27.82
+ }
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{40AFAB841B0EC375}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_CrackedPlaster_BCR.edds"
+ NMO_3 "{7E6CC2F4EDEF4EC4}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_CrackedPlaster_NMO.edds"
+ DetNormal_3 1.15
+ UVTransform_3 MatUVTransform "{88A10D72CF562739}" {
+  TilingU 23.27
+  TilingV 23.27
+ }
+ Enabled_4 1
+ Color_4 1 1 1 1
+ BCR_4 "{5FBDAEE7E9290198}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_RubbleStone_BCR.edds"
+ NMO_4 "{26B8D99B67104691}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_RubbleStone_NMO.edds"
+ DetNormal_4 1.15
+ UVTransform_4 MatUVTransform "{A4934BF1120D71EF}" {
+  TilingU 26.55
+  TilingV 26.55
+ }
+}
