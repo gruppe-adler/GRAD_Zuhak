@@ -1,0 +1,55 @@
+MetaFileClass {
+ Name "{3363B603FB767F7E}Assets/Props/Bamiyan/Bamiyan_Food_Melons_And_Pomegranates.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{836BB02973A4B5F0}" {
+     SourceMaterial "Bamiyan_Food_Melons_And_Pomegranates_Baked"
+     AssignedMaterial "{51E8CB4B5036F984}Assets/Props/Bamiyan/Data/Bamiyan_Food_Melons_And_Pomegranates_Baked.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Food_Melons_And_Pomegranates {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bamiyan_Food_Melons_And_Pomegranates {
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{83B4128A41E19D5E}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{2651D72638A3EFD2}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6A0310214CB6776D}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6FE15D512E173A7C}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{8574B10161FE1C4E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{066CE4EFD8CEDD6C}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{74893380F7F5ECCD}" {
+   }
+  }
+ }
+}

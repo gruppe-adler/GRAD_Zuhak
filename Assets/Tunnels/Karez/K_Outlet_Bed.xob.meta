@@ -1,0 +1,47 @@
+MetaFileClass {
+ Name "{AC13D288C102B8A7}Assets/Tunnels/Karez/K_Outlet_Bed.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{FEBD1E89D0A88EEA}" {
+     SourceMaterial "TT_OutletSand"
+     AssignedMaterial "{659C7916E7A4CBB2}Assets/Tunnels/Karez/Data/K_Outlet_Bed.emat"
+    }
+   }
+   MeshParams {
+    MeshParam K_Outlet_Bed {
+    }
+   }
+   Common TXOCommonClass "{45E18B0CABA000E1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{EC35A5DC7EA7ACDC}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{2A9FC66470CD108F}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{F8CC5848445FE811}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{61AE5B014CA6D862}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{CE30786B9F2BF1CD}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{6D99516097A75162}" {
+   }
+  }
+ }
+}

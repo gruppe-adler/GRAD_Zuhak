@@ -1,0 +1,11 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ Color 0.72 0.62 0.52 1
+ RoughnessScale 1.35
+ MetalnessScale 0
+ BCRMap "{FDA1D4E3F0EDA56A}Assets/Props/Bamiyan/Textures/Bamiyan_PoplarBark_BCR.edds"
+ NMOMap "{C5796F71299AF7F4}Assets/Props/Bamiyan/Textures/Bamiyan_PoplarBark_NMO.edds"
+ DetailNormalPower 1.3
+ DetailNormalMap "{C77CE5D614AC20C0}Assets/Tunnels/Rooms/Props/Textures/Room_BunkLog_NMO.edds"
+ UVSrcDetailNormalMap "UV set 2"
+}

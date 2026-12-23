@@ -1,0 +1,14 @@
+MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
+ Color 0.68 0.92 1 1
+ MetalnessScale 0
+ BCRMap "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
+ NMOMap "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{D4CEC7E4BC79A544}" {
+  TilingU 40
+  TilingV 40
+ }
+ ClutterThresholdAngle 0
+ UseOnTerrainHeightmapShadows 0
+ MaterialBlendUseVertexColor R
+ MaterialBlendUseTerrainDistance 0
+}

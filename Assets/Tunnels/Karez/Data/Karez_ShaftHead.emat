@@ -1,0 +1,13 @@
+MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
+ Color 0.8 0.68 0.54 1
+ BCRMap "{4633A465D4B012AE}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_BCR.edds"
+ NMOMap "{6FBB352C15E3D3B9}Assets/Tunnels/TT/Support/Textures/TT_Sup_Wall_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform {
+  TilingU 24
+  TilingV 24
+ }
+ ClutterThresholdAngle 20
+ UseOnTerrainHeightmapShadows 0
+ MaterialBlendUseVertexColor R
+ MaterialBlendUseTerrainDistance 0
+}

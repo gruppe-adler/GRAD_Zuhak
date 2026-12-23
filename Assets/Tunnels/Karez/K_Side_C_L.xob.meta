@@ -1,0 +1,74 @@
+MetaFileClass {
+ Name "{95B9C2AC7D2F42EE}Assets/Tunnels/Karez/K_Side_C_L.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{10CEC4CA7ABDE477}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{760A4D6CEAB271AC}Assets/Tunnels/Karez/Data/K_Side_C_L.emat"
+    }
+    MaterialAssignClass "{EB5B8D85546D92CA}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{21C9EDC5B7985B58}Assets/Tunnels/TT/Data/TT_Ground.emat"
+    }
+    MaterialAssignClass "{BF1F133E6111AB71}" {
+     SourceMaterial "TT_KarezBed"
+     AssignedMaterial "{760A4D6CEAB271AC}Assets/Tunnels/Karez/Data/K_Side_C_L.emat"
+    }
+    MaterialAssignClass "{207FFC258A6CBF9D}" {
+     SourceMaterial "TT_WaterSurface"
+     AssignedMaterial "{A9405994C0A59186}Assets/Tunnels/Karez/Data/TT_Karez_Water.emat"
+    }
+    MaterialAssignClass "{53B8951D4DCC40AD}" {
+     SourceMaterial "TT_WaterFlow"
+     AssignedMaterial "{9C829ED69D33CF20}Assets/Tunnels/Karez/Data/TT_Karez_Flow.emat"
+    }
+   }
+   MeshParams {
+    MeshParam K_Side_C_L {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_K_Side_C_L {
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{B1CB1844DD0E8C69}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{5ED70766B4465708}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{C155FFFF522345E4}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{55DA5604246F4187}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{AAB7674D3F5C118C}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{DE5EB7FA5C4756A1}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{927A62BE89A4B1BC}" {
+   }
+  }
+ }
+}

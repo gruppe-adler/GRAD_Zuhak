@@ -1,14 +1,51 @@
-MatPBRBasic {
- Color 1 1 1 1
- MetalnessScale 1.0
- RoughnessScale 1.0
- BCRMap "{3161F9AEF3AAA2A4}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Tandoor_Oven_BCR.edds"
- NMOMap "{09B9423C2ADDF03A}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Tandoor_Oven_NMO.edds"
- CavityFromAO 1
- DetailNormalPower 0.65
- DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
- DetailNormalMapUVTransform MatUVTransform "{FC3643EB741F8587}" {
-  TilingU 10
-  TilingV 10
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ VFXMap "{34DDC0EF8DE04664}Prefabs/Structures/DirtWall_01/DirtWall_01_Flat_VFX.edds"
+ DirtOpacity 0.95
+ DirtLayerSharpness 1
+ DirtColor 0.02 0.016 0.013 1
+ DirtRoughness 0.95
+ DirtBCRMap "{5744C221089BF8CC}Prefabs/Structures/DirtWall_01/DirtWall_01_Dirt_BCR.edds"
+ DirtMaskMap "{4628EDBABB5B82DA}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Tandoor_Oven_DIRT.edds"
+ DirtUVTransform MatUVTransform "{3AB01ECAE451E4F0}" {
+  TilingU 1
+  TilingV 1
  }
+ MaskMap "{3238839AD89935F8}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Tandoor_Oven_MASK.edds"
+ GlobalNMOMap "{09B9423C2ADDF03A}Assets/Props/Bamiyan/Textures/Baked/Bamiyan_Tandoor_Oven_NMO.edds"
+ Enabled_4 1
+ Color_4 1 0.93 0.85 1
+ BCR_4 "{0887DBB273C659B6}Assets/Props/Bamiyan/Textures/Bamiyan_AshGround_BCR.edds"
+ NMO_4 "{305F6020AAB10B28}Assets/Props/Bamiyan/Textures/Bamiyan_AshGround_NMO.edds"
+ UVTransform_4 MatUVTransform "{4C2C0B39E9922D22}" {
+  TilingU 5.977
+  TilingV 5.977
+ }
+ DetNormal_4 0.6
+ Enabled_3 1
+ Color_3 0.82 0.78 0.74 1
+ BCR_3 "{8696E4B22CABBB49}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_BCR.edds"
+ NMO_3 "{D7520BF984631329}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_NMO.edds"
+ UVTransform_3 MatUVTransform "{75B978ED84CB8A6A}" {
+  TilingU 5
+  TilingV 5
+ }
+ DetNormal_3 0.8
+ Enabled_2 1
+ Color_2 0.95 0.94 0.92 1
+ BCR_2 "{4434F27C851F7539}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_BCR.edds"
+ NMO_2 "{5857E65FC209F8D2}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_NMO.edds"
+ UVTransform_2 MatUVTransform "{DB51119350F4D92E}" {
+  TilingU 20
+  TilingV 20
+ }
+ AO_2 2.016
+ Color_1 1 1 1 1
+ BCR_1 "{53B41CE175CC240B}Assets/Props/Bamiyan/Textures/Bamiyan_ClayPlasterPale_BCR.edds"
+ NMO_1 "{E98A30F89B772998}Assets/Props/Bamiyan/Textures/Bamiyan_ClayPlaster_NMO.edds"
+ UVTransform_1 MatUVTransform "{1D9D119236545952}" {
+  TilingU 5.977
+  TilingV 5.977
+ }
+ DetNormal_1 0.8
 }

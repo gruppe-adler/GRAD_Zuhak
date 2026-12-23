@@ -1,0 +1,11 @@
+MatPBRBasic {
+ DielectricReflectance 0.05
+ Color 0.66 0.55 0.43 1
+ RoughnessScale 1.35
+ MetalnessScale 0
+ BCRMap "{9AF7D5373034A6C0}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_BCR.edds"
+ NMOMap "{3234C791B4AE2531}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_NMO.edds"
+ DetailNormalPower 1.3
+ DetailNormalMap "{B5BD633B048B4A32}Assets/Tunnels/Rooms/Props/Textures/Room_PitCover_NMO.edds"
+ UVSrcDetailNormalMap "UV set 2"
+}

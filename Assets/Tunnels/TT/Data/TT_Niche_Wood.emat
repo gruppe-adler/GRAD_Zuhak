@@ -1,0 +1,12 @@
+MatPBRBasic {
+ Color 0.72 0.56 0.40 1
+ RoughnessScale 1
+ MetalnessScale 1
+ DielectricReflectance 0.04
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ BCRMap "{9AF7D5373034A6C0}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_BCR.edds"
+ NMOMap "{3234C791B4AE2531}Assets/Tunnels/TT/Support/Textures/TT_Sup_Timber_NMO.edds"
+}

@@ -1,0 +1,24 @@
+MatPBRBasic {
+ DielectricReflectance 0.06
+ Color 0.05 0.065 0.05 1
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ ZWrite 0
+ Sort translucent
+ SortBias 1
+ Cull none
+ CastShadow 0
+ AddWetness 1
+ DisableFog 1
+ BlendMode AlphaBlend
+ AlphaMul 0.5
+ RoughnessScale 0.12
+ MetalnessScale 0
+ NormalPower 0.35
+ NMOMap "{3D30E1118D3FA6AE}Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{0399A4AE6D9EA126}" {
+  TilingU 1.5
+  TilingV 3
+ }
+}

@@ -1,0 +1,13 @@
+MatPBRBasic {
+ Color 0.78 0.72 0.64 1
+ RoughnessScale 1.15
+ BCRMap "{FDA1D4E3F0EDA56A}Assets/Props/Bamiyan/Textures/Bamiyan_PoplarBark_BCR.edds"
+ NMOMap "{C5796F71299AF7F4}Assets/Props/Bamiyan/Textures/Bamiyan_PoplarBark_NMO.edds"
+ CavityFromAO 1
+ DetailNormalPower 0.45
+ DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{2A4B6C8D0E1F3A5C}" {
+  TilingU 6
+  TilingV 6
+ }
+}

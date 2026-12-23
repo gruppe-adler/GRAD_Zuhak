@@ -1,0 +1,17 @@
+MatPBRBasicGlass {
+ Cull none
+ Sort translucent
+ SurfaceProperties "{5EAA7FB0A83F90CF}Common/Materials/Game/plastic.gamemat"
+ AlphaMul 0.75
+ BlendMode AlphaBlend
+ RoughnessScale 1
+ MetalnessScale 0
+ DielectricReflectance 0.05
+ BCRMap "{321765CDF21DA20B}Assets/Tunnels/Rooms/Props/Textures/RoomProp_PlasticClear_BCR.edds"
+ OpacityMap "{6A7A4FA19491A4F9}Assets/Tunnels/Rooms/Props/Textures/RoomProp_PlasticFilm_A.edds"
+ NMOMap "{4B7AAB74CFC5930C}Assets/Tunnels/Rooms/Props/Textures/RoomProp_Plastic_NMO.edds"
+ ManualCascadesShadows 1
+ FresnelPower 3
+ FresnelBias 0.05
+ Backscatterig 0.8
+}

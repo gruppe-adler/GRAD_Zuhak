@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{D58B7989626FF9FD}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Green.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4703930B8E9A0648}" {
+     SourceMaterial "Bamiyan_Cloth_Green"
+     AssignedMaterial "{A7965EB4EE7630F0}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Green.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Chaikhana_Bolster_Green {
+    }
+    MeshParam "Bamiyan_Chaikhana_Bolster_Green_LOD0.001" {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bamiyan_Chaikhana_Bolster_Green {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{A3B649E053BB6624}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{A686569B2C3E1F38}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{75BAA21889DBB37C}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{17731231E2A89F82}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{7DDD142307B91D7E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{28E377C66351F094}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{EE470703F9BF08E9}" {
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{10307F47FA5E9BFA}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Lantern.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4FC8F7DE3BC2390B}" {
+     SourceMaterial "Bamiyan_Metal"
+     AssignedMaterial "{3B7CCD14F80D8E2B}Assets/Props/Bamiyan/Data/Bamiyan_Metal.emat"
+    }
+    MaterialAssignClass "{5D56BA3AE9F0943D}" {
+     SourceMaterial "Bamiyan_Rust"
+     AssignedMaterial "{A34C5A65B8D0BA1E}Assets/Props/Bamiyan/Data/Bamiyan_Rust.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Chaikhana_Lantern {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bamiyan_Chaikhana_Lantern {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{FA1114DE510654FE}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{B926CABBDF4D9375}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{BD73B63B1AA3F9A5}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{8DE2BDDC886AA80F}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{BCF6BCACFD25D306}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{D9175532D2691D92}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{1F295E4A4B9600B7}" {
+   }
+  }
+ }
+}

@@ -3,33 +3,37 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6AF806622DDCFB83}" {
-     SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
-     AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
-    }
-    MaterialAssignClass "{6AF898B5BBF470D3}" {
+    MaterialAssignClass "{B89978DCE5BD54CE}" {
      SourceMaterial "Bamiyan_Mudbrick"
      AssignedMaterial "{C2A9F76CF0522B92}Assets/Props/Bamiyan/Data/Bamiyan_Mudbrick.emat"
     }
-    MaterialAssignClass "{6AF898B5BBF470C8}" {
+    MaterialAssignClass "{655F44873E9FB0F2}" {
+     SourceMaterial "Bamiyan_Wood"
+     AssignedMaterial "{1B8A7F538A72A24D}Assets/Props/Bamiyan/Data/Bamiyan_Wood.emat"
+    }
+    MaterialAssignClass "{6938BF24B7CAB6D2}" {
+     SourceMaterial "Bamiyan_Chaikhana_Canopy_Baked"
+     AssignedMaterial "{189BABBB98262638}Assets/Props/Bamiyan/Data/Bamiyan_Chaikhana_Canopy_Baked.emat"
+    }
+    MaterialAssignClass "{536B924519E19943}" {
      SourceMaterial "Bamiyan_Reed"
      AssignedMaterial "{7CAC9180E32F7029}Assets/Props/Bamiyan/Data/Bamiyan_Reed.emat"
     }
-    MaterialAssignClass "{6AF898B5BBF470BF}" {
-     SourceMaterial "Bamiyan_Rug"
-     AssignedMaterial "{5716A1938ADFFEAC}Assets/Props/Bamiyan/Data/Bamiyan_Rug.emat"
+    MaterialAssignClass "{354CD405E1208BEF}" {
+     SourceMaterial "Bamiyan_Metal"
+     AssignedMaterial "{3B7CCD14F80D8E2B}Assets/Props/Bamiyan/Data/Bamiyan_Metal.emat"
     }
-    MaterialAssignClass "{6AF898B5BBF470A7}" {
+    MaterialAssignClass "{7BE3385DB9A1519C}" {
      SourceMaterial "Bamiyan_Cloth_Crimson"
      AssignedMaterial "{ECFEF3033A588818}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Crimson.emat"
     }
-    MaterialAssignClass "{6AF898B5BBF470AF}" {
+    MaterialAssignClass "{EE9BB78B7325D446}" {
      SourceMaterial "Bamiyan_Cloth_Green"
      AssignedMaterial "{A7965EB4EE7630F0}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Green.emat"
     }
-    MaterialAssignClass "{6AF898B5BBF47096}" {
-     SourceMaterial "Bamiyan_Wood"
-     AssignedMaterial "{1B8A7F538A72A24D}Assets/Props/Bamiyan/Data/Bamiyan_Wood.emat"
+    MaterialAssignClass "{2F5C9D616BB0452D}" {
+     SourceMaterial "Bamiyan_Rug"
+     AssignedMaterial "{5716A1938ADFFEAC}Assets/Props/Bamiyan/Data/Bamiyan_Rug.emat"
     }
    }
    MeshParams {
@@ -38,6 +42,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Bamiyan_Chaikhana_Canopy {
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
      }
@@ -45,34 +50,34 @@ MetaFileClass {
      Margin 0
     }
    }
-   Common TXOCommonClass "{6AF7668E55B37E59}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{E2FE4228C494BD91}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
    ApplicationVendor "Blender Foundation"
    ApplicationName "Blender (stable FBX IO)"
    ApplicationVersion "4.5.14 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
-   Common TXOCommonClass "{6AF7668E55B37FC0}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{E9335585ECD3D91E}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass XBOX_SERIES : PC {
-   Common TXOCommonClass "{6AF7668E55B37FAF}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{5A7539287FC39229}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS4 : PC {
-   Common TXOCommonClass "{6AF7668E55B37F80}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{0D2FDD3B74D7B4AD}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS5 : PC {
-   Common TXOCommonClass "{6AF7668E55B37F6E}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{FC9CB8B526CEFA4F}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass HEADLESS : PC {
-   Common TXOCommonClass "{6AF7668E55B37F40}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{C1824E337DD35CA8}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass Xbox : PC {
-   Common TXOCommonClass "{6AF7668E55B37F2F}" {
+   Common TXOCommonClass "{89E266B5F6570191}" {
    }
   }
  }
