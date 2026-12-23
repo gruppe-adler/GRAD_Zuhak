@@ -34,7 +34,7 @@
 class GZ_TunnelGenPlugin : WorldEditorPlugin
 {
 	// (a plain int: with a script enum as its type the plugin didn't show up in the menu)
-	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels/TT: light-tight joints, rooms join tunnels directly; no light-blocking planes are added for it)", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Seed")]
+	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels: light-tight joints, rooms join tunnels directly; no light-blocking planes are added for it)", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Seed")]
 	protected int m_eKit;
 
 	[Attribute("6", UIWidgets.EditBox, "Longest straight run, in metres, before a turn, dogleg or room must break the line of sight. 0: no limit", category: "Shape")]
@@ -212,6 +212,9 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 
 	[Attribute("3", UIWidgets.EditBox, "Timbered: a lamp on every Nth piece along a run (0: no lamps). Each lamp casts shadows, so more of them cost frame rate", category: "Output")]
 	protected int m_iLampEvery;
+
+	[Attribute("0", UIWidgets.CheckBox, "Hang powerline wires (the GZ Cave Wire plugin) on the placed timbered pieces and tunnel rooms, like the cave kit does after each of its pieces", category: "Output")]
+	protected bool m_bPlaceWiresAuto;
 
 	[Attribute("0", UIWidgets.CheckBox, "Only plan and log, place nothing", category: "Output")]
 	protected bool m_bDryRun;
@@ -1439,10 +1442,10 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	//------------------------------------------------------------------------------------------------
 	// EoH Tunnel Network's dark probes: their boxes are 4.6 x 4.4 x 8 (corridor), 9.6 x 4.2 x 9.6 (junction),
 	// 13.6 x 5.4 x 13.6 (small room), 19 x 5.4 x 19 (room)
-	protected static const ResourceName PROBE_CORRIDOR = "{352949EEDBDE3131}Prefabs/Tunnels/TT/TT_TunnelProbe.et";
-	protected static const ResourceName PROBE_HUB = "{DCB788BCD0E04851}Prefabs/Tunnels/TT/TT_TunnelProbe_Hub.et";
-	protected static const ResourceName PROBE_ROOM_SMALL = "{FD5CC9ADB86752B5}Prefabs/Tunnels/TT/TT_TunnelProbe_RoomSmall.et";
-	protected static const ResourceName PROBE_ROOM = "{B27654EF25D5E71D}Prefabs/Tunnels/TT/TT_TunnelProbe_Room.et";
+	protected static const ResourceName PROBE_CORRIDOR = "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et";
+	protected static const ResourceName PROBE_HUB = "{DCB788BCD0E04851}Prefabs/Tunnels/Probes/TunnelProbe_Hub.et";
+	protected static const ResourceName PROBE_ROOM_SMALL = "{FD5CC9ADB86752B5}Prefabs/Tunnels/Probes/TunnelProbe_RoomSmall.et";
+	protected static const ResourceName PROBE_ROOM = "{B27654EF25D5E71D}Prefabs/Tunnels/Probes/TunnelProbe_Room.et";
 	protected int m_iProbes;
 
 	//------------------------------------------------------------------------------------------------
@@ -1567,6 +1570,9 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 
 		api.BeginEntityAction("EoH tunnels: generate " + layout.m_iSeed);
 		int made = 0;
+		array<IEntitySource> madeSrcs = {};
+		array<string> madeNames = {};
+		array<string> madePlaced = {};
 		foreach (int i, GZ_TunnelPlaced placed : layout.m_aPlaced)
 		{
 			// The start piece is already in the world, and so are the pinned entrances (docked ones are moved below)
@@ -1578,12 +1584,51 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			if (!timbered.IsEmpty())
 				prefab = timbered[i];
 
-			if (CreatePiece(api, prefab, layerId, placed.m_vPos, placed.m_fYaw, prefix + i))
+			IEntitySource src = CreatePiece(api, prefab, layerId, placed.m_vPos, placed.m_fYaw, prefix + i);
+			if (src)
+			{
 				made++;
+				madeSrcs.Insert(src);
+				madeNames.Insert(piece.m_sName);
+				int placedIdx = m_Catalog.IndexOfPrefab(prefab);
+				string placedName;
+				if (placedIdx >= 0)
+					placedName = m_Catalog.m_aPieces[placedIdx].m_sName;
+				
+				madePlaced.Insert(placedName);
+			}
 		}
 
 		api.EndEntityAction();
 		Print(string.Format("GZ_TunnelGen: placed %1 pieces", made));
+
+		// powerline wires on the placed timbered pieces and rooms (2026-12-21): corridors first, rooms after,
+		// through the same piece-built hook the cave kit uses (the GZ Cave Wire plugin subscribes to it).
+		// Plain corridor pieces get no wire (they never had a cable model).
+		if (m_bPlaceWiresAuto && GZ_CaveHook.s_OnPieceBuilt)
+		{
+			int wired = 0;
+			for (int pass = 0; pass < 2; pass++)
+			{
+				for (int w = 0; w < madeSrcs.Count(); w++)
+				{
+					GZ_TunnelPieceDef wiredDef = m_Catalog.Find(madeNames[w]);
+					bool isRoom = wiredDef && wiredDef.m_iKind == GZ_TunnelKind.ROOM;
+					int hookKind = 1;
+					if (isRoom)
+						hookKind = 0;
+					bool wireable = isRoom || GZ_TunnelTimber.IsTimbered(madePlaced[w]);
+					if (!wireable || (pass == 0) == isRoom)
+						continue;			// pass 0: corridor pieces, pass 1: rooms
+
+					Print(string.Format("GZ_TunnelGen: piece %1 built (kind %2): calling the wire hook", madePlaced[w], hookKind));
+					GZ_CaveHook.s_OnPieceBuilt.Invoke(madeSrcs[w], madePlaced[w], hookKind);
+					wired++;
+				}
+			}
+
+			Print(string.Format("GZ_TunnelGen: wires hung on %1 of %2 placed pieces", wired, madeSrcs.Count()));
+		}
 
 		// Connect mode: each docked entrance to the pose that meets the tunnel, one undo step each
 		if (layout.m_iPinned > 0)

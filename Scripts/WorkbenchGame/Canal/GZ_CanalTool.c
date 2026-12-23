@@ -93,9 +93,9 @@ class GZ_CanalTool : GZ_KitBase
 	protected static const ResourceName GHOST_MATERIAL = "{5E7A9C31D04B82F6}Assets/Tunnels/TT/Data/TT_GhostPreview.emat";
 	protected static const float STRIP_X = 20;
 	protected static const float STRIP_Y = 88;
-	protected static const float STRIP_ROW_H = 19;
+	protected static const float STRIP_ROW_H = 26;	// chip boxes render up to ~21 px tall; 19 made the rows grow into each other
 	protected static const float STRIP_TEXT = 12;
-	protected static const float STRIP_CHAR_W = 7.4;
+	protected static const float STRIP_CHAR_W = 12.0;	// measured in the engine: the debug font advances ~12.3 px/char at size 13 (letter-spaced), not 7.4; 7.4 made every chip overlap the next
 
 	protected ref array<ResourceName> m_aPrefabs = {};
 	protected ref array<ref GZ_CanalPiece> m_aWorld = {};

@@ -76,7 +76,7 @@ class GZ_NuttyPuttyTrapComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (!GetGame() || !GetGame().InPlayMode() || !GetGame().GetCallqueue())
+		if (!GZ_Play.In(owner) || !GetGame().GetCallqueue())
 			return;
 
 		if (!Replication.IsClient())

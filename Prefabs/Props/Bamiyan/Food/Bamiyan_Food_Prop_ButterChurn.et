@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "040C437702513663"
+ components {
+  MeshObject "{29DC9C7374ADAC2D}" {
+   Object "{70CAA31C4786E793}Assets/Props/Bamiyan/Bamiyan_Food_Prop_ButterChurn.xob"
+  }
+  RigidBody "{FF6A55D20796DD74}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

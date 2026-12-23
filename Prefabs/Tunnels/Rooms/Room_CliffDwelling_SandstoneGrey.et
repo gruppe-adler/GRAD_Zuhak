@@ -1,0 +1,157 @@
+Building {
+ ID "909803EA9557A926"
+ components {
+  GZ_TunnelExposureComponent "{E78F74FE5671C787}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+  MeshObject "{0B34A1105BEFB40A}" {
+   Object "{F91B081578CE3424}Assets/Tunnels/Rooms/TT_Room_CliffDwelling.xob"
+  }
+  RigidBody "{3665D2718A0814F8}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+ UndergroundStructure 1
+ {
+  GenericEntity : "{0879933F4FDD2C2B}Prefabs/Props/Civilian/SackUniversal_01_Pile.et" {
+   ID "6B2E7EB8F717FDE9"
+   coords 0.748 -0.18 -4.09
+   angles 0 44.484 0
+  }
+  GenericEntity : "{203A49DD72BF3D0C}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Deg.et" {
+   ID "7B12A4019C8E1005"
+   components {
+    Hierarchy "{7B12A4019C8E1006}" {
+    }
+   }
+   coords -2.649 -0.012 -0.85
+   angles 0 15 0
+  }
+  GenericEntity : "{20CA08F6C0181184}Prefabs/Tunnels/Rooms/Props/Room_FireRing.et" {
+   ID "B5346C4BA6FEDD5C"
+   components {
+    Hierarchy "{C9DB06FF87C068AD}" {
+    }
+   }
+   coords -1.464 -0.029 -0.93
+  }
+  GenericEntity : "{51ECEB003E23B076}Prefabs/Props/Bamiyan/Fields/Bamiyan_Field_WovenBaskets.et" {
+   ID "7B12A4019C8E100B"
+   components {
+    Hierarchy "{7B12A4019C8E100C}" {
+    }
+   }
+   coords 2.285 0 -1.831
+   angles 0 145.134 0
+  }
+  $grp GenericEntity : "{62D08E8600994BA3}Prefabs/Structures/Misc/Canister.et" {
+   {
+    ID "6B2E7EBF531FCB77"
+    coords -1.46 -0.064 -3.111
+    angles 0 -133.564 0
+   }
+   {
+    ID "6B2E7EBF531FCBBE"
+    coords -1.96 -0.064 -3.111
+    angles 0 0 0
+   }
+  }
+  GenericEntity : "{81DF9ACCBF2F948B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kettle.et" {
+   ID "7B12A4019C8E1001"
+   components {
+    Hierarchy "{7B12A4019C8E1002}" {
+    }
+   }
+   coords -1.43 -0.168 -0.899
+   angles 0 25 0
+  }
+  GenericEntity : "{86E0D915D8BCC7F7}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kindling.et" {
+   ID "7B12A4019C8E1003"
+   components {
+    Hierarchy "{7B12A4019C8E1004}" {
+    }
+   }
+   coords -1.388 -0.185 -0.843
+   angles 0 -40 0
+  }
+  GenericEntity : "{88416A0C54AAA9F3}Prefabs/Structures/BuildingParts/Doors/Door_Shed_02_EXT_COV_B_weathered.et" {
+   ID "6B2E7EB9EBB34FE8"
+   coords -1.437 -0.045 -2.682
+  }
+  GenericEntity : "{965E566EC6270707}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Naan_Stack.et" {
+   ID "7B12A4019C8E1009"
+   components {
+    Hierarchy "{7B12A4019C8E100A}" {
+    }
+   }
+   coords 2.659 0.388 -0.289
+   angles 0 -77.858 0
+  }
+  GenericEntity : "{A1E75FE98F7082CB}Prefabs/Tunnels/Rooms/Props/Room_FrontScreen.et" {
+   ID "190C407F98084407"
+   components {
+    Hierarchy "{DC70D728DFCE9F3B}" {
+    }
+   }
+   coords -0.476 0 -2.824
+   angles 0 -174.96 0
+  }
+  $grp GenericEntity : "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et" {
+   {
+    ID "6B2E7EBF531FCB55"
+    coords -2.176 -0.059 -3.61
+    angles 0 0 0
+   }
+   {
+    ID "6B2E7EBF531FCB65"
+    coords -1.834 -0.059 -3.545
+    angles 0 -129.972 0
+   }
+  }
+  GenericEntity : "{BEEC6B19EC27D73F}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Tea_And_Sweets_Tray.et" {
+   ID "7B12A4019C8E1007"
+   components {
+    Hierarchy "{7B12A4019C8E1008}" {
+    }
+   }
+   coords 2.629 0.402 0.56
+   angles 0 18 0
+  }
+  GenericEntity : "{C947FF9989E4A57B}Prefabs/Tunnels/Rooms/Props/Room_BunkLog.et" {
+   ID "4116B4D0CEB53B65"
+   components {
+    Hierarchy "{17A07A9978EAF365}" {
+    }
+   }
+   coords 1.834 0 1.952
+   angles 0 -71.118 0
+  }
+  GenericEntity : "{96889A0A6A1F4D18}Prefabs/Rocks/Cliffs/Cliff_Dwelling_SandstoneGrey.et" {
+   ID "10F845072CEDCDB8"
+   components {
+    Hierarchy "{5E83E6D53BE157B4}" {
+    }
+   }
+   coords 7.034 -1.395 11.557
+   angles 0 -54.958 0
+  }
+  GenericEntity : "{D5247F493225CA91}Prefabs/Props/Civilian/WateringCan_01.et" {
+   ID "6B2E7EB89C45C999"
+   coords -2.081 -0.081 -4.074
+   angles 0 -135.912 0
+  }
+  GenericEntity : "{F0D81D051368411A}Prefabs/Tunnels/Rooms/Props/Room_StovePipe.et" {
+   ID "D393946AE5C23D3E"
+   components {
+    Hierarchy "{BE13EDB53D1F9166}" {
+    }
+   }
+   coords -1.464 2 -0.93
+   angles 0 -174.96 0
+  }
+ }
+}

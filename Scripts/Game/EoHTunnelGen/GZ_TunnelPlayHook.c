@@ -15,3 +15,27 @@ modded class ArmaReforgerScripted
 	}
 }
 #endif
+
+//! Before a world is torn down (Play stopping in the Workbench, a mission ending in the game), while its entities still
+//! exist: our components forget the pieces they listed. Without it the lists kept the dead play world's pieces and the
+//! next tunnel piece deleted (Rebuild TT) or the next Play crashed the Workbench (found 2026-12-22)
+modded class ArmaReforgerScripted
+{
+	override protected void OnBeforeWorldCleanup()
+	{
+		GZ_TunnelExposureComponent.ForgetWorld();
+		GZ_UndergroundFogComponent.ForgetWorld();
+		GZ_PowerGrid.ForgetWorld();
+		GZ_ClotheslineRegistry.ForgetWorld();
+		super.OnBeforeWorldCleanup();
+	}
+
+	override void OnGameEnd()
+	{
+		GZ_TunnelExposureComponent.ForgetWorld();
+		GZ_UndergroundFogComponent.ForgetWorld();
+		GZ_PowerGrid.ForgetWorld();
+		GZ_ClotheslineRegistry.ForgetWorld();
+		super.OnGameEnd();
+	}
+}

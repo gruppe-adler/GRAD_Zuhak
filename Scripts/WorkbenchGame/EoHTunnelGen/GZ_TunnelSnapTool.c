@@ -102,6 +102,8 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	[Attribute("1", UIWidgets.CheckBox, "Shift+click path: prefer to stay under the ground between the two ends", category: "Path")]
 	protected bool m_bPathUnderground;
 
+	protected bool m_bKarezOnly = true;		// a karez joins only karez (GZ tool setting, user 2026-12-23)
+
 	protected static const float PATH_MAX_SPAN = 120;
 	protected static const float PATH_MAX_WEDGE = 1.5;		// degrees one joint may be off
 	protected static const float DRAG_PIXELS = 12;			// moved this far with the button down: a drag, not a click
@@ -119,10 +121,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected static const int COL_FRONTIER = 0xCCFF2020;
 	protected static const float STRIP_X = 20;
 	protected static const float STRIP_Y = 88;
-	protected static const float STRIP_ROW_H = 19;
+	protected static const float STRIP_ROW_H = 26;	// chip boxes render up to ~21 px tall; 19 made the rows grow into each other
 	protected static const float STRIP_TEXT = 12;
-	protected static const float STRIP_CHAR_W = 7.4;
-	protected static const float BOLD_OFFSET = 0.7;		// the text is drawn twice, this far apart: the engine's debug text has no bold
+	protected static const float STRIP_CHAR_W = 12.0;	// measured in the engine: the debug font advances ~12.3 px/char at size 13 (letter-spaced), not 7.4; 7.4 made every chip overlap the next
 	protected static const float OVERLAP_SHRINK = 0.4;
 	protected static const int GROUP_COUNT = 7;
 
@@ -141,7 +142,8 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 	protected ref SCR_DebugShapeManager m_Shapes = new SCR_DebugShapeManager();
 	protected ref DebugTextScreenSpace m_Hud;
-	protected ref DebugTextScreenSpace m_HudBold;		// the same text again, a hair to the right: bold
+	// No m_HudBold any more: the old "fake bold" second copy a hair apart rendered visibly doubled
+	// on high-DPI screens (the sub-pixel offset gets scaled up), so every text is drawn once now
 
 	// the picked opening (the piece that will move)
 	protected IEntitySource m_PickSrc;
@@ -190,6 +192,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected vector m_vMenuPos;
 	protected vector m_vMenuDir;
 	protected IEntity m_Ghost;			// the preview of the entry under the cursor (a local entity, not part of the world's data)
+	protected ResourceName m_sGhostPrefab;	// the prefab of m_Ghost, to hand it back to GZ_EditorPark
 	protected ref array<ref GZ_HoverSocket> m_aFrontier = {};
 	protected string m_sLastAsset;			// the piece placed last, offered first at the next open end
 	protected float m_fLastTurn;
@@ -222,6 +225,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		m_fPathGap = tool.m_fTunnelPathGap;
 		m_iPathNodes = tool.m_iTunnelPathNodes;
 		m_bPathUnderground = tool.m_bTunnelPathUnderground;
+		m_bKarezOnly = tool.m_bTunnelKarezOnly;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -246,7 +250,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		// Nothing that needs the world here: after a script reload the editor activates the tool again before its world exists
 		// (creating the text here crashed the Workbench). The text, the catalog and the scan come with the first mouse move.
 		m_Hud = null;
-		m_HudBold = null;
 		GZ_TunnelPlayHook.s_OnPlay.Remove(HideForPlay);
 		GZ_TunnelPlayHook.s_OnPlay.Insert(HideForPlay);
 	}
@@ -260,7 +263,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		m_sHoverKey = "";
 		m_Shapes.Clear();
 		m_Hud = null;
-		m_HudBold = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -278,7 +280,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			return false;
 
 		m_Hud = DebugTextScreenSpace.Create(world, "", DebugTextFlags.FACE_CAMERA, 20, 62, 13, 0xFFFFFFFF, 0xE61B1F27);
-		m_HudBold = DebugTextScreenSpace.Create(world, "", DebugTextFlags.FACE_CAMERA, 20 + BOLD_OFFSET, 62, 13, 0xFFFFFFFF, 0x00000000);
 		return m_Hud != null;
 	}
 
@@ -291,7 +292,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		CloseMenu();
 		m_Shapes.Clear();
 		m_Hud = null;
-		m_HudBold = null;
 		m_aAll.Clear();
 		m_aCandidates.Clear();
 	}
@@ -1058,6 +1058,13 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		}
 
 		GZ_TunnelSocketDef toDef = to.m_Def;
+		if (KarezApart(from.m_Def, toDef))
+		{
+			ForgetPath();
+			SetHud("Path: a karez only joins a karez (tool settings, Tunnel: karez joins only karez)");
+			return;
+		}
+
 		GZ_TunnelCatalog catalog = m_aWorld[from.m_iWorld].m_Cat;
 		string fromName = catalog.m_aPieces[m_aWorld[from.m_iWorld].m_iPiece].m_sName;
 		string toName = catalog.m_aPieces[m_aWorld[to.m_iWorld].m_iPiece].m_sName;
@@ -1069,12 +1076,17 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		vector goalDir = to.m_vDir;
 		GZ_PathStep startAdapter;
 		GZ_PathStep goalAdapter;
+		// the adapter is one of the installed cave mouthpieces (Adapter_Mouth_S_*: standing kit ring on opening "1", the room end on "2"), picked at random
 		int adapter = -1;
+		array<int> mouths = {};
 		foreach (int p, GZ_TunnelPieceDef candidate : catalog.m_aPieces)
 		{
-			if (candidate.m_sName == "TT_Adapter_Cave" && candidate.m_aSockets.Count() == 2)
-				adapter = p;
+			if (candidate.m_sName.IndexOf("Adapter_Mouth_S_") == 0 && candidate.m_aSockets.Count() == 2)
+				mouths.Insert(p);
 		}
+
+		if (!mouths.IsEmpty())
+			adapter = mouths[Math.RandomInt(0, mouths.Count())];
 
 		if (adapter >= 0 && from.m_Def.m_iSize == GZ_TunnelSize.S && IsCaveOpening(fromName, from.m_iSocket))
 			startAdapter = PlanAdapter(catalog.m_aPieces[adapter], adapter, startPos, startDir);
@@ -1155,6 +1167,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		m_aPathMade.Clear();
 		array<vector> positions = {};
 		array<float> yaws = {};
+		array<string> madeNames = {};
 		int layer = m_API.GetCurrentEntityLayerId();
 		foreach (GZ_PathStep step : finder.m_aSteps)
 		{
@@ -1167,8 +1180,12 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			}
 
 			m_aPathMade.Insert(src);
+			madeNames.Insert(def.m_sName);
 			positions.Insert(step.m_vPos);
 			yaws.Insert(step.m_fYaw);
+			WarnKarezCover(def.m_sName, step.m_vPos, step.m_fYaw);
+			if (def.m_sName == "K_Shaft")
+				ExtendKarezShaftToSurface(step.m_vPos, step.m_fYaw, layer);
 		}
 
 		m_API.EndEntityAction();
@@ -1209,6 +1226,20 @@ class GZ_TunnelSnapTool : GZ_KitBase
 				m_API.AddToEntitySelection(selected);
 		}
 
+		// powerline wires for cave pieces on the path (links first, so the rooms see them; timbered tunnel
+		// corridors before tunnel rooms, 2026-12-21)
+		foreach (int pl, IEntitySource madeLink : m_aPathMade)
+		{
+			if (madeNames[pl].Contains("Cave_Link_") || madeNames[pl].EndsWith("_Sup") || madeNames[pl].EndsWith("_SupL") || madeNames[pl].EndsWith("_SupLamp") || madeNames[pl].EndsWith("_SupLampL"))
+				CaveWireHook(madeLink, madeNames[pl]);
+		}
+
+		foreach (int pr, IEntitySource madeRoom : m_aPathMade)
+		{
+			if (madeNames[pr].Contains("Cave_Shell_") || madeNames[pr] == "Room" || madeNames[pr].StartsWith("Room_"))
+				CaveWireHook(madeRoom, madeNames[pr]);
+		}
+
 		RefreshWorld();
 		m_iHover = -1;
 		m_sHoverKey = "";
@@ -1223,14 +1254,36 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Cave pieces placed with this tool get their powerline wires like the ones from the cave kit: the cave kit's piece-built hook
+	//! (GZ_CaveHook.s_OnPieceBuilt, subscribed by the GZ Cave Wire plugin). kind 0 room, 1 link, 2 plug. Mouthpieces count as links.
+	//! Timbered tunnel corridors (<piece>_Sup*, 2026-12-21) count as links, tunnel rooms (Room_*) as rooms.
+	protected void CaveWireHook(IEntitySource src, string pieceName)
+	{
+		if (!src)
+			return;
+
+		int kind = -1;
+		if (pieceName.Contains("Cave_Shell_") || pieceName == "Room" || pieceName.StartsWith("Room_"))
+			kind = 0;
+		else if (pieceName.Contains("Cave_Link_") || pieceName.Contains("Adapter_Mouth_") || pieceName.EndsWith("_Sup") || pieceName.EndsWith("_SupL") || pieceName.EndsWith("_SupLamp") || pieceName.EndsWith("_SupLampL"))
+			kind = 1;
+		else if (pieceName.Contains("Cave_Plug_"))
+			kind = 2;
+
+		if (kind < 0)
+			return;
+
+		Print(string.Format("GZ_TunnelSnapTool: cave piece %1 built (kind %2): calling the wire hook", pieceName, kind));
+		GZ_CaveHook.s_OnPieceBuilt.Invoke(src, pieceName, kind);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void SetHud(string text)
 	{
 		if (!EnsureHud())
 			return;
 
 		m_Hud.SetText(" " + text + " ");
-		if (m_HudBold)
-			m_HudBold.SetText(" " + text + " ");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1358,6 +1411,33 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! One of the two is a karez opening and the other is not: with the setting on, the tool never goes from one to the other
+	protected bool KarezApart(GZ_TunnelSocketDef a, GZ_TunnelSocketDef b)
+	{
+		if (!m_bKarezOnly || !a || !b)
+			return false;
+
+		return (a.m_iSize == GZ_TunnelSize.K) != (b.m_iSize == GZ_TunnelSize.K);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A piece with karez openings and others (Trans_K_C, K_Side_C_*): leads out of the karez into the crouch tunnels
+	protected bool IsKarezLink(GZ_TunnelPieceDef def)
+	{
+		bool karez = false;
+		bool other = false;
+		foreach (GZ_TunnelSocketDef socket : def.m_aSockets)
+		{
+			if (socket.m_iSize == GZ_TunnelSize.K)
+				karez = true;
+			else
+				other = true;
+		}
+
+		return karez && other;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected bool Fits(GZ_TunnelSocketDef a, GZ_TunnelSocketDef b)
 	{
 		return WhyNotDefs(a, b) == "";
@@ -1406,6 +1486,15 @@ class GZ_TunnelSnapTool : GZ_KitBase
 				low = Math.Max(low, -0.9);
 				high = Math.Min(high, 3.0);
 			}
+		}
+
+		// a cave plug fills the outlet it closes: only a thin slab at the outlet counts, or it would always "overlap" its own room
+		if (def.m_sName.Contains("Cave_Plug_"))
+		{
+			x0 = -0.3;
+			x1 = 0.3;
+			z0 = -0.3;
+			z1 = 0.3;
 		}
 
 		if (x1 < x0)
@@ -1476,7 +1565,8 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (!m_Ghost)
 			return;
 
-		delete m_Ghost;
+		// not deleted: deleting tunnel pieces in the editor damages the Workbench's memory (see GZ_EditorPark)
+		GZ_EditorPark.Give(m_Ghost, m_sGhostPrefab);
 		m_Ghost = null;
 	}
 
@@ -1491,10 +1581,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			return;
 
 		ResourceName prefab = entry.m_Cat.m_aPieces[entry.m_iPiece].m_sPrefab;
-		Resource resource = Resource.Load(prefab);
-		ArmaReforgerScripted game = GetGame();
-		if (!resource || !resource.IsValid() || !game)
-			return;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
@@ -1502,9 +1588,80 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		params.Transform[1] = "0 1 0";
 		params.Transform[2] = GZ_TunnelGrower.Rot("0 0 1", entry.m_fYaw);
 		params.Transform[3] = entry.m_vPos;
-		m_Ghost = game.SpawnEntityPrefabLocal(resource, m_API.GetWorld(), params);
+		m_Ghost = GZ_EditorPark.Take(prefab, m_API.GetWorld(), params);
+		m_sGhostPrefab = prefab;
 		if (m_Ghost)
 			SCR_Global.SetMaterial(m_Ghost, GHOST_MATERIAL, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Extend a placed K_Shaft vertically up to the terrain surface: segments, then the collar (the upright end of the shaft, its lip
+	//! on the ground, hanging into the top segment so that any height fits), then the spoil heap round it, tilted with the slope
+	protected void ExtendKarezShaftToSurface(vector piecePos, float pieceYawDeg, int layer)
+	{
+		vector axes[3];
+		Math3D.AnglesToMatrix(Vector(pieceYawDeg * m_fYawSign, 0, 0), axes);
+		vector shaftPos = piecePos + Vector(0, 0, 2.0).Multiply3(axes);
+
+		float surfaceY;
+		if (!m_API.TryGetTerrainSurfaceY(shaftPos[0], shaftPos[2], surfaceY))
+			return;
+
+		float lipY = GZ_KarezHead.OriginY(m_API, shaftPos, surfaceY);
+		float curY = piecePos[1] + 2.50;
+		float depth = lipY - piecePos[1];		// the ground over the gallery floor
+		if (lipY - curY < 0.88)
+		{
+			SetHud(string.Format("Air shaft: the ground is only %1 m over this gallery floor, it needs 3.4 m", depth.ToString(-1, 1)));
+			Print("GZ_TunnelSnapTool: K_Shaft at " + piecePos.ToString() + " lies too close under the ground for a shaft: no segments and no head placed", LogLevel.WARNING);
+			return;
+		}
+
+		// a collar must not hang below the crown of the gallery (1.65 m over the floor): right under the ground a short one does it
+		ResourceName collar = "{FFCF393DEEB6BDDB}Prefabs/Tunnels/Karez/Karez_ShaftCollar.et";
+		if (depth < 4.10)
+			collar = "{EEB5EB0DDF54ED62}Prefabs/Tunnels/Karez/Karez_ShaftCollar_17.et";
+		else if (depth < 4.90)
+			collar = "{031AE9B6DCE97CE3}Prefabs/Tunnels/Karez/Karez_ShaftCollar_25.et";
+
+		while (lipY - curY > 3.2)
+		{
+			if (lipY - curY >= 5.2)
+			{
+				m_API.CreateEntity("{AB2F4A59435F3A19}Prefabs/Tunnels/Karez/Karez_ShaftSeg_4.et", "", layer, null, Vector(shaftPos[0], curY, shaftPos[2]), vector.Zero);
+				curY += 4.0;
+			}
+			else
+			{
+				m_API.CreateEntity("{C81A1FD1C70E0135}Prefabs/Tunnels/Karez/Karez_ShaftSeg_2.et", "", layer, null, Vector(shaftPos[0], curY, shaftPos[2]), vector.Zero);
+				curY += 2.0;
+			}
+		}
+
+		m_API.CreateEntity(collar, "", layer, null, Vector(shaftPos[0], lipY, shaftPos[2]), vector.Zero);
+		GZ_KarezHead.Place(m_API, shaftPos, surfaceY, layer);		// follows the slope (user 2026-12-22); was flat
+		Print(string.Format("GZ_TunnelSnapTool: air shaft at %1: cut a small hole in the terrain there (Terrain Tool, Hole), inside the spoil heap", shaftPos.ToString()));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Log a karez gallery piece whose crown or probe box comes near the surface: a probe volume that reaches the terrain darkens it
+	protected void WarnKarezCover(string name, vector piecePos, float pieceYawDeg)
+	{
+		if (name.IndexOf("K_") != 0 || name.IndexOf("K_Outlet") == 0)
+			return;
+
+		vector axes[3];
+		Math3D.AnglesToMatrix(Vector(pieceYawDeg * m_fYawSign, 0, 0), axes);
+		for (int i = 0; i < 3; i++)
+		{
+			vector at = piecePos + Vector(0, 0, i * 2.0).Multiply3(axes);
+			float ground;
+			if (m_API.TryGetTerrainSurfaceY(at[0], at[2], ground) && ground < at[1] + 2.4)
+			{
+				Print(string.Format("GZ_TunnelSnapTool: %1 at %2 has only %3 m of ground over its floor: it needs 2.4 m, or its light probe darkens the terrain", name, piecePos.ToString(), ground - at[1]), LogLevel.WARNING);
+				return;
+			}
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1520,10 +1677,16 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		int targetSocket = m_iMenuSocket;
 		vector heading = m_vMenuDir;
 		vector fromPos = m_vMenuPos;
+		GZ_TunnelSocketDef fromDef = m_MenuDef;
 		CloseMenu();
 
+		int layer = m_API.GetCurrentEntityLayerId();
 		m_API.BeginEntityAction("Entrance snap: add piece");
-		IEntitySource src = m_API.CreateEntity(def.m_sPrefab, "", m_API.GetCurrentEntityLayerId(), null, entry.m_vPos, Vector(0, entry.m_fYaw * m_fYawSign, 0));
+		IEntitySource src = m_API.CreateEntity(def.m_sPrefab, "", layer, null, entry.m_vPos, Vector(0, entry.m_fYaw * m_fYawSign, 0));
+		if (src)
+			WarnKarezCover(def.m_sName, entry.m_vPos, entry.m_fYaw);
+		if (src && def.m_sName == "K_Shaft")
+			ExtendKarezShaftToSurface(entry.m_vPos, entry.m_fYaw, layer);
 		m_API.EndEntityAction();
 		if (!src)
 		{
@@ -1535,6 +1698,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 		CheckYawSign(src, entry.m_vPos, entry.m_fYaw);
 		m_API.SetEntitySelection(src);
+		CaveWireHook(src, def.m_sName);
 		m_sLastAsset = def.m_sName;
 		m_fLastTurn = entry.m_fTurn;
 		m_iLastMove = entry.m_iMove;
@@ -1560,11 +1724,15 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		m_iHover = -1;
 		m_sHoverKey = "";
 		m_bCycling = false;
-		GZ_HoverSocket next = NextEndAfter(added, heading, fromPos);
+		GZ_HoverSocket next = NextEndAfter(added, heading, fromPos, fromDef);
 		if (!next)
 		{
 			Redraw();
-			SetHud("Placed " + def.m_sName + ": no free opening left anywhere");
+			if (m_bKarezOnly && fromDef && fromDef.m_iSize == GZ_TunnelSize.K)
+				SetHud("Placed " + def.m_sName + ": no free karez end left (N: the other open ends)");
+			else
+				SetHud("Placed " + def.m_sName + ": no free opening left anywhere");
+
 			return;
 		}
 
@@ -1627,13 +1795,17 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 	//------------------------------------------------------------------------------------------------
 	//! Where to carry on after placing a piece: its own free opening that keeps the heading best, else the nearest other open end
-	protected GZ_HoverSocket NextEndAfter(int added, vector heading, vector fromPos)
+	//! (a karez goes on at a karez end, everything else never at one)
+	protected GZ_HoverSocket NextEndAfter(int added, vector heading, vector fromPos, GZ_TunnelSocketDef fromDef)
 	{
 		GZ_HoverSocket best;
 		float bestScore = float.INFINITY;
 		float headingYaw = GZ_TunnelGrower.YawOf(heading);
 		foreach (GZ_HoverSocket socket : m_aFrontier)
 		{
+			if (KarezApart(fromDef, socket.m_Def))
+				continue;
+
 			float score;
 			if (socket.m_iWorld == added)
 				score = Math.AbsFloat(GZ_TunnelConnect.Wrap(GZ_TunnelGrower.YawOf(socket.m_vDir) - headingYaw));
@@ -1653,6 +1825,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	//------------------------------------------------------------------------------------------------
 	protected string GroupName(int group)
 	{
+		if (group == 0 && m_MenuDef && m_MenuDef.m_iSize == GZ_TunnelSize.K)
+			return "Karez";
+
 		array<string> names = {"Normal tunnel", "Dripstone cave", "Rooms, junctions and doorways", "Entries", "Tunnel-to-cave breakthroughs", "Ends and caps", "Entrance adapters"};
 		if (group < 0 || group >= names.Count())
 			return "Other";
@@ -1667,6 +1842,10 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		// TT_Adapter_*: entrance pieces between the new dug tunnel ring and the old cave opening ring
 		if (def.m_sName.Contains("Adapter"))
 			return 6;
+
+		// the cave plugs sit with the other ends and caps
+		if (def.m_sName.Contains("Cave_Plug_"))
+			return 5;
 
 		int theme = GZ_TunnelCatalog.ThemeOf(def.m_sName);
 		if (theme == GZ_TunnelTheme.MIX)
@@ -1748,12 +1927,41 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			m_aFoot.Insert(Footprint(placed.m_Cat.m_aPieces[placed.m_iPiece], mat[3], GZ_TunnelGrower.YawOf(mat[2])));
 		}
 
+		string menuTargetName = m_MenuCat.m_aPieces[m_aWorld[m_iMenuWorld].m_iPiece].m_sName;
+		bool caveOutlet = IsCaveOpening(menuTargetName, m_iMenuSocket);
 		foreach (int p, GZ_TunnelPieceDef def : m_MenuCat.m_aPieces)
 		{
+			// a cave plug closes cave outlets only
+			if (def.m_sName.Contains("Cave_Plug_") && !caveOutlet)
+				continue;
+
+			if (m_bKarezOnly && IsKarezLink(def))
+				continue;
+
 			GZ_Asset asset;
 			foreach (int s, GZ_TunnelSocketDef socket : def.m_aSockets)
 			{
 				if (!Fits(socket, m_MenuDef))
+					continue;
+
+				// cave mouthpieces: the room end (bone "2") goes on a cave room's outlet and nowhere else, the ring end (bone "1") never on a cave opening
+				if (def.m_sName.IndexOf("Adapter_Mouth_") == 0)
+				{
+					if (socket.m_sBone == "2" && !menuTargetName.Contains("Cave_Shell_") && !menuTargetName.Contains("Cave_Link_"))
+						continue;
+
+					if (socket.m_sBone == "1" && caveOutlet)
+						continue;
+				}
+
+				if (menuTargetName.IndexOf("Adapter_Mouth_") == 0 && caveOutlet && !def.m_sName.Contains("Cave_Shell_") && !def.m_sName.Contains("Cave_Link_"))
+					continue;
+
+				// cave links go on cave openings only, and only cave pieces go on a link's end
+				if (def.m_sName.Contains("Cave_Link_") && !caveOutlet)
+					continue;
+
+				if (menuTargetName.Contains("Cave_Link_") && !def.m_sName.Contains("Cave_") && def.m_sName.IndexOf("Adapter_Mouth_") != 0)
 					continue;
 
 				vector pos;
@@ -1806,7 +2014,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 				if (def.m_aSockets.Count() == 2)
 					farSize = def.m_aSockets[1 - s].m_iSize;
 
-				if (farSize == GZ_TunnelSize.C)
+				if (farSize == GZ_TunnelSize.C || farSize == GZ_TunnelSize.K)
 					entry.m_iMove = 1;
 				else if (farSize == GZ_TunnelSize.P)
 					entry.m_iMove = 2;
@@ -2048,15 +2256,22 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			return;
 		}
 
+		int stance = 0;		// the open end's own: a karez end began with the first piece of the list, whatever it was
+		if (m_MenuDef.m_iSize == GZ_TunnelSize.C || m_MenuDef.m_iSize == GZ_TunnelSize.K)
+			stance = 1;
+		else if (m_MenuDef.m_iSize == GZ_TunnelSize.P)
+			stance = 2;
+
 		float bestAhead = -1;
 		foreach (int a, GZ_Asset candidate : m_aAssets)
 		{
 			foreach (int s, GZ_MenuEntry entry : candidate.m_aSides)
 			{
-				if (!entry.m_bSteer || entry.m_iMove != 0 || Math.AbsFloat(entry.m_fTurn) > 1)
+				if (!entry.m_bSteer || entry.m_iMove != stance || Math.AbsFloat(entry.m_fTurn) > 1)
 					continue;
 
-				if (entry.m_fAhead > bestAhead)
+				// of a K_Shaft and a K_Straight_4 as long, the plain one
+				if (entry.m_fAhead > bestAhead + 0.01 || (entry.m_fAhead > bestAhead - 0.01 && candidate.m_sName.Contains("Straight") && !m_aAssets[m_iAsset].m_sName.Contains("Straight")))
 				{
 					bestAhead = entry.m_fAhead;
 					m_iAsset = a;
@@ -2092,7 +2307,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 		// the size of the open end, not of the selected piece: that one may be a transition into another size
 		int stance = 0;
-		if (m_MenuDef.m_iSize == GZ_TunnelSize.C)
+		if (m_MenuDef.m_iSize == GZ_TunnelSize.C || m_MenuDef.m_iSize == GZ_TunnelSize.K)
 			stance = 1;
 		else if (m_MenuDef.m_iSize == GZ_TunnelSize.P)
 			stance = 2;
@@ -2301,6 +2516,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			if (distance < 1 && m_bMenuOpen)
 				continue;
 
+			if (m_bMenuOpen && KarezApart(m_MenuDef, socket.m_Def))
+				continue;
+
 			int at = ends.Count();
 			while (at > 0 && distances[at - 1] > distance)
 			{
@@ -2313,7 +2531,11 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 		if (ends.IsEmpty())
 		{
-			SetHud("No other open end");
+			if (m_bKarezOnly && m_bMenuOpen && m_MenuDef.m_iSize == GZ_TunnelSize.K)
+				SetHud("No other open karez end (Esc, then N: every open end)");
+			else
+				SetHud("No other open end");
+
 			return;
 		}
 
@@ -2529,6 +2751,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	//------------------------------------------------------------------------------------------------
 	protected string GroupShort(int group)
 	{
+		if (group == 0 && m_MenuDef && m_MenuDef.m_iSize == GZ_TunnelSize.K)
+			return "Karez";
+
 		array<string> names = {"Normal tunnel", "Dripstone cave", "Rooms", "Entries", "Cave breakthroughs", "Ends and caps", "Adapters"};
 		if (group < 0 || group >= names.Count())
 			return "Other";
@@ -2992,11 +3217,10 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 
 	//------------------------------------------------------------------------------------------------
-	//! Text with a background, drawn twice a hair apart so it looks bold (the second copy has no background). Returns its width.
+	//! Text with a background, drawn once (the old second copy 0.7 px apart showed up as doubled text). Returns its width.
 	protected float AddBold(BaseWorld world, float x, float y, string text, int colour, int background)
 	{
 		m_aRows.Insert(DebugTextScreenSpace.Create(world, text, DebugTextFlags.FACE_CAMERA, x, y, STRIP_TEXT, colour, background));
-		m_aRows.Insert(DebugTextScreenSpace.Create(world, text, DebugTextFlags.FACE_CAMERA, x + BOLD_OFFSET, y, STRIP_TEXT, colour, 0x00000000));
 		return text.Length() * STRIP_CHAR_W + 4;
 	}
 
@@ -3220,12 +3444,20 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 			if (to < ladderAssets.Count() - 1)
 				AddPill(world, "...", 1);
+
+			NewRow();
 		}
-		else
+
+		// PIECE: the pieces of this type, a window of five round the chosen one. Under STEER too: that row shows one piece per
+		// turn only, so a K_Shaft hid the plain K_Straight_4 beside it (user 2026-12-23)
+		if (!normal || members.Count() > 1)
 		{
-			// PIECE: the pieces of this type, a window of five round the chosen one
 			AddRowLabel(world, "PIECE");
-			AddKeyCap(world, "Left/Right", "", 0);
+			if (normal)
+				AddKeyCap(world, "PgUp/PgDn", "", 0);
+			else
+				AddKeyCap(world, "Left/Right", "", 0);
+
 			int pFrom = at - 2;
 			if (pFrom < 0)
 				pFrom = 0;

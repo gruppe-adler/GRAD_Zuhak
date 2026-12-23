@@ -1,4 +1,4 @@
-"""Copies the support kit into the addon. Writes only under Assets/Tunnels/TT/Support and Prefabs/Tunnels/TT/Support.
+"""Copies the support kit into the addon. Writes only under Assets/Tunnels/TT/Support and Prefabs/Tunnels/Support (prefab rename 2026-12-20).
   python ts_install.py textures   texture TIFFs and wood masks + metas, emats (run ts_build.py first; let the Workbench make .edds)
   python ts_install.py models     .xob.meta, then the FBX, then the prefabs
 Existing .meta files are kept (the Workbench's GUIDs stay)."""
@@ -7,7 +7,7 @@ import hashlib, json, os, re, shutil, sys
 ADDON = r"C:\Users\nomisum\Documents\my games\ArmaReforgerWorkbench\addons\Shashpul"
 STAGE = os.path.join(ADDON, 'Docs', 'blender', 'tunnel_support', 'staging')
 ASSET_REL = 'Assets/Tunnels/TT/Support'
-PREFAB_REL = 'Prefabs/Tunnels/TT/Support'
+PREFAB_REL = 'Prefabs/Tunnels/Support'
 ASSETS = os.path.join(ADDON, *ASSET_REL.split('/'))
 PREFABS = os.path.join(ADDON, *PREFAB_REL.split('/'))
 PLATFORMS = ['PC', 'XBOX_ONE', 'XBOX_SERIES', 'PS4', 'PS5', 'HEADLESS']
@@ -346,7 +346,12 @@ def child(parent, key, prefab_ref, cls='GenericEntity', coords=None, yaw=None, e
 
 
 def models():
+    # TS_CABLES=1 puts the built-in cable models back (2026-12-21: off by default, the wire generator hangs the
+    # lines at runtime instead; see Docs/Handoff_Mistral_2026-12-21_wires.md)
+    cables = os.environ.get('TS_CABLES') == '1'
     manifest = json.load(open(os.path.join(STAGE, 'manifest.json')))
+    if not cables:
+        manifest = {k: v for k, v in manifest.items() if not k.startswith('TT_Sup_Wire')}
     for name, info in manifest.items():
         path = os.path.join(ASSETS, name + '.xob.meta')
         text = xob_meta(name, info)
@@ -368,7 +373,8 @@ def models():
     static_prefab('TT_Sup_State_Prone', 'TT_Sup_Collapse_Prone', True)
     static_prefab('TT_Sup_State_Blocked', 'TT_Sup_Collapse_Blocked', True)
     lamp_prefab()
-    for n in ('TT_Sup_Wire_Straight_4', 'TT_Sup_Wire_Turn90', 'TT_Sup_Detail_Straight_4', 'TT_Sup_Detail_Turn90'):
+    wire_prefabs = ('TT_Sup_Wire_Straight_4', 'TT_Sup_Wire_Turn90') if cables else ()
+    for n in wire_prefabs + ('TT_Sup_Detail_Straight_4', 'TT_Sup_Detail_Turn90'):
         static_prefab(n, n, False)
 
     # frames with a lamp hanging from the cap
@@ -378,14 +384,14 @@ def models():
                                child(name, 'lamp', pref('TT_Sup_Lamp'), coords=(0.40, 2.155, 0)) + [' }', '}', '']))
 
     # the demo: three Straight_4 and a Turn90 with everything on
-    name = 'TT_Sup_Demo'
+    name = 'Sup_Demo'
     wall = ref('%s/Data/TT_Sup_Wall.emat' % ASSET_REL)
-    tt = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'TT')
+    tt = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'Pieces', 'Standing')
 
     def piece(key, piece_name, coords):
-        text = open(os.path.join(tt, piece_name + '.et'), encoding='utf-8').read()
+        text = open(os.path.join(tt, piece_name[3:] + '.et'), encoding='utf-8').read()
         comp = re.search(r'MeshObject "(\{[0-9A-F]{16}\})"', text).group(1)
-        piece_ref = ref('Prefabs/Tunnels/TT/%s.et' % piece_name)
+        piece_ref = ref('Prefabs/Tunnels/Pieces/Standing/%s.et' % piece_name[3:])
         extra = ['components {', ' MeshObject "%s" {' % comp, '  Materials {',
                  '   MaterialAssignClass "{%s}" {' % guid(name + '.' + key + '.wall'), '    SourceMaterial "TT_Earth"',
                  '    AssignedMaterial "%s"' % wall, '   }', '  }', ' }', '}']
@@ -396,11 +402,12 @@ def models():
               ('s2', 'TT_Straight_4', (0, 0, 8), 'Straight_4'), ('t3', 'TT_Turn90', (0, 0, 12), 'Turn90')]
     for key, piece_name, at, shape in layout:
         t += piece(key, piece_name, at)
-        t += child(name, key + '.wire', pref('TT_Sup_Wire_' + shape), coords=at)
-        t += child(name, key + '.detail', pref('TT_Sup_Detail_' + shape), coords=at)
+        if cables:
+            t += child(name, key + '.wire', pref('Sup_Wire_' + shape), coords=at)
+        t += child(name, key + '.detail', pref('Sup_Detail_' + shape), coords=at)
     # frame stations as in ts_lib.STATIONS: 0.9 and 3.0 m into a 4 m straight, where the cable is pinned
-    for key, frame, z in (('f0', 'TT_Sup_Frame_A', 0.9), ('f1', 'TT_Sup_Frame_A_Lamp', 4.9), ('f2', 'TT_Sup_Frame_B', 8.9),
-                          ('f3', 'TT_Sup_Frame_C_Lamp', 11.0)):
+    for key, frame, z in (('f0', 'Sup_Frame_A', 0.9), ('f1', 'Sup_Frame_A_Lamp', 4.9), ('f2', 'Sup_Frame_B', 8.9),
+                          ('f3', 'Sup_Frame_C_Lamp', 11.0)):
         t += child(name, key, pref(frame), coords=(0, 0, z))
     t += [' }', '}', '']
     prefab(name, '\n'.join(t))

@@ -1,0 +1,130 @@
+Building {
+ ID "6905CC906B39A0C8"
+ UndergroundStructure 1
+ components {
+  MeshObject "{80FEFD2B7B5BA1D2}" {
+   Object "{45FD2FCF8F52FA45}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Hall_Lake.xob"
+  }
+  RigidBody "{E0FD72B850F2492D}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{72229113B65A88B8}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "E578E513D8F92BB1"
+   coords 0.047 3.679 0.009
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D4D64C3BEEA777E2"
+     Box BoundingVolume "{1E2EDE04FA825D10}" {
+      Size 35.19 14.30 27.43
+     }
+    }
+   }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/Caves/Parts/Cave_WaterPlane.et" {
+   ID "C2ACD930000B987D"
+   coords 0 -1.400 0
+   scale 16.000
+  }
+  GenericEntity {
+   ID "4BBBA31099A3F8B5"
+   components {
+    MeshObject "{76F5FADE495B6FF8}" {
+     Object "{8E19AE46176ED319}Assets/Tunnels/TT/Support/Rooms/TT_Arms_Cave_Hall_Lake.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "EB4329664D6C52C8"
+   coords 14.146 2.453 -2.344
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "AABEC513FBB236A1"
+   coords 0.477 2.121 -11.011
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "07FA437856BFD0D2"
+   coords 8.392 2.432 8.222
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "CCA0AE036AF2F690"
+   coords -11.083 4.271 6.832
+  }
+  GenericEntity : "{BFF03FDC4AB13A35}Prefabs/Tunnels/Caves/Islands/Island_I3.et" {
+   ID "60A15815249DF51D"
+   components {
+    Hierarchy "{893719E9FD28FEDB}" {
+    }
+   }
+   coords 6.375 5.927 -2.625
+   angleY 15.0
+  }
+  GenericEntity : "{BFF03FDC4AB13A35}Prefabs/Tunnels/Caves/Islands/Island_I3.et" {
+   ID "426FB12518DF8F14"
+   components {
+    Hierarchy "{3621CDBD0F0791F0}" {
+    }
+   }
+   coords 4.375 6.168 4.375
+   angleY -100.0
+  }
+  GenericEntity : "{E8670E2FE4C0ED40}Prefabs/Tunnels/Caves/Islands/Island_I1.et" {
+   ID "0BE9917294850862"
+   components {
+    Hierarchy "{8ADAC3748D71E89E}" {
+    }
+   }
+   coords 3.875 5.937 0.375
+   angleY 170.0
+  }
+  GenericEntity : "{BFF03FDC4AB13A35}Prefabs/Tunnels/Caves/Islands/Island_I3.et" {
+   ID "FC16BB90AED32FF9"
+   components {
+    Hierarchy "{AF97970D45A92214}" {
+    }
+   }
+   coords -2.625 5.598 -1.125
+   angleY -25.0
+  }
+  GenericEntity : "{E8670E2FE4C0ED40}Prefabs/Tunnels/Caves/Islands/Island_I1.et" {
+   ID "03BA5890845D15DA"
+   components {
+    Hierarchy "{61767908382C428E}" {
+    }
+   }
+   coords -0.125 5.766 2.375
+   angleY 145.0
+  }
+  GenericEntity : "{E8670E2FE4C0ED40}Prefabs/Tunnels/Caves/Islands/Island_I1.et" {
+   ID "8DA1F5835301AFD5"
+   components {
+    Hierarchy "{4E0C37574D7B29EF}" {
+    }
+   }
+   coords 0.875 5.691 -3.625
+   angleY -25.0
+  }
+  GenericEntity : "{BFF03FDC4AB13A35}Prefabs/Tunnels/Caves/Islands/Island_I3.et" {
+   ID "85CF19887AB68178"
+   components {
+    Hierarchy "{9D33C1B817F87E49}" {
+    }
+   }
+   coords -6.125 5.544 0.375
+   angleY -170.0
+  }
+ }
+}

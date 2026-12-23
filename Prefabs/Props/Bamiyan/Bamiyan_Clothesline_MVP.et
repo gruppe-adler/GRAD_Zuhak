@@ -1,0 +1,42 @@
+GenericEntity {
+ ID "A3E52D987B14C625"
+ components {
+  Hierarchy "{A3E52D987B14C620}" {
+  }
+  GZ_ClotheslineComponent "{A3E52D987B14C626}" {
+   m_vEndOffset 0 0 5.2
+   m_fSagRatio 0.075
+   m_fRopeRadius 0.006
+   m_iRopeSegments 18
+   m_sRopeMaterial "{A7C4E9120B3851D2}Assets/Props/Bamiyan/Data/Bamiyan_Clothesline_Rope.emat"
+   m_fWindScale 1.0
+   m_bSnapChildrenToRope 1
+  }
+ }
+ {
+  GenericEntity : "{F2C94B815A63E703}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Perahan_Cream.et" {
+   ID "A3E52D987B14C627"
+   coords 0 -0.18 0.72
+  }
+  GenericEntity : "{F2C94B815A63E810}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Shawl_Brown.et" {
+   ID "A3E52D987B14C628"
+   coords 0 -0.31 1.56
+  }
+  GenericEntity : "{F2C94B815A63E820}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Dress_Kuchi.et" {
+   ID "A3E52D987B14C629"
+   coords 0 -0.38 2.40
+  }
+  GenericEntity : "{F2C94B815A63E830}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Rug_Red.et" {
+   ID "A3E52D987B14C62A"
+   coords 0 -0.38 3.22
+  }
+  GenericEntity : "{F2C94B815A63E840}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Dupatta_Blue.et" {
+   ID "A3E52D987B14C62B"
+   coords 0 -0.29 3.96
+  }
+  GenericEntity : "{F2C94B815A63E850}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Shawl_Striped.et" {
+   ID "A3E52D987B14C62C"
+   coords 0 -0.17 4.55
+  }
+ }
+}

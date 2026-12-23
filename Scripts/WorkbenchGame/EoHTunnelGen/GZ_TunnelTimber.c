@@ -10,7 +10,7 @@ class GZ_TunnelTimber
 	protected static const float JOINED = 0.3;		// openings closer than this are one joint
 
 	//------------------------------------------------------------------------------------------------
-	//! "TT_Curve_5_SupLampL" -> "TT_Curve_5"; any other name as it is
+	//! "Curve_5_SupLampL" -> "Curve_5"; any other name as it is
 	static string Stem(string name)
 	{
 		array<string> suffixes = {"_SupLampL", "_SupLamp", "_SupL", "_Sup"};

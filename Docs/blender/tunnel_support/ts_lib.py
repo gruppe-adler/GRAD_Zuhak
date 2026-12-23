@@ -14,6 +14,10 @@ WOOD_A, WOOD_B, ENDGRAIN, IRON, RUBBLE, STONE, CABLE, GLASS, GLASSOFF, BARK, ROP
 # metres per texture repeat of the tiled materials: rubble 1575 px/m, stone 1700, iron 4096, bark 1860, rope 3200
 REP = {IRON: 0.5, RUBBLE: 1.3, STONE: 1.2, CABLE: 0.15, GLASS: 0.2, GLASSOFF: 0.2, ENDGRAIN: 1.0, BARK: 0.55, ROPE: 0.08}
 
+# Low-poly mode for ts_lowpoly.py (None: the full models). Set to a dict of its LEVELS: outlines, breaks and wide splits stay
+# geometry; the rest of the relief is baked from the full model into the normal map
+LP = None
+
 Z = Vector((0, 0, 1))
 Y = Vector((0, 1, 0))
 X = Vector((1, 0, 0))
@@ -39,6 +43,7 @@ class Mesh:
         self.hulls = []        # (kind 'wood'|'dirt'|'stone', [points]) convex colliders
         self.c, self.st = [], []   # per face: mask values per corner, atlas strip (None: tiled UVs)
         self.strips = []
+        self.sides = []        # faces that lie on the baked atlas at the same place at every level of detail
         self.n = []            # per face: custom normals per corner, or None
         self.key, self.atlas = '', 0.0
 
@@ -70,6 +75,7 @@ class Mesh:
         self.n += [None if c is None else [tuple(turn @ Vector(x)) for x in c] for c in other.n]
         self.st += [None if i is None else i + len(self.strips) for i in other.st]
         self.strips += other.strips
+        self.sides += [i + len(self.f) - len(other.f) for i in other.sides]
         self.hulls += [(k, [matrix @ p for p in pts]) for k, pts in other.hulls]
 
 
@@ -102,6 +108,8 @@ def sleeve(m, p0, p1, thin, thick, sides, mat=None):
 def tube(m, pts, radius, sides, mat, caps=True, smooth=True, radius2=None):
     """Swept circle along a polyline"""
     pts = [Vector(p) for p in pts]
+    if LP:
+        sides = max(4, int(round(sides * (LP['iron'] if mat == IRON else 0.6))))
     rings = []
     prev_a = None
     dist = 0.0
@@ -151,7 +159,7 @@ def ico(sub):
 def rock(m, centre, radius, seed, mat=STONE, squash=(1.0, 0.85, 0.65), sub=2, collide=False):
     """An angular broken stone: a noisy icosphere cut by a few random planes"""
     rnd = random.Random(seed)
-    verts, faces = ico(sub)
+    verts, faces = ico(min(sub, LP['stone']) if LP else sub)
     rot = Matrix.Rotation(rnd.random() * math.tau, 3, 'Z') @ Matrix.Rotation(rnd.uniform(-0.6, 0.6), 3, 'X') @ Matrix.Rotation(rnd.uniform(-0.6, 0.6), 3, 'Y')
     cuts = [(Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized(), rnd.uniform(0.55, 0.85)) for _ in range(6)]
     off = Vector((rnd.random() * 30, rnd.random() * 30, rnd.random() * 30))
@@ -241,6 +249,7 @@ def loft(m, rings, mat, caps=(True, True), uvoff=(0.0, 0.0), angle=50.0):
 
 def rounded_rect(hw, hh, r, seg=3):
     r = min(r, hw * 0.95, hh * 0.95)
+    seg = 1 if LP else seg
     out = []
     for cx, cy, a0 in ((hw - r, hh - r, 0.0), (r - hw, hh - r, 90.0), (r - hw, r - hh, 180.0), (hw - r, r - hh, 270.0)):
         for k in range(seg + 1):
@@ -250,12 +259,14 @@ def rounded_rect(hw, hh, r, seg=3):
 
 
 def circle(sides):
+    sides = max(6, int(round(sides * LP['iron']))) if LP else sides
     return [(math.cos(math.tau * i / sides), math.sin(math.tau * i / sides)) for i in range(sides)]
 
 
 def hexagon(corner, seg=2, phase=0.0):
     """Unit hexagon with its corners rounded by radius `corner`"""
     out = []
+    seg = 1 if LP else seg
     half = math.pi / 6
     for k in range(6):
         a = phase + math.tau * k / 6
@@ -276,6 +287,7 @@ def turned(m, at, axis, layers, outline, mat, uvoff=(0.0, 0.0), caps=(True, True
 def fillet(pts, radius, seg=5):
     """A bar's centre line with its corners bent round"""
     pts = [Vector(p) for p in pts]
+    seg = LP['bend'] if LP else seg
     out = [pts[0]]
     for i in range(1, len(pts) - 1):
         p = pts[i]
@@ -305,6 +317,8 @@ def seat(bvh, p, normal, reach=0.045):
 
 def bolt(m, at, normal, seed, size=1.0):
     """Washer, hexagon head with its corners worn round, and the end of the thread"""
+    if LP and not LP['nails']:
+        return
     rnd = random.Random(seed)
     at, normal = Vector(at), Vector(normal).normalized()
     uv = (rnd.random(), rnd.random())
@@ -334,6 +348,7 @@ def flat_bar(m, centres, wides, normals, width, thick, seed):
 
 def ends_in(length, step=0.014):
     """Stations along a bar: close together at its rounded ends"""
+    step = step * 3 if LP else step
     inner = max(2, int(math.ceil((length - 0.024) / step)))
     return [0.0, 0.0035, 0.012] + [0.012 + (length - 0.024) * k / inner for k in range(1, inner)] + [length - 0.012, length - 0.0035, length]
 
@@ -379,7 +394,7 @@ def u_band(m, x, y_half, z_low, z_top, seed):
     path = fillet([(x, -y_half, z_top), (x, -y_half, z_low), (x, y_half, z_low), (x, y_half, z_top)], 0.036, 7)
     pts = [path[0]]
     for a, b in zip(path, path[1:]):
-        n = max(1, int((b - a).length / 0.016))
+        n = max(1, int((b - a).length / (0.05 if LP else 0.016)))
         pts += [a.lerp(b, k / n) for k in range(1, n + 1)]
     pts = [pts[0], pts[0].lerp(pts[1], 0.25)] + pts[1:-1] + [pts[-1].lerp(pts[-2], 0.25), pts[-1]]
     normals = []
@@ -547,7 +562,7 @@ def heap(m, half_len, seed, notch=None, x_half=1.15, z0=-0.12, z1=2.72, res=1.0,
             out += [a + (b - a) * i / n for i in range(1, n + 1)]
         return out
 
-    step = 0.07 / max(0.3, res)
+    step = 0.07 / max(0.12 if LP else 0.3, res)
     xs = lines(-x_half, x_half, step, notch[:2] if notch else [])
     zs = lines(z0, z1, step, [notch[2]] if notch else [])
 
@@ -604,7 +619,7 @@ def heap(m, half_len, seed, notch=None, x_half=1.15, z0=-0.12, z1=2.72, res=1.0,
             edges[(a, b)] = True
     rim = [(a, b) for a, b in edges if (b, a) not in edges]
     columns = {}
-    steps = 14
+    steps = 5 if LP and res < 0.4 else 14
 
     def column(key):
         if key not in columns:
@@ -754,10 +769,11 @@ def collapse_model(kind, res=1.0):
             centre = 1.0 - 0.45 * min(1.0, abs(x + 0.15) / 0.8) ** 2
             return 0.28 + 1.25 * max(0.0, 1 - z / 1.9) ** 1.15 * centre + max(0.0, (z - 1.7)) * 0.3
     body = Mesh()
-    heap(body, half_len, {'Crouch': 3, 'Prone': 5, 'Blocked': 9}[kind], notch=notch, res=res, roof=roof)
+    earth = LP['earth'] if LP else res              # the fallen earth has its own level in low-poly mode
+    heap(body, half_len, {'Crouch': 3, 'Prone': 5, 'Blocked': 9}[kind], notch=notch, res=earth, roof=roof)
     m.merge(body)
     front = [p for p in body.v]
-    scatter_rubble(m, front, half_len, rnd.random(), {'Crouch': 120, 'Prone': 160, 'Blocked': 220}[kind], notch=notch, res=res, roof=roof)
+    scatter_rubble(m, front, half_len, rnd.random(), {'Crouch': 120, 'Prone': 160, 'Blocked': 220}[kind], notch=notch, res=earth, roof=roof)
 
     def look():
         return (rnd.uniform(0.3, 1.0), rnd.uniform(0.2, 0.7), 0.35)
@@ -842,7 +858,7 @@ def collapse_model(kind, res=1.0):
                 y = (-0.30 if y < 0 else 0.27) + rnd.uniform(-0.03, 0.03)
                 z = clear_height(kind, x, y) + 0.15 + r * 0.3
                 r = min(r, 0.045)
-            rock(m, (x, y, z), r, key, mat=mat_, sub=2 if res > 0.6 else 1)
+            rock(m, (x, y, z), r, key, mat=mat_, sub=2 if earth > 0.6 else 1)
         # ---- earth slumped in along the low right side
         for _ in range(55):
             y = rnd.uniform(-1.0, 1.0) * (reach + 0.35)
@@ -850,7 +866,7 @@ def collapse_model(kind, res=1.0):
             heap_h = max(0.0, (x - 0.5) / 0.3) * (0.36 if kind == 'Crouch' else 0.22) * max(0.2, 1 - (y / (reach + 0.4)) ** 2)
             r = rnd.uniform(0.04, 0.1)
             key, mat_ = rnd.random(), STONE if rnd.random() < 0.3 else RUBBLE
-            rock(m, (x, y, rnd.uniform(0.0, 1.0) * heap_h), r, key, mat=mat_, sub=2 if res > 0.6 else 1)
+            rock(m, (x, y, rnd.uniform(0.0, 1.0) * heap_h), r, key, mat=mat_, sub=2 if earth > 0.6 else 1)
         plank((0.66, -1.0, 0.02), (0.74, -0.52, 0.62), 0.16, 0.03, rnd.random(), (0, 0.12))
         plank((-0.76, -0.98, 0.03), (-0.72, -0.72, 0.26), 0.13, 0.03, rnd.random(), (0.07, 0.1))
     else:

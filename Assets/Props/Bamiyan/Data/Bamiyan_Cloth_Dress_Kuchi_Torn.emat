@@ -1,0 +1,10 @@
+MatPBRBasic {
+ Color 0.78 0.22 0.18 1
+ RoughnessScale 1.22
+ CavityFromAO 1
+ Cull none
+ AlphaTest 0.5
+ BCRMap "{186BC3CF3FD403C2}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_BCR.edds"
+ NMOMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ OpacityMap "{D7E91C428A5B3071}Assets/Props/Bamiyan/Textures/Bamiyan_Cloth_Torn_A.edds"
+}

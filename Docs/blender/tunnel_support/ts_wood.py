@@ -100,10 +100,12 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
     flat_list = [(rnd.uniform(0, math.tau), rnd.uniform(0.5, 0.95), rnd.uniform(0.0, 0.8), rnd.uniform(0.06, 0.3),
                   rnd.uniform(0.003, 0.009)) for _ in range(flats)]
     bark_list = [(rnd.uniform(0, math.tau), rnd.uniform(0.5, 1.2), rnd.uniform(0.0, 0.85), rnd.uniform(0.06, 0.2)) for _ in range(bark)]
-    if res < 0.3:
-        cracks, bark_list = [], []
-    elif res < 0.7:
-        cracks = cracks[:1]
+    small = max(w, h) < 0.045                                  # chips of the litter
+    if LP:
+        if not LP['bark']:
+            bark_list = []
+    elif res < 0.3:
+        bark_list = []
 
     # one crack per angle sector, in order round the piece
     cracks.sort(key=lambda c: c[0] % math.tau)
@@ -113,9 +115,26 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
         if all(min(abs(c[0] - o[0]), math.tau - abs(c[0] - o[0])) > 0.55 for o in kept):
             kept.append(c)
     cracks = kept
-
+    # the strip starts at the first split at every level of detail, or the lower ones would slip on the baked maps
+    seam = cracks[0][0] if cracks else 0.0
+    u_base = seam - 0.45
     M = max(6, int(round((30 if n < 6 else 36) * res)))
-    u_base = (cracks[0][0] if cracks else 0.0) - 0.45
+    if LP:
+        M = LP['board'] if n >= 6 else LP['log']
+        if bark_list:
+            M = max(M, LP['bark'])
+        if not LP['splits'] or small:                          # hairline splits are in the normal map
+            cracks = []
+        elif big_split:                                        # the wide split stays geometry, with its neighbours
+            M = max(M, 12)
+        else:                                                  # so does the split the strip starts at
+            cracks = cracks[:1]
+    elif res < 0.3:
+        cracks = []
+    elif res < 0.7:
+        cracks = [c for c in cracks if big_split and c[1:5] == tuple(big_split[1:5])] or cracks[:1]
+        if cracks and cracks[0][0] != seam:
+            cracks = kept
     seg_cols = []
     for i, c in enumerate(cracks):
         nxt = cracks[(i + 1) % len(cracks)][0] + (math.tau if i + 1 == len(cracks) else 0.0)
@@ -130,8 +149,40 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
         fall = 1.0 if t1 >= 1.0 else smooth01((1.0 - x) * 3.0)
         return rise * fall
 
+    marks = {}                  # at a break: where the ordinary columns sit in its finer ring
+
     def columns(t):
         """[(angle, crack index or None, role)] going once round at t. role: 0 plain, 1 lip, 2 bottom"""
+        if LP and not (cracks and big_split):
+            if n >= 6:                                         # a board's corners, and the middle of its narrow sides
+                every = [math.pi / 4 + math.pi / 2 * i for i in range(4)]
+                if M > 4 and not small:
+                    every += [0.0, math.pi] if h > w else [math.pi / 2, 3 * math.pi / 2]
+                gap = 0.02
+            else:
+                every, gap = [math.tau * i / M for i in range(M)], math.tau / M * 0.3
+            every = sorted((x - seam) % math.tau for x in every)
+            if cracks:
+                c, r = cracks[0], per_rad(cracks[0][0])
+                e = env(c, t)
+                half = max(0.0006, c[3] * e * (0.75 + 0.5 * noise.noise(off + Vector((0.0, t * length * 31, 2))))) / 2 / r
+                mid = c[0] + 0.1 * e * noise.noise(off + Vector((c[5], t * length * 9.0, 0))) + 0.03 * noise.noise(off + Vector((c[5], t * length * 37.0, 4)))
+                out = [(mid - half, 0, 1.0), (mid, 0, 2.0), (mid + half, 0, 1.0)]
+                out += [(seam + x, None, 0) for x in every if 0.2 < x < math.tau - 0.2]
+            else:
+                out = [(seam, None, 0)] + [(seam + x, None, 0) for x in every if gap < x < math.tau - gap]
+            if t in dense:
+                fine, marks[t] = [], []
+                for (x, ci, role), (y, cj, rolj) in zip(out, out[1:] + [(out[0][0] + math.tau, out[0][1], out[0][2])]):
+                    split = ci is not None and cj is not None and not (role == 1.0 and rolj == 1.0)
+                    # points where the break is wide, not on the thin edges
+                    parts = 1 if split else max(1, min(8, int(round((y - x) * per_rad((x + y) / 2) / LP['tooth']))))
+                    marks[t].append(len(fine))
+                    for j in range(parts):
+                        f = j / parts
+                        fine.append((x + (y - x) * f, ci, role) if j == 0 else (x + (y - x) * f, 0 if split else None, role + (rolj - role) * f if split else 0))
+                return fine
+            return out
         if not cracks:
             return [(math.tau * i / M, None, 0) for i in range(M)]
         heads = []
@@ -183,8 +234,8 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
                 mask[1] = max(mask[1], 0.95 * f ** 0.6)
         if ci is not None:
             e = env(cracks[ci], t)
-            if role == 2:
-                r -= cracks[ci][4] * e
+            if role > 1:
+                r -= cracks[ci][4] * e * (role - 1)
                 mask[1] = max(mask[1], min(1.0, e * 1.3))
             else:
                 mask[2] = max(mask[2], 0.45 * e)
@@ -207,9 +258,11 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
     brk0, brk1 = broken
     strip_w = P * 1.08 + 2 * PAD
     strip_h = length + 1.5 * (brk0 + brk1) + 2 * PAD
-    m.strips.append({'id': (round(p0.x, 3), round(p0.y, 3), round(p0.z, 3), round(p1.x, 3), round(p1.y, 3), round(p1.z, 3), w, h),
+    m.strips.append({'turn': P, 'id': (round(p0.x, 3), round(p0.y, 3), round(p0.z, 3), round(p1.x, 3), round(p1.y, 3), round(p1.z, 3), w, h),
                      'w': strip_w, 'h': strip_h, 'look': look})
     v_off = PAD + 1.5 * brk0
+    if LP and LP['dense'] == 1:           # far away: a plain end instead of the splinters
+        brk0 = brk1 = 0
 
     if n >= 6:
         walk = [section(math.tau * i / 256, w / 2, h / 2, n) for i in range(257)]
@@ -229,6 +282,14 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
 
     # ---- sides
     count = max(2, int(math.ceil(length / (0.024 / max(0.08, res) ** 1.25))))
+    dense = set()
+    if LP:
+        step = LP['board_step'] if n >= 6 else LP['log_step']
+        if bark_list or (cracks and big_split):
+            step = min(step, LP['bark_step'])
+        count = max(1, int(math.ceil(length / step)))
+        if not (cracks and big_split) and LP['dense'] > 1 and not small:       # a break keeps its ragged outline
+            dense = {t for t, brk in ((0.0, brk0), (1.0, brk1)) if brk > 0}
     ts = set(i / count for i in range(count + 1))
     for c in cracks:                       # a ring where each split begins and ends
         ts.update(x for x in (c[1], c[2]) if 0.01 < x < 0.99)
@@ -237,7 +298,7 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
     arris = min(0.0025 if n >= 6 else 0.0045, length * 0.1)          # a whole end gets its edge taken off
     inset = set()
     for brk, t_end, t_in in ((brk0, 0.0, arris / length), (brk1, 1.0, 1.0 - arris / length)):
-        if brk <= 0 and res > 0.3:
+        if brk <= 0 and res > 0.3 and not (LP and not LP['arris']):
             ts = [t for t in ts if t == t_end or abs(t - t_end) > arris * 1.6 / length] + [t_in]
             inset.add(t_end)
     ts = sorted(ts)
@@ -250,11 +311,27 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
                 local = p - centre_at(t)
                 la, lb = local.dot(a), local.dot(b)
                 p = p - a * (la * min(0.5, arris / (w / 2))) - b * (lb * min(0.5, arris / (h / 2)))
-            ring.append((m.add_v(p), mask, th, ci, role))
-        rings.append(ring)
-    K = len(rings[0])
+            ring.append((p, mask, th, ci, role))
+        if t in marks:                      # its extra points lie on the straight lines the timber itself has, or a step shows
+            stops = marks[t] + [len(ring)]
+            for lo, hi in zip(stops, stops[1:]):
+                p, q = ring[lo][0], ring[hi % len(ring)][0]
+                for j in range(lo + 1, hi):
+                    ring[j] = (p.lerp(q, (j - lo) / (hi - lo)),) + ring[j][1:]
+        rings.append([(m.add_v(r_[0]),) + r_[1:] for r_ in ring])
+    K = min([len(q) for q in marks.values()] + [len(r) for r in rings])
     first_side = len(m.f)
     for s in range(len(ts) - 1):
+        if ts[s] in marks or ts[s + 1] in marks:             # up to the finer ring at a break
+            ra, rb = rings[s], rings[s + 1]
+            ma, mb = [marks[t_] + [len(r_)] if t_ in marks else list(range(K + 1)) for t_, r_ in ((ts[s], ra), (ts[s + 1], rb))]
+            for i in range(K):
+                low = [(ra, s, q) for q in range(ma[i], ma[i + 1] + 1)]
+                high = [(rb, s + 1, q) for q in range(mb[i + 1], mb[i] - 1, -1)]
+                cs = [(r_[q % len(r_)], s_, math.tau if q >= len(r_) else 0.0) for r_, s_, q in low + high]
+                m.face([c[0][0] for c in cs], [(su(c[0][2] + c[2]), v_off + ts[c[1]] * length) for c in cs], mat, True,
+                       mask=[c[0][1] for c in cs], strip=sid)
+            continue
         for i in range(K):
             j = (i + 1) % K
             quad = [(rings[s][i], s, 0.0), (rings[s][j], s, math.tau if j == 0 else 0.0),
@@ -263,11 +340,14 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
             in_crack = rings[s][i][4] == 2 or rings[s][j][4] == 2
             m.face([c[0][0] for c in quad], uvs, mat, not in_crack, mask=[c[0][1] for c in quad], strip=sid)
     side_faces = list(range(first_side, len(m.f)))
+    m.sides += side_faces
 
     # ---- bark left on
     for bth, bhalf, bt, bspan in bark_list:
         cells = set()
         for s in range(len(ts) - 1):
+            if ts[s] in marks or ts[s + 1] in marks:
+                continue
             tm = (ts[s] + ts[s + 1]) / 2
             for i in range(K):
                 th = rings[s][i][2]
@@ -306,6 +386,7 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
     for end, t, ring, sign, brk in ((p0, 0.0, rings[0], -1, brk0), (p1, 1.0, rings[-1], 1, brk1)):
         axis = dn * sign
         v_end = v_off + t * length
+        K = len(ring)
         if brk > 0:
             c_end = centre_at(t)
             thin = a if w < h else b
@@ -369,8 +450,11 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
                     m.face(ids, uvs, mat, False, mask=mk, strip=sid)
             for _ in range(3):          # slivers torn half off along the grain (drawn at every level of detail)
                 i = rnd.randrange(K)
+                if LP:                         # only where the wood stands: a coarse ring has gaps between its tongues
+                    i = max(range(K), key=lambda q: tall[(i + q) % K] if q < K // 3 else -1.0) + i
+                    i %= K
                 reach, wide_, deep, lean = rnd.uniform(0.2, 0.5), rnd.uniform(0.010, 0.019), rnd.uniform(0.0045, 0.0075), rnd.uniform(0.0, 0.007)
-                if res <= 0.3 or n >= 6:       # boards break into tongues alone; loose sticks on them looked like straw
+                if res <= 0.3 or n >= 6 or (LP and not LP['slivers']):       # boards break into tongues alone; loose sticks on them looked like straw
                     continue
                 p = m.v[ring[i][0]]
                 out = (p - c_end) - dn * (p - c_end).dot(dn)
@@ -402,7 +486,7 @@ def wood(m, p0, p1, w, h, seed, mat=None, up=Z, res=1.0, n=3.0, lump=0.004, bend
                     quad, tri = quad[::-1], tri[::-1]
                 m.face(quad, [euv(m.v[x]) for x in quad], ENDGRAIN, False)
                 m.face(tri, [euv(m.v[x]) for x in tri], ENDGRAIN, False)
-    soften(m, side_faces + list(range(first_end, len(m.f))), 52.0)
+    soften(m, side_faces + list(range(first_end, len(m.f))), 66.0 if LP and n < 6 else 52.0)
     if collide:
         hull_box(m, 'wood', p0, p1, w, h, Vector(up))
 
@@ -468,6 +552,8 @@ def forked_board(m, p0, p1, width, thick, seed, split_len, res=1.0, flat_up=Fals
 
 def nail(m, at, normal, seed):
     """A forged nail: short shank, domed head, driven a little askew into the timber under it"""
+    if LP and not LP['nails']:
+        return
     rnd = random.Random(int(seed * 1e9))
     at, nr = Vector(at), Vector(normal).normalized()
     tilt = Vector((rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2)))
@@ -487,7 +573,9 @@ def lashing(m, centre, axis, ra, rb, turns, seed, tail=0.0, tail_from=None, res=
     rnd = random.Random(int(seed * 1e9))
     centre, axis = Vector(centre), Vector(axis).normalized()
     a, b = frame_of(axis, Y if abs(axis.y) < 0.9 else Z)
-    steps = int(turns * max(8, 22 * res))
+    if LP and not LP['rope']:
+        return
+    steps = int(turns * (LP['rope'] if LP else max(8, 22 * res)))
     pts = []
     for i in range(steps + 1):
         f = i / steps

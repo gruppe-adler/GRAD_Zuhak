@@ -15,14 +15,15 @@ from W2_engine import *
 SOCKET_W, SOCKET_H = 1.4, 2.1
 
 
-def S_(side, along, dz=0.0, pf=4.0, xy=None, dug=False):
-    """an opening: side of the piece, lateral position, floor height, probe distance, mouth position"""
-    return dict(side=side, along=along, dz=dz, pf=pf, xy=xy, dug=dug)
+def S_(side, along, dz=0.0, pf=4.0, xy=None, dug=False, yaw=None):
+    """an opening: side of the piece, lateral position, floor height, probe distance, mouth position; yaw (degrees, counter-clockwise seen from above) turns the
+    heading off the side's axis (free socket: the axis line then runs through xy and `along` is not used)"""
+    return dict(side=side, along=along, dz=dz, pf=pf, xy=xy, dug=dug, yaw=yaw)
 
 
 def add_openings(cv, ops):
     for o in ops:
-        cv.add_opening(o['side'], o['along'], o['dz'], o['pf'], o['xy'])
+        cv.add_opening(o['side'], o['along'], o['dz'], o['pf'], o['xy'], o.get('yaw'))
         cv.openings[-1]['dug'] = o.get('dug', False)
 
 
@@ -71,8 +72,9 @@ ASSETS = {'squeezep': squeeze_p}
 
 def build(key):
     if key not in ASSETS:
-        import W2_assets2, W2_assets3, W2_assets4_bamiyan
+        import W2_assets2, W2_assets3, W2_assets4_bamiyan, W2_assets5_levels
         ASSETS.update(W2_assets2.ASSETS)
         ASSETS.update(W2_assets3.ASSETS)
         ASSETS.update(W2_assets4_bamiyan.ASSETS)
+        ASSETS.update(W2_assets5_levels.ASSETS)
     return ASSETS[key]()

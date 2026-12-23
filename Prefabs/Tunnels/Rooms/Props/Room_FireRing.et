@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "707B0BD0793479D0"
+ components {
+  MeshObject "{E1EAB0E438AF029D}" {
+   Object "{766B02E799CBB4F4}Assets/Tunnels/Rooms/Props/Room_FireRing.xob"
+  }
+  RigidBody "{846EE1D22D622353}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

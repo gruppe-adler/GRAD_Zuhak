@@ -8,6 +8,7 @@ PARAMETERS (all in W2_assets.py; everything random is seeded, the same numbers g
   excl   no formations closer than this to a wall (m);  rho_scale  wall distance that counts as 'room centre' for the floor shaping
   crawl_mask  1: roughening is scaled down where the headroom is low (keeps the clearance);  min_clear  the clearance the route must keep
 """
+import os as _os
 import sys as _sys
 _sys.path.insert(0, _HERE5)
 import numpy as np
@@ -139,12 +140,30 @@ def plan_gours(P):
 # ---------------------------------------------------------------------------------------------------------------------
 # the shell: air from the sdf, rind from the offset sdf, openings cut as in build_room
 
-def probe_opening_w2(tree, side, along, dz, pf):
+def op_frame(op):
+    """(out, lat, A) of an opening: the axis line is A + out * t. Default: the side's axis, A = lat * along. A free socket (op has 'yaw', lake_odd):
+    out turned by yaw degrees (counter-clockwise from above) off the side's axis, the line passes through the mouth point op['xy']"""
+    out, lat = SIDE[op['side']]
+    if op.get('yaw') is None:
+        return out, lat, lat * op['along']
+    a = math.radians(op['yaw'])
+    ca, sa = math.cos(a), math.sin(a)
+    out = Vector((out.x * ca - out.y * sa, out.x * sa + out.y * ca, 0.0))
+    lat = Vector((lat.x * ca - lat.y * sa, lat.x * sa + lat.y * ca, 0.0))
+    m = Vector((op['xy'][0], op['xy'][1], 0.0))
+    return out, lat, m - out * m.dot(out)
+
+
+def probe_opening_w2(tree, side, along, dz, pf, op=None):
     out, lat = SIDE[side]
+    A = lat * along
+    if op is not None and op.get('yaw') is not None:
+        out, lat, A = op_frame(op)
+        pf = Vector((op['xy'][0], op['xy'][1], 0.0)).dot(out) - op['back']          # start the rays `back` metres inside the mouth point
     dists = []
     for dx in (-0.7, 0.0, 0.7):
         for z in (0.25, 1.0, 1.9):
-            o = lat * (along + dx) + out * pf
+            o = (A + lat * dx + out * pf) if (op is not None and op.get('yaw') is not None) else (lat * (along + dx) + out * pf)
             o = o + Vector((0, 0, z + dz))
             hit = tree.ray_cast(o, out)
             if hit[0] is not None:
@@ -161,6 +180,29 @@ def build_room(P):
     h = P['grid']
     S, org = WH.eval_grid(sh.sdf, lo, hi, h)
     Ssh = sh.shell_sdf(S, h)
+    # The outer (rind) surface must be CLOSED inside the grid: if it reaches a grid face the marching surface is open there, the voxel remesh of an open
+    # mesh comes out with volume 0 and the shell is only the void surface (Bubble, Travertine, Cleft 2026-12-20). Grow the grid on every touched face.
+    if os.environ.get('SHELL_GRID_GROW', '1') == '1':
+        lo, hi = list(lo), list(hi)
+        for _it in range(6):
+            lim = 0.35
+            faces = [(0, 0, -1), (0, 1, 1), (1, 0, -1), (1, 1, 1), (2, 0, -1), (2, 1, 1)]      # (axis, low/high end, direction)
+            grow = []
+            for ax, hiend, sg in faces:
+                sl = [slice(None)] * 3
+                sl[ax] = -1 if hiend else 0
+                if float(Ssh[tuple(sl)].min()) < lim:
+                    grow.append((ax, hiend))
+            if not grow:
+                break
+            for ax, hiend in grow:
+                if hiend:
+                    hi[ax] += 1.6
+                else:
+                    lo[ax] -= 1.6
+            print('outer rind touches the grid on %s: grid grown 1.6 m (pass %d)' % (['xyz'[a] + ('+' if e else '-') for a, e in grow], _it + 1), flush=True)
+            S, org = WH.eval_grid(sh.sdf, tuple(lo), tuple(hi), h)
+            Ssh = sh.shell_sdf(S, h)
     vv, tv = WH.mt_surface(S, org, h, 0.0)
     vo, to_ = WH.mt_surface(Ssh, org, h, 0.0)
     P['_sdf'] = (S, org, h)
@@ -182,19 +224,70 @@ def build_room(P):
     stubs, opens = [], []
     for op in sh.openings:
         side, along, dz = op['side'], op['along'], op['dz']
-        out, lat = SIDE[side]
+        out, lat, A_ = op_frame(op)                      # default: A_ = lat * along, so everything below is unchanged for the axis-aligned sockets
         far = max(v.co.dot(out) for v in ob_s.data.vertices)
-        wmin, wmax = probe_opening_w2(tree, side, along, dz, op['pf'])
-        base = lat * along + out * wmin
+        wmin, wmax = probe_opening_w2(tree, side, along, dz, op['pf'], op)
+        base = A_ + out * wmin
         base.z = dz
-        start = lat * along + out * (wmax + 0.55)
-        end = lat * along + out * max(far + 0.35, wmax + 1.4)
+        start = A_ + out * (wmax + 0.55)
+        end = A_ + out * max(far + 0.35, wmax + 1.4)
         start.z = dz
         end.z = dz
         hole = bmesh.new()
-        hole_end = lat * along + out * (wmax + 2.2)
+        hole_end = A_ + out * (wmax + 2.2)
         hole_end.z = dz
         dug_op = op.get('dug', False)
+        outlet_op = op.get('outlet', False)
+        if outlet_op:
+            # Oversized organic outlet: no kit-ring shape, no 90-deg corners
+            # Cap height gently if a small room's local ceiling is lower than 3.6 m
+            local_h = op.get('local_head_m', 3.6)
+            h_scale = min(1.0, max(0.72, (local_h - 0.15) / 3.60))
+            prof = [(px, pz * h_scale) for (px, pz) in WE.CAVE_OUTLET]
+            prism(hole, [(base - out * 0.6, out), (hole_end, out)], offset(prof, 0.001))
+            cutters.append(to_object(hole, P['name'] + '_tmp_hole'))
+            if not WE.BAY:               # the old straight collar tube thickened the wall round the hole; with the funnel bay (SHELL_BAY=1) the shell rind does that and a leftover collar shows as thin vertical slabs at the bay rim
+                prism(collar, [(base - out * 0.6, out), (start + out * 0.25, out)], offset(prof, SHELL - 0.05))
+            stubs.append((start, start + out * 0.45, out, 'outlet', prof))
+            opens.append(dict(side=side, base=base, out=out, lat=lat, wmin=wmin, wmax=wmax, end=start + out * 0.45, dz=dz, outlet=True))
+            up = tree.ray_cast(base - out * 0.3 + Vector((0, 0, 0.3)), Vector((0, 0, 1)))
+            print('outlet %s yaw %.1f az %.1f (off90 %.1f) dz %.2f: wall %.2f..%.2f, h_scale %.2f, headroom %.2f' % (
+                side, op.get('yaw', 0.0), op.get('azimuth_deg', 0.0), op.get('dist_from_cardinal_deg', 0.0),
+                dz, wmin, wmax, h_scale, (up[0].z - dz) if up[0] is not None else -999.0))
+            # Headroom guard (added 2026-12-20 after Travertine outlet 4: yaw 15.3 deg, wall -0.10..6.06, the up-ray never hit the
+            # void mesh and the shipped shell was deformed on that side). Fail the build loudly instead of shipping a broken shell.
+            # SHELL_HEADROOM_GUARD=0 disables (e.g. to reproduce the old behaviour on purpose).
+            if _os.environ.get('SHELL_HEADROOM_GUARD', '1') != '0':
+                if up[0] is None:
+                    raise RuntimeError('HEADROOM DEFECT at outlet idx %s (side %s, az %.1f, yaw %.1f, wall %.2f..%.2f): '
+                                       'the up-ray from the outlet floor never hits the void mesh (no ceiling over the funnel)' % (
+                                           op.get('outlet_index'), side, op.get('azimuth_deg', 0.0), op.get('yaw', 0.0), wmin, wmax))
+                # The rim ceiling itself may dip below the socket (the outlet prism ~3.6 m tall carves that open), so the
+                # height rule checks where the room takes over from the throat: 1.0 m inside the rim (base is at the lowest
+                # rim point, prism mouth reaches base - out*0.6) the void must still give >= 2.0 m over the socket floor.
+                # (2026-12-20, after two Lake regen iterations: a rim dip gave a false positive, and a ray placed past
+                # hole_end lands outside the rim in rock and never hits. This spot mirrors the planner's 0.9 m probe.)
+                # Local-floor measurement (2026-12-20, after the Collapse gen3/gen4 false positives): the old ray started
+                # at a fixed dz+0.30 m and hit the UNDERSIDE of a raised mouth bank (Collapse's boulder cone: mesh floor
+                # 0.77-1.02 m at the ray-2 spot while the void above is 8-10 m tall; SDF positive = rock below, air above).
+                # A bank inside the prism footprint is carved away, so it is NOT a defect. Find the void floor at the
+                # ray-2 column first (SDF scan up from dz, air = sdf < -0.05), then measure the ceiling over THAT floor.
+                # A floor more than 1.5 m above the socket still fails: the mouth would open into a bank wall.
+                p2 = base - out * 1.0
+                f2 = None
+                for zk in range(0, 76):
+                    zq = dz + zk * 0.1
+                    if float(sh.sdf(np.array([[p2.x]]), np.array([[p2.y]]), np.array([[zq]]))) < -0.05:
+                        f2 = zq
+                        break
+                up2 = tree.ray_cast(p2 + Vector((0, 0, (f2 - dz) + 0.3)) if f2 is not None else p2 + Vector((0, 0, 0.3)), Vector((0, 0, 1)))
+                if f2 is None or f2 > dz + 1.5 or up2[0] is None or (up2[0].z - f2) < 2.0:
+                    raise RuntimeError('HEADROOM DEFECT at outlet idx %s (side %s, az %.1f, yaw %.1f): throat-exit headroom %.2f m over local floor %s m (rim %.2f m, wall %.2f..%.2f)' % (
+                        op.get('outlet_index'), side, op.get('azimuth_deg', 0.0), op.get('yaw', 0.0),
+                        (up2[0].z - f2) if (up2[0] is not None and f2 is not None) else -999.0,
+                        ('%.2f above socket' % (f2 - dz)) if f2 is not None else 'none (no void at the column)',
+                        (up[0].z - dz) if up[0] is not None else -999.0, wmin, wmax))
+            continue
         prof = WE.RING_S if dug_op else INNER           # a dug opening has the NEW TT dug kit's ring (1.6 x 2.2, fillet 0.3, no timber)
         if dug_op:
             _prism_base(hole, [(base - out * 0.3, out), (hole_end, out)], offset(prof, 0.001 + HOLE_GROW))
@@ -202,7 +295,7 @@ def build_room(P):
             prism(hole, [(base - out * 0.3, out), (hole_end, out)], offset(INNER, 0.001))
         cutters.append(to_object(hole, P['name'] + '_tmp_hole'))
         prism(collar, [(base - out * 0.3, out), (start + out * 0.3, out)], offset(offset(prof, SHELL), -0.05) if dug_op else offset(OUTER, -0.05))
-        stubs.append((start, end, out, dug_op))
+        stubs.append((start, end, out, dug_op, None))
         opens.append(dict(side=side, base=base, out=out, lat=lat, wmin=wmin, wmax=wmax, end=end, dz=dz))
         up = tree.ray_cast(base - out * 0.3 + Vector((0, 0, 0.3)), Vector((0, 0, 1)))
         print('opening %s along %.1f dz %.2f: wall at %.2f..%.2f, stub %.2f..%.2f, headroom %.2f' % (side, along, dz, wmin, wmax, wmax + 0.55, far + 0.35, up[3] if up[0] is not None else -1))
@@ -273,8 +366,13 @@ def build_room(P):
     piece.bm.from_mesh(me)
     print('shell after boolean: %d faces, volume %.1f (void %.1f) (%.1f s)' % (len(piece.bm.faces), piece.bm.calc_volume(), V2.calc_volume(), time.time() - t0))
     bpy.data.meshes.remove(me)
-    for a, b, out, dug in stubs:
-        if dug:
+    for a, b, out, dug, oprof in stubs:
+        if dug == 'outlet':
+            # Short organic rock lip only — no long straight kit-ring stub/sleeve
+            sweep(piece.bm, [(a, out), (b, out)], oprof, offset(oprof, SHELL), closed=True, mat=0)
+            piece.frames = False
+            piece.socket(a, out, joint_too=False)
+        elif dug:
             # the new dug kit's ring: stub = ring .. ring + 0.6 m of earth, sleeve as in tunnelkit_build_clear.py; NO timber frame
             sweep(piece.bm, [(a, out), (b, out)], WE.RING_S, offset(WE.RING_S, SHELL), closed=True, mat=0)
             piece.socket(b, out, joint_too=False)

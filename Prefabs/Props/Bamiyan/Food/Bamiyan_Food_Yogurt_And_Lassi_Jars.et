@@ -2,12 +2,52 @@ GenericEntity {
  ID "4BE4B9E5334B56A9"
  components {
   MeshObject "{F62C95347BF6A304}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Yogurt_And_Lassi_Jars.xob"
+   Object "{0A0BD018E6C8BEE0}Assets/Props/Bamiyan/Bamiyan_Food_Yogurt_And_Lassi_Jars.xob"
   }
   RigidBody "{C39D73206E1318D6}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{86326A2E37A3559B}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{BD5F39501B0520F4}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ServingBoard.et" {
+   ID "50700D0847EC4D10"
+   components {
+    Hierarchy "{550C436A183A3FB2}" {
+    }
+   }
+   coords 0.38 0 0
+   angles 0 86 0
+  }
+  GenericEntity : "{10EDAD5BD3CF1B04}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ButterChurn.et" {
+   ID "AE2583EF1E27D65B"
+   components {
+    Hierarchy "{39157017CE28C052}" {
+    }
+   }
+   coords 0.41 0.036 0.15
+   angles 0 40 0
+  }
+  GenericEntity : "{9668964C01E747F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ClayCup.et" {
+   ID "F53D66899B785744"
+   components {
+    Hierarchy "{4EBEE7B3C4457443}" {
+    }
+   }
+   coords 0.31 0.036 -0.09
+  }
+  GenericEntity : "{9668964C01E747F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ClayCup.et" {
+   ID "792EBCB7D0958E08"
+   components {
+    Hierarchy "{0C98E5F39C9895F1}" {
+    }
+   }
+   coords 0.42 0.036 -0.14
+   angles 0 140 0
   }
  }
 }

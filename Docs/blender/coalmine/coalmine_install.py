@@ -26,7 +26,7 @@ DATA_REL = f"{ASSETS_REL}/Data"
 ASSETS_DIR = os.path.join(ADDON, *ASSETS_REL.split("/"))
 DATA_DIR = os.path.join(ADDON, *DATA_REL.split("/"))
 PREFAB_MINE_DIR = os.path.join(ADDON, "Prefabs", "Structures", "Industrial", "CoalMineShaft_01")
-PREFAB_TT_DIR = os.path.join(ADDON, "Prefabs", "Tunnels", "TT")
+PREFAB_TT_DIR = os.path.join(ADDON, "Prefabs", "Tunnels", "Entries")  # prefab rename 2026-12-20
 TT_EARTH_META = os.path.join(ADDON, "Assets", "Tunnels", "TT", "Data", "TT_Earth.emat.meta")
 
 LADDER_PREFAB = "{F21F12BF163D66F7}Prefabs/Structures/BuildingParts/Ladders/Ladder_CoalSilo_01/Ladder_CoalSilo_01_358.et"
@@ -259,7 +259,7 @@ PREFAB_SPECS = [
     (
         "CoalMine_ShaftBottom_01",
         PREFAB_TT_DIR,
-        "TT_Entry_CoalMine_ShaftBottom.et",
+        "Entry_CoalMine_ShaftBottom.et",
         "entrance",
         "0 3.6 3.0",
         "12.5 11.5 16.5",
@@ -284,7 +284,7 @@ PREFAB_SPECS = [
     (
         "CoalMine_ShaftMidLanding_01",
         PREFAB_TT_DIR,
-        "TT_Entry_CoalMine_ShaftMidLanding.et",
+        "Entry_CoalMine_ShaftMidLanding.et",
         "entrance",
         "-0.5 1.8 1.5",
         "11.5 9.0 13.5",
@@ -304,7 +304,7 @@ PREFAB_SPECS = [
     (
         "CoalMine_Adapter_TT",
         PREFAB_TT_DIR,
-        "TT_Entry_CoalMine_Adapter.et",
+        "Entry_CoalMine_Adapter.et",
         "entrance",
         "0 1.6 3.0",
         "6.8 4.2 6.8",
@@ -432,8 +432,8 @@ def remove_if_exists(path):
 def cleanup_legacy_v1():
     for ext in (".fbx", ".txo", ".xob", ".xob.meta"):
         remove_if_exists(os.path.join(ASSETS_DIR, "CoalMine_ShaftStation_01" + ext))
-    remove_if_exists(os.path.join(PREFAB_TT_DIR, "TT_Entry_CoalMine_ShaftStation.et"))
-    remove_if_exists(os.path.join(PREFAB_TT_DIR, "TT_Entry_CoalMine_ShaftStation.et.meta"))
+    remove_if_exists(os.path.join(PREFAB_TT_DIR, "Entry_CoalMine_ShaftStation.et"))
+    remove_if_exists(os.path.join(PREFAB_TT_DIR, "Entry_CoalMine_ShaftStation.et.meta"))
     if os.path.isdir(DATA_DIR):
         remove_if_exists(os.path.join(DATA_DIR, "TT_Earth.emat"))
         remove_if_exists(os.path.join(DATA_DIR, "TT_Earth.emat.meta"))

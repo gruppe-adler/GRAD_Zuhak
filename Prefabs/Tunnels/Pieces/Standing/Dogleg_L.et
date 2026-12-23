@@ -1,0 +1,57 @@
+Building {
+ ID "191F6F5CF935539C"
+ UndergroundStructure 1
+ components {
+  MeshObject "{A49A06D566E95A7C}" {
+   Object "{3031C37328F9CE20}Assets/Tunnels/TT/TT_Dogleg_L.xob"
+  }
+  RigidBody "{9DB674FF9C0EE6B7}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{BB57108D9C7B3FB1}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "86DDB0A2BDCE86AD"
+   coords 0 0.975 3.5
+   angleY 180
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 3.75 8
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "D1E6012989C7316F"
+   coords -4.6 0.925 0.1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 3.65 8
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "D128C64BFC4AD422"
+   coords -2.3 1.057 1.8
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "76070048A37A4E68"
+     Box BoundingVolume "{C65353FD77C02DB5}" {
+      Size 4.6 4.386 8
+     }
+    }
+   }
+  }
+ }
+}

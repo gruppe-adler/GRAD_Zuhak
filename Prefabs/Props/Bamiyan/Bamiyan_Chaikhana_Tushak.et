@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "E97355D07FFE35D3"
+ components {
+  MeshObject "{2C4162E7F88F16BD}" {
+   Object "{0ADFA45EE5885DC2}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Tushak.xob"
+  }
+  RigidBody "{000E88575DE02329}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

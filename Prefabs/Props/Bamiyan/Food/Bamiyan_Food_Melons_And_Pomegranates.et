@@ -2,12 +2,44 @@ GenericEntity {
  ID "5E666ACA5EC32EC0"
  components {
   MeshObject "{C736B3E873DF3094}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Melons_And_Pomegranates.xob"
+   Object "{3363B603FB767F7E}Assets/Props/Bamiyan/Bamiyan_Food_Melons_And_Pomegranates.xob"
   }
   RigidBody "{B53CB561B5C00CDC}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{2C7F2293C7CC4F7C}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{AFA77C9D2D7EC3AD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Pomegranate.et" {
+   ID "66FE592879812D3F"
+   components {
+    Hierarchy "{82D9995E5E5B40C9}" {
+    }
+   }
+   coords 0.4 0 -0.1
+   angles 0 25 0
+  }
+  GenericEntity : "{AFA77C9D2D7EC3AD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Pomegranate.et" {
+   ID "B52972AA4758DA19"
+   components {
+    Hierarchy "{60385C5959CADAC6}" {
+    }
+   }
+   coords 0.43 0 0.005
+   angles 8 160 0
+  }
+  GenericEntity : "{AFA77C9D2D7EC3AD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Pomegranate.et" {
+   ID "D4D752372DFE6DD0"
+   components {
+    Hierarchy "{566B0B4BDED128E8}" {
+    }
+   }
+   coords 0.33 0 -0.2
+   angles 0 285 6
   }
  }
 }

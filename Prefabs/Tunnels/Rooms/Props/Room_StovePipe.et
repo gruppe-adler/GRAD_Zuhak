@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "2486C5580CBDB4A9"
+ components {
+  MeshObject "{2AB040D5E8C8C200}" {
+   Object "{1CA17F9FBF700942}Assets/Tunnels/Rooms/Props/Room_StovePipe.xob"
+  }
+  RigidBody "{8BF0ABD01CE4F59F}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

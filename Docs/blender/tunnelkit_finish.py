@@ -16,7 +16,34 @@ KEEP_RENDERED = True
 
 ADDON = r"C:\Users\nomisum\Documents\my games\ArmaReforgerWorkbench\addons\Shashpul"
 ASSETS = os.path.join(ADDON, "Assets", "Tunnels", "TT")
-PREFABS = os.path.join(ADDON, "Prefabs", "Tunnels", "TT")
+PREFABS = os.path.join(ADDON, "Prefabs", "Tunnels")
+
+
+def prefab_target(name):
+    """(subfolder, prefab name) after the 2026-12-20 prefab rename: prefabs dropped the TT_ prefix and are
+    sorted into typed folders (Docs/PrefabRename_map_2026-12-20.csv). `name` is the MODEL name (TT_...)."""
+    n = name[3:] if name.startswith("TT_") else name
+    if n.startswith("Cave_Shell_"):
+        sub = "Caves/Shells"
+    elif n.startswith("Cave_Link_"):
+        sub = "Caves/Links"
+    elif n.startswith("Cave_Plug_"):
+        sub = "Caves/Plugs"
+    elif n.startswith("Cave_"):
+        sub = "Caves/Parts"
+    elif n.startswith("Room_"):
+        sub = "Rooms"
+    elif n.startswith("Entry_"):
+        sub = "Entries"
+    elif n.startswith("C_"):
+        sub = "Pieces/Crouch"
+    elif n.startswith("P_"):
+        sub = "Pieces/Prone"
+    elif n.startswith("Trans_"):
+        sub = "Pieces/Transitions"
+    else:
+        sub = "Pieces/Standing"
+    return sub, n
 DIRT = "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
 # The earth takes the terrain-object material with terrain heightmap shadows (the user, 22 Nov): the terrain's own
 # shadow falls on it underground. Blends on vertex colour R (the FBX's 'Col' layer, R 0: the terrain's texture)
@@ -166,10 +193,13 @@ def prefabs():
             continue
         base = name[:-len(".xob.meta")]
         xob = fix_meta(os.path.join(ASSETS, name))
-        path = "Prefabs/Tunnels/TT/%s.et" % base
-        write(os.path.join(PREFABS, base + ".et"), PREFAB.format(id=guid(base + ".id"), mesh=guid(base + ".mesh"), body=guid(base + ".body"), xob=xob,
+        psub, pname = prefab_target(base)
+        pdir = os.path.join(PREFABS, *psub.split("/"))
+        os.makedirs(pdir, exist_ok=True)
+        path = "Prefabs/Tunnels/%s/%s.et" % (psub, pname)
+        write(os.path.join(pdir, pname + ".et"), PREFAB.format(id=guid(base + ".id"), mesh=guid(base + ".mesh"), body=guid(base + ".body"), xob=xob,
                                                                    expo=guid(base + ".expo"), entrance=("   m_bEntrance 1\n" if "Entry" in base else "") + ("   m_bKeepRendered 1\n" if KEEP_RENDERED else "")))
-        meta = os.path.join(PREFABS, base + ".et.meta")
+        meta = os.path.join(pdir, pname + ".et.meta")
         if not os.path.exists(meta):
             write(meta, PREFAB_META.format(guid=guid(base + ".et"), path=path))
         made.append(base)

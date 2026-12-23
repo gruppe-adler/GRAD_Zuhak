@@ -1,0 +1,18 @@
+Building {
+ ID "3AB4A627DFD7790A"
+ UndergroundStructure 1
+ components {
+  MeshObject "{55CB290D42072954}" {
+   Object "{B7A0D52EC27DF79E}Assets/Tunnels/Karez/Karez_ShaftCollar_25.xob"
+  }
+  RigidBody "{09095F0CB1B27875}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{DA9B8B5216C8CDA5}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+}

@@ -2,12 +2,26 @@ GenericEntity {
  ID "A5FDF52E421C4762"
  components {
   MeshObject "{60FE260718D81E01}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_DriedFruit_Nuts_Bowls.xob"
+   Object "{B24A92BBE12770EE}Assets/Props/Bamiyan/Bamiyan_Food_DriedFruit_Nuts_Bowls.xob"
   }
   RigidBody "{90A8316076EDED86}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{49A7F001E328A7AB}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{A80AE93D73873981}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Dastarkhan.et" {
+   ID "A28A32EE2370E3E1"
+   components {
+    Hierarchy "{0963A4E11328DA2F}" {
+    }
+   }
+   coords 0 -0.001 0
+   angles 0 4 0
   }
  }
 }

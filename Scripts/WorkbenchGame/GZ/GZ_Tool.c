@@ -2,9 +2,9 @@
 //! The one tool for everything we build in the world editor: canal pieces, tunnel and cave pieces, dirt walls.
 //!
 //! Which kit answers follows the asset: select a piece (or click one) and the kit of that piece takes over, with its
-//! own keys, ghost and strip. Home goes to the next kit by hand. Each kit is the former tool of its own, unchanged:
+//! own keys, ghost and strip. End goes to the next kit by hand. Each kit is the former tool of its own, unchanged:
 //! Canal (hover), Entrance Snap (hover), Dirt wall (place). Their settings are listed below by kit.
-[WorkbenchToolAttribute(name: "GZ", description: "Canal, tunnel and dirt wall pieces in one tool: the kit follows the selected or clicked piece, Home switches the kit by hand. Keys are shown on each kit's strip.", awesomeFontCode: 0xF0AD)]
+[WorkbenchToolAttribute(name: "GZ", description: "Canal, tunnel, dirt wall, cave pieces and cables in one tool: the kit follows the selected or clicked piece, End switches the kit by hand. Keys are shown on each kit's strip.", awesomeFontCode: 0xF0AD)]
 class GZ_Tool : WorldEditorTool
 {
 	[Attribute("0.45", UIWidgets.EditBox, "How close, in metres, the cursor has to pass to an open end to pick it", category: "Canal")]
@@ -67,6 +67,9 @@ class GZ_Tool : WorldEditorTool
 	[Attribute("1", UIWidgets.CheckBox, "Shift+click path: prefer to stay under the ground between the two ends", category: "Tunnel - Path")]
 	bool m_bTunnelPathUnderground;
 
+	[Attribute("1", UIWidgets.CheckBox, "A karez joins only karez: on a karez end only karez pieces are offered, and after a karez piece the tool (also N / B) stays on karez ends. The pieces that link a karez to the crouch tunnels (Trans_K_C, K_Side_C_*) are hidden. Off: they are offered again", category: "Tunnel")]
+	bool m_bTunnelKarezOnly;
+
 	[Attribute("0.5", UIWidgets.EditBox, "How far a piece runs into the one before it, metres (the generator's joint overlap)", category: "Dirt wall")]
 	float m_fWallOverlap;
 
@@ -94,14 +97,60 @@ class GZ_Tool : WorldEditorTool
 	[Attribute("1", UIWidgets.CheckBox, "Mark the free wall ends near the cursor with orange balls (the ends a run can start from or stop at)", category: "Dirt wall")]
 	bool m_bWallNodes;
 
+	[Attribute("3", UIWidgets.EditBox, "How close, in metres, the cursor ray has to pass to a node (outlet or free link end) to pick it", category: "Cave")]
+	float m_fCavePickRadius;
+
+	[Attribute("0.6", UIWidgets.EditBox, "Radius of the node balls, metres", category: "Cave")]
+	float m_fCaveMarkerRadius;
+
+	[Attribute("1", UIWidgets.CheckBox, "Show the choice as a see-through ghost in place, and its footprint outline (red when it overlaps a placed piece)", category: "Cave")]
+	bool m_bCaveGhost;
+
+	[Attribute("1", UIWidgets.CheckBox, "After placing a link, go on to its far end straight away (the room menu)", category: "Cave")]
+	bool m_bCaveChain;
+
+	[Attribute("0", UIWidgets.CheckBox, "Hide the placements that overlap a placed piece. Off (default): they stay selectable with a warning; key O switches this. The overlap is a sampled estimate of the footprints in plan", category: "Cave")]
+	bool m_bCaveHideOverlaps;
+
+	[Attribute("25", UIWidgets.EditBox, "Rooms only turn in quarter turns: the most the room's outlet may be off the link's end, degrees (the 25 degree rule)", category: "Cave")]
+	float m_fCaveMaxResidual;
+
+	[Attribute("0", UIWidgets.CheckBox, "Turn the new room by exactly the angle that makes its outlet meet the link (no quarter-turn rule, no residual)", category: "Cave")]
+	bool m_bCaveFreeYaw;
+
+	[Attribute("1", UIWidgets.EditBox, "Start value of the rotation sign: angleY = yaw x this (1 or -1). The kit reads the first placed piece back and flips it by itself if the editor turns the other way; this only changes where it starts", category: "Cave")]
+	int m_iCaveYawSign;
+
+	[Attribute("1", UIWidgets.CheckBox, "Call the piece-built hook (GZ_CaveHook.s_OnPieceBuilt) after every piece: the point where the wire generator will attach. Without a subscriber it only logs", category: "Cave")]
+	bool m_bCaveHook;
+
+	[Attribute("1", UIWidgets.CheckBox, "Mark every free node in the world with a ball (red free outlet, blue-grey plugged outlet, orange free link end)", category: "Cave")]
+	bool m_bCaveFrontier;
+
+	[Attribute("0.09", UIWidgets.EditBox, "Sag at mid-span as a share of the span length (0.09 = 18 cm on a 2 m span), less where rock or the head clearance is in the way. 0 = straight", category: "Cable")]
+	float m_fCableSag;
+
+	[Attribute("2.0", UIWidgets.EditBox, "Head clearance, m over the floor: a span that dips lower is drawn red (a warning, it can still be strung)", category: "Cable")]
+	float m_fCableHeadClear;
+
+	[Attribute("0.12", UIWidgets.EditBox, "How far the ring sits off the clicked rock, m", category: "Cable")]
+	float m_fCableRingOffset;
+
+	[Attribute("0.04", UIWidgets.EditBox, "How far the ring's pin reaches into the rock, m", category: "Cable")]
+	float m_fCablePinEmbed;
+
 	protected static const int KIT_CANAL = 0;
 	protected static const int KIT_TUNNEL = 1;
 	protected static const int KIT_WALL = 2;
-	protected static const int KIT_COUNT = 3;
+	protected static const int KIT_CAVE = 3;
+	protected static const int KIT_CABLE = 4;
+	protected static const int KIT_COUNT = 5;
 
 	protected ref GZ_CanalTool m_Canal = new GZ_CanalTool();
 	protected ref GZ_TunnelSnapTool m_Tunnel = new GZ_TunnelSnapTool();
 	protected ref GZ_DirtWallTool m_Wall = new GZ_DirtWallTool();
+	protected ref GZ_CaveBuildTool m_Cave = new GZ_CaveBuildTool();
+	protected ref GZ_CableKit m_Cable = new GZ_CableKit();
 	protected int m_iKit = KIT_CANAL;
 	protected IEntitySource m_LastSelected;
 	protected bool m_bActive;
@@ -116,6 +165,14 @@ class GZ_Tool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
+	[ButtonAttribute("Reload cave catalog")]
+	protected void ButtonReloadCave()
+	{
+		Start();
+		m_Cave.ReloadCatalog();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected GZ_KitBase Kit(int kit)
 	{
 		if (kit == KIT_TUNNEL)
@@ -123,6 +180,12 @@ class GZ_Tool : WorldEditorTool
 
 		if (kit == KIT_WALL)
 			return m_Wall;
+
+		if (kit == KIT_CAVE)
+			return m_Cave;
+
+		if (kit == KIT_CABLE)
+			return m_Cable;
 
 		return m_Canal;
 	}
@@ -136,6 +199,12 @@ class GZ_Tool : WorldEditorTool
 		if (kit == KIT_WALL)
 			return "Dirt wall";
 
+		if (kit == KIT_CAVE)
+			return "Cave";
+
+		if (kit == KIT_CABLE)
+			return "Cable";
+
 		return "Canal";
 	}
 
@@ -146,9 +215,13 @@ class GZ_Tool : WorldEditorTool
 		m_Canal.m_API = m_API;
 		m_Tunnel.m_API = m_API;
 		m_Wall.m_API = m_API;
+		m_Cave.m_API = m_API;
+		m_Cable.m_API = m_API;
 		m_Canal.Take(this);
 		m_Tunnel.Take(this);
 		m_Wall.Take(this);
+		m_Cave.Take(this);
+		m_Cable.Take(this);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -172,7 +245,18 @@ class GZ_Tool : WorldEditorTool
 			if (path.Contains("/structures/dirtwall_01/"))
 				return KIT_WALL;
 
-			if (path.Contains("/prefabs/tunnels/"))
+			// rings and pins of a cable
+			if (path.Contains("cave_wire_"))
+				return KIT_CABLE;
+
+			if (path.Contains("prefabs/tunnels/caves/") || path.Contains("/adapter_mouth_"))
+				return KIT_CAVE;
+
+			// the modular cave pieces share the tunnel folder: told apart by name, before the tunnel kit claims them
+			if (path.Contains("prefabs/tunnels/tt/tt_cave_shell_") || path.Contains("prefabs/tunnels/tt/tt_cave_link_") || path.Contains("prefabs/tunnels/tt/tt_cave_plug_"))
+				return KIT_CAVE;
+
+			if (path.Contains("prefabs/tunnels/"))
 				return KIT_TUNNEL;
 
 			ancestor = ancestor.GetAncestor();
@@ -195,7 +279,7 @@ class GZ_Tool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A new selection of a piece of another kit switches to that kit (not on every event: Home may have chosen another)
+	//! A new selection of a piece of another kit switches to that kit (not on every event: End may have chosen another)
 	protected void WatchSelection()
 	{
 		IEntitySource current;
@@ -207,7 +291,8 @@ class GZ_Tool : WorldEditorTool
 
 		m_LastSelected = current;
 		int kit = KitOfSource(current);
-		if (kit >= 0)
+		Print("GZ tool: selection changed, kit of it " + kit.ToString() + ", kit now " + KitName(m_iKit));
+		if (kit >= 0 && m_iKit != KIT_CABLE)
 			SwitchKit(kit);
 	}
 
@@ -288,7 +373,7 @@ class GZ_Tool : WorldEditorTool
 		m_Canal.LayWaiting(true);
 		WatchSelection();
 		int flags = buttons;
-		if ((flags & 1) != 0 && PickOtherKit(x, y))
+		if ((flags & 1) != 0 && m_iKit != KIT_CABLE && PickOtherKit(x, y))
 			return;
 
 		Kit(m_iKit).OnMousePressEvent(x, y, buttons);
@@ -330,7 +415,7 @@ class GZ_Tool : WorldEditorTool
 	{
 		Start();
 		GZ_CanalNet.RunAsked(m_API);
-		if (key == KeyCode.KC_HOME)
+		if (key == KeyCode.KC_END)
 		{
 			if (!isAutoRepeat)
 				SwitchKit((m_iKit + 1) % KIT_COUNT);

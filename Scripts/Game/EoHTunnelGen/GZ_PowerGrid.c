@@ -55,6 +55,16 @@ class GZ_PowerGrid
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The world is about to be torn down (GZ_TunnelPlayHook): forget its boxes and lamps while they still exist. The play
+	//! world's entities are freed without OnDelete, and a list left full read freed memory later
+	static void ForgetWorld()
+	{
+		s_aBoxes.Clear();
+		s_aLamps.Clear();
+		s_bHadBox = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The arrays outlive a play session in the Workbench: an emptied world starts without a grid again
 	protected static void ForgetIfEmpty()
 	{
@@ -94,7 +104,7 @@ class GZ_PowerLampComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (!GetGame() || !GetGame().InPlayMode())
+		if (!GZ_Play.In(owner))
 			return;
 
 		GZ_PowerGrid.AddLamp(this);
@@ -208,7 +218,7 @@ class GZ_PowerBoxComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (!GetGame() || !GetGame().InPlayMode())
+		if (!GZ_Play.In(owner))
 			return;
 
 		m_bSwitchedOn = m_bStartOn;

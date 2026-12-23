@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "BA5DA3188B324FFD"
+ components {
+  MeshObject "{D5842FC6E623BAAC}" {
+   Object "{46D022B6565B8C4F}Assets/Tunnels/Rooms/Props/Room_BunkLog.xob"
+  }
+  RigidBody "{591C119FF642E772}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

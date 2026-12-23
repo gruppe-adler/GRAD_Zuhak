@@ -1,0 +1,38 @@
+Building {
+ ID "9F0A98799D93A113"
+ UndergroundStructure 1
+ components {
+  MeshObject "{236521C9552DD08A}" {
+   Object "{D502262A056E7893}Assets/Tunnels/Cave/Modular/TT_Cave_Plug_Hood.xob"
+  }
+  RigidBody "{2A549293D1BA07F0}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{137F0F1C811C2FB6}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "F2B10554A8E77BFA"
+   coords 0.067 2.865 -3.125
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "3FACC66FC97B3FFE"
+     Box BoundingVolume "{4F4659EB41C108FD}" {
+      Size 8.14 7.21 7.35
+     }
+    }
+   }
+  }
+ }
+}

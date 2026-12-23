@@ -1,0 +1,13 @@
+GenericEntity : "{5A3760BF3CFE35A7}Prefabs/Tunnels/Caves/Deco/Deco_Base.et" {
+ ID "C1412C4EB997A0E6"
+ components {
+  MeshObject "{31873C07A6BA4441}" {
+   Object "{AC072AC7C12B1CBA}Assets/Tunnels/Cave/Deco/TT_Deco_ColumnC_M.xob"
+  }
+  RigidBody "{9AE7BBC5EB4D7FD3}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

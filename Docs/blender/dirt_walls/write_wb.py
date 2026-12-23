@@ -610,6 +610,12 @@ def destruction(name, models, alternative=False):
     }
 """ % (guid(f"{rel}:phase{i}:{key}"), ref(f"{REL}/{NAME}_{key}.xob")) for i, key in enumerate(models, 1))
     branch = "   m_iAlternativePhase %d\n   m_fAlternativeChance 0.5\n" % ALT_PHASE if alternative else ""
+    if alternative:                                 # breaches together with its neighbours: BreachedA/B are picked by side
+        from refine_rubble import foot_of
+        base = models[0].split("_")[0]
+        body, stub = export["models"][base]["body_m"], base == "XXS"
+        branch += "   m_fWallLength %s\n   m_fWallSlopeFoot %s\n   m_fWallOverlap %s\n" % (
+            number(body), number(round(foot_of(body, 0.05 if stub else 0.25), 3)), number(0.1 if stub else 0.5))
     first = "   m_fSkipFirstChance %s\n" % number(SKIP_FIRST) if len(models) > 2 else ""
     return """  GZ_TunnelCollapseComponent "{%s}" {
    Enabled 1
@@ -628,6 +634,7 @@ def destruction(name, models, alternative=False):
    m_fBaseHealth 100000
 %s%s   m_fDamageThresholdMaximum 5000000
    m_bDigWhenLast 0
+   m_fCollapseWoodChance 0
    m_DestroySpawnObjects {
     SCR_ParticleSpawnable "{%s}" {
      m_Particle "%s"

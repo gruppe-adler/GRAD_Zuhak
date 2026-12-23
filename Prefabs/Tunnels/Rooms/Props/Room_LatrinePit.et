@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "14BCE863F52C32F5"
+ components {
+  MeshObject "{2355C1F5B01CE9B0}" {
+   Object "{AC80C75122ABA679}Assets/Tunnels/Rooms/Props/Room_LatrinePit.xob"
+  }
+  RigidBody "{7F1EB4DE1475C253}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

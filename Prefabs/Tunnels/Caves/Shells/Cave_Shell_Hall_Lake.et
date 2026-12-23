@@ -1,0 +1,67 @@
+Building {
+ ID "EFB5277C64D4BC93"
+ UndergroundStructure 1
+ components {
+  MeshObject "{80FEFD2B7B5BA1D2}" {
+   Object "{45FD2FCF8F52FA45}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Hall_Lake.xob"
+  }
+  RigidBody "{E0FD72B850F2492D}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{72229113B65A88B8}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "E578E513D8F92BB1"
+   coords 0.047 3.679 0.009
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D4D64C3BEEA777E2"
+     Box BoundingVolume "{1E2EDE04FA825D10}" {
+      Size 35.19 14.30 27.43
+     }
+    }
+   }
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/Caves/Parts/Cave_WaterPlane.et" {
+   ID "C2ACD930000B987D"
+   coords 0 -1.400 0
+   scale 16.000
+  }
+  GenericEntity {
+   ID "4BBBA31099A3F8B5"
+   components {
+    MeshObject "{76F5FADE495B6FF8}" {
+     Object "{8E19AE46176ED319}Assets/Tunnels/TT/Support/Rooms/TT_Arms_Cave_Hall_Lake.xob"
+    }
+   }
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "EB4329664D6C52C8"
+   coords 14.146 2.453 -2.344
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "AABEC513FBB236A1"
+   coords 0.477 2.121 -11.011
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "07FA437856BFD0D2"
+   coords 8.392 2.432 8.222
+  }
+  GenericEntity : "{CC6EFCE77F795DE9}Prefabs/Tunnels/Support/Pow_Lamp.et" {
+   ID "CCA0AE036AF2F690"
+   coords -11.083 4.271 6.832
+  }
+ }
+}

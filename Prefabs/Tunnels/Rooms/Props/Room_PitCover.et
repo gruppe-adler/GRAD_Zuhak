@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F8578DFC187BF3A4"
+ components {
+  MeshObject "{C092752D9AC2BF34}" {
+   Object "{27B64BAB2EA15A28}Assets/Tunnels/Rooms/Props/Room_PitCover.xob"
+  }
+  RigidBody "{427A0B94A18C7212}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

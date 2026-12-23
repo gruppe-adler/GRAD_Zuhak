@@ -41,6 +41,8 @@ The asset and texture quality rules are mandatory and live in AGENTS.md:
 - Export triangles only; concave n-gons break in Enfusion.
 - Removing a material slot from an existing FBX makes Workbench show a modal dialog. Keep all slots in use.
 - For enclosed geometry, cast rays from inside to find back faces and slivers. Blender renders hide both.
+- NEVER model or bake loose rocks into an asset. Place the debris prefabs (`Prefabs/Rocks/Debris/Rock_Debris_*`) as
+  children in its prefab where stones are needed.
 - Give separate elements their own, slightly different surface; vary repeated elements so none looks copied.
 - Open-topped or open-sided structures get no interior lighting (no probes, box volumes or portals).
 - Add every new texture source to `THIRD_PARTY_TEXTURES.md` in the same change.

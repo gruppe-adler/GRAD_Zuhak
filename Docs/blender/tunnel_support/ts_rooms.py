@@ -17,12 +17,12 @@ PLAN = os.path.join(STAGE, 'rooms.json')
 ASSET_REL = 'Assets/Tunnels/TT/Support/Rooms'
 PREFABS = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'TT')
 BLENDER = r"C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"
-LAMP_ET = 'Prefabs/Tunnels/TT/Support/TT_Pow_Lamp.et'
+LAMP_ET = 'Prefabs/Tunnels/Support/Pow_Lamp.et'
 BOXES = ('TT_Room_Commander',)             # pieces that get the grid's power box
-BOX_ET = '{D1B244AD4699DBAB}Prefabs/Tunnels/TT/Power/TT_PowerBox.et'
+BOX_ET = '{D1B244AD4699DBAB}Prefabs/Tunnels/Support/PowerBox.et'
 CLIPS = 2.0                                   # metres of cable between clips
 BOX_LEN = 0.095                               # a junction box: from the joint plane this far into the piece
-BASE_LAMP = '{A55DF4C7A3F4DC1D}Prefabs/Tunnels/TT/Support/TT_Sup_Lamp.et'
+BASE_LAMP = '{A55DF4C7A3F4DC1D}Prefabs/Tunnels/Support/Sup_Lamp.et'
 
 
 def pieces():
@@ -763,12 +763,23 @@ def install():
     lamp_ref = re.search(r'Name "([^"]+)"', open(os.path.join(ADDON, *LAMP_ET.split('/')) + '.meta', encoding='utf-8').read()).group(1)
 
     for name, info in sorted(plan.items()):
-        wire = model('TT_Pow_' + name[3:], info)
-        path = os.path.join(PREFABS, name + '.et')
+        # TS_CABLES=1 puts the built-in cable models back (2026-12-21: off by default, the wire generator hangs the
+        # lines at runtime instead; see Docs/Handoff_Mistral_2026-12-21_wires.md). Without it only the lamp children,
+        # the power box and the lamp arms (TT_Arms_<room>, from lamp_arms.py in staging) are written.
+        cables = os.environ.get('TS_CABLES') == '1'
+        piece = name
+        if name.startswith('TT_Room'):
+            piece = 'Room' + name[6:]              # TT_Room_Aid -> Room_Aid, TT_Room -> Room
+        path = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'Rooms', piece + '.et')
+        if not os.path.exists(path):
+            path = os.path.join(PREFABS, name + '.et')
+        if not os.path.exists(path):
+            print('skip', name, '(no prefab)')
+            continue
         raw = open(path, 'rb').read().decode('utf-8')
         nl = '\r\n' if '\r\n' in raw else '\n'
         text = raw.replace('\r\n', '\n').rstrip('\n')
-        ids = [guid('%s.child%d' % (name, i)) for i in range(12)]
+        ids = [guid('%s.child%d' % (name, i)) for i in range(12)] + [guid(name + '.arms')]
         # take out what an earlier run put in: whole child blocks (indent 2) that carry one of our IDs
         lines, out, i = text.split('\n'), [], 0
         while i < len(lines):
@@ -779,8 +790,16 @@ def install():
                     continue
             out.append(lines[i])
             i += 1
-        kids = ['  GenericEntity {', '   ID "%s"' % ids[0], '   components {', '    MeshObject "{%s}" {' % guid(name + '.wiremesh'),
-                '     Object "%s"' % wire, '    }', '   }', '  }']
+        kids = []
+        if cables:
+            wire = model('TT_Pow_' + name[3:], info)
+            kids += ['  GenericEntity {', '   ID "%s"' % ids[0], '   components {', '    MeshObject "{%s}" {' % guid(name + '.wiremesh'),
+                     '     Object "%s"' % wire, '    }', '   }', '  }']
+        arms = os.path.join(STAGE, 'TT_Arms_' + name[3:] + '.fbx')
+        if os.path.exists(arms):
+            ref = model('TT_Arms_' + name[3:], info)
+            kids += ['  GenericEntity {', '   ID "%s"' % guid(name + '.arms'), '   components {', '    MeshObject "{%s}" {' % guid(name + '.arms.mesh'),
+                     '     Object "%s"' % ref, '    }', '   }', '  }']
         for n, c in enumerate(info['lamps']):
             kids += ['  GenericEntity : "%s" {' % lamp_ref, '   ID "%s"' % ids[n + 1], '   coords %g %g %g' % tuple(c), '  }']
         if info.get('box'):

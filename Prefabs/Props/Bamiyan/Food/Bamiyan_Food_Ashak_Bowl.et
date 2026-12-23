@@ -2,12 +2,26 @@ GenericEntity {
  ID "F48171374AAF66E7"
  components {
   MeshObject "{C0FE1764EC80C44A}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Ashak_Bowl.xob"
+   Object "{769A40B067B48905}Assets/Props/Bamiyan/Bamiyan_Food_Ashak_Bowl.xob"
   }
   RigidBody "{D5C656AFAFDE9DC6}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{1C5A4A63DC8B147F}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{FCDD298431A0645B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Spoon.et" {
+   ID "5B51CFC9DFA9E4B6"
+   components {
+    Hierarchy "{635E7848C60FDA2A}" {
+    }
+   }
+   coords 0.03 0 -0.235
+   angles 0 12 0
   }
  }
 }

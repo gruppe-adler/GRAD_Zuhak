@@ -1,5 +1,5 @@
 """After Workbench imported a cave room (cave_export.py's FBX + _MASK.tif): its MatPBRMulti material, the model's
-material assignments and collider surface, and the prefab (into Prefabs/Tunnels/TT, so the tunnel generator's catalog
+material assignments and collider surface, and the prefab (into its typed Prefabs/Tunnels/<type>/ folder, so the tunnel generator's catalog
 sees it as a room). Plain Python from the addon root:  python Docs/blender/caves/cave_finish.py TT_Room_Drip_A
 Safe to run again.
 
@@ -20,8 +20,34 @@ NAME = sys.argv[1] if len(sys.argv) > 1 else 'TT_Room_Drip_A'
 CAVE = os.path.join(ADDON, 'Assets', 'Tunnels', 'Cave')
 TEX = os.path.join(CAVE, 'Textures')
 DATA = os.path.join(CAVE, 'Data')
-PREFABS = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'TT')
 TT_DATA = os.path.join(ADDON, 'Assets', 'Tunnels', 'TT', 'Data')
+
+
+def prefab_target(name):
+    """(subfolder, prefab name) after the 2026-12-20 prefab rename: prefabs dropped the TT_ prefix and are
+    sorted into typed folders (Docs/PrefabRename_map_2026-12-20.csv). `name` is the MODEL name (TT_...)."""
+    n = name[3:] if name.startswith('TT_') else name
+    if n.startswith('Cave_Shell_'):
+        sub = 'Caves/Shells'
+    elif n.startswith('Cave_Link_'):
+        sub = 'Caves/Links'
+    elif n.startswith('Cave_Plug_'):
+        sub = 'Caves/Plugs'
+    elif n.startswith('Cave_'):
+        sub = 'Caves/Parts'
+    elif n.startswith('Room_'):
+        sub = 'Rooms'
+    elif n.startswith('Entry_'):
+        sub = 'Entries'
+    elif n.startswith('C_'):
+        sub = 'Pieces/Crouch'
+    elif n.startswith('P_'):
+        sub = 'Pieces/Prone'
+    elif n.startswith('Trans_'):
+        sub = 'Pieces/Transitions'
+    else:
+        sub = 'Pieces/Standing'
+    return sub, n
 DIRT = "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
@@ -226,12 +252,14 @@ def prefab(xob, kids):
  }}
 {kid_block}}}
 """
-    os.makedirs(PREFABS, exist_ok=True)
-    path = os.path.join(PREFABS, NAME + '.et')
+    psub, pname = prefab_target(NAME)
+    pdir = os.path.join(ADDON, 'Prefabs', 'Tunnels', psub)
+    os.makedirs(pdir, exist_ok=True)
+    path = os.path.join(pdir, pname + '.et')
     write(path, et)
     meta = path + '.meta'
     if not os.path.exists(meta):
-        write(meta, meta_text(guid(NAME + '.et'), 'Prefabs/Tunnels/TT/%s.et' % NAME, 'EntityTemplateResourceClass'))
+        write(meta, meta_text(guid(NAME + '.et'), 'Prefabs/Tunnels/%s/%s.et' % (psub, pname), 'EntityTemplateResourceClass'))
     return path
 
 

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "907305FFE0462781"
+ components {
+  MeshObject "{2DACA0623188DB04}" {
+   Object "{5CBAAE7429ACE71F}Assets/Props/Bamiyan/Bamiyan_Food_Prop_ClayCup.xob"
+  }
+  RigidBody "{BC8C72A0809351F2}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

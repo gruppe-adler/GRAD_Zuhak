@@ -1,5 +1,5 @@
 """Installs TT_Adapter_Cave (from redesign_staging/adapter, built by tunnelkit_build_adapter.py) into the addon: FBX -> Assets/Tunnels/TT,
-a new .xob.meta (earth + ground, same pattern as the other TT pieces) and Prefabs/Tunnels/TT/TT_Adapter_Cave.et (+ .meta): a copy of the
+a new .xob.meta (earth + ground, same pattern as the other TT pieces) and Prefabs/Tunnels/Pieces/Adapters/Adapter_Cave.et (+ .meta): a copy of the
 TT_Straight_2 prefab (one dark corridor probe in the middle, exposure control 0) with fresh IDs.   python Docs/blender/CL_install_adapter.py"""
 import os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))

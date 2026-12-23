@@ -29,7 +29,7 @@ if STAGE:
 
     def _stage_e2t(ref):
         p = _orig_e2t(ref)
-        if "Cliff_RedRockPlatform" in p and "_Layers" not in p:
+        if "_Layers" not in p and os.sep + "Cliffs" + os.sep in p and ("Cliff_RedRockPlatform" in p or not os.path.exists(p)):
             rest = p.split(os.sep + "Cliffs" + os.sep, 1)[1]
             return os.path.join(STAGE, rest)
         return p

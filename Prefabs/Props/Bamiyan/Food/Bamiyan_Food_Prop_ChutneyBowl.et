@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "B7D95928D1BC3F99"
+ components {
+  MeshObject "{6940BB882F16169B}" {
+   Object "{8BE0D54E0A947DA1}Assets/Props/Bamiyan/Bamiyan_Food_Prop_ChutneyBowl.xob"
+  }
+  RigidBody "{42CBA8F0C550B316}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

@@ -2,12 +2,62 @@ GenericEntity {
  ID "280D53882499FD68"
  components {
   MeshObject "{BCA0BF4049FCBF1B}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Kebab_Skewers_Grill.xob"
+   Object "{F1260C21E7467925}Assets/Props/Bamiyan/Bamiyan_Food_Kebab_Skewers_Grill.xob"
   }
   RigidBody "{503939E16EF0A84E}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{7C093816DD68A560}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{BF189D8763769FBD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_KebabSkewer_01.et" {
+   ID "1E70EF7277F1357C"
+   components {
+    Hierarchy "{D7D620FB3859B4A0}" {
+    }
+   }
+   coords -0.24 0.4475 0
+   angles 0 91 0
+  }
+  GenericEntity : "{C23F536FE40D6F6B}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_KebabSkewer_02.et" {
+   ID "E260490CFA595871"
+   components {
+    Hierarchy "{1942BB9CE63FDD5D}" {
+    }
+   }
+   coords -0.13 0.4475 0.006
+   angles 0 88 0
+  }
+  GenericEntity : "{BF189D8763769FBD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_KebabSkewer_01.et" {
+   ID "579B0899313FF357"
+   components {
+    Hierarchy "{B51DA175C7335414}" {
+    }
+   }
+   coords -0.02 0.4475 -0.004
+   angles 0 87 180
+  }
+  GenericEntity : "{C23F536FE40D6F6B}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_KebabSkewer_02.et" {
+   ID "2D3DFF4A47B15592"
+   components {
+    Hierarchy "{BFA60838CC11DC3F}" {
+    }
+   }
+   coords 0.1 0.4475 0
+   angles 0 93 180
+  }
+  GenericEntity : "{BF189D8763769FBD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_KebabSkewer_01.et" {
+   ID "1D181C9E17895F72"
+   components {
+    Hierarchy "{47AD3683C0D094E5}" {
+    }
+   }
+   coords 0.23 0.4475 0.01
+   angles 0 84 0
   }
  }
 }

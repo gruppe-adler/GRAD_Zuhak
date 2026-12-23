@@ -1,0 +1,84 @@
+Building {
+ ID "3A0E418160E4DA9C"
+ UndergroundStructure 1
+ components {
+  MeshObject "{C77AC22380A3B82D}" {
+   Object "{F3905313B0EE8C83}Assets/Tunnels/TT/TT_Plug_StorageNiche.xob"
+  }
+  RigidBody "{6E63781EA14AC1EC}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{9F2BB1CBB68A1EE1}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+  GZ_NicheShelfRandomizerComponent "{56C85AD7A038D7EF}" {
+   m_aPropPrefabs {
+    "{81DF9ACCBF2F948B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kettle.et"
+    "{203A49DD72BF3D0C}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Deg.et"
+    "{5A7363B2BE51D0FC}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Basin.et"
+    "{FCDD298431A0645B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Spoon.et"
+    "{51ECEB003E23B076}Prefabs/Props/Bamiyan/Fields/Bamiyan_Field_WovenBaskets.et"
+    "{9668964C01E747F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ClayCup.et"
+    "{253E56A0C0637A02}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ChutneyBowl.et"
+    "{AAF78BD4F5F91868}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Teapot.et"
+    "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et"
+    "{9EC02B6551A291F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_SweetsDish.et"
+    "{AFA77C9D2D7EC3AD}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Pomegranate.et"
+    "{BD5F39501B0520F4}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ServingBoard.et"
+    "{C92C5C56EE06BA92}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Yogurt_And_Lassi_Jars.et"
+    "{B977E877AB0023D0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_DriedFruit_Nuts_Bowls.et"
+   }
+   m_aShelves {
+    GZ_NicheShelfDef "{0F5795D8310F8E61}" {
+     m_fShelfY 0.675
+     m_fMinX -0.56
+     m_fMaxX 0.56
+     m_fCenterZ 0.90
+     m_fJitterZ 0.08
+     m_fJitterX 0.04
+     m_iSlots 3
+     m_fFillChance 0.78
+    }
+    GZ_NicheShelfDef "{A0836E46EA37D013}" {
+     m_fShelfY 1.175
+     m_fMinX -0.56
+     m_fMaxX 0.56
+     m_fCenterZ 0.90
+     m_fJitterZ 0.08
+     m_fJitterX 0.04
+     m_iSlots 4
+     m_fFillChance 0.72
+    }
+    GZ_NicheShelfDef "{6C0E7C464489C021}" {
+     m_fShelfY 1.675
+     m_fMinX -0.46
+     m_fMaxX 0.46
+     m_fCenterZ 0.90
+     m_fJitterZ 0.07
+     m_fJitterX 0.03
+     m_iSlots 3
+     m_fFillChance 0.65
+    }
+   }
+   m_bAvoidAdjacentDuplicates 1
+   m_fVerticalOffset 0.002
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "841DA49268860891"
+   coords 0 1.1 0.65
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "59806F8B0DB219DC"
+     Box BoundingVolume "{51673E186F02600B}" {
+      Size 2.8 3.2 2.4
+     }
+    }
+   }
+  }
+ }
+}

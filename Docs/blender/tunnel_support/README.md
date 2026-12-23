@@ -46,6 +46,11 @@ multipliers by design). Per prefab: `m_fMinBlastDamage` (500, after the x10 expl
 `m_fSkipFirstChance` (0; raise it to let a first blast sometimes go straight to crawl). The engine swaps the colliders with
 the model. A lamp that is a child of the frame is deleted with it.
 
+**Effects of a step down** (2026-12-22, category "Tunnel Collapse FX" on the component, every machine, not on digging out):
+rumble `Sounds/Tunnels/Collapse/GZ_Tunnel_Collapse.acp` (one of four takes at random, 300 m), `Blast_big_dirt`, with a
+chance one of three breaking-wood effects, and dirt trickling (`Particles/Enviroment/Dirt/GZ_Ceiling_Dirt_Trickle.ptc`)
+from ceiling points found by tracing up within 4 m along the tunnel. See `Docs/Handoff_Claude_2026-12-22_collapse_fx.md`.
+
 **Digging out** (`GZ_TunnelDigUserAction.c`): in `Collapse_Blocked` an action "Dig out the collapse" shows on both sides.
 It needs the entrenching tool in hand, takes 20 s (prefab `Duration`) and plays the vanilla building animation. It puts the
 support back to `m_iDugPhase` (0 = rebuilt and standing; 2 = only a crawl hole). A lamp that fell with the frame stays gone.
@@ -84,3 +89,26 @@ are timbered already keep their lamp and change wall where the cable would cross
 
 ## Still open
 - add the Poly Haven rows to `THIRD_PARTY_TEXTURES.md`
+
+## No built-in cables any more (2026-12-21)
+
+The cable MODELS are going away: the GZ Cave Wire plugin hangs the lines at runtime (traced along the wall of each
+timbered piece, through the lamps of each room; see `Scripts/WorkbenchGame/GZ_CaveWire.c`, header, and
+`Docs/Handoff_Mistral_2026-12-21_wires.md`). Consequences for this pipeline:
+
+- `ts_install.py models`, `ts_rollout.py install` and `ts_rooms.py install` leave the cable models and cable children
+  OUT unless `TS_CABLES=1` is set in the environment. The frames, wall detail, lamps, power box and collapse states
+  are installed as before.
+- A room's cable model (`TT_Pow_<room>`) also carries the iron rods the lamps hang from. Before removing it, give each
+  room its arm model (a NEW file; removing the cable slot from the old FBX would open a Workbench modal dialog):
+      blender --factory-startup -b --python-exit-code 1 -P lamp_arms.py -- <addon>\Assets\Tunnels\TT\Support\Rooms\TT_Pow_<room>.fbx TT_<room> <staging>\rooms\TT_Arms_<room>.fbx
+  Check the `LAMP` lines: every lamp needs 2 arm parts (one Hall_Lake lamp sat 25 cm below its arm). Then
+  `ts_rooms.py install` writes the `TT_Arms_<room>` child into `Room_<room>.et` together with the lamp children.
+- The lamp positions in the prefabs were checked against `staging/rooms/rooms.json` on 2026-12-21: all 14 rooms match
+  exactly (Room, Room_Aid .. Room_Sleeping, 21 lamps in total).
+
+## Low-poly rebuild (2026-12-23)
+
+`ts_lowpoly.py` builds the frames A-C and the three collapses at 17-41k triangles instead of 81-139k and bakes the fine wood and earth
+relief into one normal map per model (`GlobalNMOMap` in the `_WoodA` / `_WoodB` materials). `ts_lowpoly_install.py` puts them into the
+addon (steps in its header). Running `ts_install.py` again would undo this: it writes the wood materials without that line.

@@ -19,7 +19,7 @@ class GZ_UndergroundFogComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!m_bDisableFog || !game || !game.InPlayMode() || System.IsConsoleApp())
+		if (!m_bDisableFog || !game || !GZ_Play.In(owner) || System.IsConsoleApp())
 			return;
 
 		if (!s_aPieces)
@@ -30,6 +30,22 @@ class GZ_UndergroundFogComponent : ScriptComponent
 		}
 
 		s_aPieces.Insert(this);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The world is about to be torn down (GZ_TunnelPlayHook): forget its pieces while they still exist. The play world's
+	//! entities are freed without OnDelete, and a list left full read freed memory later (see GZ_TunnelExposureComponent.ForgetWorld)
+	static void ForgetWorld()
+	{
+		if (!s_aPieces)
+			return;
+
+		ArmaReforgerScripted game = GetGame();
+		if (game)
+			game.GetCallqueue().Remove(Tick);
+
+		s_aPieces = null;
+		s_bFogOff = false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -74,7 +90,7 @@ class GZ_UndergroundFogComponent : ScriptComponent
 	protected static void Tick()
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !s_aPieces)
+		if (!game || !s_aPieces || GZ_Play.Gone())
 			return;
 
 		BaseWorld world = game.GetWorld();

@@ -37,7 +37,7 @@ class GZ_SnapPiece
 class GZ_TunnelSnapPlugin : WorldEditorPlugin
 {
 	// (a plain int, as in the generator: with a script enum as its type the plugin didn't show up in the menu)
-	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels/TT). The catalog is the one the generator built: rebuild it there when pieces are added", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Snap")]
+	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels). The catalog is the one the generator built: rebuild it there when pieces are added", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Snap")]
 	protected int m_eKit;
 
 	[Attribute("15", UIWidgets.EditBox, "Openings further apart than this, in metres, are not paired (a piece dropped far from the others is left alone, and says so)", category: "Snap")]

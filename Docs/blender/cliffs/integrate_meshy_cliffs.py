@@ -138,40 +138,40 @@ SPECS = [
     dict(folder="Meshy_AI_Red_Rock_Platform_A_20261209_generate_a520aa92", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformA", prefab_base="Cliff_Base_RedRockPlatformA",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_B_20261209_generate_dea1bb77", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformB", prefab_base="Cliff_Base_RedRockPlatformB",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_C_20261209_generate_1b3bba08", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformC", prefab_base="Cliff_Base_RedRockPlatformC",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_D_20261209_generate_89d256c6", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformD", prefab_base="Cliff_Base_RedRockPlatformD",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_E_20261209_generate_5d50d363", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformE", prefab_base="Cliff_Base_RedRockPlatformE",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_F_20261209_generate_a5ab29a9", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformF", prefab_base="Cliff_Base_RedRockPlatformF",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_G_20261209_generate_5a6355d1", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformG", prefab_base="Cliff_Base_RedRockPlatformG",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
     dict(folder="Meshy_AI_Red_Rock_Platform_H_20261209_generate_f020e4a2", root=SOURCE_ROOT_3,
          asset="Cliff_RedRockPlatformH", prefab_base="Cliff_Base_RedRockPlatformH",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1"),
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1"),
 ]
 SPECS += [
     dict(folder=f"{i:02d}", root=SOURCE_ROOT_4, asset=f"Cliff_RidgeCliff{i:02d}", prefab_base=f"Cliff_Base_RidgeCliff{i:02d}",
          kind="wide", target_m=50.0, lod0_tris=200000, utm_tris=20000, trim_bottom=0.0,
-         pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1",
+         pebble_cfg=None, lod_factors="24 21 18 15 12 9 1",
          # remeshed rock splits into ~2000 tiny islands with the defaults (16% of the tile used); this gives ~800 and ~38%
          uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600))
     for i in range(1, 11)
@@ -187,6 +187,24 @@ for _v, _tris in (("Walk", 180000), ("Crouch", 140000), ("Prone", 110000)):
                           trim_bottom=0.0, pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6,
                           uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
 
+# The cliff round the dwelling (2026-12-22): prep_dwelling_cliff.py carves it and writes it to $DWELL_CLIFF_SRC
+DWELL_ROOT = os.environ.get("DWELL_CLIFF_SRC", "")
+if DWELL_ROOT and os.path.exists(os.path.join(DWELL_ROOT, "Dwelling.json")):
+    _d = json.load(open(os.path.join(DWELL_ROOT, "Dwelling.json")))
+    SPECS.append(dict(folder="Dwelling", root=DWELL_ROOT, asset="Cliff_Dwelling", prefab_base="Cliff_Dwelling",
+                      kind="wide", target_m=_d["target_m"], lod0_tris=180000, utm_tris=18000, trim_bottom=0.0, pebble_cfg=None,
+                      lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6, protect=_d["protect"],
+                      uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
+
+# The cliff of the karez outlet (2026-12-23): prep_karez_cliff.py carves it and writes it to $KAREZ_CLIFF_SRC
+KAREZ_ROOT = os.environ.get("KAREZ_CLIFF_SRC", "")
+if KAREZ_ROOT and os.path.exists(os.path.join(KAREZ_ROOT, "Karez.json")):
+    _d = json.load(open(os.path.join(KAREZ_ROOT, "Karez.json")))
+    SPECS.append(dict(folder="Karez", root=KAREZ_ROOT, asset="Cliff_Karez", prefab_base="Cliff_Karez",
+                      kind="wide", target_m=_d["target_m"], lod0_tris=180000, utm_tris=26000, trim_bottom=0.0, pebble_cfg=None,
+                      lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6, protect=_d["protect"],
+                      uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
+
 # Ridges with a rock skirt below ground level (add_skirt.py writes them to $SKIRT_SRC); the pivot stays at the old base
 SKIRT_ROOT = os.environ.get("SKIRT_SRC", "")
 for _i in range(1, 11):
@@ -196,7 +214,7 @@ for _i in range(1, 11):
         SPECS.append(dict(folder=f"{_i:02d}", root=SKIRT_ROOT, asset=f"Cliff_RidgeCliff{_i:02d}Skirt",
                           prefab_base=f"Cliff_Base_RidgeCliff{_i:02d}Skirt", kind="wide", target_m=_d["target_m"],
                           pivot_z=_d["pivot_z"], lod0_tris=220000, utm_tris=20000, trim_bottom=0.0, pebble_cfg=None,
-                          lod_factors="3 2.5 2 1.8 1.5 1.2 1",
+                          lod_factors="24 21 18 15 12 9 1",
                           uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
 
 
@@ -535,7 +553,7 @@ def smooth_sculpted_pebbles(hp, radius_m: float, max_boulder_h: float, max_slope
     return int((w > 0.05).sum())
 
 
-def apply_clean_macro_spikey_geometry(hp, amp_scale: float = 1.0):
+def apply_clean_macro_spikey_geometry(hp, amp_scale: float = 1.0, protect=None):
     """Cleaner meso/macro angular fracture displacement on HP (micro-facets go into 4K GlobalNMO)."""
     t0 = time.time()
     me = hp.data
@@ -571,6 +589,15 @@ def apply_clean_macro_spikey_geometry(hp, amp_scale: float = 1.0):
     ovh_fade = smoothstep(-0.45, -0.05, sn[:, 2])
     crev_damp = smoothstep(0.68, 0.92, np.sum(vn * sn, axis=1))
     mask = (top_fade * bot_fade * ovh_fade * crev_damp * float(amp_scale)).astype(np.float32)
+    # protected zones (2026-12-22, the cliff round the dwelling): segments a-b with radius r where the displacement fades out
+    # over 0.8 m, so a carved opening keeps its exact size (the room's mouth rim, the cut behind the room)
+    for z_ in (protect or []):
+        a_, b_ = np.array(z_["a"]), np.array(z_["b"])
+        ab = b_ - a_
+        t_ = np.clip(((co - a_) @ ab) / max(ab @ ab, 1e-9), 0.0, 1.0)
+        dist = np.linalg.norm(co - (a_ + t_[:, None] * ab), axis=1)
+        mask *= smoothstep(z_["r"], z_["r"] + 0.8, dist).astype(np.float32)
+        log(f"  protected zone r={z_['r']}: {(dist < z_['r']).sum()} verts held")
 
     if "sm_nrm" in me.attributes:
         me.attributes.remove(me.attributes["sm_nrm"])
@@ -781,7 +808,7 @@ def prepare_hp_mesh(spec, amp_scale: float = None):
 
     # Macro-spikey angular rock fracture displacement (fine high-freq fractures baked in 4K GlobalNMO)
     eff_amp = amp_scale if amp_scale is not None else spec.get("amp_scale", (1.0 if spec["kind"] == "wide" else 0.78))
-    apply_clean_macro_spikey_geometry(hp, amp_scale=eff_amp)
+    apply_clean_macro_spikey_geometry(hp, amp_scale=eff_amp, protect=spec.get("protect"))
 
     # Check watertightness
     st = mesh_stats(hp.data)
@@ -2524,7 +2551,7 @@ def write_enfusion_assets(spec, uv_m, mask_mean_rgb, dims_m, lod_reports, col_re
 
     # Write .et prefabs + .et.meta
     xob_ref = f"{{{guid(asset + '.xob')}}}{rel_dir}/{asset}.xob"
-    lod_factors = spec.get("lod_factors") or ("4 3.5 3 2.5 2 1.5 1" if spec["kind"] == "wide" else "3 2.5 2 1.8 1.5 1.2 1")
+    lod_factors = spec.get("lod_factors") or ("24 21 18 15 12 9 1" if spec["kind"] == "wide" else "24 21 18 15 12 9 1")
     mesh_comp_guid = guid(asset + ".et.mesh")
     rb_comp_guid = guid(asset + ".et.rb")
 

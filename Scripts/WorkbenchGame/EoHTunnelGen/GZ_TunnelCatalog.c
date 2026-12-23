@@ -46,10 +46,11 @@ class GZ_TunnelSize
 	static const int C = 1;		// crouching
 	static const int P = 2;		// prone
 	static const int D = 3;		// room doorframe
+	static const int K = 4;		// karez gallery (Docs/KarezKit.md): the crouch ring with a water channel in the floor; joins only karez pieces, Trans_K_C leads to crouch
 
 	static string Name(int size)
 	{
-		array<string> names = {"S", "C", "P", "D"};
+		array<string> names = {"S", "C", "P", "D", "K"};
 		if (size < 0 || size >= names.Count())
 			return "?";
 
@@ -94,12 +95,17 @@ class GZ_TunnelPieceDef
 class GZ_TunnelCatalog
 {
 	static const int KIT_EOH = 0;		// the EoH Modular Tunnel Pack
-	static const int KIT_TT = 1;		// our own test kit (Prefabs/Tunnels/TT): one profile everywhere, rooms join tunnels directly
+	static const int KIT_TT = 1;		// our own test kit (Prefabs/Tunnels): one profile everywhere, rooms join tunnels directly
 
 	int m_iKit;
 	string m_sFile;
 	string m_sRoot;
-	protected static const vector PLACE_AT = "2048 700 2048";
+	protected static const vector PLACE_AT = "1024 700 1024";
+	// false (since 2026-12-22): each piece is measured as a local entity from GZ_EditorPark, which is handed back there
+	// instead of being deleted. true: through the World Editor API (CreateEntity / DeleteEntity, two undo actions a
+	// piece), as before. Deleting that many tunnel pieces damages the Workbench's memory (see GZ_EditorPark): a full
+	// rebuild that way, then Play, crashed three times out of three
+	static const bool MEASURE_BY_API = false;
 
 	ref array<ref GZ_TunnelPieceDef> m_aPieces = {};
 	string m_sHash;
@@ -111,7 +117,7 @@ class GZ_TunnelCatalog
 		if (kit == KIT_TT)
 		{
 			m_sFile = "$profile:GZ_TunnelCatalog_TT.txt";
-			m_sRoot = "$GRAD_Zuhak:Prefabs/Tunnels/TT";
+			m_sRoot = "$GRAD_Zuhak:Prefabs/Tunnels";
 		}
 		else
 		{
@@ -294,6 +300,11 @@ class GZ_TunnelCatalog
 		}
 
 		file.Close();
+		foreach (GZ_TunnelPieceDef loaded : m_aPieces)
+		{
+			FixMouthSockets(loaded);
+		}
+
 		m_sHash = hash.ToString();
 		Print(string.Format("GZ_TunnelCatalog: loaded %1 pieces, hash %2", m_aPieces.Count(), m_sHash));
 		return !m_aPieces.IsEmpty();
@@ -405,21 +416,36 @@ class GZ_TunnelCatalog
 		string name = ShortName(prefab);
 		size = GZ_TunnelSize.S;
 		kind = -1;
-		if (name.IndexOf("TT_") != 0)
-			return false;
-
 		// Crouch and prone families (Docs/TunnelKit_CrouchProne.md): TT_C_* are crouch, TT_P_* prone, in every opening;
 		// TT_Trans_<A>_<B> changes size from opening "1" (size A) to opening "2" (size B)
-		if (name.IndexOf("TT_C_") == 0)
+		if (name.IndexOf("C_") == 0)
 			size = GZ_TunnelSize.C;
-		else if (name.IndexOf("TT_P_") == 0)
+		else if (name.IndexOf("P_") == 0)
 			size = GZ_TunnelSize.P;
-		else if (name.IndexOf("TT_Trans_") == 0)
+		else if (name.IndexOf("K_") == 0)
+			size = GZ_TunnelSize.K;		// karez: K_Straight_*, K_Curve_* (meander, either way round), K_Shaft (air shaft), K_Well (mother well, the head), K_Outlet (into the open)
+		else if (name.IndexOf("Trans_") == 0)
 			size = TransSize(name, "1");
+		else if (name.IndexOf("Adapter_Mouth_") == 0)
+			size = SizeOfLetter(name.Substring(14, 1));		// Adapter_Mouth_<S|C|P>_<NN>_<Name>: a cave mouthpiece, kit ring of that class on opening "1", the cave room end on "2"
 
 		// TT_Adapter_*: an entrance piece between two opening rings (TT_Adapter_Cave: the new dug tunnel ring on opening "1", the old cave ring on "2")
-		if (name.IndexOf("TT_Trans_") == 0 || name.IndexOf("TT_Adapter_") == 0)
+		if (name.IndexOf("Trans_") == 0 || name.IndexOf("Adapter_") == 0)
 			kind = GZ_TunnelKind.TRANSITION;
+		else if (name.IndexOf("K_Well") == 0)
+			kind = GZ_TunnelKind.CAP;		// the mother well: where the karez starts, its only opening
+		else if (name.IndexOf("K_Shaft") == 0)
+			kind = GZ_TunnelKind.STRAIGHT;	// a straight with the air shaft in its crown
+		else if (name.IndexOf("K_Outlet") == 0)
+			kind = GZ_TunnelKind.ENTRANCE;	// the water runs out into the open
+		else if (name.IndexOf("K_Side_") == 0)
+			kind = GZ_TunnelKind.STRAIGHT;	// K_Side_C_<R|L>: a karez straight ("1", "2") with a crouch tunnel leaving its side wall ("3"); hand placement only
+		else if (name.IndexOf("Cave_Plug_") == 0)
+			kind = GZ_TunnelKind.CAP;		// a cave plug closes a cave room's outlet (the snap tool offers it only there); the models have no memory point: BuildPiece gives it one
+		else if (name.IndexOf("Cave_Shell_") == 0)
+			kind = GZ_TunnelKind.ROOM;		// the modular cave rooms: their numbered memory points are outlets a tunnel can join (through Adapter_Cave); before 2026-12-20 only Cave_Shell_Hall_Lake matched, by its "Hall_"
+		else if (name.IndexOf("Cave_Link_") == 0)
+			kind = GZ_TunnelKind.STRAIGHT;		// natural passages between two cave rooms: hand placement only (the grower gives them no weight)
 		else if (name.Contains("Straight") || name.Contains("Curve_"))
 			kind = GZ_TunnelKind.STRAIGHT;
 		else if (name.Contains("Pass_"))
@@ -451,6 +477,9 @@ class GZ_TunnelCatalog
 		if (letter == "P")
 			return GZ_TunnelSize.P;
 
+		if (letter == "K")
+			return GZ_TunnelSize.K;
+
 		return GZ_TunnelSize.S;
 	}
 
@@ -458,6 +487,14 @@ class GZ_TunnelCatalog
 	//! TT_Trans_<A>_<B>: the size of the opening on the bone "1" (A) or "2" (B); any other piece name: standing
 	protected static int TransSize(string name, string bone)
 	{
+		if (name.IndexOf("Adapter_Mouth_") == 0)
+		{
+			if (bone == "2")
+				return GZ_TunnelSize.S;		// the room end joins the cave's outlets, which count as standing
+
+			return SizeOfLetter(name.Substring(14, 1));
+		}
+
 		int at = name.IndexOf("Trans_");
 		if (at < 0 || name.Length() < at + 9)
 			return GZ_TunnelSize.S;
@@ -672,10 +709,28 @@ class GZ_TunnelCatalog
 	//------------------------------------------------------------------------------------------------
 	protected GZ_TunnelPieceDef BuildPiece(WorldEditorAPI api, ResourceName prefab, int kind, int size)
 	{
-		api.BeginEntityAction("SP tunnel catalog");
-		IEntitySource src = api.CreateEntity(prefab, "", api.GetCurrentEntityLayerId(), null, PLACE_AT, vector.Zero);
-		api.EndEntityAction();
-		if (!src)
+		IEntitySource src;
+		IEntity entity;
+		if (MEASURE_BY_API)
+		{
+			api.BeginEntityAction("SP tunnel catalog");
+			src = api.CreateEntity(prefab, "", api.GetCurrentEntityLayerId(), null, PLACE_AT, vector.Zero);
+			api.EndEntityAction();
+			if (src)
+				entity = api.SourceToEntity(src);
+		}
+		else
+		{
+			EntitySpawnParams params = new EntitySpawnParams();
+			params.TransformMode = ETransformMode.WORLD;
+			params.Transform[0] = "1 0 0";
+			params.Transform[1] = "0 1 0";
+			params.Transform[2] = "0 0 1";
+			params.Transform[3] = PLACE_AT;
+			entity = GZ_EditorPark.Take(prefab, api.GetWorld(), params);
+		}
+
+		if (!src && !entity)
 		{
 			Print("GZ_TunnelCatalog: can't create " + prefab, LogLevel.WARNING);
 			return null;
@@ -686,7 +741,6 @@ class GZ_TunnelCatalog
 		piece.m_sName = ShortName(prefab);
 		piece.m_iKind = kind;
 		piece.m_iSize = size;
-		IEntity entity = api.SourceToEntity(src);
 		if (entity)
 		{
 			m_aParts.Clear();
@@ -744,13 +798,37 @@ class GZ_TunnelCatalog
 				}
 			}
 
+			bool cavePlug = piece.m_sName.IndexOf("Cave_Plug_") == 0;
+			if (cavePlug && boneNames.IsEmpty())
+			{
+				// the plug's origin is the outlet's floor point, its local +Y points out of the room and the body lies behind it (into the room);
+				// the opening is at the origin, 1 m above the floor like the room outlets' memory points, and faces the way the plug goes in
+				boneNames.Insert("1");
+				bonePositions.Insert("0 1 0");
+				boneForwards.Insert("0 0 1");
+				boneOuts.Insert("0 0 -1");
+			}
+
 			AddSockets(piece, boneNames, bonePositions, boneForwards, boneOuts);
+			FixMouthSockets(piece);
+			if (cavePlug && piece.m_aSockets.Count() == 1)
+				piece.m_aSockets[0].m_vDir = "0 0 -1";
+
 			MeasureTops(piece);
 		}
 
-		api.BeginEntityAction("SP tunnel catalog delete");
-		api.DeleteEntity(src);
-		api.EndEntityAction();
+		m_aParts.Clear();
+		if (src)
+		{
+			api.BeginEntityAction("SP tunnel catalog delete");
+			api.DeleteEntity(src);
+			api.EndEntityAction();
+		}
+		else
+		{
+			GZ_EditorPark.Give(entity, prefab);		// not deleted: see GZ_EditorPark
+		}
+
 		if (piece.m_aSockets.IsEmpty() && kind != GZ_TunnelKind.MASK)
 		{
 			Print("GZ_TunnelCatalog: no sockets on " + prefab + ", left out", LogLevel.WARNING);
@@ -758,6 +836,41 @@ class GZ_TunnelCatalog
 		}
 
 		return piece;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A cave mouthpiece has exactly two openings: bone "1" = the kit ring at the far end (+Z), bone "2" = the room end at the origin (-Z). Its model also carries the
+	//! bones socket_A / socket_B at the same places, and measuring the facing against the rock around the piece gave the wrong way round (2026-12-21: the next piece
+	//! was built back into the one before). Called after measuring and after loading, so an older catalog file is put right too.
+	protected static void FixMouthSockets(GZ_TunnelPieceDef piece)
+	{
+		// cave links: socket_A at the origin looks back (-Z), socket_B at the far end looks on (+Z); the rock reaches past both, so measuring can't tell
+		if (piece.m_sName.IndexOf("Cave_Link_") == 0)
+		{
+			foreach (GZ_TunnelSocketDef linkEnd : piece.m_aSockets)
+			{
+				if (linkEnd.m_sBone == "socket_A")
+					linkEnd.m_vDir = "0 0 -1";
+				else if (linkEnd.m_sBone == "socket_B")
+					linkEnd.m_vDir = "0 0 1";
+			}
+
+			return;
+		}
+
+		if (piece.m_sName.IndexOf("Adapter_Mouth_") != 0)
+			return;
+
+		for (int i = piece.m_aSockets.Count() - 1; i >= 0; i--)
+		{
+			GZ_TunnelSocketDef socket = piece.m_aSockets[i];
+			if (socket.m_sBone == "1")
+				socket.m_vDir = "0 0 1";
+			else if (socket.m_sBone == "2")
+				socket.m_vDir = "0 0 -1";
+			else
+				piece.m_aSockets.RemoveOrdered(i);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -779,6 +892,8 @@ class GZ_TunnelCatalog
 			socket.m_iSize = piece.m_iSize;
 			if (m_iKit == KIT_TT && piece.m_iKind == GZ_TunnelKind.TRANSITION)
 				socket.m_iSize = TransSize(piece.m_sName, bone);
+			else if (m_iKit == KIT_TT && piece.m_sName.IndexOf("K_Side_C") == 0 && bone == "3")
+				socket.m_iSize = GZ_TunnelSize.C;	// the side passage of K_Side_C_*: the crouch ring
 
 			socket.m_iRole = GZ_TunnelRole.PATH;
 
@@ -814,6 +929,11 @@ class GZ_TunnelCatalog
 					angleText = angleText.Substring(0, angleEnd);
 
 				float curveAngle = angleText.ToFloat();
+				// the far end lies on the side the curve turns to: K_Curve_30_L turns left (until 2026-12-23 every curve counted as
+				// a right turn, so whatever joined the far end of K_Curve_30_L stood 60 degrees off)
+				if (pos[0] < 0)
+					curveAngle = -curveAngle;
+
 				socket.m_vDir = Vector(Math.Sin(curveAngle * Math.DEG2RAD), 0, Math.Cos(curveAngle * Math.DEG2RAD));
 			}
 

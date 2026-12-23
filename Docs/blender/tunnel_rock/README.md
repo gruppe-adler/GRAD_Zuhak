@@ -23,3 +23,9 @@ catalog to pick the new prefabs up. The two transitions are placed by hand, as a
 ## A trap
 `Shell.world(s, x, z)` (along, right, up) is left-handed: a winding that looks outward in those numbers faces inward in the
 world. Cycles draws back faces, so previews do not show it; the engine culls them.
+
+## Low-poly rebuild (2026-12-23)
+
+`rock_lowpoly.py` builds the seven crawl pieces at 21-46k triangles instead of 86-173k and bakes the fine relief into one normal map per
+piece (`GlobalNMOMap` in its two `TT_Rock_*` materials). Collider and mask are unchanged. `../lod_rework/install_models.py` puts them
+into the addon.

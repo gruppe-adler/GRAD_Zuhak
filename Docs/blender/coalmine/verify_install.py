@@ -61,8 +61,8 @@ def main():
         os.path.join(ASSETS_DIR, "CoalMine_ShaftStation_01.xob.meta"),
         os.path.join(DATA_DIR, "TT_Earth.emat"),
         os.path.join(DATA_DIR, "TT_Earth.emat.meta"),
-        os.path.join(ADDON, "Prefabs", "Tunnels", "TT", "TT_Entry_CoalMine_ShaftStation.et"),
-        os.path.join(ADDON, "Prefabs", "Tunnels", "TT", "TT_Entry_CoalMine_ShaftStation.et.meta"),
+        os.path.join(ADDON, "Prefabs", "Tunnels", "Entries", "Entry_CoalMine_ShaftStation.et"),
+        os.path.join(ADDON, "Prefabs", "Tunnels", "Entries", "Entry_CoalMine_ShaftStation.et.meta"),
     ]
     for s in stale:
         assert not os.path.exists(s), f"Stale v1 file exists: {s}"
@@ -75,7 +75,7 @@ def main():
     for root_rel in [
         "Assets/Structures/Industrial/CoalMineShaft_01",
         "Assets/Tunnels/TT",
-        "Prefabs/Tunnels/TT",
+        "Prefabs/Tunnels/Entries",
         "Prefabs/Structures/Industrial/CoalMineShaft_01",
     ]:
         full = os.path.join(ADDON, *root_rel.split("/"))
@@ -125,11 +125,11 @@ def main():
 
     # 5. All 9 prefabs + .et.meta
     prefabs = [
-        (os.path.join(ADDON, "Prefabs", "Tunnels", "TT", f), True)
+        (os.path.join(ADDON, "Prefabs", "Tunnels", "Entries", f), True)
         for f in (
-            "TT_Entry_CoalMine_ShaftBottom.et",
-            "TT_Entry_CoalMine_ShaftMidLanding.et",
-            "TT_Entry_CoalMine_Adapter.et",
+            "Entry_CoalMine_ShaftBottom.et",
+            "Entry_CoalMine_ShaftMidLanding.et",
+            "Entry_CoalMine_Adapter.et",
         )
     ] + [
         (os.path.join(ADDON, "Prefabs", "Structures", "Industrial", "CoalMineShaft_01", f), False)

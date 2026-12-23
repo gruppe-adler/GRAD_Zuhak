@@ -11,6 +11,9 @@ __pycache__/
 **/_scratch/
 Docs/blender/redesign_staging/
 
+# Desert dwelling: generated part files (one is over the 100 MB limit of GitHub); written by dwelling_clean.py
+Docs/blender/desert_dwelling/staging/
+
 # Preview renders written by the generators (new ones; the few already tracked stay)
 Docs/blender/previews/
 Docs/blender/caves/previews/
@@ -27,6 +30,11 @@ Assets/Tunnels/Cave/*_info.json
 
 # Purchased poplar (3DShaker, no resale): its FBX stays local, everything built from it may be committed
 Prefabs/Vegetation/Tree/GZ_Poplar/**/*.fbx
+
+# Purchased potato plants (3D Garden Plants, no redistribution of raw meshes/textures): FBX & source textures stay local
+Prefabs/Vegetation/Vegetables/Potato/**/*.fbx
+Prefabs/Vegetation/Vegetables/Potato/**/*.tif
+Prefabs/Vegetation/Vegetables/Potato/**/*.dds
 
 # Mud walls: model and texture sources stay local (staging/dirt_walls); the built .xob and .edds are committed
 Prefabs/Structures/DirtWall_01/**/*.fbx

@@ -2,12 +2,26 @@ GenericEntity {
  ID "5B39685BC578A7D1"
  components {
   MeshObject "{389D2CB3DD6BC6B1}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Bolani_Platter.xob"
+   Object "{9551519BA340F9DB}Assets/Props/Bamiyan/Bamiyan_Food_Bolani_Platter.xob"
   }
   RigidBody "{D607CB9C5E93DD0E}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{FBC2770252DFFA9B}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{253E56A0C0637A02}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ChutneyBowl.et" {
+   ID "53E8E49F27EBBBD9"
+   components {
+    Hierarchy "{A395A80AC8212D2D}" {
+    }
+   }
+   coords 0.165 0.0035 0.12
+   angles 0 40 0
   }
  }
 }

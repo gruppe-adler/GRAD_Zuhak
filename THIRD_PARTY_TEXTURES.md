@@ -58,7 +58,7 @@ Status as of **2026-12-02**.
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Mud_{BCR,NMO}` | `brown_mud_02` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Chalk_{BCR,NMO}` | `rock_boulder_dry` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Sediment_{BCR,NMO}` | `brown_mud_03` |
-| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Gravel_{BCR,NMO}` | `low_tide_rocks` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Gravel_{BCR,NMO}` (removed from the addon 2026-12-20, unused; copy in `shashpul_scratch\removed_old_caves2`) | `low_tide_rocks` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Sandstone_{BCR,NMO}` | `sandstone_cracks` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`, see `LICENSE.txt` there) | `Bamiyan_CorrugatedRust_{BCR,NMO}` | `corrugated_iron_02` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RustMetal_{BCR,NMO}` | `green_metal_rust` |
@@ -72,6 +72,8 @@ Status as of **2026-12-02**.
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RustCoarse_{BCR,NMO}` | `rust_coarse_01` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_Rubber_{BCR,NMO}` | `rubber_tiles` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_AshGround_{BCR,NMO}` | `asphalt_04` |
+| **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_ClayPlasterPale_BCR` (recoloured to pale loess; uses `Bamiyan_ClayPlaster_NMO`) | `clay_plaster` |
+| **Bamiyan food props** (`Assets/Props/Bamiyan/Textures/Baked`) | `Bamiyan_Food_*_{BCR,NMO}` (baked from high-poly models in `Docs/blender/props/food_v2`) | textures `macro_flour`, `rough_linen`, `gingham_check`, `metal_plate_02`, `rusty_metal_04`, `brown_mud_dry`, `burned_ground_01`, `clay_plaster`, `leather_white`, `brown_leather`, `wood_table_worn`; models `food_pomegranate_01`, `wooden_bowl_01`, `tea_set_01` (teapot), `brass_pan_01` (trays) |
 | **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `red_dirt_mud_01_diff_4k`, `red_dirt_mud_01_N` | `red_dirt_mud_01` |
 
 ---
@@ -85,6 +87,8 @@ Status as of **2026-12-02**.
 |---|---|---|
 | **`CitadelTower_01`** (`Prefabs/Structures/CitadelTower_01`) | `CitadelTower_01_WoodEnd_{BCR,NMO}` (sawn timber beam ends) | `TreeEnd002` |
 | **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `Bricks083_1K-JPG_Color_BCR`, `Bricks083_1K-JPG_NormalDX` | `Bricks083` |
+| **Tunnel rooms, window tarps** (`Assets/Tunnels/Rooms/Props/Textures`, planned: written by `Docs/blender/rooms_new/rn_install.py`, not installed yet) | `RoomProp_Plastic_{BCR,NMO}` (blue/grey tarp plastic; Color, Roughness and NormalDX of the 2K-JPG set re-packed to BCR / NMO, tinted in the emats) | `Plastic010` |
+| **Tunnel rooms, front screen films** (`Assets/Tunnels/Rooms/Props/Textures`, planned: written by `Docs/blender/rooms_new/rn_install.py`, not installed yet) | `RoomProp_Plastic{Blue,Grey,Clear}_BCR` (Plastic010 colour and roughness with the film colour baked in; dust laid on from the Color and Opacity maps of the overlay set, dusty spots matt; packed by `rn_pack_plastic.py`) | `Plastic010` + `SurfaceImperfections017` |
 
 ---
 
@@ -105,11 +109,13 @@ All files below were authored or baked in-house for this project (All Rights Res
 
 | Addon Path | Local Texture Stems | Origin & License Notes |
 |---|---|---|
-| `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Cairn_Marker_{BCR,NMO}`, `Bamiyan_CookingPot_StoneFire_{BCR,NMO}`, `Bamiyan_Field_WaterTrough_Stone_{BCR,NMO}`, `Bamiyan_Field_WovenBaskets_{BCR,NMO}`, `Bamiyan_Food_*_{BCR,NMO}` (`Ashak_Bowl`, `Bolani_Platter`, `DriedFruit_Nuts_Bowls`, `Kabuli_Pulao_Platter`, `Kebab_Skewers_Grill` + `_EM`, `Mantu_Steamer`, `Melons_And_Pomegranates`, `Naan_Stack`, `Tea_And_Sweets_Tray`, `Yogurt_And_Lassi_Jars`), `Bamiyan_Kiln_Lime_Dome_{BCR,NMO}`, `Bamiyan_Kiln_Pottery_Beehive_{BCR,NMO}`, `Bamiyan_Tandoor_Oven_{BCR,NMO}`, `Bamiyan_Ziyarat_{BCR,NMO}` | Baked in Blender 4.5 Cycles (`Docs/blender/props/`) from in-house sculpted high-poly meshes, procedural Cycles shaders, and the CC0 Poly Haven scans in `Assets/Props/Bamiyan/Textures` and `Assets/Tunnels/Cave/Textures` (`Cave_Sandstone`). |
+| `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Cairn_Marker_{BCR,NMO}`, `Bamiyan_CookingPot_StoneFire_{BCR,NMO}`, `Bamiyan_Field_WaterTrough_Stone_{BCR,NMO}`, `Bamiyan_Field_WovenBaskets_{BCR,NMO}`, `Bamiyan_Food_Kebab_Skewers_Grill_EM` (glow mask; the other food maps are in section 1), `Bamiyan_Kiln_Lime_Dome_{BCR,NMO}`, `Bamiyan_Kiln_Pottery_Beehive_{BCR,NMO}`, `Bamiyan_Tandoor_Oven_{NMO,MASK,DIRT}` (masks only, no photo texture), `Bamiyan_Ziyarat_{BCR,NMO}` | Baked in Blender 4.5 Cycles (`Docs/blender/props/`) from in-house sculpted high-poly meshes, procedural Cycles shaders, and the CC0 Poly Haven scans in `Assets/Props/Bamiyan/Textures` and `Assets/Tunnels/Cave/Textures` (`Cave_Sandstone`). |
 | `Assets/Props/Bamiyan/Textures` | `Bamiyan_Dirt_{BCR,NMO}` | Procedurally generated in-house in Blender 4.5 as a seamless 2K loess-dust heightfield + DirectX normal map (predates rule 2 in [AGENTS.md](AGENTS.md); used only as subtle secondary dust blend in baked props). |
 | `Assets/Tunnels/Cave`, `Assets/Structures/Castle3/{Data,Textures}`, `Prefabs/Rocks/{Cliffs,Debris,StairStones}`, `Prefabs/Structures/{CitadelTower_01,FarewellGate_01,Mosque_01,ZohakCastle_01}` | All `*_MASK`, `*_DirtMASK`, per-asset global `*_NMO`, `*_AO`, `*_Dirt_BCR`, `*_Flat_VFX`, `clay_multimat_MASK*`, `GZ_StairStones_NMO`, `GateLayer_DarkInterior_{BCR,NMO}` | Geometry masks, ambient occlusion, cavity, and surface-normal maps baked directly from our own 3D models in Blender (`Docs/blender/`). |
 | `Prefabs/Structures/FarewellGate_01` | `FarewellGate_01_Plaques_{BCR,NMO}` | 4K relief and calligraphy atlas rendered and composited in Blender (`Docs/blender/farewell_gate/make_textures.py`) over CC0 Poly Haven scans (`cracked_red_ground`, `beige_wall_001`) plus `MosqueLayer_Marble` (see Section 6). Persian and English text was drafted with Gemini. |
 | `Assets/Structures/Castle3/Textures`, `worlds/raw_textures`, `Prefabs/Rocks/StairStones/Earth/Data` | `lehm_albedo`, `lehm_normal`, `lehm3_albedo`, `lehm3_normal`, `lehm3_{albedo_co,normal_nml,roughness,AO,depth}`, `GZ_StairEarth_Ground_{BCR,NMO}` | Clay PBR textures generated in-house with Google Gemini (`GZ_StairEarth_Ground_*` is graded from `lehm3` and unused in the final `MatTerrainObject` blend). |
+| `Assets/Tunnels/Rooms` (planned, not installed yet) | `TT_Room_Alcove_{NMO,MASK,DIRT}`, `TT_Room_CliffDwelling_{NMO,MASK,DIRT}` | Baked in-house in Blender from the room meshes by `Docs/blender/rooms_new/rn_build.py` (normal map from a high mesh, ambient occlusion, layer mask, soot mask). They carry no photo texture; the rock layers they mask are the existing cliff layers in `Prefabs/Rocks/Cliffs/_Layers`. |
+| `Assets/Tunnels/TT/Data` (rooms rework pilot, installed 2026-12-22) | `TT_Room_Kitchen_{NMO,MASK}` | Baked in-house in Blender 4.5 from the room's own mesh by `Docs/blender/rooms_rework/rw_room.py` (global normal + cavity AO from a displaced high mesh; layer mask fresh earth / floor grit / soot). No photo texture of their own; the layers they mask are existing addon textures: `TT_Sup_Wall_{BCR,NMO}` (the tunnel earth, provenance row still missing, pre-existing gap), `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_Sand_{BCR,NMO}`. |
 | `Assets/Props/Commercial/SignPub_01/Data`, `Assets/ME_Sign/Billboard` | `shashpul_pubsigns`, `GZ_billboard` | Chalkboard menu sign and AfghanConnect billboard artwork generated in-house with Google Gemini. |
 | `Assets/Clutter/Rocks/Data` | `c_stones_sharp_small_01_red_{BCR,NMO}` | Red stone clutter PBR textures generated in-house. |
 | `.`, `worlds`, `worlds/Terrain/{.Data,.EditorData}` | `thumbnail`, `bamiyanhighway`, `gradzuhak`, `Terrain_*_{layer,normal,supertexture}` | In-house world overview maps, addon thumbnail, and Enfusion Workbench-baked terrain tile maps. |
@@ -137,6 +143,14 @@ All files below were authored or baked in-house for this project (All Rights Res
 
 ---
 
+## Purchased: 3D Garden Plants "Solanum tuberosum 01" (Potato Plants)
+
+| Addon Path | Local Texture Stems | License Notes |
+|---|---|---|
+| `Prefabs/Vegetation/Vegetables/Potato` | `GZ_Potato_Foliage_{BCR,NTC,A}` *(unified 2K atlas: leaves, flowers, calyx, stamens, stems; `GZ_Potato_01..06`)* | **3D Garden Plants User License Agreement** (non-exclusive, non-transferable, perpetual; No AI training). Permits compiled/packaged interactive game use where end-users cannot access raw 3D meshes or source textures. Raw source `.blend`, `.fbx`, and source textures are not in the repository (`.gitignore` excludes `Prefabs/Vegetation/Vegetables/Potato/**/*.{fbx,tif,dds}`); only compiled `.xob`/`.edds` game assets are committed. |
+
+---
+
 ## 6. Unknown Upstream Scan IDs (To Be Filled In)
 
 The following pre-existing sets were imported into the repository before source tracking was added, so their exact upstream scan slugs are not recorded in the repository or conversation logs:
@@ -147,3 +161,12 @@ The following pre-existing sets were imported into the repository before source 
 | `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_StoneDark_{BCR,NMO}` | 4K stone layers used on `CitadelTower_01` base and `GZ_StairStone_*`, imported prior to `Prefabs/Rocks/Cliffs/_Layers/layers.json`. `DirtWallLayer_Stone_BCR` (`Prefabs/Structures/DirtWall_01/_Layers`) is a recolour of `CliffLayer_StoneDark_BCR`, and the dirt walls use `CliffLayer_StoneDark_NMO` by GUID. |
 | `Assets/Structures/Irrigation/Graben/Data` | `Graben_Lehm_{BCR,NMO}` | Repacked by `Docs/blender/graben_export.py` from external `GRABEN_Lehm_{diff,rough,nor_dx,ao}_2k.jpg` files (Poly Haven filename convention, likely CC0, exact slug unrecorded). |
 | `Prefabs/Structures/Infrastructure/Power/Powerlines/GZ_Connector` | `metal_bc`, `metal_n`, `porcelain_bc`, `porcelain_n` | Imported alongside `old_electrical_connector2.fbx` (`WroughtIron.emat` uses `metal_bc`/`metal_n`; `porcelain_*` is unused by `Porcelain.emat`). |
+
+---
+
+## 7. Audio (not textures, recorded here until there is an audio record)
+
+| Addon Path | Files | Source / License |
+|---|---|---|
+| `Sounds/Tunnels/Collapse/Samples` | `GZ_Tunnel_Collapse_Rumble_01..04.wav` (used by `GZ_Tunnel_Collapse.acp`) | **ElevenLabs** (AI sound effects generator; user 2026-12-22). Generated and supplied by the user on 2026-12-22 as downloads named `exploding_rumble,_sh_#3-1797956819114.wav` (01), `#4-1797956855031` (02), `#3-1797956855029` (03), `#2-1797956855028` (04); Changed here: stereo averaged to mono (3D one-shot), level-matched to about -23 dBFS RMS (gain -0.6 / +2.7 / +3.3 / +7.0 dB). Check the ElevenLabs plan's commercial / redistribution terms of the account that generated them before publishing. |
+| `Sounds/Tunnels/Collapse/Samples` | `GZ_Tunnel_Trickle_01..02.wav` (used by `GZ_Tunnel_Trickle.acp`) | **ElevenLabs** (AI sound effects generator; user 2026-12-22). Supplied by the user on 2026-12-22 as `trickling_debris_aft_#1-1797959287350.wav` (01) and `#2-1797959287351.wav` (02). Changed here: the explosion at the start cut off (01 from 2.0 s, 02 from 2.8 s), 5 s kept with 0.12 s fade-in and 0.8 s fade-out, stereo averaged to mono, levelled to about -28 dBFS RMS. Same licence check as above. |

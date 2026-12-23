@@ -28,7 +28,7 @@ class GZ_TunnelSplineKind
 //! the tunnel reaches the point. Left blank (Any, no prefab): the generator picks as usual. Does nothing in game.
 class GZ_TunnelSplinePointData : ShapePointDataScriptBase
 {
-	[Attribute("", UIWidgets.ResourcePickerThumbnail, "This exact piece here: a tunnel piece prefab of the generator's kit (e.g. Prefabs/Tunnels/TT/TT_Room.et). Empty: by the kind below", "et")]
+	[Attribute("", UIWidgets.ResourcePickerThumbnail, "This exact piece here: a tunnel piece prefab of the generator's kit (e.g. Prefabs/Tunnels/Rooms/Room.et). Empty: by the kind below", "et")]
 	ResourceName m_sPiece;
 
 	[Attribute("0", UIWidgets.ComboBox, "The kind of piece here, when no exact piece is set", "", { ParamEnum("Any (random, as usual)", "0"), ParamEnum("Straight", "1"), ParamEnum("Wide straight", "2"), ParamEnum("Narrow straight", "3"), ParamEnum("Turn", "4"), ParamEnum("Dogleg", "5"), ParamEnum("Slope", "6"), ParamEnum("Junction", "7"), ParamEnum("Room", "8"), ParamEnum("Dead end", "9"), ParamEnum("Entry", "10") })]

@@ -51,6 +51,9 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	// prefabs' setting) nothing is flagged in the editor, and in play every piece of the kit is flagged by the camera's depth
 	// (m_bDynamic, FLAG_ONLY_UNDERGROUND above)
 	protected bool m_bDynamic;
+	// true (as before): Keep Rendered flags the editor's entities too. false: in play mode only. Added 2026-12-22 as a
+	// suspect for that day's Workbench crashes; not the cause (see GZ_Play), so it stays on
+	static const bool FLAG_IN_EDITOR = true;
 	static const float UNDER_ON = 0.5;
 	static const int UNDER_HOLD_MS = 3000;
 	protected static bool s_bUnder;
@@ -110,6 +113,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected vector m_vOrigin;
 	protected vector m_vMins;
 	protected vector m_vMaxs;
+	protected float m_fReachSq;				// squared distance from the origin to the farthest corner of the bounds (+ margin): DarknessAt's quick test
+	protected static const float DARK_MARGIN = 0.3;	// metres around the bounds: a point on a joint counts for both pieces
 	protected static GZ_TunnelExposureComponent s_LastPiece;     // the piece the camera was in last: checked first
 	protected static float s_fDark;
 	protected static int s_iNextScan;
@@ -123,7 +128,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 
 	// A small, completely black probe carried by every soldier underground (EoH's fix for the "blue ghost"): the walls
 	// take no sky light by material, characters can't, and whatever reaches them the held exposure would blow up
-	protected static const ResourceName MAN_PROBE = "{BB22F0555C450BAA}Prefabs/Tunnels/TT/TT_ManProbe.et";
+	protected static const ResourceName MAN_PROBE = "{BB22F0555C450BAA}Prefabs/Tunnels/Probes/ManProbe.et";
 	protected static ref array<IEntity> s_aProbeMen;
 	protected static ref array<IEntity> s_aManProbes;
 	protected static ref Resource s_ManProbeRes;
@@ -151,13 +156,13 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	{
 		// The cull flag works in the editor view too (the exposure hold below does not)
 		ArmaReforgerScripted running = GetGame();
-		bool playing = running && running.InPlayMode();
+		bool playing = GZ_Play.In(owner);
 		m_bDynamic = playing && FLAG_ONLY_UNDERGROUND && !m_bKeepRendered;
 		if (m_bKeepRendered || m_bDynamic)
 		{
 			if (m_bDynamic)
 				m_bKept = false;		// KeepUpdate hands the flag out while the camera is under the terrain
-			else if (!PLAY_WITHOUT_FLAG || !playing)
+			else if ((!PLAY_WITHOUT_FLAG || !playing) && (playing || FLAG_IN_EDITOR))
 				owner.SetFlags(EntityFlags.FEATURE, false);
 
 			WatchFlag();
@@ -167,7 +172,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			ReportEditorFlag(owner);
 
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !game.InPlayMode() || System.IsConsoleApp() || !m_bExposureControl)
+		if (!game || !GZ_Play.In(owner) || System.IsConsoleApp() || !m_bExposureControl)
 			return;
 
 		if (!s_aPieces)
@@ -180,6 +185,20 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		s_aPieces.Insert(this);
 		m_vOrigin = owner.GetOrigin();
 		owner.GetBounds(m_vMins, m_vMaxs);
+		float reach = 0;
+		for (int c = 0; c < 8; c++)
+		{
+			vector corner = Vector(m_vMins[0], m_vMins[1], m_vMins[2]);
+			if (c & 1)
+				corner[0] = m_vMaxs[0];
+			if (c & 2)
+				corner[1] = m_vMaxs[1];
+			if (c & 4)
+				corner[2] = m_vMaxs[2];
+			reach = Math.Max(reach, corner.Length());
+		}
+		reach += DARK_MARGIN + 1;
+		m_fReachSq = reach * reach;
 		s_fGain = Math.Clamp(m_fTunnelGain, 0.0005, 2);
 		RegisterDiag();
 	}
@@ -207,7 +226,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected void WatchFlag()
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !game.InPlayMode() || System.IsConsoleApp())
+		if (!game || !GZ_Play.In(GetOwner()) || System.IsConsoleApp())
 			return;
 
 		if (!s_aKeep)
@@ -296,7 +315,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	//! Every frame, but does nothing unless a switch is on
 	protected static void ForceTick()
 	{
-		if (!s_aKeep || (!s_bForceUpdate && !s_bForceShow))
+		if (!s_aKeep || (!s_bForceUpdate && !s_bForceShow) || GZ_Play.Gone())
 			return;
 
 		ArmaReforgerScripted game = GetGame();
@@ -383,6 +402,69 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Measuring what the no-cull flag costs, in play mode (net API handler GZ_WB_TunnelFlag). 0: as the prefabs say. 1: every
+	//! piece flagged only while the camera is under the terrain, as if Keep Rendered were off everywhere. 2: no piece has the
+	//! flag. 3: no flag and not drawn at all, with its children (the most there is to gain). Back to 0 when Play ends
+	protected static int s_iTestMode;
+
+	static int GetTestMode()
+	{
+		return s_iTestMode;
+	}
+
+	static void SetTestMode(int mode)
+	{
+		if (!s_aKeep || GZ_Play.Gone() || mode < 0 || mode > 3)
+			return;
+
+		int before = s_iTestMode;
+		s_iTestMode = mode;
+		foreach (GZ_TunnelExposureComponent piece : s_aKeep)
+		{
+			if (!piece || !piece.GetOwner())
+				continue;
+
+			IEntity owner = piece.GetOwner();
+			if (mode == 3)
+				owner.ClearFlags(EntityFlags.VISIBLE, true);
+			else if (before == 3)
+				owner.SetFlags(EntityFlags.VISIBLE, true);
+
+			bool flag = false;
+			if (mode == 1 || (mode == 0 && piece.m_bDynamic))
+				flag = s_bUnder;
+			else if (mode == 0)
+				flag = true;
+
+			piece.SetKept(flag);
+		}
+
+		Print(string.Format("GZ_TunnelKeep: test mode %1 (0 as the prefabs, 1 flag only underground, 2 no flag, 3 not drawn), was %2", mode, before));
+	}
+
+	//! Counted now: the pieces, how many have the flag, how many the engine drew last frame
+	static void CountPieces(out int all, out int flagged, out int drawn)
+	{
+		all = 0;
+		flagged = 0;
+		drawn = 0;
+		if (!s_aKeep || GZ_Play.Gone())
+			return;
+
+		foreach (GZ_TunnelExposureComponent piece : s_aKeep)
+		{
+			if (!piece || !piece.GetOwner())
+				continue;
+
+			all++;
+			if (EngineHasFlag(piece.GetOwner()))
+				flagged++;
+			if (piece.GetOwner().IsRendered())
+				drawn++;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A diag slider's value; one outside its range (the menu has handed out -248 for a 0..300 slider) is put back to the default
 	protected static int SliderValue(int id, int low, int high, int fallback)
 	{
@@ -406,7 +488,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected static void KeepTick()
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !s_aKeep || PLAY_WITHOUT_FLAG)
+		if (!game || !s_aKeep || PLAY_WITHOUT_FLAG || GZ_Play.Gone())
 			return;
 
 		BaseWorld world = game.GetWorld();
@@ -706,13 +788,16 @@ class GZ_TunnelExposureComponent : ScriptComponent
 				pieces.Insert(each);
 		}
 
+		if (s_iTestMode >= 2)
+			return;
+
 		if (s_iKeepCap >= CAP_ALL)
 		{
 			// every piece flagged while the camera is under the terrain, none above it (FLAG_ONLY_UNDERGROUND)
 			foreach (GZ_TunnelExposureComponent whole : pieces)
 			{
 				// a piece with the checkbox on stays flagged whatever the camera does
-				if (whole.m_bDynamic && whole.m_bKept != s_bUnder && !s_bFeatureOff)
+				if ((whole.m_bDynamic || s_iTestMode == 1) && whole.m_bKept != s_bUnder && !s_bFeatureOff)
 					whole.SetKept(s_bUnder);
 			}
 
@@ -1112,7 +1197,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected static void CheckFlags()
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !s_aKeep)
+		if (!game || !s_aKeep || GZ_Play.Gone())
 			return;
 
 		BaseWorld world = game.GetWorld();
@@ -1335,9 +1420,98 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		s_bDiagTorchOff = DiagMenu.GetBool(DIAG_TORCH_OFF);
 	}
 
+
 	//------------------------------------------------------------------------------------------------
+	//! The world is about to be torn down (GZ_TunnelPlayHook: the game's OnBeforeWorldCleanup and OnGameEnd), while its
+	//! entities still exist. Empties every static list. Found 2026-12-22: when Play stops, the play world's pieces are freed
+	//! without OnDelete, so s_aKeep kept 187 dead pieces; the next delete of any tunnel piece (Rebuild TT deletes every
+	//! piece it measures) or the next Play then read freed memory and the Workbench crashed.
+	//! worldGone: the world is already freed (GZ_Play.Forget after Play stopped); its probe and light entities are only let go then
+	static void ForgetWorld(bool worldGone = false)
+	{
+		int keep = 0;
+		if (s_aKeep)
+			keep = s_aKeep.Count();
+
+		int pieces = 0;
+		if (s_aPieces)
+			pieces = s_aPieces.Count();
+
+		if (s_KeepGame)
+		{
+			s_KeepGame.GetCallqueue().Remove(CheckFlags);
+			s_KeepGame.GetCallqueue().Remove(ForceTick);
+			s_KeepGame.GetCallqueue().Remove(KeepTick);
+		}
+
+		ArmaReforgerScripted game = GetGame();
+		if (game)
+			game.GetCallqueue().Remove(Expose);
+
+		if (worldGone)
+		{
+			if (s_aManProbes)
+				s_aManProbes.Clear();
+			if (s_aProbeMen)
+				s_aProbeMen.Clear();
+			s_Spill = null;
+			s_Beam = null;
+		}
+		else
+		{
+			DropManProbes();
+			DropTorchLights();
+		}
+
+		s_aKeep = null;
+		s_aPieces = null;
+		s_aProbesFound = null;
+		s_LastPiece = null;
+		s_KeepGame = null;
+		s_iTestMode = 0;
+		s_bLinksDirty = true;
+		s_bTorchOn = false;
+		if (keep > 0 || pieces > 0)
+			Print(string.Format("GZ_TunnelKeep: world cleanup: forgot %1 flagged and %2 exposure pieces", keep, pieces));
+	}
+
+#ifdef WORKBENCH
+	//------------------------------------------------------------------------------------------------
+	//! A K_Shaft deleted in the editor takes its shaft and head along (GZ_KarezShaft); every other piece: nothing. Part of the
+	//! editor's delete action. Not while a world is unloaded or an undo runs: that brings back or takes away the parts itself
+	override void _WB_OnDelete(IEntity owner, IEntitySource src)
+	{
+		super._WB_OnDelete(owner, src);
+		GenericEntity generic = GenericEntity.Cast(owner);
+		if (!generic || !src)
+			return;
+
+		WorldEditorAPI api = generic._WB_GetEditorAPI();
+		if (!api || api.UndoOrRedoIsRestoring() || !api.IsDoingEditAction() || api.IsPrefabEditMode())
+			return;
+
+		GZ_KarezShaft.Deleted(api, owner);
+	}
+#endif
+
+	//------------------------------------------------------------------------------------------------
+	protected static int s_iEditorDeleted;
+
 	override void OnDelete(IEntity owner)
 	{
+		// The lists below are filled in play mode only. An editor entity is never in them; leave them alone then
+		if (!GZ_Play.In(owner))
+		{
+			// Engine fault (2026-12-22, see GZ_EditorPark): every Building with UndergroundStructure deleted in the World
+			// Editor damages the Workbench's memory, and after enough of them the next Play crashes. Our tools park their
+			// own previews; pieces deleted by hand, by undo or by a generator still count
+			s_iEditorDeleted++;
+			if (s_iEditorDeleted == 50 || s_iEditorDeleted % 200 == 0)
+				Print(string.Format("GZ_TunnelKeep: %1 tunnel pieces deleted in the World Editor in this session. Deleting underground buildings damages the Workbench's memory (engine fault): save and restart the Workbench before Play", s_iEditorDeleted), LogLevel.WARNING);
+
+			return;
+		}
+
 		if (s_aKeep)
 		{
 			s_aKeep.RemoveItem(this);
@@ -1571,7 +1745,9 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	//! 1 inside this piece, 0 outside it; in an entrance, by how deep under the ground
 	protected float DarknessAt(vector pos, BaseWorld world)
 	{
-		if (vector.DistanceSq(m_vOrigin, pos) > 400)
+		// was a fixed 20 m: the big cave shells, rooms and lamp doglegs reach past it, and players near their far ends (the
+		// joints) lost the black man probe and looked foggy (user 2026-12-22)
+		if (vector.DistanceSq(m_vOrigin, pos) > m_fReachSq)
 			return 0;
 
 		IEntity owner = GetOwner();
@@ -1581,7 +1757,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		vector local = owner.CoordToLocal(pos);
 		for (int i = 0; i < 3; i++)
 		{
-			if (local[i] < m_vMins[i] || local[i] > m_vMaxs[i])
+			if (local[i] < m_vMins[i] - DARK_MARGIN || local[i] > m_vMaxs[i] + DARK_MARGIN)
 				return 0;
 		}
 
@@ -1597,7 +1773,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected static void Expose()
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (!game || !s_aPieces)
+		if (!game || !s_aPieces || GZ_Play.Gone())
 			return;
 
 		BaseWorld world = game.GetWorld();

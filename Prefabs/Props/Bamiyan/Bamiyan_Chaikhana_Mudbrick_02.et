@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "48CD845891F7A5EA"
+ components {
+  MeshObject "{7B496A1ED1F4DB9A}" {
+   Object "{0935C8CE89D85808}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_02.xob"
+  }
+  RigidBody "{93E16D8953929CA4}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

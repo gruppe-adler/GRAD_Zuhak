@@ -196,11 +196,16 @@ def blender_main():
 
 def install():
     import shutil, re
+    # TS_CABLES=1 puts the built-in cable models back (2026-12-21: off by default, the wire generator hangs the
+    # lines at runtime instead; see Docs/Handoff_Mistral_2026-12-21_wires.md)
+    cables = os.environ.get('TS_CABLES') == '1'
     t = {'__name__': 'ts_install', '__file__': os.path.join(HERE, 'ts_install.py')}
     exec(compile(open(t['__file__'], encoding='utf-8').read(), t['__file__'], 'exec'), t)
     plan = json.load(open(PLAN))
     ADDON, ASSETS, guid, write = t['ADDON'], t['ASSETS'], t['guid'], t['write']
     for name, info in plan['models'].items():
+        if not cables and name.startswith('TT_Sup_Wire'):
+            continue                        # no built-in cable models any more
         path = os.path.join(ASSETS, name + '.xob.meta')
         text = t['xob_meta'](name, info)
         if os.path.exists(path):
@@ -226,7 +231,10 @@ def install():
                    '     AssignedMaterial "%s"' % wall, '    }', '   }', '  }', ' }', ' {']
             # cable and detail straight into the prefab: as prefabs of their own the generator's catalog would try each
             # TT_..._Straight / Turn... as a piece and warn that it has no openings
-            for kind in ('WireL' if left else 'Wire', 'Detail'):
+            kinds = ['Detail']
+            if cables:
+                kinds.insert(0, 'WireL' if left else 'Wire')
+            for kind in kinds:
                 key = kind.lower()
                 out += ['  GenericEntity {', '   ID "%s"' % guid(name + '.' + key), '   components {',
                         '    MeshObject "{%s}" {' % guid(name + '.' + key + '.mesh'),
@@ -243,7 +251,7 @@ def install():
                     yaw = (yaw + 360.0) % 360.0 - 180.0           # +180, kept within -180 .. 180
                 out += t['child'](name, key, t['pref'](frame), coords=(x, z, y), yaw=round(yaw, 2) if abs(yaw) > 0.01 else None)
             out += [' }', '}', '']
-            rel = 'Prefabs/Tunnels/TT/Support/Pieces/%s.et' % name
+            rel = 'Prefabs/Tunnels/Support/Pieces/%s.et' % name
             write(os.path.join(folder, name + '.et'), NL.join(out))
             write(os.path.join(folder, name + '.et.meta'), t['meta'](rel, 'EntityTemplateResourceClass'), keep=True)
         print('piece', piece, len(spec['frames']), 'frames')

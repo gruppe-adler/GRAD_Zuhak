@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6FE309A1917A550E"
+ components {
+  MeshObject "{EE8FF63E4BF60675}" {
+   Object "{4231053C32D23B58}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Crimson.xob"
+  }
+  RigidBody "{39CBA89AD9CA9005}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

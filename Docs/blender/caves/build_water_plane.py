@@ -1,5 +1,5 @@
 """Builds Assets/Tunnels/Cave/TT_Cave_WaterPlane.fbx: a 1x1 m water mesh (no collider).
-- One plane at z = 0: material slot TT_WaterSurface (assign {225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat)
+- Two planes: z = 0 slot TT_WaterSurface (TT_Cave_Water.emat: colour), z = 0.01 slot TT_WaterFlow (UndergroundWater.emat: flowing refraction)
 Scale the prefab in X/Z in Workbench to fit any pool, puddle, or flooded passage.
 """
 import os
@@ -10,6 +10,7 @@ ADDON = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT_FBX = os.path.join(ADDON, "Assets", "Tunnels", "Cave", "TT_Cave_WaterPlane.fbx")
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+FLOW_Z = 0.01         # the flowing layer over the coloured one
 
 bm = bmesh.new()
 uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -26,7 +27,8 @@ def add_quad(z, mat_idx):
     for loop, uv in zip(f.loops, uvs):
         loop[uv_layer].uv = uv
 
-add_quad(0.0, 0)      # UndergroundWater.emat
+add_quad(0.0, 0)      # TT_WaterSurface: the colour (TT_Cave_Water.emat, still, AlphaBlend)
+add_quad(FLOW_Z, 1)   # TT_WaterFlow, 1 cm above: the flowing refraction (UndergroundWater.emat, MatRiver), user 2026-12-22: "both layers"
 
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
 me = bpy.data.meshes.new("TT_Cave_WaterPlane_LOD0")
@@ -34,6 +36,7 @@ bm.to_mesh(me)
 bm.free()
 
 me.materials.append(bpy.data.materials.new("TT_WaterSurface"))
+me.materials.append(bpy.data.materials.new("TT_WaterFlow"))
 
 obj = bpy.data.objects.new("TT_Cave_WaterPlane_LOD0", me)
 bpy.context.scene.collection.objects.link(obj)

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "84FDB2A21B5E444B"
+ components {
+  MeshObject "{86022041C1917FAA}" {
+   Object "{9820FD16FC4EDADF}Assets/Props/Bamiyan/Bamiyan_Chaikhana_LowTable.xob"
+  }
+  RigidBody "{E1B2FB7AF6A63557}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

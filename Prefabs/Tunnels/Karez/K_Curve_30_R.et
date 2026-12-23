@@ -1,0 +1,32 @@
+Building {
+ ID "17A95771BAAAD041"
+ UndergroundStructure 1
+ components {
+  MeshObject "{74F0DDF3FEF5FF17}" {
+   Object "{E66C1E13E7F9C77A}Assets/Tunnels/Karez/K_Curve_30_R.xob"
+  }
+  RigidBody "{226E365D4F65DFF2}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{56CB773F5D2290B6}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "D85CC82D4C5D5197"
+   coords 0 0.75 2
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "9DCEBC5BF6385FBA"
+     Box BoundingVolume "{A1668B8ABB958252}" {
+      Size 4.2 2.5 4.8
+     }
+    }
+   }
+  }
+ }
+}

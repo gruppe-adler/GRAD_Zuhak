@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "BB108053E9FB2D21"
+ components {
+  MeshObject "{38E775EA9F4582D2}" {
+   Object "{430F7C66803E2398}Assets/Props/Bamiyan/Bamiyan_Food_Prop_KebabSkewer_02.xob"
+  }
+  RigidBody "{96D79A3454802C49}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

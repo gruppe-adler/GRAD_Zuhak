@@ -1,0 +1,295 @@
+Building {
+ ID "E893D964C90C3B3B"
+ UndergroundStructure 1
+ components {
+  MeshObject "{75C2999A83DC51CF}" {
+   Object "{C599C30381E0F39E}Assets/Tunnels/Karez/K_Outlet.xob"
+   Materials {
+    MaterialAssignClass "{1DCB9209DDE6100B}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{C8C934FB8ABE7827}Assets/Tunnels/Karez/Data/K_Outlet_Sandstone.emat"
+    }
+    MaterialAssignClass "{CE646C85F0675047}" {
+     SourceMaterial "TT_KarezBed"
+     AssignedMaterial "{C8C934FB8ABE7827}Assets/Tunnels/Karez/Data/K_Outlet_Sandstone.emat"
+    }
+   }
+  }
+  RigidBody "{C851343BB170F095}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{61A4CD3E6E317219}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "8A094C62DF05EC8B"
+   coords 0 0.85 0.85
+   LVReflectionBrightness -2
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -2
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D660ECE9497CB0BF"
+     Box BoundingVolume "{5EDE77E48436A3F1}" {
+      Size 3.2 3.1 1.5
+     }
+     BoxLerp 0.40
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "47967A71FDC7E34E"
+   coords 0 0.85 1.65
+   LVReflectionBrightness -5
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -5
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "8AFCA976AEF7A4A8"
+     Box BoundingVolume "{222E57AF406D5E20}" {
+      Size 3.2 3.1 1.7
+     }
+     BoxLerp 0.40
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "6AB004818B2CF464"
+   coords 0 0.85 2.65
+   LVReflectionBrightness -9
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -9
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "DB5B31C01B795186"
+     Box BoundingVolume "{FA3F51783E7CEFFC}" {
+      Size 3.2 3.1 1.9
+     }
+     BoxLerp 0.40
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "6F8D22E9859E39A0"
+   coords 0 0.85 7
+   LVReflectionBrightness -14
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -14
+   DiffuseColor 1 1 1 1
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "FAA77B2F88DD6696"
+     Box BoundingVolume "{90148B459BA88003}" {
+      Size 3.2 3.1 8.4
+     }
+     BoxLerp 0.40
+    }
+   }
+  }
+  GenericEntity : "{5DADEB0222B2C410}Prefabs/Rocks/Cliffs/Cliff_Karez_Sandstone.et" {
+   ID "81575A165FC6C21A"
+   components {
+    Hierarchy "{15E76B42DAF97038}" {
+    }
+   }
+   coords 2.039 -1.394 0.142
+   angles 0 18.00 0
+  }
+  GenericEntity {
+   ID "1AC5AE487A17FD9C"
+   components {
+    MeshObject "{F3355C40B253AF48}" {
+     Object "{AC13D288C102B8A7}Assets/Tunnels/Karez/K_Outlet_Bed.xob"
+    Materials {
+     MaterialAssignClass "{33B69E2D1AA7BA2C}" {
+      SourceMaterial "TT_OutletSand"
+      AssignedMaterial "{FE6CE6ACE2F163ED}Assets/Tunnels/Karez/Data/K_Outlet_Bed_Sandstone.emat"
+     }
+    }
+    }
+    Hierarchy "{8F64FE776EF0EA3A}" {
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{40EC15DE74D94C83}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_Sandstone.et" {
+   ID "8B83A2753C2557AC"
+   components {
+    Hierarchy "{B06F3415365A7E29}" {
+    }
+   }
+   coords -0.905 -0.088 -1.328
+   angles 0 110.43 0
+   scale 1.798
+  }
+  GenericEntity : "{569EA28C391DE541}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_Sandstone.et" {
+   ID "196EBD58553C0666"
+   components {
+    Hierarchy "{253D0D57151295FD}" {
+    }
+   }
+   coords 1.511 -0.254 -4.439
+   angles 0 79.57 0
+   scale 3.415
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "B340F4D1AE409CE7"
+   components {
+    Hierarchy "{3DCBC2DE5DC9B9A4}" {
+    }
+   }
+   coords 1.400 -0.229 -4.006
+   angles 0 184.55 0
+   scale 2.196
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "2BB5725F1ECA3F87"
+   components {
+    Hierarchy "{8910AA780966C4A6}" {
+    }
+   }
+   coords -1.343 -0.269 -2.415
+   angles 0 12.71 0
+   scale 1.125
+  }
+  GenericEntity : "{EB8ACED1DDA088C9}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_Sandstone.et" {
+   ID "93658D5DE98DAD67"
+   components {
+    Hierarchy "{3E6AE4D0C09B5600}" {
+    }
+   }
+   coords 0.598 -0.094 -1.697
+   angles 0 113.18 0
+   scale 1.594
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "E6A0399D5A25684F"
+   components {
+    Hierarchy "{3574F87201DB94F7}" {
+    }
+   }
+   coords 1.681 -0.305 -6.111
+   angles 0 58.89 0
+   scale 1.343
+  }
+  GenericEntity : "{40EC15DE74D94C83}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_Sandstone.et" {
+   ID "53A09B7D0D14D91C"
+   components {
+    Hierarchy "{E5DF929993D109C6}" {
+    }
+   }
+   coords -1.231 -0.214 -2.046
+   angles 0 29.64 0
+   scale 1.324
+  }
+  GenericEntity : "{569EA28C391DE541}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_Sandstone.et" {
+   ID "9A2E3F3FE43B73C4"
+   components {
+    Hierarchy "{44F989F568537109}" {
+    }
+   }
+   coords 1.876 -0.214 -4.171
+   angles 0 119.09 0
+   scale 1.669
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "266A4E18A280A70C"
+   components {
+    Hierarchy "{EF8FF8223F09BA49}" {
+    }
+   }
+   coords 1.260 -0.315 -5.127
+   angles 0 196.37 0
+   scale 3.792
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "6D8605B76276320A"
+   components {
+    Hierarchy "{80ADD59772985DF8}" {
+    }
+   }
+   coords 0.541 -0.066 -1.363
+   angles 0 351.00 0
+   scale 1.392
+  }
+  GenericEntity : "{EB8ACED1DDA088C9}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_Sandstone.et" {
+   ID "BDCF54AB0CB0DED4"
+   components {
+    Hierarchy "{F2723A0180D8C9A7}" {
+    }
+   }
+   coords -1.651 -0.293 -6.281
+   angles 0 350.54 0
+   scale 0.648
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "C43B0F6DA456B09D"
+   components {
+    Hierarchy "{37CD31FA737F00FC}" {
+    }
+   }
+   coords 0.729 -0.118 -2.012
+   angles 0 124.61 0
+   scale 1.574
+  }
+  GenericEntity : "{40EC15DE74D94C83}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_Sandstone.et" {
+   ID "56F48E1162807DF7"
+   components {
+    Hierarchy "{F0BD8FE045E7CE4C}" {
+    }
+   }
+   coords -0.763 -0.062 -1.046
+   angles 0 95.15 0
+   scale 1.145
+  }
+  GenericEntity : "{569EA28C391DE541}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C_Sandstone.et" {
+   ID "C7B853AF9CD94FAC"
+   components {
+    Hierarchy "{2E2FD494F9B7D2AB}" {
+    }
+   }
+   coords 1.442 -0.369 -3.475
+   angles 0 77.74 0
+   scale 1.472
+  }
+  GenericEntity : "{686E953BE39A0E1F}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_B_Sandstone.et" {
+   ID "32740B49B62F9484"
+   components {
+    Hierarchy "{27D91E114A857EDD}" {
+    }
+   }
+   coords -1.117 -0.291 -6.010
+   angles 0 151.83 0
+   scale 0.908
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "DC4CB437C763CE32"
+   components {
+    Hierarchy "{548D6B940A384B48}" {
+    }
+   }
+   coords 1.028 -0.222 -4.238
+   angles 0 345.82 0
+   scale 3.410
+  }
+  GenericEntity : "{EB8ACED1DDA088C9}Prefabs/Rocks/Debris/Rock_Debris_DesertStone_Sandstone.et" {
+   ID "3544FD32D3076374"
+   components {
+    Hierarchy "{A9EE38AD8549F99C}" {
+    }
+   }
+   coords -1.862 -0.240 -4.897
+   angles 0 39.04 0
+   scale 1.235
+  }
+ }
+}

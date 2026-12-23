@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "47F084B484510ACD"
+ components {
+  MeshObject "{471D3E321643DA20}" {
+   Object "{F7C1C08041E300C6}Assets/Tunnels/Cave/Islands/TT_Island_I3.xob"
+  }
+  RigidBody "{8E01FBD7A132ADF9}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

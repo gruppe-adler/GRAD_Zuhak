@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "7D556943B66BB589"
+ components {
+  MeshObject "{01769C910F3402CE}" {
+   Object "{34C174B9918D6F68}Assets/Props/Bamiyan/Bamiyan_Food_Prop_SweetsDish.xob"
+  }
+  RigidBody "{CBAF3E7F388B29C4}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

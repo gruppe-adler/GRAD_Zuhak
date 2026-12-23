@@ -54,3 +54,15 @@ each variant from the candidate list `SIZES`, and requires the view straight out
 
 If a cliff loses a material slot between two builds, delete its old `.fbx` and `.xob` before the assets step (keep the
 `.meta`), or Workbench opens a modal dialog.
+
+## To do (user, 2026-12-22): improve the entry tunnels
+
+Seen in game (crawl entry, screenshot 2026-12-22): the mouth reads as nested frames, not as one dug passage: a big flat
+trapezoid funnel cut into the cliff, a step, a rounded-rect ring, then the kit's tunnel ring with a pale lip. The funnel's
+side walls are large flat planes with stretched, blurry texture and straight creases at the corners; the floor is a smooth
+ramp with stretched streaks; the cut is symmetric.
+
+Direction (as for the dwelling cliff, `Docs/blender/cliffs/prep_dwelling_cliff.py`): one continuous carve whose cross
+section narrows gradually into the kit ring; rounded and irregular (relief after the remesh, then smoothing); the kit ring
+hidden behind a rock rim (cliff opening slightly smaller than the ring); a protected zone round the mouth in the importer;
+the cliff's own UV and bake. Check with rays from outside that no shell or lining shows. Not started.

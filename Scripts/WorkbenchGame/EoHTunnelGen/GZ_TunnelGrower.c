@@ -352,9 +352,9 @@ class GZ_TunnelGrower
 	protected ref array<int> m_aRooms = {};
 	protected bool m_bDeadEndRoom;		// while a room is being put at a dead end: its other openings are closed off
 	protected ref array<int> m_aEntrancePieces = {};
-	protected int m_aCap[3];
-	protected int m_aDoorway[3];
-	protected int m_aMask[3];
+	protected int m_aCap[5];		// per opening size (GZ_TunnelSize S, C, P, -, K); the doorframe size D has none
+	protected int m_aDoorway[5];
+	protected int m_aMask[5];
 	protected int m_iDoorCap = -1;
 
 	// Splines to follow (none: grow freely, as always)
@@ -382,7 +382,7 @@ class GZ_TunnelGrower
 		m_Set = settings;
 		m_Api = api;
 		m_aObstacles = obstacles;
-		for (int s = 0; s < 3; s++)
+		for (int s = 0; s < 5; s++)
 		{
 			m_aCap[s] = -1;
 			m_aDoorway[s] = -1;
@@ -391,6 +391,9 @@ class GZ_TunnelGrower
 
 		foreach (int index, GZ_TunnelPieceDef piece : m_Catalog.m_aPieces)
 		{
+			// karez pieces (size K) take part like every other size (user 2026-12-22): they join only K openings, so a karez run
+			// grows only from a karez piece, and Trans_K_C (a transition, weight 0) is placed by hand. No _Sup variants: never timbered
+
 			switch (piece.m_iKind)
 			{
 				case GZ_TunnelKind.ROOM:
@@ -409,12 +412,16 @@ class GZ_TunnelGrower
 				}
 				case GZ_TunnelKind.CAP:
 				{
-					m_aCap[piece.m_iSize] = index;
+					if (PerSize(piece.m_iSize))
+						m_aCap[piece.m_iSize] = index;
+
 					break;
 				}
 				case GZ_TunnelKind.DOORWAY:
 				{
-					m_aDoorway[piece.m_iSize] = index;
+					if (PerSize(piece.m_iSize))
+						m_aDoorway[piece.m_iSize] = index;
+
 					break;
 				}
 				case GZ_TunnelKind.DOORCAP:
@@ -424,7 +431,9 @@ class GZ_TunnelGrower
 				}
 				case GZ_TunnelKind.MASK:
 				{
-					m_aMask[piece.m_iSize] = index;
+					if (PerSize(piece.m_iSize))
+						m_aMask[piece.m_iSize] = index;
+
 					break;
 				}
 				default:
@@ -781,7 +790,7 @@ class GZ_TunnelGrower
 	//------------------------------------------------------------------------------------------------
 	protected void Mask(int size, vector pos, vector dir)
 	{
-		if (size < 0 || size > 2 || m_aMask[size] < 0)
+		if (!PerSize(size) || m_aMask[size] < 0)
 			return;
 
 		Add(MakePlaced(m_aMask[size], pos, YawOf(dir)));
@@ -1869,6 +1878,13 @@ class GZ_TunnelGrower
 
 	//------------------------------------------------------------------------------------------------
 	//! How heavily each corridor piece is weighted
+	//! Sizes with their own cap, doorway and mask slots: S, C, P and K (not the doorframe size D)
+	protected static bool PerSize(int size)
+	{
+		return size >= 0 && size < 5 && size != GZ_TunnelSize.D;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected float KindWeight(GZ_TunnelPieceDef piece)
 	{
 		// The neck (_A) and wide (_C) variants of a shape (TT_Straight_4_A, TT_Curve_10_C, ...) share the weight of their standard
@@ -1878,6 +1894,15 @@ class GZ_TunnelGrower
 
 		if (IsTimbered(piece))
 			return 0;
+
+		if (name.IndexOf("Cave_Link_") == 0)
+			return 0;		// cave links are placed by hand with the snap tool
+
+		if (name.IndexOf("K_Side_") == 0)
+			return 0;		// the karez side passage into the crouch tunnels: placed by hand with the snap tool
+
+		if (name.IndexOf("K_Curve_") == 0)
+			return m_Set.m_fWiggleWeight * 0.5;	// a karez meanders: its bends are its wiggle, not fine-adjustment pieces
 
 		if (name.Length() > 3 && (name.EndsWith("_A") || name.EndsWith("_C") || name.EndsWith("_Rock")))
 			variant = 0.5;
@@ -1894,7 +1919,7 @@ class GZ_TunnelGrower
 			{
 				// The fine-adjustment pieces (gentle curves, 1 m and 2 m straights) are for fitting things together: they
 				// turn up now and then as wiggle, but must not swamp the usual straights
-				if (piece.m_sName.Contains("Curve_") || piece.m_sName == "TT_Straight_1" || piece.m_sName == "TT_Straight_2")
+				if (piece.m_sName.Contains("Curve_") || piece.m_sName == "Straight_1" || piece.m_sName == "Straight_2")
 					return m_Set.m_fStraightWeight * 0.1;
 
 				float share = m_Set.m_fLongStraightShare;
@@ -2168,7 +2193,10 @@ class GZ_TunnelGrower
 			return false;
 
 		// A kit whose rooms have the tunnel's own openings: the room straight onto the corridor
-		int doorwayIndex = m_aDoorway[open.m_iSize];
+		int doorwayIndex = -1;
+		if (PerSize(open.m_iSize))
+			doorwayIndex = m_aDoorway[open.m_iSize];
+
 		if (doorwayIndex < 0)
 			return TryRoomDirect(open, branch, rooms);
 
@@ -2583,7 +2611,7 @@ class GZ_TunnelGrower
 
 		// Standing: the blocked path. Crouching and prone: their doorway, closed off
 		int capIndex = -1;
-		if (open.m_iSize >= 0 && open.m_iSize <= 2)
+		if (PerSize(open.m_iSize))
 			capIndex = m_aCap[open.m_iSize];
 
 		if (capIndex >= 0)
@@ -2599,7 +2627,7 @@ class GZ_TunnelGrower
 
 		// Crouching and prone have no blocked path: the blocked doorway, where that size's doorway would go
 		int doorwayIndex = -1;
-		if (open.m_iSize >= 0 && open.m_iSize <= 2)
+		if (PerSize(open.m_iSize))
 			doorwayIndex = m_aDoorway[open.m_iSize];
 
 		if (doorwayIndex < 0 || m_iDoorCap < 0)

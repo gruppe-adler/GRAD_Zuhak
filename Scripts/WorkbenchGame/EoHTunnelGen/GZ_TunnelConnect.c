@@ -71,7 +71,7 @@ class GZ_TunnelConnect
 		float gridStep = 90;
 		foreach (GZ_TunnelPieceDef piece : catalog.m_aPieces)
 		{
-			if (piece.m_sName == "TT_Curve_5")
+			if (piece.m_sName == "Curve_5")
 				gridStep = 5;
 		}
 		foreach (GZ_TunnelPin pin : pins)

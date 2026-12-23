@@ -17,7 +17,7 @@ ADDON = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ASSETS_DIR = os.path.join(ADDON, "Assets", "Props", "Bamiyan")
 DATA_DIR = os.path.join(ASSETS_DIR, "Data")
 PREFABS_PROPS = os.path.join(ADDON, "Prefabs", "Props", "Bamiyan")
-PREFABS_TT = os.path.join(ADDON, "Prefabs", "Tunnels", "TT")
+PREFABS_TT = os.path.join(ADDON, "Prefabs", "Tunnels", "Entries")  # underground prefabs moved here in the 2026-12-20 rename
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
 
@@ -471,8 +471,10 @@ for name, fn, kwargs, out_asset_dir, out_prefab_dir, is_underground in BUILDERS:
     # Write prefab (.et + .et.meta)
     xob_meta = os.path.join(out_asset_dir, name + ".xob.meta")
     xob_ref = "Assets/Props/Bamiyan/%s.xob" % name
-    et_path = os.path.join(out_prefab_dir, name + ".et")
-    prefab_rel = ("Prefabs/Tunnels/TT/%s.et" if is_underground else "Prefabs/Props/Bamiyan/%s.et") % name
+    # 2026-12-20 prefab rename: underground prefabs moved to Prefabs/Tunnels/Entries/ and dropped the TT_ prefix
+    pname = name[3:] if (is_underground and name.startswith("TT_")) else name
+    et_path = os.path.join(out_prefab_dir, pname + ".et")
+    prefab_rel = ("Prefabs/Tunnels/Entries/%s.et" % pname) if is_underground else ("Prefabs/Props/Bamiyan/%s.et" % name)
 
     if is_underground:
         et = f"""Building {{

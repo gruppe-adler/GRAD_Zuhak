@@ -2,7 +2,7 @@
 See W2_assets.py for the conventions.  Dimensions follow Docs/CaveKit_Concept_30.md except where the physics of the clearances
 needed more room (ramps of at most about 0.4 m/m into a crawl, standing mouths): the differences are written into Docs/CaveKit_Wave2.md.
 """
-import math, random
+import math, os, random
 import numpy as np
 from W2_engine import *
 from W2_assets import S_, add_openings, route, path_pts, BASE
@@ -143,11 +143,14 @@ def bubble():
     """TT_Cave_Chamber_Bubble: a phreatic bubble, 7 x 6 x 3.4 m, smooth walls, almost bare, a shallow bowl in the floor"""
     cv = Cave2D('TT_Cave_Chamber_Bubble', 86, H0=3.6, wa=1.6, pa=2.0, k_corner=1.3, k_floor=0.9, wall_noise=(0.18, 0.06), head_noise=(0.08, 0.03),
                 floor_noise=(0.03, 0.01), k_foot=1.0)
-    cv.add_ellipse(0.0, 0.0, 3.6, 3.1)
+    # SHELL_BUBBLE_WIDE=1 (default): 8.6 x 7.2 m instead of 7.2 x 6.2 m. The 7.6 m wide funnel bays of the ring outlets cannot keep 1.5 m of rock to the footprint
+    # edge in the small room (0.7 m measured, 2026-12-20); in the wider one three outlets (W, S, N) fit. SHELL_BUBBLE_WIDE=0 = the old size.
+    wide = os.environ.get('SHELL_BUBBLE_WIDE', '1') == '1'
+    cv.add_ellipse(0.0, 0.0, 4.3 if wide else 3.6, 3.6 if wide else 3.1)
     cv.add_floor(lambda x, y, c: -0.3 * bump(x, y, 0.0, 0.0, 1.2, 1.1, 0.0, 2.2))
     add_openings(cv, [S_('S', 0.8, 0.0, 1.6, (0.8, -2.7)), S_('E', -0.6, 0.0, 1.6, (3.2, -0.6))])
     route(cv, 'main', [(0.8, -2.6), (0.5, -1.0), (1.8, -0.7), (3.1, -0.6)], 'W', 1.3, 1.1)
-    prm = dict(BASE, label='Bubble', seed=86, rx=3.6, ry=3.1, h=3.5, wall_amp=0.05, ribs=0.0, stalactites=0, hero=1, cracks=1, crack_len=(1.2, 2.0),
+    prm = dict(BASE, label='Bubble', seed=86, rx=4.3 if wide else 3.6, ry=3.6 if wide else 3.1, h=3.5, wall_amp=0.05, ribs=0.0, stalactites=0, hero=1, cracks=1, crack_len=(1.2, 2.0),
                len_st=(0.2, 0.6), fill=20, grid=0.08, voxel=0.045, vox5=0.03, budget=100000, coll=9000, rho_scale=3.0, excl=0.8,
                knob_amp=0.04, knob2_amp=0.02, knob_r=0.25, ledge_amp=0.02, floor_big=0.03, relief=0.03, col_span=3.5, cluster_scale=0.6)
     return cv, prm

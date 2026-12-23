@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "D693F936EC61D92D"
+ components {
+  MeshObject "{FA1B63A1A7A04295}" {
+   Object "{685A6DE4C0B2E3FD}Assets/Props/Bamiyan/Bamiyan_Food_Prop_Teapot.xob"
+  }
+  RigidBody "{15F234B7BF646ED9}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

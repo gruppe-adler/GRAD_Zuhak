@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "B6D71E4A9C28F314"
+ components {
+  MeshObject "{B6D71E4A9C28F315}" {
+   Object "{E8F13A7C2D946B52}Assets/Props/Bamiyan/Bamiyan_Cloth_Perahan_Cream_Fallen.xob"
+  }
+  RigidBody "{B6D71E4A9C28F316}" {
+   LayerPreset "Debris"
+   SimState Simulation
+   Static 0
+   Mass 1.5
+   LinearDamping 0.45
+   AngularDamping 0.75
+   ModelGeometry 1
+  }
+ }
+}

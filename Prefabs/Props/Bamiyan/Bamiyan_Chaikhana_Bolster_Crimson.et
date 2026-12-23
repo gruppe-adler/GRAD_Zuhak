@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "67B0BC8518E25277"
+ components {
+  MeshObject "{8B658009DCB6DC8D}" {
+   Object "{52265F9925EEE465}Assets/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Crimson.xob"
+  }
+  RigidBody "{61876909DE808F60}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

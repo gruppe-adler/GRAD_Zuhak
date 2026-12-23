@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "F2C94B815A63E850"
+ components {
+  Hierarchy "{F2C94B815A63E801}" {
+  }
+  MeshObject "{F2C94B815A63E802}" {
+   Object "{D4B28E196F5C3150}Assets/Props/Bamiyan/Bamiyan_Cloth_Shawl_Striped.xob"
+  }
+  RigidBody "{F2C94B815A63E803}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{F2C94B815A63E804}" {
+   m_fRopeU -1
+   m_fWindWeight 1.22
+   m_fStiffness 4.2
+   m_fDamping 1.6
+   m_sFallenPrefab "{B6D71E4A9C28F314}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Perahan_Cream_Fallen.et"
+   m_sTornMaterial "{C2A8F4027E3B9251}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Shawl_Striped_Torn.emat"
+   m_sFallenMaterial "{C2A8F4027E3B9250}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Shawl_Striped.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{F2C94B815A63E805}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Cloth_Shawl_Striped"
+     }
+     MaxHealth 45
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{F2C94B815A63E806}" {
+  }
+ }
+}

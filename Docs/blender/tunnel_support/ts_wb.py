@@ -38,4 +38,4 @@ if what == 'textures':
 elif what == 'models':
     run('Assets/Tunnels/TT/Support', '.fbx', '.xob')
 else:
-    run('Prefabs/Tunnels/TT/Support', '.et', None)
+    run('Prefabs/Tunnels/Support', '.et', None)

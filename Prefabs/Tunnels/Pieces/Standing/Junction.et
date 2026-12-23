@@ -1,0 +1,32 @@
+Building {
+ ID "B7CFC37945A7CFA9"
+ UndergroundStructure 1
+ components {
+  MeshObject "{2AD9E363F163A514}" {
+   Object "{27EF97148C7030CE}Assets/Tunnels/TT/TT_Junction.xob"
+  }
+  RigidBody "{55E1A40DC5CC7A98}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{AE78549901972DF0}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{DCB788BCD0E04851}Prefabs/Tunnels/Probes/TunnelProbe_Hub.et" {
+   ID "45623A4B5A36285F"
+   coords 0 1.057 -0.404
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "EF503CD47AFF8255"
+     Box BoundingVolume "{72F0FA42337AB69B}" {
+      Size 9.6 4.186 9.6
+     }
+    }
+   }
+  }
+ }
+}

@@ -2,12 +2,60 @@ GenericEntity {
  ID "85DFE420D85B7601"
  components {
   MeshObject "{153B24675A345444}" {
-   Object "Assets/Props/Bamiyan/Bamiyan_Food_Tea_And_Sweets_Tray.xob"
+   Object "{9B203BF570E7CD0B}Assets/Props/Bamiyan/Bamiyan_Food_Tea_And_Sweets_Tray.xob"
   }
   RigidBody "{396F7BF8CBA5EE65}" {
-   LayerPreset "BuildingFireView"
+   LayerPreset "PropFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{C91405A85AAC87C3}" {
+  }
+ }
+ coords 0 0 0
+ {
+  GenericEntity : "{AAF78BD4F5F91868}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Teapot.et" {
+   ID "999AA12BFB465CEA"
+   components {
+    Hierarchy "{D35A796F627C75E8}" {
+    }
+   }
+   coords -0.09 0.004 0.05
+   angles 0 35 0
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "7DC48CAE4DFB2B7A"
+   components {
+    Hierarchy "{2941437B953E5950}" {
+    }
+   }
+   coords 0.12 0.004 -0.1
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "2622B12A0DFDF277"
+   components {
+    Hierarchy "{BDD9FCCEDA8BE6F5}" {
+    }
+   }
+   coords 0.17 0.004 0
+   angles 0 130 0
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "C6BF323BCBE47D69"
+   components {
+    Hierarchy "{F0066BCC54E1F869}" {
+    }
+   }
+   coords 0.02 0.004 -0.165
+   angles 0 250 0
+  }
+  GenericEntity : "{9EC02B6551A291F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_SweetsDish.et" {
+   ID "3FB9DF973FAEEB00"
+   components {
+    Hierarchy "{E03606200CDD54A0}" {
+    }
+   }
+   coords 0.1 0.004 0.13
   }
  }
 }

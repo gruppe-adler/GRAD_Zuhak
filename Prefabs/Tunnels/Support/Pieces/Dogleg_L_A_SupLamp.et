@@ -1,0 +1,25 @@
+Building : "{15B34B44A4B7F84D}Prefabs/Tunnels/Pieces/Standing/Dogleg_L_A.et" {
+ ID "66D4D245BC51FB45"
+ components {
+  MeshObject "{0A8620ECB1F7BFAF}" {
+   Materials {
+    MaterialAssignClass "{CBF2395347C8559D}" {
+     SourceMaterial "TT_Earth"
+     AssignedMaterial "{D745A0BB0BEBA01A}Assets/Tunnels/TT/Support/Data/TT_Sup_Wall.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "3F81FE9D8DD3A831"
+   components {
+    MeshObject "{3C02E15D68569A97}" {
+     Object "{D2E81A4E1AC2097D}Assets/Tunnels/TT/Support/TT_Sup_Detail_Dogleg_L_A.xob"
+    }
+    Hierarchy "{CCE533BACD606259}" {
+    }
+   }
+  }
+ }
+}

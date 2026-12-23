@@ -224,6 +224,9 @@ def world_uv_kept(keep):
     return n
 
 
+PLUG_EXCLUDE = []        # [(x, y, r)] columns inside these discs are left alone by plug_floor_slits (the funnel bays of the outlets: the repair mistook the bay cut for a floor hole and filled it with flat boxes)
+
+
 def plug_floor_slits(me_):
     """Leak repair. Here and there the shell's outer skin rises up into or through the floor (the offset surface folds where the floor
     is very uneven): the floor slab is then HOLLOW (an air layer under the floor surface, 0.3-0.8 m) or has a hole, and the hollows and
@@ -251,6 +254,8 @@ def plug_floor_slits(me_):
     for i in range(nx):
         for j in range(ny):
             o_ = Vector((x0 + i * step, y0 + j * step, zt))
+            if PLUG_EXCLUDE and any((o_.x - ex) ** 2 + (o_.y - ey) ** 2 < er * er for (ex, ey, er) in PLUG_EXCLUDE):
+                continue
             hz, hu, hm = [], [], []
             for _ in range(10):
                 h_ = tr_.ray_cast(o_, down)

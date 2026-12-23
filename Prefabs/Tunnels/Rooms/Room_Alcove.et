@@ -1,0 +1,65 @@
+Building {
+ ID "08E87563FD8378C5"
+ UndergroundStructure 1
+ components {
+  MeshObject "{83629B9A3318B168}" {
+   Object "{742BB7970859A42C}Assets/Tunnels/Rooms/TT_Room_Alcove.xob"
+  }
+  RigidBody "{D35A2C1D0C81F205}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{8177FF379B86CBF1}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "8225796D12ABC752"
+   coords -0.393 1.605 0.288
+   LVReflectionBrightness -16
+   ReflectionColor 1 1 1 1
+   LVDiffuseBrightness -16
+   DiffuseColor 1 1 1 1
+   VisiblePercentBlack 90
+   VisiblePercentWhite 55
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "D9B1DFF53C62D1DF"
+     Box BoundingVolume "{7F189C42EC3F6FF5}" {
+      Size 14.54 5.81 13.40
+     }
+    }
+   }
+  }
+  GenericEntity : "{FDAAEDF831FEC596}Prefabs/Tunnels/Rooms/Props/Room_LatrinePit.et" {
+   ID "D87C9E1432C2C8E6"
+   components {
+    Hierarchy "{A67F34903E251829}" {
+    }
+   }
+   coords -1.375 0.000 -0.587
+   angles 0 8.00 0
+  }
+  GenericEntity : "{43130F8A5334E1B2}Prefabs/Tunnels/Rooms/Props/Room_PitCover.et" {
+   ID "8BA37328538537C6"
+   components {
+    Hierarchy "{CB6103B5EF6C9994}" {
+    }
+   }
+   coords -1.375 0.000 -0.587
+   angles 0 8.00 0
+  }
+  GenericEntity : "{C947FF9989E4A57B}Prefabs/Tunnels/Rooms/Props/Room_BunkLog.et" {
+   ID "04B9F384D117C5B9"
+   components {
+    Hierarchy "{67596DF77CB57BCF}" {
+    }
+   }
+   coords 3.000 -0.011 0.100
+   angles 0 7.40 0
+  }
+ }
+}

@@ -3,7 +3,7 @@ Plain Python from the addon root:   python Docs/blender/caves/wave2/W2_finish.py
 --prefab-only: only the prefab files (GUID from the xob.meta when it exists, else the path), no material / meta edits.
 
 Two phases per asset, the script works out which one applies:
- 1. BEFORE the import in Workbench (no <Name>.xob.meta yet): writes the prefab Prefabs/Tunnels/TT/<Name>.et (+ .et.meta, GUIDs from the
+ 1. BEFORE the import in Workbench (no <Name>.xob.meta yet): writes the prefab Prefabs/Tunnels/<type>/<Name-without-TT_>.et (+ .et.meta, GUIDs from the
     name, so they never change) pointing at the model by PATH ("Assets/Tunnels/Cave/<Name>.xob", no GUID yet: the engine resolves a
     path-only reference, and Workbench rewrites it with the GUID on the first save), with the room's dark house probe.
  2. AFTER the import (the xob.meta and the MASK edds.meta exist): the MatPBRMulti material Data/<Name>.emat, the model's material
@@ -17,8 +17,34 @@ ADDON = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 CAVE = os.path.join(ADDON, 'Assets', 'Tunnels', 'Cave')
 TEX = os.path.join(CAVE, 'Textures')
 DATA = os.path.join(CAVE, 'Data')
-PREFABS = os.path.join(ADDON, 'Prefabs', 'Tunnels', 'TT')
 TT_DATA = os.path.join(ADDON, 'Assets', 'Tunnels', 'TT', 'Data')
+
+
+def prefab_target(name):
+    """(subfolder, prefab name) after the 2026-12-20 prefab rename: prefabs dropped the TT_ prefix and are
+    sorted into typed folders (Docs/PrefabRename_map_2026-12-20.csv). `name` is the MODEL name (TT_...)."""
+    n = name[3:] if name.startswith('TT_') else name
+    if n.startswith('Cave_Shell_'):
+        sub = 'Caves/Shells'
+    elif n.startswith('Cave_Link_'):
+        sub = 'Caves/Links'
+    elif n.startswith('Cave_Plug_'):
+        sub = 'Caves/Plugs'
+    elif n.startswith('Cave_'):
+        sub = 'Caves/Parts'
+    elif n.startswith('Room_'):
+        sub = 'Rooms'
+    elif n.startswith('Entry_'):
+        sub = 'Entries'
+    elif n.startswith('C_'):
+        sub = 'Pieces/Crouch'
+    elif n.startswith('P_'):
+        sub = 'Pieces/Prone'
+    elif n.startswith('Trans_'):
+        sub = 'Pieces/Transitions'
+    else:
+        sub = 'Pieces/Standing'
+    return sub, n
 DIRT = "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
 CONFIGS = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS", "Xbox")
 
@@ -182,12 +208,14 @@ def prefab(NAME, xob, kids):
  }}
 {kid_block}}}
 """
-    os.makedirs(PREFABS, exist_ok=True)
-    path = os.path.join(PREFABS, NAME + '.et')
+    psub, pname = prefab_target(NAME)
+    pdir = os.path.join(ADDON, 'Prefabs', 'Tunnels', psub)
+    os.makedirs(pdir, exist_ok=True)
+    path = os.path.join(pdir, pname + '.et')
     write(path, et)
     meta = path + '.meta'
     if not os.path.exists(meta):
-        write(meta, meta_text(guid(NAME + '.et'), 'Prefabs/Tunnels/TT/%s.et' % NAME, 'EntityTemplateResourceClass'))
+        write(meta, meta_text(guid(NAME + '.et'), 'Prefabs/Tunnels/%s/%s.et' % (psub, pname), 'EntityTemplateResourceClass'))
     return path
 
 

@@ -1,5 +1,5 @@
 """W2_assets3: wave-3 assets (Pillars, Hall_Lake, Ledge_Cascade, Ledge_Collapse, Pass_GalleryCrawl).  See W2_assets.py / W2_assets2.py."""
-import math, random
+import math, os, random
 import numpy as np
 from W2_engine import *
 from W2_assets import S_, add_openings, route, path_pts, BASE
@@ -253,5 +253,92 @@ def nutty_putty():
     return cv, prm
 
 
-ASSETS = {'pillars': pillars, 'lake': lake, 'cascade': cascade, 'collapse': collapse, 'gallerycrawl': gallery_crawl,
+# ---------------------------------------------------------------------------------------------------------------------
+# lake_odd: the Hall_Lake room (same seed, ellipse, floor terraces, ledge) with FREE sockets instead of the 90 degree pattern.
+# Select a preset with W2_ODD=A|B|C (W2_ASSET=lake_odd) or give your own with W2_SOCKETS=<json string or path of a json file>:
+#   {"name": "X", "sockets": [{"side": "S", "base": [0, -10.3], "shift": -2.3, "yaw": -12, "dz": 0.0, "ramp": [rise, length, width]}, ...]}
+#   side   the wall the socket belongs to (S/E/N/W = the axis its yaw is counted from)       base  the default mouth point (x, y) on the rim
+#   shift  metres along the wall from base, counter-clockwise positive (or rim_deg = the ellipse parameter in degrees, 0 = east)
+#   yaw    degrees off the side's axis, counter-clockwise from above      dz  floor height at the mouth      ramp  optional extra floor rise before the mouth
+# Level ring: only yaw is free (the ring stays horizontal); a sloping passage is the business of an adapter piece.
+ODD_PRESETS = {
+    'A': dict(name='A', sockets=[dict(side='S', base=(0.0, -10.3), shift=-2.3, yaw=-12.0, dz=0.0), dict(side='E', base=(14.2, 3.0), shift=-2.5, yaw=9.0, dz=1.2),
+                                 dict(side='N', base=(-4.0, 10.3), shift=2.5, yaw=17.0, dz=2.0), dict(side='W', base=(-14.2, 2.0), shift=2.0, yaw=-6.0, dz=0.0)]),
+    'B': dict(name='B', sockets=[dict(side='S', base=(0.0, -10.3), shift=-4.0, yaw=-33.0, dz=0.0), dict(side='E', base=(14.2, 3.0), shift=4.0, yaw=24.0, dz=2.5, ramp=(1.4, 7.0, 4.0)),
+                                 dict(side='N', base=(-4.0, 10.3), shift=-3.5, yaw=38.0, dz=1.2), dict(side='W', base=(-14.2, 2.0), shift=3.0, yaw=-21.0, dz=0.6)]),
+    'C': dict(name='C', sockets=[dict(side='E', rim_deg=40.0, k=0.94, yaw=45.0, dz=0.8), dict(side='N', base=(-4.0, 10.3), shift=1.5, yaw=20.0, dz=3.4, ramp=(2.2, 9.0, 5.0)),
+                                 dict(side='W', base=(-14.2, 2.0), shift=3.0, yaw=-8.0, dz=0.0)]),
+}
+_AX_AZ = {'E': 0.0, 'N': 90.0, 'W': 180.0, 'S': -90.0}
+_RX, _RY = 15.0, 11.0
+
+
+def _rim_walk(x, y, shift):
+    """move (x, y) along the ellipse through it (same k = x/15 ellipse family) by `shift` metres, counter-clockwise positive"""
+    k = math.sqrt((x / _RX) ** 2 + (y / _RY) ** 2)
+    t = math.atan2(y / (_RY * k), x / (_RX * k))
+    n = 200
+    for _ in range(n):
+        sp = math.hypot(_RX * k * math.sin(t), _RY * k * math.cos(t))
+        t += (shift / n) / sp
+    return _RX * k * math.cos(t), _RY * k * math.sin(t)
+
+
+def _odd_spec():
+    import json
+    spec = os.environ.get('W2_SOCKETS')
+    if spec:
+        spec = json.load(open(spec)) if os.path.exists(spec) else json.loads(spec)
+        return spec
+    return ODD_PRESETS[os.environ.get('W2_ODD', 'A')]
+
+
+def lake_odd():
+    spec = _odd_spec()
+    cv = Cave2D('TT_Cave_Hall_Lake_Odd' + spec['name'], 84, H0=8.0, wa=4.5, pa=2.2, k_corner=1.4, k_floor=0.9, wall_noise=(0.7, 0.25), head_noise=(0.5, 0.2),
+                floor_noise=(0.06, 0.02), k_foot=1.2, wall_open_r=(1.3, 3.6),
+                roof_ridge=(2.0, 1.3, 0.25), floor_tilt=(0.12, 0.08), funnel=(3.0, 1.0))
+    cv.add_ellipse(0.0, 0.0, _RX, _RY)
+    cv.add_floor(lambda x, y, c: -2.2 * terraces(bump(x, y, 0.0, 0.0, 7.4, 4.6, 0.0, 4.8), 7, 0.5))
+    cv.add_floor(lambda x, y, c: 1.2 * sm01((x - 8.5) / 5.5) * sm01((y + 2.0) / 5.0))
+    cv.add_floor(lambda x, y, c: 2.0 * sm01((y - 0.0) / 11.0) * sm01((-x + 4.0) / 11.0))
+    ops, mouths = [], []
+    for s in spec['sockets']:
+        if 'rim_deg' in s:
+            k = s.get('k', 0.94)
+            t = math.radians(s['rim_deg'])
+            xy = (_RX * k * math.cos(t), _RY * k * math.sin(t))
+        else:
+            xy = _rim_walk(s['base'][0], s['base'][1], s.get('shift', 0.0))
+        yaw = float(s.get('yaw', 0.0))
+        ops.append(S_(s['side'], 0.0, s.get('dz', 0.0), 6.0, (round(xy[0], 3), round(xy[1], 3)), yaw=yaw))
+        az = math.radians(_AX_AZ[s['side']] + yaw)
+        mouths.append((xy, (math.cos(az), math.sin(az)), s))
+        if s.get('ramp'):
+            rise, ln, wd = s['ramp']
+            mx, my = xy
+            hx, hy = math.cos(az), math.sin(az)
+            cv.add_floor(lambda x, y, c, mx=mx, my=my, hx=hx, hy=hy, rise=rise, ln=ln, wd=wd:
+                         rise * sm01(((x - mx) * hx + (y - my) * hy + ln + 2.0) / ln) * np.exp(-(((-(x - mx) * hy + (y - my) * hx)) / wd) ** 2))
+    add_openings(cv, ops)
+    n = len(ops)
+    for i in range(n):
+        for j in range(i + 1, n):
+            (xi, hi, _), (xj, hj, _) = mouths[i][:3], mouths[j][:3]
+            ti = math.atan2(xi[1] / _RY, xi[0] / _RX)
+            tj = math.atan2(xj[1] / _RY, xj[0] / _RX)
+            dt = (tj - ti + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
+            pts = [xi, (xi[0] - hi[0] * 3.0, xi[1] - hi[1] * 3.0)]
+            for q in range(1, 7):
+                tt = ti + dt * q / 7.0
+                pts.append((_RX * 0.82 * math.cos(tt), _RY * 0.82 * math.sin(tt)))
+            pts += [(xj[0] - hj[0] * 3.0, xj[1] - hj[1] * 3.0), xj]
+            route(cv, 'R%d_%d' % (i, j), pts, 'W', 1.3, 1.3, sock=(i, j))
+    prm = dict(BASE, label='Lake', seed=84, rx=15.0, ry=11.0, h=8.0, wall_amp=0.2, ribs=0.12, stalactites=30, stalagmites=8, pairs=8, hero=5, columns=3, cracks=6,
+               crack_len=(3.0, 6.0), crack_density=9.0, len_st=(0.4, 2.2), fill=200, grid=0.20, voxel=0.12, vox5=0.07, budget=260000, coll=36000,
+               rho_scale=7.0, excl=0.9, floor_big=0.12, relief=0.08, col_span=8.0, len_scale=1.4, cluster_scale=1.8, talus=0.2, bank=0.2)
+    return cv, prm
+
+
+ASSETS = {'pillars': pillars, 'lake': lake, 'lake_odd': lake_odd, 'cascade': cascade, 'collapse': collapse, 'gallerycrawl': gallery_crawl,
           'threetier': three_tier, 'switchback': switchback, 'nuttyputty': nutty_putty}
