@@ -4,6 +4,7 @@ and the same cameras can be rendered in plain clay to tell mesh faults from map 
   blender --factory-startup -b --python-exit-code 1 --python rq_render.py -- <room> <out dir> <tag>=<fbx>[|<texture dir>] ...
 Env: RQ_MODES  comma list of full (materials + baked normal), clay (grey + baked normal), geo (grey, no normal map)   [full]
      RQ_SHOTS  comma list of shot names, * allowed (all), RQ_SAMPLES 48, RQ_RES 1280x800, RQ_LOD 0 (or a list 0,1,2), RQ_LIGHT lamp|torch [lamp],
+     RQ_DEVICE GPU | CPU [GPU], for a blocked graphics driver
      RQ_CAMS   a json file with extra shots {room: {name: [eye, target, fov]}}
 Files: <out dir>/<room>__<shot>__<mode>__<tag>[_lodN].png"""
 import bpy, fnmatch, json, math, os, sys
@@ -123,6 +124,7 @@ def setup():
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     try:
+        assert os.environ.get('RQ_DEVICE', 'GPU') != 'CPU', 'CPU asked for'
         pr = bpy.context.preferences.addons['cycles'].preferences
         pr.compute_device_type = 'HIP'
         pr.get_devices()

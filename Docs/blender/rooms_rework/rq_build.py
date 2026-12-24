@@ -16,7 +16,8 @@ The kit's joint parts (flange, collar, the last 0.30 m of each doorway tube) are
   blender --factory-startup -b --python-exit-code 1 --python rq_build.py
 Env: RQ_ROOM, RQ_OUT (staging root, never the addon), RQ_FORM (dense model for the form), RQ_KIT (installed fbx: joints),
      RQ_VOX 0.04, RQ_TRIS (LOD0 triangles, default: the room's own in rq_clay.py), RQ_LODS 0.5,0.25,0.125,
-     RQ_NMO 2048, RQ_MASK 1024, RQ_SUBDIV 2, RQ_SHAPE 1.0, RQ_FINE 1.0, RQ_BAKE 1, RQ_MID (high-poly source density)"""
+     RQ_NMO 2048, RQ_MASK 1024, RQ_SUBDIV 2, RQ_SHAPE 1.0, RQ_FINE 1.0, RQ_BAKE 1, RQ_MID (high-poly source density),
+     RQ_NICHES 1 (cut the wall niches of rq_niches.py afresh, with a level floor)"""
 import bpy, bmesh, json, math, os, sys, time, re
 import numpy as np
 from mathutils import Vector, noise as mn, kdtree
@@ -64,11 +65,12 @@ def smoothstep(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-for fn in ('rw_recipes.py', 'rq_clay.py'):
+for fn in ('rw_recipes.py', 'rq_clay.py', 'rq_niches.py'):
     exec(compile(open(os.path.join(HERE, fn), encoding='utf-8').read(), fn, 'exec'))
 R = recipe(ROOM)
 S = clay_style(ROOM)
 SEED = S['seed']
+NICHES = niches_of(ROOM) if E('RQ_NICHES', '1') == '1' else []
 
 
 def load(path):
@@ -342,6 +344,29 @@ if len(ANCH) + len(LAMPS):                                    # round the lamp b
             w_ = 1 - ss(0.15, 0.45, dd)
             sl_ = tuple(slice(p, q) for p, q in zip(a0, a1))
             g[sl_] += (g0[sl_] - g[sl_]) * w_
+# the wall niches: the rounded-down old one is filled up and cut afresh into the wall's real face, with a level floor
+for nc in NICHES:
+    al = np.array([nc['n'][1], -nc['n'][0], 0])
+    ds_ = []
+    for x_, z_ in [(sx * (nc['w'] / 2 + e_), nc['h'] * f_) for sx in (-1, 1) for e_ in (0.09, 0.14) for f_ in (0.15, 0.4, 0.65, 0.9)] + [(x_, nc['h'] + e_) for x_ in (-0.08, 0, 0.08) for e_ in (0.09, 0.14)]:
+        hit = OLD_BVH.ray_cast(Vector(nc['p'] + al * x_ + nc['n'] * nc['start'] + np.array([0, 0, nc['z0'] + z_])), Vector(nc['n']), 1.6)
+        if hit[0] is not None:
+            ds_.append(hit[3] + nc['start'])
+    nc['face'] = float(np.median(ds_))
+    c_ = nc['p'] + nc['n'] * (nc['face'] + nc['dep'] / 2) + np.array([0, 0, nc['z0'] + nc['h'] / 2])
+    R_ = max(nc['w'], nc['h'], nc['dep']) / 2 + 0.5
+    a0 = np.maximum(np.floor((c_ - R_) / VOX).astype(int) - lo, 0); a1 = np.minimum(np.ceil((c_ + R_) / VOX).astype(int) - lo, sh)
+    Pw = (np.stack(np.meshgrid(*[np.arange(p, q) for p, q in zip(a0, a1)], indexing='ij'), -1) + lo) * VOX
+    sl_ = tuple(slice(p, q) for p, q in zip(a0, a1))
+    x_, z_, d_ = niche_local(nc, Pw)
+    fill = (1 - ss(0.04, 0.13, np.maximum(np.abs(x_) - nc['w'] / 2, np.maximum(-z_, z_ - nc['h'])))) * ss(-0.10, -0.02, d_)
+    old_ = g[sl_]
+    a_ = old_ + (np.minimum(old_, -d_) - old_) * fill
+    b_n = np.clip(niche_sdf(nc, Pw), -CLIP, CLIP)
+    k_ = 0.05 + 0.05 * ss(0.03, 0.12, z_) * ss(-0.5, 0.5, gn(Pw.astype(np.float32).reshape(-1, 3), 3.0, nc['seed'] + 5).reshape(x_.shape))
+    hh = np.maximum(k_ - np.abs(a_ - b_n), 0) / k_            # the mouth's edge rounded, here more, there less
+    g[sl_] = np.clip(np.maximum(a_, b_n) + hh * hh * k_ / 4, -CLIP, CLIP)
+    log('niche at %s: wall face at %.2f, %.2f wide, %.2f deep' % ((nc['p'] + nc['n'] * nc['face']).round(2).tolist()[:2], nc['face'], nc['w'], nc['dep']))
 gg = vdb.FloatGrid()
 gg.background = CLIP
 gg.copyFromArray(-g, ijk=tuple(int(x) for x in lo))           # negative inside the air: a level set of the air
@@ -470,7 +495,23 @@ for _ in range(3):                                            # the thinnest spo
 lim = np.minimum(lim, smooth_attr(lim, D_F, 8, ED))
 h = np.maximum(h, -lim)
 REP['thin_wall_vertices'] = int((thick < 0.5).sum())
-D2 = D_CO + NS * (h * KW)[:, None]
+DISP = NS * (h * KW)[:, None]
+NZ = np.zeros(len(D_CO), bool)                                # the niches' own surface
+if NICHES:                                                    # a niche moves with its wall as one piece, so its floor stays level
+    nd = np.stack([niche_box_dist(nc, D_CO) for nc in NICHES], 1)
+    nw = 1 - ss(0.10, 0.45, nd)
+    for t, l, z in door_tl(D_CO):
+        nw *= 1 - (ss(-0.42, -0.30, t) * (np.abs(l) < 1.3))[:, None]
+    cs_ = []
+    for k, nc in enumerate(NICHES):
+        x_, z_, d_ = niche_local(nc, D_CO)
+        ringm = (nd[:, k] > 0.05) & (nd[:, k] < 0.25) & (np.abs(d_) < 0.12)
+        nc['shift'] = float(np.clip(np.median((h * KW)[ringm]), -0.12, 0.04)) if ringm.any() else 0.0
+        cs_.append(-nc['n'] * nc['shift'])
+    k_ = nw.argmax(1); w_ = nw.max(1)[:, None]
+    DISP = DISP * (1 - w_) + np.array(cs_)[k_] * w_
+    NZ = nd.min(1) < 0.05
+D2 = D_CO + DISP
 # the doorway's last stretch onto the kit tube's exact profile
 RC = [K_CO[r] for r in RINGS]
 for di, (sp, u) in enumerate(SOCK):
@@ -507,6 +548,19 @@ D_BVH = BVHTree.FromPolygons([Vector(c) for c in D_CO], D_F.tolist())
 AREA = np.linalg.norm(np.cross(D_CO[D_F[:, 1]] - D_CO[D_F[:, 0]], D_CO[D_F[:, 2]] - D_CO[D_F[:, 0]]), axis=1).sum() / 2
 REP['inner_area_m2'] = round(float(AREA), 1)
 
+if NICHES:                                                    # how much earth is left behind and beside each niche
+    REP['niches'] = []
+    for nc in NICHES:
+        c_ = nc['p'] + nc['n'] * (nc['face'] - nc['shift']) + np.array([0, 0, nc['z0'] + nc['h'] * 0.45])
+        al = np.array([nc['n'][1], -nc['n'][0], 0])
+        th = []
+        for v_, r_ in ((nc['n'], nc['dep']), (al, nc['w'] / 2), (-al, nc['w'] / 2)):
+            o_ = c_ + (nc['n'] * nc['dep'] * 0.6 if v_ is not nc['n'] else 0) + v_ * (r_ + 0.05)
+            hit = D_BVH.ray_cast(Vector(o_), Vector(v_), 2.0)
+            th.append(None if hit[0] is None else round(hit[3] + 0.05, 2))
+        REP['niches'].append(dict(at=c_.round(2).tolist(), width=round(nc['w'], 2), height=round(nc['h'], 2), depth=round(nc['dep'], 2), shift=round(nc['shift'], 3), earth_back_sides=th))
+        log('niche', REP['niches'][-1])
+
 # ------------------------------------------------------------------------------------------------ 3 mid mesh, charts, UVs
 
 
@@ -523,7 +577,10 @@ def blender_decimate(P, F, target, fixed=None):
     return P2, F2
 
 
-M_CO, M_F = blender_decimate(D_CO, D_F, int(E('RQ_MID', '32000')), rim)
+M_CO, M_F = blender_decimate(D_CO, D_F, int(E('RQ_MID', '32000')), rim | NZ)
+M_NZ = np.zeros(len(M_F), bool)
+if NICHES:                                                    # small faces of their own charts, or the floor is a smear of the wall's
+    M_NZ = np.stack([niche_box_dist(dict(nc, face=nc['face'] - nc['shift']), M_CO[M_F].mean(1)) for nc in NICHES], 1).min(1) < 0.05
 log('mid mesh %d faces' % len(M_F))
 HEAD = np.array([[math.cos(a), math.sin(a), 0] for a in np.arange(8) * math.pi / 4 + S['heading']] + [[0, 0, 1], [0, 0, -1]])
 
@@ -532,7 +589,7 @@ def charts(P, F):
     ed = edges_of(F)
     fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
     fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]
-    n = vnormals(P, F, 5, ed)[F].mean(1)
+    n = np.where(M_NZ[:, None], vnormals(P, F, 1, ed)[F].mean(1), vnormals(P, F, 5, ed)[F].mean(1))
     n /= np.linalg.norm(n, axis=1)[:, None]
     sc = n @ HEAD.T
     sc[:, 8:] *= 1.02
@@ -577,6 +634,8 @@ def charts(P, F):
         for g_ in sorted(groups, key=len):
             if len(g_) >= S['chart_min']:
                 break
+            if len(g_) >= 14 and M_NZ[g_].mean() > 0.5:
+                continue
             votes = {}
             for i in g_:
                 for j in nb[i]:
