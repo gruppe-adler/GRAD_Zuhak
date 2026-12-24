@@ -9,7 +9,7 @@ Style keys (all differ from room to room)
   tool      adze | pick | mattock | mixed : the marks; mark_deg direction, mark_mix how much it changes from one work patch to the next
   marks     strength 0..1.5; bed: bedding ledges; spall: fallen flakes; crack; gouge; smear: hand-smoothed areas; drip: washed runs"""
 
-BASE = dict(seed=1, heading=0.0, tris=20000, round_min=0.045, round_max=0.13, swell=(0.09, 0.05, 0.022), lean=0.05, bellies=12, belly=0.13,
+BASE = dict(seed=1, heading=0.0, tris=20000, round_min=0.045, round_max=0.09, swell=(0.09, 0.05, 0.022), lean=0.05, bellies=12, belly=0.13,
             tool='adze', mark_deg=60, mark_mix=0.8, marks=1.0, bed=0.5, spall=0.6, crack=0.5, gouge=0.5, smear=0.3, drip=0.2, chart_min=110)
 
 STYLES = {

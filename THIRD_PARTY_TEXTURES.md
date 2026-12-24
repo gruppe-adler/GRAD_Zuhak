@@ -170,3 +170,14 @@ The following pre-existing sets were imported into the repository before source 
 |---|---|---|
 | `Sounds/Tunnels/Collapse/Samples` | `GZ_Tunnel_Collapse_Rumble_01..04.wav` (used by `GZ_Tunnel_Collapse.acp`) | **ElevenLabs** (AI sound effects generator; user 2026-12-22). Generated and supplied by the user on 2026-12-22 as downloads named `exploding_rumble,_sh_#3-1797956819114.wav` (01), `#4-1797956855031` (02), `#3-1797956855029` (03), `#2-1797956855028` (04); Changed here: stereo averaged to mono (3D one-shot), level-matched to about -23 dBFS RMS (gain -0.6 / +2.7 / +3.3 / +7.0 dB). Check the ElevenLabs plan's commercial / redistribution terms of the account that generated them before publishing. |
 | `Sounds/Tunnels/Collapse/Samples` | `GZ_Tunnel_Trickle_01..02.wav` (used by `GZ_Tunnel_Trickle.acp`) | **ElevenLabs** (AI sound effects generator; user 2026-12-22). Supplied by the user on 2026-12-22 as `trickling_debris_aft_#1-1797959287350.wav` (01) and `#2-1797959287351.wav` (02). Changed here: the explosion at the start cut off (01 from 2.0 s, 02 from 2.8 s), 5 s kept with 0.12 s fade-in and 0.8 s fade-out, stereo averaged to mono, levelled to about -28 dBFS RMS. Same licence check as above. |
+
+---
+
+## 8. Tripo AI — User-Supplied 3D Model Textures
+
+| Addon Path | Local Texture Stems | Source / License |
+|---|---|---|
+| `Assets/Props/Bamiyan/Textures` | `Bamiyan_EthnicClothes_{BCR,NMO}` (`4096x4096`), `Bamiyan_EthnicClothes_Back_BCR` (`4096x4096`), `Bamiyan_Cloth_Torn_A` (in-house procedural tear mask) | Front textures from **Tripo AI** (`tripo_convert_5d0b02fc-bdac-47cd-956b-25965498be1e`, supplied by user 2026-12-23); true non-mirrored back-side textures generated via **Google Gemini (Nano Banana)** and packed into a 3×2 4K BCR atlas for the 6 hanging ethnic clothesline garments (`Bamiyan_Cloth_*`). Verify Tripo plan commercial/redistribution terms before publishing. |
+| `Prefabs/Vegetation/Tree/GZ_Poplar` | `GZ_Poplar_Bark_{BCR,NMO}` (`2048x2048` contrast & tone-graded) | Contrast, fine-ridge micro-detail, and pale silver-ash tonal variety enhancement applied to the original purchased Magomed 3-strip poplar bark atlas (2026-12-24). Originals backed up as `.tif.bak`. |
+| `Assets/Decals/Bamiyan/Textures` | `Bamiyan_Decal_Billboard_Peace_{BCR,A}`, `Bamiyan_Decal_Billboard_AfghanConnect_{BCR,A}`, `Bamiyan_Decal_Mural_WomansGarden_{BCR,A}` | **Google Gemini (Nano Banana)** `2:1` Bamiyan Peace & Heritage billboard and Woman's Garden folk mural (`2048x1024`), plus existing project `GZ_billboard.png` formatted as `2:1` decal. |
+| `Assets/Props/Bamiyan/Textures` | `Bamiyan_Curtain_Kilim_Red_BCR`, `Bamiyan_Curtain_Hazara_Ochre_BCR`, `Bamiyan_Curtain_Kilim_Teal_BCR` (`2048x2048`) | **Google Gemini (Nano Banana)** handwoven Afghan tribal kilim & Hazara striped wool rug-curtain textures (2026-12-24), paired with existing CC0 `Bamiyan_RugFabric_NMO` micro-weave detail normal. |

@@ -1,0 +1,11 @@
+ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+ ID "6A4B6552A205E78D"
+ EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
+ {
+  ParticleEffectEntity Foot : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "6A4B457FD3E8B40F"
+   coords 0 -0.7 0.36
+   EffectPath "{6A4B335C687A4D8A}Particles/Enviroment/Water/GZ_Weir_2m_Foot.ptc"
+  }
+ }
+}

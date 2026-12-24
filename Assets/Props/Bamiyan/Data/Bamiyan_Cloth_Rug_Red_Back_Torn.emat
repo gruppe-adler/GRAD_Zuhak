@@ -1,0 +1,16 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ AlphaTest 0.5
+ BCRMap "{E1A4B7209C5F3820}Assets/Props/Bamiyan/Textures/Bamiyan_EthnicClothes_Back_BCR.edds"
+ NMOMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ OpacityMap "{D7E91C428A5B3071}Assets/Props/Bamiyan/Textures/Bamiyan_Cloth_Torn_A.edds"
+ DetailNormalPower 0.35
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{E3B5C8303D6A4921}" {
+  TilingU 18
+  TilingV 18
+ }
+}

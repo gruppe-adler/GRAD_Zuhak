@@ -1,8 +1,14 @@
 MatPBRBasic {
- Color 0.76 0.62 0.46 1
- RoughnessScale 1.32
+ Color 1 1 1 1
+ RoughnessScale 1.05
  CavityFromAO 1
  Cull none
- BCRMap "{66FB1D28692E44F5}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_BCR.edds"
- NMOMap "{5E23A6BAB059166B}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_NMO.edds"
+ BCRMap "{E1A4B7209C5F3810}Assets/Props/Bamiyan/Textures/Bamiyan_EthnicClothes_BCR.edds"
+ NMOMap "{E1A4B7209C5F3811}Assets/Props/Bamiyan/Textures/Bamiyan_EthnicClothes_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{E2B5C8301D6A4910}" {
+  TilingU 18
+  TilingV 18
+ }
 }

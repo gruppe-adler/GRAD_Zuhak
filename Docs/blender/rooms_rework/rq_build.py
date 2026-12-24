@@ -454,6 +454,7 @@ h = np.where(h > 0, h * (1 - 0.45 * ceil_) * (1 - ceil_ * (1 - ss(2.25, 2.7, D_C
 near_d = np.max([ss(2.1, 1.4, -t) * ss(1.9, 1.2, np.abs(l)) for t, l, z in door_tl(D_CO)], 0)
 lampd = np.min([np.linalg.norm(D_CO - p, axis=1) for p in LAMPS], 0) if len(LAMPS) else np.full(len(D_CO), 9.0)
 h = np.where(h > 0, h * (1 - near_d) * ss(0.9, 3.0, lampd), h)           # nothing bulges into a doorway or into the lamp's grazing light
+h = np.maximum(h, -(0.02 + 0.25 * ss(1.0, 4.2 + 3.0 * ceil_, lampd)))                    # a hollow beside a wall lamp is a black hole: they deepen with the distance
 h *= 0.3 + 0.7 * PR
 h = h * (1 - flo) + flo * np.clip(h * 0.22, -0.03, 0.025)
 # thin partitions: how much earth lies behind each spot; two hollows back to back may not meet
@@ -837,7 +838,7 @@ for di, (sp, u) in enumerate(SOCK):
     q_ = np.stack([l_[c_], z_[c_]], 1)
     k_ = np.clip(((q_[:, None] - A) * ab).sum(2) / np.maximum((ab ** 2).sum(1), 1e-9), 0, 1)
     ds = np.sqrt((((A + ab * k_[..., None]) - q_[:, None]) ** 2).sum(2).min(1))
-    ringv[c_[ds < 0.006]] = True
+    ringv[c_[ds < 0.045]] = True                              # with the first edge loop outside the profile
     rimv[c_[ds < 0.05]] = True
 REP['ring_vertices'] = [int(ringv.sum()), int(rimv.sum())]
 log('locked: opening %d vertices in every LOD, joint rims %d down to LOD2' % tuple(REP['ring_vertices']))

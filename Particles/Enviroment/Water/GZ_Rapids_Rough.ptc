@@ -1,0 +1,406 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef foam_a {
+   ShapeType Box
+   ShapeSize 0.6 0.5 0
+   ConeAngle 0 0 0
+   MaxNum 8
+   BirthRate 1.5
+   BirthRateRND 0.45
+   Offset -0.5 0.02 -1
+   Angles 90 180 0
+   LodMin 0
+   LodMax 2
+   Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
+   SizeMultiplier 1.9
+   SizeRND 0.76
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   FlipU Random
+   Velocity 0.9
+   VelocityRND 0.36
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 30
+   LifetimeByAnim 1
+   Lifetime 2.13
+   LifetimeRND 0
+   Alpha {
+    0 0 0.15 1 0.8 1 1 0
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.9
+   }
+  }
+  EmitterDef foam_b {
+   ShapeType Box
+   ShapeSize 0.6 0.5 0
+   ConeAngle 0 0 0
+   MaxNum 8
+   BirthRate 1.5
+   BirthRateRND 0.45
+   Offset 0.55 0.02 -0.1
+   Angles 90 180 0
+   LodMin 0
+   LodMax 2
+   Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
+   SizeMultiplier 1.8
+   SizeRND 0.72
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   FlipU Random
+   Velocity 0.9
+   VelocityRND 0.36
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 30
+   LifetimeByAnim 1
+   Lifetime 2.13
+   LifetimeRND 0
+   Alpha {
+    0 0 0.15 1 0.8 1 1 0
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.9
+   }
+  }
+  EmitterDef foam_c {
+   ShapeType Box
+   ShapeSize 0.7 0.6 0
+   ConeAngle 0 0 0
+   MaxNum 7
+   BirthRate 1.2
+   BirthRateRND 0.36
+   Offset -0.2 0.015 1
+   Angles 90 180 0
+   LodMin 0
+   LodMax 2
+   Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
+   SizeMultiplier 2.1
+   SizeRND 0.84
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   FlipU Random
+   Velocity 0.9
+   VelocityRND 0.36
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 30
+   LifetimeByAnim 1
+   Lifetime 2.13
+   LifetimeRND 0
+   Alpha {
+    0 0 0.15 1 0.8 1 1 0
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.7
+   }
+  }
+  EmitterDef crest_a {
+   ShapeType Box
+   ShapeSize 0.5 0 0.2
+   ConeAngle 360 0 28
+   MaxNum 13
+   BirthRate 9
+   BirthRateRND 2.7
+   Offset -0.5 0.02 -0.8
+   Angles -40 0 0
+   LodMin 0
+   LodMax 1
+   Material "{6A4B568F86709323}Particles/_Materials/Fluid/GZ_Water_SplashSoft.emat"
+   SizeMultiplier 0.936
+   SizeRND 0.562
+   RotMultiplier 15
+   RotRND 20
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 1
+   VelocityRND 0.5
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0.7
+   GravityMultiplyRND 0.105
+   AnimOnce 1
+   AnimFPS 86
+   Lifetime 0.65
+   LifetimeRND 0.163
+   Alpha {
+    0 0 0.2 0.9 0.6 0.45 1 0
+   }
+   Size {
+    0 0.45 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.42
+   }
+  }
+  EmitterDef crest_b {
+   ShapeType Box
+   ShapeSize 0.5 0 0.2
+   ConeAngle 360 0 28
+   MaxNum 12
+   BirthRate 8
+   BirthRateRND 2.4
+   Offset 0.55 0.02 0.1
+   Angles -40 0 0
+   LodMin 0
+   LodMax 1
+   Material "{6A4B568F86709323}Particles/_Materials/Fluid/GZ_Water_SplashSoft.emat"
+   SizeMultiplier 0.884
+   SizeRND 0.53
+   RotMultiplier 15
+   RotRND 20
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 1
+   VelocityRND 0.5
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0.7
+   GravityMultiplyRND 0.105
+   AnimOnce 1
+   AnimFPS 86
+   Lifetime 0.65
+   LifetimeRND 0.163
+   Alpha {
+    0 0 0.2 0.9 0.6 0.45 1 0
+   }
+   Size {
+    0 0.45 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.42
+   }
+  }
+  EmitterDef crest_c {
+   ShapeType Box
+   ShapeSize 0.6 0 0.2
+   ConeAngle 360 0 25
+   MaxNum 9
+   BirthRate 6
+   BirthRateRND 1.8
+   Offset -0.2 0.02 1
+   Angles -45 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6A4B568F86709323}Particles/_Materials/Fluid/GZ_Water_SplashSoft.emat"
+   SizeMultiplier 0.728
+   SizeRND 0.437
+   RotMultiplier 15
+   RotRND 20
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0.8
+   VelocityRND 0.4
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0.7
+   GravityMultiplyRND 0.105
+   AnimOnce 1
+   AnimFPS 93
+   Lifetime 0.6
+   LifetimeRND 0.15
+   Alpha {
+    0 0 0.2 0.9 0.6 0.45 1 0
+   }
+   Size {
+    0 0.45 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.38
+   }
+  }
+  EmitterDef kick_a {
+   ShapeType Box
+   ShapeSize 0.5 0 0.2
+   ConeAngle 360 0 24
+   MaxNum 11
+   BirthRate 10
+   BirthRateRND 3
+   Offset -0.5 0 -0.8
+   Angles -32 0 0
+   LodMin 0
+   LodMax 1
+   Material "{6A4B38B74009D257}Particles/_Materials/Fluid/GZ_Water_Strands.emat"
+   SizeMultiplier 0.6
+   SizeRND 0.3
+   RotMultiplier 0
+   RotRND 0
+   VelAngle 1
+   FlipU Random
+   Velocity 1.7
+   VelocityRND 0.51
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 1
+   GravityMultiplyRND 0.15
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0.125
+   Alpha {
+    0 0 0.2 1 0.6 0.7 1 0
+   }
+   Size {
+    0 0.5 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.65
+   }
+  }
+  EmitterDef kick_b {
+   ShapeType Box
+   ShapeSize 0.5 0 0.2
+   ConeAngle 360 0 24
+   MaxNum 10
+   BirthRate 9
+   BirthRateRND 2.7
+   Offset 0.55 0 0.1
+   Angles -32 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6A4B38B74009D257}Particles/_Materials/Fluid/GZ_Water_Strands.emat"
+   SizeMultiplier 0.55
+   SizeRND 0.275
+   RotMultiplier 0
+   RotRND 0
+   VelAngle 1
+   FlipU Random
+   Velocity 1.7
+   VelocityRND 0.51
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 1
+   GravityMultiplyRND 0.15
+   RandomFrame 1
+   Lifetime 0.5
+   LifetimeRND 0.125
+   Alpha {
+    0 0 0.2 1 0.6 0.7 1 0
+   }
+   Size {
+    0 0.5 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.65
+   }
+  }
+  EmitterDef drops {
+   ShapeType Box
+   ShapeSize 1 0 1.2
+   ConeAngle 360 0 38
+   MaxNum 28
+   BirthRate 26
+   BirthRateRND 7.8
+   Offset 0 0.05 -0.2
+   Angles -35 0 0
+   LodMin 0
+   LodMax 0
+   Material "{2ECFAFA31C2E1462}Particles/_Materials/Water_Dots_01.emat"
+   StretchMultiplier 1.02
+   SizeMultiplier 0.022
+   SizeRND 0.022
+   FlipU Random
+   Velocity 1.8
+   VelocityRND 1.26
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 1
+   GravityMultiplyRND 0.15
+   Lifetime 0.55
+   LifetimeRND 0.138
+   Alpha {
+    0 1 0.7 1 1 0
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.9
+   }
+  }
+  EmitterDef mist {
+   ShapeType Box
+   ShapeSize 0.8 0 0.8
+   ConeAngle 360 0 40
+   MaxNum 6
+   BirthRate 0.9
+   BirthRateRND 0.27
+   Offset 0 0.12 0
+   Angles -30 0 0
+   LodMin 0
+   LodMax 1
+   Material "{DBA4D7125E51FA61}Particles/_Materials/Gas/Water_Mist_Big_01.emat"
+   SizeMultiplier 1
+   SizeRND 0.5
+   RotMultiplier 15
+   RotRND 20
+   RandomRotDir 1
+   RandomAngle 1
+   FlipU Random
+   Velocity 0.25
+   VelocityRND 0.2
+   AirResistance 0.3
+   AirResistanceRND 0
+   WindInfluence 0.25
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 25
+   Lifetime 2.2
+   LifetimeRND 0.55
+   Alpha {
+    0 0 0.25 1 0.6 0.6 1 0
+   }
+   Size {
+    0 0.5 1 1
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.06
+   }
+  }
+ }
+}

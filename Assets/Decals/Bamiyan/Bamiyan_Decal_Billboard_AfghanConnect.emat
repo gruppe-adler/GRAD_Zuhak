@@ -1,0 +1,11 @@
+MatPBRDecal {
+ Color 1 1 1 1
+ ZBias 2
+ Sort decal
+ SortBias 2
+ SurfaceProperties "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+ AlphaTest 0.15
+ BlendMode AlphaBlend
+ BCRMap "{A1D4E8017B2C9111}Assets/Decals/Bamiyan/Textures/Bamiyan_Decal_Billboard_AfghanConnect_BCR.edds"
+ OpacityMap "{A1D4E8017B2C9112}Assets/Decals/Bamiyan/Textures/Bamiyan_Decal_Billboard_AfghanConnect_A.edds"
+}

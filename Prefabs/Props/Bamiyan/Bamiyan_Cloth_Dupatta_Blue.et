@@ -16,8 +16,9 @@ GenericEntity {
    m_fWindWeight 1.45
    m_fStiffness 3.8
    m_fDamping 1.4
-   m_sFallenPrefab "{B6D71E4A9C28F314}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Perahan_Cream_Fallen.et"
+   m_sFallenPrefab "{B6D71E4A9C28F440}Prefabs/Props/Bamiyan/Bamiyan_Cloth_Dupatta_Blue_Fallen.et"
    m_sTornMaterial "{C2A8F4027E3B9241}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Dupatta_Blue_Torn.emat"
+   m_sTornBackMaterial "{C3A8F4027E3B9351}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Dupatta_Blue_Back_Torn.emat"
    m_sFallenMaterial "{C2A8F4027E3B9240}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Dupatta_Blue.emat"
    m_fTearHealthRatio 0.65
   }
@@ -27,7 +28,7 @@ GenericEntity {
      ColliderNames {
       "UBX_Bamiyan_Cloth_Dupatta_Blue"
      }
-     MaxHealth 45
+     MaxHealth 220
      DamageReduction 0
      DamageThreshold 0
     }

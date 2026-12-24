@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "B2E5F9028C3D9224"
+ components {
+  MeshObject "{B2E5F9028C3D9201}" {
+   Object "{B2E5F9028C3D9223}Assets/Props/Bamiyan/Bamiyan_Curtain_Kilim_Teal.xob"
+  }
+  RigidBody "{B2E5F9028C3D9202}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

@@ -4,13 +4,13 @@ MetaFileClass {
   FBXResourceClass PC {
    ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{9A1C4E720B83D511}" {
+    MaterialAssignClass "{9C0D5F831C94E611}" {
      SourceMaterial "Bamiyan_Cloth_Perahan_Cream"
      AssignedMaterial "{C1A8F4027E3B9150}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Perahan_Cream.emat"
     }
-    MaterialAssignClass "{9A1C4E720B83D512}" {
-     SourceMaterial "Bamiyan_Wood"
-     AssignedMaterial "{1B8A7F538A72A24D}Assets/Props/Bamiyan/Data/Bamiyan_Wood.emat"
+    MaterialAssignClass "{9C0D5F831C94E612}" {
+     SourceMaterial "Bamiyan_Cloth_Perahan_Cream_Back"
+     AssignedMaterial "{C3A8F4027E3B9310}Assets/Props/Bamiyan/Data/Bamiyan_Cloth_Perahan_Cream_Back.emat"
     }
    }
    MeshParams {
@@ -27,34 +27,34 @@ MetaFileClass {
      Margin 0
     }
    }
-   Common TXOCommonClass "{9A1C4E720B83D513}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E613}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
    ApplicationVendor "Blender Foundation"
    ApplicationName "Blender (stable FBX IO)"
    ApplicationVersion "4.5.14 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
-   Common TXOCommonClass "{9A1C4E720B83D514}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E614}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass XBOX_SERIES : PC {
-   Common TXOCommonClass "{9A1C4E720B83D515}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E615}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS4 : PC {
-   Common TXOCommonClass "{9A1C4E720B83D516}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E616}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS5 : PC {
-   Common TXOCommonClass "{9A1C4E720B83D517}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E617}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass HEADLESS : PC {
-   Common TXOCommonClass "{9A1C4E720B83D518}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{9C0D5F831C94E618}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass Xbox : PC {
-   Common TXOCommonClass "{9A1C4E720B83D519}" {
+   Common TXOCommonClass "{9C0D5F831C94E619}" {
    }
   }
  }
