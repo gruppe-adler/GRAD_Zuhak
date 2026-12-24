@@ -1,0 +1,61 @@
+MetaFileClass {
+ Name "{CDCED815A735F52C}Assets/Props/Bamiyan/Bamiyan_Line_Partug_Navy.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   MaterialAssigns {
+    MaterialAssignClass "{94E54B9F471AC0CE}" {
+     SourceMaterial "Bamiyan_Line_Partug_Navy"
+     AssignedMaterial "{FA53F5B410E571A3}Assets/Props/Bamiyan/Data/Bamiyan_Line_Partug_Navy.emat"
+    }
+    MaterialAssignClass "{4EE8E76C7BD5A666}" {
+     SourceMaterial "Bamiyan_Clothespin_Wood"
+     AssignedMaterial "{09A15102E05B54D6}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_WoodPlanks.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Line_Partug_Navy {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_Bamiyan_Line_Partug_Navy {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C4D82F195A73E061}Assets/Props/Bamiyan/Data/Bamiyan_Cloth.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{285D497AE4278A97}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{68FF606732A0654B}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{07F86AAB787632D3}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{27E09FB53D8E282A}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{2E09E95616E8C7AB}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{DDEE09C6E90BDCC4}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{708E87B288553C83}" {
+   }
+  }
+ }
+}

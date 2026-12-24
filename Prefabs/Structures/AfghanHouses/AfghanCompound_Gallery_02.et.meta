@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4A44C13EC8B0280C}Prefabs/Structures/AfghanHouses/AfghanCompound_Gallery_02.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

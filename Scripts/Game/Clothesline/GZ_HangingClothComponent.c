@@ -41,15 +41,14 @@ class GZ_HangingClothComponent : ScriptComponent
 	protected float m_fPhaseOffset;
 	protected bool m_bDetached;
 	protected bool m_bTorn;
-	protected int m_iFallState; // 0 = hanging, 1 = falling, 2 = settling on ground, 3 = landed
+	protected int m_iFallState; // 0 = hanging, 1 = falling, 2 = collapsing on ground, 3 = landed
 	protected float m_fFallTime;
 	protected float m_fSettleTime;
+	protected vector m_vFallMat[4]; // Fixed orientation (ZERO entity rotation during fall or landing!)
 	protected vector m_vFallPos;
 	protected vector m_vFallVel;
-	protected vector m_vFallAngles;
-	protected vector m_vFallAngVel;
-	protected vector m_vLandStartMat[4];
-	protected vector m_vLandTargetMat[4];
+	protected vector m_vLandStartPos;
+	protected vector m_vLandTargetPos;
 	protected float m_fFoldSign;
 	protected vector m_vBaseRight;
 	protected vector m_vBaseUp;
@@ -293,49 +292,38 @@ class GZ_HangingClothComponent : ScriptComponent
 			return;
 		}
 
-		// Capture world transform before detaching from the swinging clothesline
-		vector worldMat[4];
-		owner.GetWorldTransform(worldMat);
+		// Capture world transform before detaching from the swinging clothesline (orientation stays 100% locked!)
+		owner.GetWorldTransform(m_vFallMat);
 
 		IEntity parent = owner.GetParent();
 		if (parent)
 			parent.RemoveChild(owner, true);
 
-		owner.SetWorldTransform(worldMat);
+		owner.SetWorldTransform(m_vFallMat);
 
 		vector windVec = GetWorldWindVector(owner.GetWorld());
-		// Gentle realistic drop right below the clothesline (clamped bullet nudge + light wind drift, no launching!)
+		// Gentle realistic drop right below the clothesline (no launching!)
 		vector horizHit = Vector(hitDir[0], 0.0, hitDir[2]);
 		if (horizHit.LengthSq() > 0.001)
 			horizHit.Normalize();
-		vector drift = horizHit * 0.35 + Vector(windVec[0], 0.0, windVec[2]) * 0.10;
+		vector drift = horizHit * 0.25 + Vector(windVec[0], 0.0, windVec[2]) * 0.08;
 		float driftLen = drift.Length();
-		if (driftLen > 0.65)
-			drift = drift * (0.65 / driftLen);
+		if (driftLen > 0.50)
+			drift = drift * (0.50 / driftLen);
 
-		m_vFallPos = worldMat[3];
-		m_vFallVel = Vector(drift[0], -0.15, drift[2]);
-		m_vFallAngles = Math3D.MatrixToAngles(worldMat);
+		m_vFallPos = m_vFallMat[3];
+		m_vFallVel = Vector(drift[0], -1.0, drift[2]);
 
 		m_fFoldSign = 1.0;
 		if (Math.RandomFloat01() < 0.5)
 			m_fFoldSign = -1.0;
 
-		// Gentle pitch/roll tilt as it drops so it lays flat onto the ground naturally
-		m_vFallAngVel = Vector(
-			Math.RandomFloat(-35.0, 35.0),
-			Math.RandomFloat(45.0, 75.0) * m_fFoldSign,
-			Math.RandomFloat(55.0, 90.0) * m_fFoldSign
-		);
 		m_fFallTime = 0.0;
 		m_fSettleTime = 0.0;
 		m_iFallState = 1;
 
-		// Always re-cache bone handles after RemoveChild / prior SetObject remap so in-air curling is live!
+		// Always re-cache bone handles after RemoveChild / prior SetObject remap so bone folding is live!
 		CacheClothBones(owner);
-		Print(string.Format("[GZ_HangingCloth] Falling start: hasBones=%1 t1=%2 t2=%3 t3=%4",
-			m_bHasBones, m_BoneTorso1, m_BoneTorso2, m_BoneTorso3), LogLevel.NORMAL);
-
 		owner.SetFlags(EntityFlags.ACTIVE, false);
 		SetEventMask(owner, EntityEvent.FRAME);
 	}
@@ -347,21 +335,22 @@ class GZ_HangingClothComponent : ScriptComponent
 			return;
 
 		float s = m_fFoldSign;
-		// Smoothly blend from gentle air-billow curl into a deep, natural accordion fold on the ground
-		float t1Roll = (0.35 * airCurl) * (1.0 - groundFold) + (0.45 * s) * groundFold + flutter * 0.4;
-		float t1Yaw  = (0.12 * airCurl) * (1.0 - groundFold) + (0.28 * s) * groundFold;
+		// Pure bone-driven accordion collapse onto the ground (ZERO entity rotation!):
+		// torso_1 lays ~82 deg onto the floor, torso_2 folds back over it, torso_3 folds forward on top
+		float t1Roll = (0.20 * airCurl) * (1.0 - groundFold) + (1.42 * s) * groundFold + flutter * 0.3;
+		float t1Yaw  = (0.06 * airCurl) * (1.0 - groundFold) + (0.18 * s) * groundFold;
 
-		float t2Roll = (0.60 * airCurl) * (1.0 - groundFold) + (-1.05 * s) * groundFold + flutter * 0.7;
-		float t2Yaw  = (-0.18 * airCurl) * (1.0 - groundFold) + (-0.42 * s) * groundFold;
+		float t2Roll = (0.38 * airCurl) * (1.0 - groundFold) + (-2.45 * s) * groundFold + flutter * 0.5;
+		float t2Yaw  = (-0.10 * airCurl) * (1.0 - groundFold) + (-0.28 * s) * groundFold;
 
-		float t3Roll = (0.85 * airCurl) * (1.0 - groundFold) + (1.20 * s) * groundFold + flutter;
-		float t3Yaw  = (0.24 * airCurl) * (1.0 - groundFold) + (0.55 * s) * groundFold;
+		float t3Roll = (0.55 * airCurl) * (1.0 - groundFold) + (2.30 * s) * groundFold + flutter * 0.6;
+		float t3Yaw  = (0.14 * airCurl) * (1.0 - groundFold) + (0.35 * s) * groundFold;
 
-		float sLRoll = (0.70 * airCurl) * (1.0 - groundFold) + (0.88 * s) * groundFold + flutter * 0.8;
-		float sLYaw  = (0.30 * airCurl) * (1.0 - groundFold) + (0.65 * s) * groundFold;
+		float sLRoll = (0.45 * airCurl) * (1.0 - groundFold) + (1.35 * s) * groundFold + flutter * 0.5;
+		float sLYaw  = (0.18 * airCurl) * (1.0 - groundFold) + (0.45 * s) * groundFold;
 
-		float sRRoll = (0.70 * airCurl) * (1.0 - groundFold) + (-0.62 * s) * groundFold - flutter * 0.8;
-		float sRYaw  = (-0.30 * airCurl) * (1.0 - groundFold) + (-0.52 * s) * groundFold;
+		float sRRoll = (0.45 * airCurl) * (1.0 - groundFold) + (1.20 * s) * groundFold - flutter * 0.5;
+		float sRYaw  = (-0.18 * airCurl) * (1.0 - groundFold) + (-0.40 * s) * groundFold;
 
 		if (m_BoneTorso1 != -1)
 			owner.SetBone(m_BoneTorso1, Vector(0, t1Yaw, t1Roll), vector.Zero, 1.0);
@@ -387,25 +376,16 @@ class GZ_HangingClothComponent : ScriptComponent
 
 		float dt = Math.Min(timeSlice, 0.05);
 
-		// Phase 2: Smooth 0.35s ground settle & deep cloth bone fold (NO asset swap!)
+		// Phase 2: Fast 0.14s vertical accordion collapse onto the ground (ZERO entity rotation!)
 		if (m_iFallState == 2)
 		{
 			m_fSettleTime += dt;
-			float k = Math.Clamp(m_fSettleTime / 0.35, 0.0, 1.0);
-			// Smoothstep ease-out
-			float e = k * k * (3.0 - 2.0 * k);
+			float k = Math.Clamp(m_fSettleTime / 0.14, 0.0, 1.0);
+			float inv = 1.0 - k;
+			float e = 1.0 - inv * inv * inv;
 
-			vector curMat[4];
-			for (int i = 0; i < 3; i++)
-			{
-				curMat[i] = vector.Lerp(m_vLandStartMat[i], m_vLandTargetMat[i], e);
-				curMat[i].Normalize();
-			}
-			// Re-orthogonalize basis cleanly
-			curMat[0] = (curMat[1] * curMat[2]).Normalized();
-			curMat[2] = (curMat[0] * curMat[1]).Normalized();
-			curMat[3] = vector.Lerp(m_vLandStartMat[3], m_vLandTargetMat[3], e);
-			owner.SetWorldTransform(curMat);
+			m_vFallMat[3] = vector.Lerp(m_vLandStartPos, m_vLandTargetPos, e);
+			owner.SetWorldTransform(m_vFallMat);
 
 			ApplyFoldBones(owner, 1.0, e, 0.0);
 			owner.Update();
@@ -418,80 +398,56 @@ class GZ_HangingClothComponent : ScriptComponent
 			return;
 		}
 
-		// Phase 1: Soft-cloth free fall directly below the line
+		// Phase 1: Fast vertical drop directly below the line (ZERO entity rotation!)
 		m_fFallTime += dt;
 		vector windVec = GetWorldWindVector(world);
-		vector gentleWind = Vector(windVec[0], 0.0, windVec[2]) * 0.10;
-		if (gentleWind.Length() > 0.50)
-			gentleWind = gentleWind.Normalized() * 0.50;
+		vector gentleWind = Vector(windVec[0], 0.0, windVec[2]) * 0.08;
+		if (gentleWind.Length() > 0.40)
+			gentleWind = gentleWind.Normalized() * 0.40;
 
-		m_vFallVel[1] = m_vFallVel[1] - 5.2 * dt;
+		m_vFallVel[1] = m_vFallVel[1] - 12.5 * dt;
 		m_vFallVel[0] = m_vFallVel[0] + (gentleWind[0] - m_vFallVel[0]) * (3.0 * dt);
 		m_vFallVel[2] = m_vFallVel[2] + (gentleWind[2] - m_vFallVel[2]) * (3.0 * dt);
-		if (m_vFallVel[1] < -2.4)
-			m_vFallVel[1] = -2.4;
+		if (m_vFallVel[1] < -6.0)
+			m_vFallVel[1] = -6.0;
 
 		vector nextPos = m_vFallPos + m_vFallVel * dt;
 
-		// Raycast downward to detect ground / floor / roof impact
+		// Raycast from bottom hem (~0.92m below top pin) so collapse begins the instant the hem touches the ground!
 		TraceParam trace = new TraceParam();
-		trace.Start = m_vFallPos;
-		trace.End = nextPos + Vector(0, -0.35, 0);
+		trace.Start = m_vFallPos + Vector(0, -0.25, 0);
+		trace.End = nextPos + Vector(0, -0.92, 0);
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 		trace.Exclude = owner;
 
 		float frac = world.TraceMove(trace, null);
-		if (frac < 1.0 || m_fFallTime > 5.0)
+		if (frac < 1.0 || m_fFallTime > 4.0)
 		{
-			vector hitPos = nextPos;
-			vector hitNorm = Vector(0, 1, 0);
+			vector hitPos = nextPos + Vector(0, -0.92, 0);
 			if (frac < 1.0)
-			{
 				hitPos = trace.Start + (trace.End - trace.Start) * frac;
-				if (trace.TraceNorm.LengthSq() > 0.01 && trace.TraceNorm[1] > 0.25)
-					hitNorm = trace.TraceNorm.Normalized();
-			}
-			BeginGroundSettle(owner, hitPos, hitNorm);
+			BeginGroundCollapse(owner, hitPos);
 			return;
 		}
 
-		// Continue falling: update world transform + gentle tilt
+		// Continue falling straight down: ZERO entity rotation, subtle air billow on bones
 		m_vFallPos = nextPos;
-		m_vFallAngles = m_vFallAngles + m_vFallAngVel * dt;
-		m_vFallAngVel = m_vFallAngVel * Math.Max(0.0, 1.0 - 0.9 * dt);
+		m_vFallMat[3] = m_vFallPos;
+		owner.SetWorldTransform(m_vFallMat);
 
-		vector mat[4];
-		Math3D.AnglesToMatrix(m_vFallAngles, mat);
-		mat[3] = m_vFallPos;
-		owner.SetWorldTransform(mat);
-
-		float curl = Math.Clamp(m_fFallTime / 0.35, 0.0, 1.0);
-		float flutter = Math.Sin(m_fFallTime * 10.0 + m_fPhaseOffset) * 0.22;
+		float curl = Math.Clamp(m_fFallTime / 0.30, 0.0, 1.0);
+		float flutter = Math.Sin(m_fFallTime * 10.0 + m_fPhaseOffset) * 0.18;
 		ApplyFoldBones(owner, curl, 0.0, flutter);
 		owner.Update();
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Lay the actual rigged garment flat on the ground aligned to hitNorm and fold its bones into a resting heap
-	protected void BeginGroundSettle(IEntity owner, vector hitPos, vector hitNorm)
+	//! Collapse the garment straight down into an accordion heap right at hitPos (ZERO rotation!)
+	protected void BeginGroundCollapse(IEntity owner, vector hitPos)
 	{
-		owner.GetWorldTransform(m_vLandStartMat);
-
-		// Build a flat-lying orientation on the ground: garment's local +X (front normal) points along ground normal!
-		// So the garment lays flat on the ground surface with its hanging length (-Y) stretched across the floor.
-		float yaw = Math.RandomFloat(0.0, Math.PI2);
-		vector flatDir = Vector(Math.Sin(yaw), 0.0, Math.Cos(yaw));
-		vector gUp = hitNorm;
-		vector flatRight = (gUp * flatDir).Normalized();
-		vector flatFwd = (flatRight * gUp).Normalized();
-
-		// Local X = front face -> gUp (or -gUp), Local Y = up -> flatFwd, Local Z = width -> flatRight
-		m_vLandTargetMat[0] = gUp * m_fFoldSign;
-		m_vLandTargetMat[1] = flatFwd;
-		m_vLandTargetMat[2] = flatRight * m_fFoldSign;
-		// Offset slightly along ground normal + backward along garment length so center sits right at hitPos
-		m_vLandTargetMat[3] = hitPos + gUp * 0.045 + flatFwd * 0.32;
-
+		m_vLandStartPos = m_vFallMat[3];
+		// Lower the top pin root straight down onto the ground as the bones accordion-fold flat
+		m_vLandTargetPos = Vector(hitPos[0], hitPos[1] + 0.07, hitPos[2]);
 		m_fSettleTime = 0.0;
 		m_iFallState = 2;
 	}

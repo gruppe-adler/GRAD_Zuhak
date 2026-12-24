@@ -1,0 +1,38 @@
+GenericEntity {
+ ID "318A1CF4952D3D33"
+ components {
+  Hierarchy "{CCB1F1174FCACE57}" {
+  }
+ }
+ {
+  GenericEntity : "{8DD2166BA642E608}Prefabs/Tunnels/Entries/Entry_AfghanHouse_04.et" {
+   ID "17E490975A4AB793"
+   coords 0.00 0.00 0.00
+  }
+  GenericEntity : "{0D9FBB169B26B089}Prefabs/Structures/AfghanHouses/AfghanHouse_02.et" {
+   ID "07AB9498013B1E16"
+   coords 8.20 0.00 3.20
+   angles 0 -90.0 0
+  }
+  GenericEntity : "{691BB70E2FD1283F}Prefabs/Structures/AfghanHouses/AfghanHouse_01.et" {
+   ID "AB4E5E50A7AFBA04"
+   coords -6.90 0.00 2.40
+   angles 0 90.0 0
+  }
+  GenericEntity : "{5CC0B163A663C5F9}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Canopy.et" {
+   ID "5D439B8CEFC81F02"
+   coords 5.80 0.00 -4.60
+   angles 0 -45.0 0
+  }
+  GenericEntity : "{9047285450484AFB}Prefabs/Props/Bamiyan/Bamiyan_Tandoor_Oven.et" {
+   ID "59F06EDDBB1232C4"
+   coords -4.20 0.00 -5.20
+   angles 0 15.0 0
+  }
+  GenericEntity : "{F7BFAF9B976BF580}Prefabs/Props/Bamiyan/Bamiyan_Clothesline_MVP.et" {
+   ID "BDC47EABDDF9E41B"
+   coords 2.20 2.15 5.20
+   angles 0 5.0 0
+  }
+ }
+}

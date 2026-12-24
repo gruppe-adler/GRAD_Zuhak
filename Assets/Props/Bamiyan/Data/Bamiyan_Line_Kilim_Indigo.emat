@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{F2FE10C649A9CBF2}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Kilim_Indigo_BCR.edds"
+ NMOMap "{5F580CA10864C493}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Kilim_Indigo_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{8776712157EDBCBD}" {
+  TilingU 16
+  TilingV 16
+ }
+}

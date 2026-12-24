@@ -1,0 +1,38 @@
+GenericEntity {
+ ID "AB512C5B1C3EE999"
+ components {
+  Hierarchy "{3325B395F46D4A8C}" {
+  }
+  GZ_ClotheslineComponent "{4D959CBE155E7725}" {
+   m_vEndOffset 0 0 6.0
+   m_fRopeSag 0.32
+   m_sRopeMaterial "{E8B3A2914C7D5012}Assets/Props/Bamiyan/Data/Bamiyan_Clothesline_Rope.emat"
+  }
+ }
+ {
+  GenericEntity : "{93EA9E7F4A453EE2}Prefabs/Props/Bamiyan/Bamiyan_Line_Kilim_Crimson.et" {
+   ID "E43BD367D1BA70C1"
+   coords 0 -0.135 0.720
+  }
+  GenericEntity : "{DDB502058745632D}Prefabs/Props/Bamiyan/Bamiyan_Line_Patu_Camel.et" {
+   ID "7123913BF5F78DC4"
+   coords 0 -0.258 1.680
+  }
+  GenericEntity : "{9396B38109A4E036}Prefabs/Props/Bamiyan/Bamiyan_Line_Kilim_Indigo.et" {
+   ID "D1EACFB636D15109"
+   coords 0 -0.315 2.640
+  }
+  GenericEntity : "{67ECE8DAA1E910AE}Prefabs/Props/Bamiyan/Bamiyan_Line_Quilt_Patchwork.et" {
+   ID "01CA028622D0E5F2"
+   coords 0 -0.307 3.600
+  }
+  GenericEntity : "{5597462FA00CB9EC}Prefabs/Props/Bamiyan/Bamiyan_Line_Kilim_Ochre.et" {
+   ID "67B81532B188A232"
+   coords 0 -0.233 4.560
+  }
+  GenericEntity : "{5D298513E1905E6D}Prefabs/Props/Bamiyan/Bamiyan_Line_Carpet_Brown.et" {
+   ID "8D4A18DC86A18386"
+   coords 0 -0.115 5.400
+  }
+ }
+}

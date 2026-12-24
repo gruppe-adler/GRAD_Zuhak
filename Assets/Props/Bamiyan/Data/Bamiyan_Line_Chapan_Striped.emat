@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{21A5E8096380E720}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Chapan_Striped_BCR.edds"
+ NMOMap "{E35BEA647852DFEF}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Chapan_Striped_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{BDAFB1F077F90DC9}" {
+  TilingU 16
+  TilingV 16
+ }
+}

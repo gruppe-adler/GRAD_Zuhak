@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "A1CDB288A5350735"
+ components {
+  Hierarchy "{BB77EF5B104C9A4E}" {
+  }
+  MeshObject "{E1984ED113172B2A}" {
+   Object "{13ABAAA57E4D0C95}Assets/Props/Bamiyan/Bamiyan_Line_Chapan_Striped.xob"
+  }
+  RigidBody "{8EFE7648DD6ECA8A}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{718CFBC673569E70}" {
+   m_fRopeU -1
+   m_fWindWeight 0.85
+   m_fStiffness 5.8
+   m_fDamping 2.1
+   m_sTornMaterial "{A05F31027035C94E}Assets/Props/Bamiyan/Data/Bamiyan_Line_Chapan_Striped_Torn.emat"
+   m_sTornBackMaterial "{A05F31027035C94E}Assets/Props/Bamiyan/Data/Bamiyan_Line_Chapan_Striped_Torn.emat"
+   m_sFallenMaterial "{B961DCF866600006}Assets/Props/Bamiyan/Data/Bamiyan_Line_Chapan_Striped.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{2EA095000DA2C88D}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Chapan_Striped"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{B8A36C35131D8B4F}" {
+  }
+ }
+}

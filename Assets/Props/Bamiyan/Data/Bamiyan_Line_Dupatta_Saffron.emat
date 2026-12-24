@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{572C8A0898DB917B}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Dupatta_Saffron_BCR.edds"
+ NMOMap "{D290F77D97146742}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Dupatta_Saffron_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{2B407123C4FF9BEF}" {
+  TilingU 16
+  TilingV 16
+ }
+}

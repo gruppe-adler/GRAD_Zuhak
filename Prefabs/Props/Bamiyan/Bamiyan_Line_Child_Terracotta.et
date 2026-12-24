@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "A88451D05B9F4BA7"
+ components {
+  Hierarchy "{6ACDA214D307ABEC}" {
+  }
+  MeshObject "{6984D1829F675EA8}" {
+   Object "{FF54BB29D3FF62A1}Assets/Props/Bamiyan/Bamiyan_Line_Child_Terracotta.xob"
+  }
+  RigidBody "{E3EE896ECF5D7DB1}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{35AA377C397C7EE1}" {
+   m_fRopeU -1
+   m_fWindWeight 1.25
+   m_fStiffness 4.2
+   m_fDamping 1.6
+   m_sTornMaterial "{671259D56BAE5E7D}Assets/Props/Bamiyan/Data/Bamiyan_Line_Child_Terracotta_Torn.emat"
+   m_sTornBackMaterial "{671259D56BAE5E7D}Assets/Props/Bamiyan/Data/Bamiyan_Line_Child_Terracotta_Torn.emat"
+   m_sFallenMaterial "{0EBE60DC81FCD2E3}Assets/Props/Bamiyan/Data/Bamiyan_Line_Child_Terracotta.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{FE752439A2AE1948}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Child_Terracotta"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{F4C655FD4DC3EB89}" {
+  }
+ }
+}

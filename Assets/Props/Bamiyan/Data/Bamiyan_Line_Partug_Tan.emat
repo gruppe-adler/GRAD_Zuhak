@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{0DEF355BBDEC2A35}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Partug_Tan_BCR.edds"
+ NMOMap "{FD0EB2B23C0EAF07}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Partug_Tan_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{4CEF4B9329E6A923}" {
+  TilingU 16
+  TilingV 16
+ }
+}

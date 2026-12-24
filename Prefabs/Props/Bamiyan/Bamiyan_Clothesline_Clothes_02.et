@@ -1,0 +1,42 @@
+GenericEntity {
+ ID "759A3356F693F372"
+ components {
+  Hierarchy "{9C5B0B4B936A4A66}" {
+  }
+  GZ_ClotheslineComponent "{E4975C83E752EB87}" {
+   m_vEndOffset 0 0 6.2
+   m_fRopeSag 0.32
+   m_sRopeMaterial "{E8B3A2914C7D5012}Assets/Props/Bamiyan/Data/Bamiyan_Clothesline_Rope.emat"
+  }
+ }
+ {
+  GenericEntity : "{A12F2852DFB190DC}Prefabs/Props/Bamiyan/Bamiyan_Line_Perahan_White.et" {
+   ID "093F59A07446AAE1"
+   coords 0 -0.115 0.620
+  }
+  GenericEntity : "{3D9FB50B184FE85E}Prefabs/Props/Bamiyan/Bamiyan_Line_Kuchi_Emerald.et" {
+   ID "D4323EC04F0D1C4F"
+   coords 0 -0.233 1.488
+  }
+  GenericEntity : "{188F9F94DDD12FFB}Prefabs/Props/Bamiyan/Bamiyan_Line_Partug_Tan.et" {
+   ID "491FB309CE10170A"
+   coords 0 -0.302 2.356
+  }
+  GenericEntity : "{DE57708CFAA6A87D}Prefabs/Props/Bamiyan/Bamiyan_Line_Chapan_Striped.et" {
+   ID "C427F5D90AE1DA78"
+   coords 0 -0.319 3.224
+  }
+  GenericEntity : "{2E76D712DC8360EE}Prefabs/Props/Bamiyan/Bamiyan_Line_Child_Terracotta.et" {
+   ID "7D9DBC91CDCEC984"
+   coords 0 -0.291 4.030
+  }
+  GenericEntity : "{BAE2B8056683DF4C}Prefabs/Props/Bamiyan/Bamiyan_Line_Perahan_Indigo.et" {
+   ID "D145E8C0B21997D5"
+   coords 0 -0.227 4.774
+  }
+  GenericEntity : "{23C2C1BD31CDA757}Prefabs/Props/Bamiyan/Bamiyan_Line_Burqa_SkyBlue.et" {
+   ID "BCD2F42ECFE6CACF"
+   coords 0 -0.115 5.580
+  }
+ }
+}

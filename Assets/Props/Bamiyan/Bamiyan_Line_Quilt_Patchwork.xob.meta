@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{70B7F4699C10C514}Assets/Props/Bamiyan/Bamiyan_Line_Quilt_Patchwork.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   MaterialAssigns {
+    MaterialAssignClass "{D55CF9504E8B3EBC}" {
+     SourceMaterial "Bamiyan_Line_Quilt_Patchwork"
+     AssignedMaterial "{FD31C1777C53C575}Assets/Props/Bamiyan/Data/Bamiyan_Line_Quilt_Patchwork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Line_Quilt_Patchwork {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_Bamiyan_Line_Quilt_Patchwork {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C4D82F195A73E061}Assets/Props/Bamiyan/Data/Bamiyan_Cloth.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{960948104245C2E9}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{84A2B4A059661C47}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{C93695C9EF88AF53}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{AE673E652697B0E4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{87359576ADAF09A1}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{378095CFAA6C2B39}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{0883DC328A3104F5}" {
+   }
+  }
+ }
+}

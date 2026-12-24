@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "CD5185247EBB3059"
+ components {
+  Hierarchy "{4FFAFB9366CAD100}" {
+  }
+  MeshObject "{B6CF3A3ECEE7B2BE}" {
+   Object "{D23C13FC28145967}Assets/Props/Bamiyan/Bamiyan_Line_Waskat_Brown.xob"
+  }
+  RigidBody "{46F4A08056F7456B}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{163490E6A1F845C4}" {
+   m_fRopeU -1
+   m_fWindWeight 0.9
+   m_fStiffness 6.2
+   m_fDamping 2.2
+   m_sTornMaterial "{FB3E3460C1C4F90E}Assets/Props/Bamiyan/Data/Bamiyan_Line_Waskat_Brown_Torn.emat"
+   m_sTornBackMaterial "{FB3E3460C1C4F90E}Assets/Props/Bamiyan/Data/Bamiyan_Line_Waskat_Brown_Torn.emat"
+   m_sFallenMaterial "{6472F407A6BA5EB9}Assets/Props/Bamiyan/Data/Bamiyan_Line_Waskat_Brown.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{FFA195ACB8D5EBFE}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Waskat_Brown"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{9465412A04C78384}" {
+  }
+ }
+}

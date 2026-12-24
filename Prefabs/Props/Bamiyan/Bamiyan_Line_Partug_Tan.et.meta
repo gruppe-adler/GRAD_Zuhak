@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{188F9F94DDD12FFB}Prefabs/Props/Bamiyan/Bamiyan_Line_Partug_Tan.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

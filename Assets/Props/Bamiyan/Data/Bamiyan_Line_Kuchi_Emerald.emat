@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{98D13DBD50E0AC5C}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Kuchi_Emerald_BCR.edds"
+ NMOMap "{19CE8EB0458ECA56}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Kuchi_Emerald_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{817D04C6AAC3E841}" {
+  TilingU 16
+  TilingV 16
+ }
+}

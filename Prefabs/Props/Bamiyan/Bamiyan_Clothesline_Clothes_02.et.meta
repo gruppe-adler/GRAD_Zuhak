@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D3CAD8915D37D9A0}Prefabs/Props/Bamiyan/Bamiyan_Clothesline_Clothes_02.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ RoughnessScale 1.05
+ CavityFromAO 1
+ Cull none
+ BCRMap "{D3EB809CB9E12039}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Burqa_SkyBlue_BCR.edds"
+ NMOMap "{F6AF2CF23484A637}Assets/Props/Bamiyan/Textures/Bamiyan_Line_Burqa_SkyBlue_NMO.edds"
+ DetailNormalPower 0.30
+ DetailNormalMap "{20B3785DE6A3515C}Assets/Props/Bamiyan/Textures/Bamiyan_RugFabric_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{9B6E790AD2CF0E2A}" {
+  TilingU 16
+  TilingV 16
+ }
+}

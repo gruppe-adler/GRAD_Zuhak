@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "D64037FE01327421"
+ components {
+  Hierarchy "{385D8E52915F0926}" {
+  }
+  MeshObject "{5F80803CB28478D2}" {
+   Object "{6E196EFE9AE810F0}Assets/Props/Bamiyan/Bamiyan_Line_Perahan_Olive.xob"
+  }
+  RigidBody "{208AC356F1044A6E}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{A20243B011EE4E15}" {
+   m_fRopeU -1
+   m_fWindWeight 1.12
+   m_fStiffness 4.6
+   m_fDamping 1.7
+   m_sTornMaterial "{4976422EBB901E88}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Olive_Torn.emat"
+   m_sTornBackMaterial "{4976422EBB901E88}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Olive_Torn.emat"
+   m_sFallenMaterial "{1600524CFFC61ED1}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Olive.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{C868EFA04395EC65}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Perahan_Olive"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{A4E7B2F669ABD3A5}" {
+  }
+ }
+}

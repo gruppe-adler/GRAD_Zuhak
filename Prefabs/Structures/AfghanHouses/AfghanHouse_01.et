@@ -1,13 +1,88 @@
 Building {
- ID "05C333DA4B25CFDE"
+ ID "1094FB821A3DF42B"
  components {
-  MeshObject "{7F22C4454CF8DAFF}" {
+  MeshObject "{D2E321EBEB8FD1BB}" {
    Object "{E2C3BFFE191FC6C4}Prefabs/Structures/AfghanHouses/AfghanHouse_01.xob"
   }
-  RigidBody "{B2584F97460B4F99}" {
+  RigidBody "{B82A1B7119C4B81B}" {
    LayerPreset "BuildingFireView"
    SimState Collision
    ModelGeometry 1
+  }
+ }
+ {
+  GenericEntity : "{F85A5203AAB544C7}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Tushak.et" {
+   ID "5AEA26FD90CB6511"
+   coords -1.250 0.140 0.300
+   angles 0 90.0 0
+  }
+  GenericEntity : "{72F1E5689182B82A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Crimson.et" {
+   ID "627FA7FEA7A4485D"
+   coords -1.580 0.276 0.300
+   angles 0 90.0 0
+  }
+  GenericEntity : "{C0A2F043FC471A12}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Rug.et" {
+   ID "4DB57EBABDE83957"
+   coords -1.400 0.272 0.900
+   angles 0 20.0 0
+  }
+  GenericEntity : "{4E51722D4A0AE447}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Green.et" {
+   ID "DA7F2CD2EA4B21A6"
+   coords -1.400 0.277 -0.300
+   angles 0 -15.0 0
+  }
+  GenericEntity : "{98C1EBB9E8B89B24}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_LowTable.et" {
+   ID "F4B40B0CA70AA3DD"
+   coords -0.250 0.136 0.300
+  }
+  GenericEntity : "{A80AE93D73873981}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Dastarkhan.et" {
+   ID "829BD09777BEB50F"
+   coords -0.250 0.364 0.300
+  }
+  GenericEntity : "{AAF78BD4F5F91868}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Teapot.et" {
+   ID "AFDE8A6B1E302D7F"
+   coords -0.350 0.365 0.360
+   angles 0 25.0 0
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "56B50EFC97F97420"
+   coords -0.100 0.364 0.240
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "AC3F2458C3E9CCC5"
+   coords -0.140 0.364 0.380
+   angles 0 40.0 0
+  }
+  GenericEntity : "{203A49DD72BF3D0C}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Deg.et" {
+   ID "2486906F47722B6A"
+   coords 1.150 0.420 1.050
+  }
+  GenericEntity : "{81DF9ACCBF2F948B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kettle.et" {
+   ID "271009E9F008C3AD"
+   coords 1.480 0.420 1.450
+   angles 0 -35.0 0
+  }
+  GenericEntity : "{86E0D915D8BCC7F7}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kindling.et" {
+   ID "428E417E2E000917"
+   coords 0.800 0.145 1.500
+   angles 0 18.0 0
+  }
+  GenericEntity : "{86BB70A2ACD382B5}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_DungCake.et" {
+   ID "F7A891C549B23564"
+   coords 0.500 0.142 1.550
+  }
+  GenericEntity : "{5A7363B2BE51D0FC}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Basin.et" {
+   ID "CBB611D44046B00E"
+   coords 1.450 0.141 -1.200
+  }
+  GenericEntity : "{C92C5C56EE06BA92}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Yogurt_And_Lassi_Jars.et" {
+   ID "6775F47298392201"
+   coords 1.550 0.139 -0.800
+   angles 0 25.0 0
+  }
+  GenericEntity : "{F27CFF34ECC96B1A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Lantern.et" {
+   ID "FA29A34B2F039A4D"
+   coords 0.000 2.175 0.100
   }
  }
 }

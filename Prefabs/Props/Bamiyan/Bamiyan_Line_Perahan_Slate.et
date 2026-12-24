@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "078221DB5720A982"
+ components {
+  Hierarchy "{903F4FD3D1AEE717}" {
+  }
+  MeshObject "{E1F171AD94CD3F93}" {
+   Object "{45E9374E24F33499}Assets/Props/Bamiyan/Bamiyan_Line_Perahan_Slate.xob"
+  }
+  RigidBody "{BC780CDC785EF4BD}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{685BA6122B7C49E8}" {
+   m_fRopeU -1
+   m_fWindWeight 1.12
+   m_fStiffness 4.6
+   m_fDamping 1.7
+   m_sTornMaterial "{AA362819B44727B0}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Slate_Torn.emat"
+   m_sTornBackMaterial "{AA362819B44727B0}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Slate_Torn.emat"
+   m_sFallenMaterial "{B9A26D22DD6AE996}Assets/Props/Bamiyan/Data/Bamiyan_Line_Perahan_Slate.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{E2BBFFA39CFD1FF0}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Perahan_Slate"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{D70D57A61FE730C8}" {
+  }
+ }
+}

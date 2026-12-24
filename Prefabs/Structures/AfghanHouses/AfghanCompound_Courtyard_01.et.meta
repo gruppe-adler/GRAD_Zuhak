@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{533BCB37BF0BE751}Prefabs/Structures/AfghanHouses/AfghanCompound_Courtyard_01.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

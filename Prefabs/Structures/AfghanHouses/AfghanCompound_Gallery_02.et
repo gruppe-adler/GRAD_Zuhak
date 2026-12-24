@@ -1,0 +1,27 @@
+GenericEntity {
+ ID "6DACBF0AF23A4FAD"
+ components {
+  Hierarchy "{37905F911C2EF2EA}" {
+  }
+ }
+ {
+  GenericEntity : "{0D9FBB169B26B089}Prefabs/Structures/AfghanHouses/AfghanHouse_02.et" {
+   ID "84D4E57C22DC0726"
+   coords -3.60 0.00 0.00
+  }
+  GenericEntity : "{BAE8DD9B8AF77F9F}Prefabs/Structures/AfghanHouses/AfghanHouse_03.et" {
+   ID "E22C72FBF1853272"
+   coords 5.20 0.00 -2.80
+   angles 0 90.0 0
+  }
+  GenericEntity : "{9047285450484AFB}Prefabs/Props/Bamiyan/Bamiyan_Tandoor_Oven.et" {
+   ID "CCAA31A7D272338D"
+   coords 1.20 0.00 -4.60
+   angles 0 -40.0 0
+  }
+  GenericEntity : "{F7BFAF9B976BF580}Prefabs/Props/Bamiyan/Bamiyan_Clothesline_MVP.et" {
+   ID "ABC756F9EB940D5D"
+   coords -0.20 2.15 2.60
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0C051321946F4885}Assets/Props/Bamiyan/Data/Bamiyan_Line_Patu_Camel.emat"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{440180FC560252B6}Prefabs/Tunnels/Entries/Entry_AfghanHouse_02.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

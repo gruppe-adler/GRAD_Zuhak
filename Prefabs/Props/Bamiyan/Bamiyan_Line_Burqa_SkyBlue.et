@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "B5CF59E233D7C88E"
+ components {
+  Hierarchy "{6D3727D7E96E8A62}" {
+  }
+  MeshObject "{4972841814F0C352}" {
+   Object "{6D4833648BD771C3}Assets/Props/Bamiyan/Bamiyan_Line_Burqa_SkyBlue.xob"
+  }
+  RigidBody "{51943A2097F84644}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{61834E6E297D5BB1}" {
+   m_fRopeU -1
+   m_fWindWeight 1.35
+   m_fStiffness 3.8
+   m_fDamping 1.5
+   m_sTornMaterial "{32AF2C5B21C63DD8}Assets/Props/Bamiyan/Data/Bamiyan_Line_Burqa_SkyBlue_Torn.emat"
+   m_sTornBackMaterial "{32AF2C5B21C63DD8}Assets/Props/Bamiyan/Data/Bamiyan_Line_Burqa_SkyBlue_Torn.emat"
+   m_sFallenMaterial "{28284C672EC9AF65}Assets/Props/Bamiyan/Data/Bamiyan_Line_Burqa_SkyBlue.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{21DCE5F641A4285A}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Burqa_SkyBlue"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{04513182DC6924A0}" {
+  }
+ }
+}

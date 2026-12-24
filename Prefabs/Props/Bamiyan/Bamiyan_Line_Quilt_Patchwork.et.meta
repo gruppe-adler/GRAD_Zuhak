@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{67ECE8DAA1E910AE}Prefabs/Props/Bamiyan/Bamiyan_Line_Quilt_Patchwork.et"
+ Configurations {
+  BaseResourceClass PC {
+  }
+  BaseResourceClass XBOX_ONE : PC {
+  }
+  BaseResourceClass XBOX_SERIES : PC {
+  }
+  BaseResourceClass PS4 : PC {
+  }
+  BaseResourceClass PS5 : PC {
+  }
+  BaseResourceClass HEADLESS : PC {
+  }
+ }
+}

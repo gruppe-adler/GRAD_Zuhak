@@ -3,9 +3,9 @@ MatPBRMulti {
  MaskMap "{B4BFF1AD91388266}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_02_Wall_MASK.edds"
  GlobalNMOMap "{FED5CE75EA290157}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_02_Wall_NMO.edds"
  VFXMap "{411024D9B6B874ED}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_Flat_VFX.edds"
- DirtOpacity 0.72
+ DirtOpacity 0.50
  DirtLayerSharpness 1
- DirtColor 0.098 0.062 0.033 1
+ DirtColor 0.115 0.082 0.048 1
  DirtRoughness 0.96
  DirtBCRMap "{44921BBFA7FE7FA5}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_Dirt_BCR.edds"
  DirtMaskMap "{414E5FB7D313328A}Prefabs/Structures/AfghanHouses/textures/AfghanHouse_02_Wall_DirtMASK.edds"
@@ -13,37 +13,37 @@ MatPBRMulti {
   TilingU 1
   TilingV 1
  }
- Color_1 1 1 1 1
+ Color_1 0.96 0.93 0.88 1
  BCR_1 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
- NMO_1 "{0296560C63886F14}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_NMO.edds"
+ NMO_1 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
  DetNormal_1 1.15
  UVTransform_1 MatUVTransform "{F6D94317F06E323B}" {
   TilingU 23.2
   TilingV 23.2
  }
  Enabled_2 1
- Color_2 1 1 1 1
+ Color_2 0.80 0.70 0.59 1
  BCR_2 "{F251D131B59F84C4}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_MudBrick_BCR.edds"
  NMO_2 "{2C2FD4BDED886085}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_MudBrick_NMO.edds"
- DetNormal_2 1.15
+ DetNormal_2 1.25
  UVTransform_2 MatUVTransform "{8E4824374684CD87}" {
   TilingU 25.52
   TilingV 25.52
  }
  Enabled_3 1
- Color_3 1 1 1 1
+ Color_3 0.93 0.89 0.83 1
  BCR_3 "{40AFAB841B0EC375}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_CrackedPlaster_BCR.edds"
  NMO_3 "{7E6CC2F4EDEF4EC4}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_CrackedPlaster_NMO.edds"
- DetNormal_3 1.15
+ DetNormal_3 1.20
  UVTransform_3 MatUVTransform "{C93306FCD0870893}" {
   TilingU 21.34
   TilingV 21.34
  }
  Enabled_4 1
- Color_4 1 1 1 1
+ Color_4 0.85 0.84 0.82 1
  BCR_4 "{5FBDAEE7E9290198}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_RubbleStone_BCR.edds"
  NMO_4 "{26B8D99B67104691}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_RubbleStone_NMO.edds"
- DetNormal_4 1.15
+ DetNormal_4 1.30
  UVTransform_4 MatUVTransform "{198418F3BA4B0B51}" {
   TilingU 24.36
   TilingV 24.36

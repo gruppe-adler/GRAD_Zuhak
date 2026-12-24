@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "5FA2BA1D7C0ED929"
+ components {
+  Hierarchy "{57311AF34EE2343C}" {
+  }
+  MeshObject "{2E29EAC5A0B3546F}" {
+   Object "{73B7E2B2F22C1A57}Assets/Props/Bamiyan/Bamiyan_Line_Carpet_Brown.xob"
+  }
+  RigidBody "{DB39E403B5A0ABC8}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{FB0332152BF034D5}" {
+   m_fRopeU -1
+   m_fWindWeight 0.58
+   m_fStiffness 7.2
+   m_fDamping 2.6
+   m_sTornMaterial "{495EE60463904B59}Assets/Props/Bamiyan/Data/Bamiyan_Line_Carpet_Brown_Torn.emat"
+   m_sTornBackMaterial "{495EE60463904B59}Assets/Props/Bamiyan/Data/Bamiyan_Line_Carpet_Brown_Torn.emat"
+   m_sFallenMaterial "{173295FAF11353F6}Assets/Props/Bamiyan/Data/Bamiyan_Line_Carpet_Brown.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{C7D7DC2FFF589643}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Carpet_Brown"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{27F669A57909EE35}" {
+  }
+ }
+}

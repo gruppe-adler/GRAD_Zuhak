@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "A9D9EBC4DC8C23E2"
+ components {
+  Hierarchy "{E0D93FEDBDA0ABA8}" {
+  }
+  MeshObject "{921B12FE1E8BC1D2}" {
+   Object "{65262966EA0EB38D}Assets/Props/Bamiyan/Bamiyan_Line_Kuchi_Saffron.xob"
+  }
+  RigidBody "{23133EABEF2E4C2B}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{1DD29EC7864CAD7C}" {
+   m_fRopeU -1
+   m_fWindWeight 1.05
+   m_fStiffness 4.8
+   m_fDamping 1.8
+   m_sTornMaterial "{8C860CCEABAB4160}Assets/Props/Bamiyan/Data/Bamiyan_Line_Kuchi_Saffron_Torn.emat"
+   m_sTornBackMaterial "{8C860CCEABAB4160}Assets/Props/Bamiyan/Data/Bamiyan_Line_Kuchi_Saffron_Torn.emat"
+   m_sFallenMaterial "{B9D501F7EB0EF743}Assets/Props/Bamiyan/Data/Bamiyan_Line_Kuchi_Saffron.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{3101D315562767C5}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Kuchi_Saffron"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{A73E44B8FFB6800E}" {
+  }
+ }
+}

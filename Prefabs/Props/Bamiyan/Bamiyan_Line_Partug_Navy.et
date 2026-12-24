@@ -1,0 +1,39 @@
+GenericEntity {
+ ID "6D75CD2E587FF839"
+ components {
+  Hierarchy "{09DADF504C4FA2AA}" {
+  }
+  MeshObject "{0547C4CB758E63A3}" {
+   Object "{CDCED815A735F52C}Assets/Props/Bamiyan/Bamiyan_Line_Partug_Navy.xob"
+  }
+  RigidBody "{E4F2C8E0489AC585}" {
+   LayerPreset "FireGeo"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{8748B499914FFD36}" {
+   m_fRopeU -1
+   m_fWindWeight 1.1
+   m_fStiffness 4.8
+   m_fDamping 1.8
+   m_sTornMaterial "{90658D167CF64E4D}Assets/Props/Bamiyan/Data/Bamiyan_Line_Partug_Navy_Torn.emat"
+   m_sTornBackMaterial "{90658D167CF64E4D}Assets/Props/Bamiyan/Data/Bamiyan_Line_Partug_Navy_Torn.emat"
+   m_sFallenMaterial "{FA53F5B410E571A3}Assets/Props/Bamiyan/Data/Bamiyan_Line_Partug_Navy.emat"
+   m_fTearHealthRatio 0.65
+  }
+  GZ_HangingClothDestructionComponent "{AD23E4FC9E41AEFA}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Line_Partug_Navy"
+     }
+     MaxHealth 220
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{5D3A3794F15D679C}" {
+  }
+ }
+}
