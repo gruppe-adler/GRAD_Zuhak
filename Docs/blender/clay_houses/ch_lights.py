@@ -29,6 +29,7 @@ def lights(H, lod0):
         r = [n for n, r in lit.items() if r[0] < o[0] - o[2][0] * 0.6 < r[1] and r[2] < o[1] - o[2][1] * 0.6 < r[3] and r[4] - 0.1 < o[5] < r[5]]; assert len(r) == 1, o
         own[k] = r[0]; cuts.append(along(o, -0.35, 0.36))
     shells = [(r[0] - WL, r[1] + WL, r[2] - WL, r[3] + WL, r[4] - WL, top(r) + WL) for r in lit.values()]
+    shells += [tuple(v + (WL if i % 2 else -WL) for i, v in enumerate(along(o, -0.4 + WL, 0.4 - WL))) for o in ups if o[6] == 'pass']      # floor, sides and lintel of a passage where two walls stand apart
     grid = [[], [], []]                                          # planes: rooms first, then openings, then the outer skin; near ones become one
     for bs in (voids, cuts, shells):
         for b in bs:
@@ -72,6 +73,26 @@ def lights(H, lod0):
         if p.data.polygons[0].normal.dot(Vector((*o[2], 0))) > 0: p.data.flip_normals()
         out.append(p)
     rep['portals'] = n
+    # flood from every room: the outdoors may only be reached through a portal, else the engine calls the model leaking
+    stop = set()
+    for k, r in own.items():
+        c = sn(cuts[k]); e = sn((*lit[r][:5], top(lit[r]))); a = 0 if ups[k][2][0] else 1; w = e[2 * a + (ups[k][2][a] > 0)]; u = 1 - a
+        for i in range(c[2 * u] + 1, c[2 * u + 1] + 1):
+            for j in range(c[4] + 1, c[5] + 1): x = [0, 0, j]; x[u] = i; x[a] = w; stop.add((a, tuple(x)))
+    rep['leaks'] = {}
+    for r, b in lit.items():
+        e = sn((*b[:5], top(b))); q = [(e[0] + 1, e[2] + 1, e[4] + 1)]; seen = {q[0]: None}
+        while q:
+            c = q.pop(0)
+            if min(c) == 0 or any(c[i] == S.shape[i] - 1 for i in range(3)):
+                way = []
+                while c: way.append(c); c = seen[c]
+                rep['leaks'][r] = [[round(float((grid[i][min(max(x[i] - 1, 0), len(grid[i]) - 1)] + grid[i][min(x[i], len(grid[i]) - 1)]) / 2), 2) for i in range(3)] for x in way[::-1] if not air[x]][:3]; break
+            for a in range(3):
+                for g in (-1, 1):
+                    y = list(c); y[a] += g; y = tuple(y)
+                    if y in seen or min(y) < 0 or any(y[i] >= S.shape[i] for i in range(3)) or S[y] or (a, min(c, y)) in stop: continue
+                    seen[y] = c; q.append(y)
     # probe volumes: a box per room; over it, for a dome, slabs with eight sloping sides laid on the clay inside
     me = lod0.data; mw = np.array(lod0.matrix_world); nm = [m.name.split('.')[0] for m in me.materials]; ins = {i for p in me.polygons if nm[p.material_index].endswith('_Inside') for i in p.vertices}
     P = np.array([me.vertices[i].co[:] for i in ins]) @ mw[:3, :3].T + mw[:3, 3]; nb = 0
@@ -124,6 +145,8 @@ if __name__ == '__main__':
     for m in list(bpy.data.meshes): m.users or bpy.data.meshes.remove(m)
     for m in list(bpy.data.materials): m.users or bpy.data.materials.remove(m)
     _, rep = lights(HOUSES[ID], bpy.data.objects[N + '_LOD0']); print('LIGHTS', ID, rep)
+    if os.environ.get('CH_DRY'): sys.exit()
+    assert not rep['leaks'], rep['leaks']
     for o in bpy.context.scene.objects: o.select_set(True)
     bpy.context.view_layer.objects.active = bpy.data.objects[N + '_LOD0']
     bpy.ops.export_scene.fbx(filepath=t, use_selection=True, object_types={'MESH', 'EMPTY'}, use_mesh_modifiers=True, mesh_smooth_type='EDGE', add_leaf_bones=False, bake_anim=False, path_mode='AUTO')

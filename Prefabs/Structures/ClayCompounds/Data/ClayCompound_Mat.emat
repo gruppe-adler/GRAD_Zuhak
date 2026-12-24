@@ -1,0 +1,9 @@
+MatPBRBasic {
+ SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+ Cull none
+ Color 0.75 0.66 0.5 1
+ CavityFromAO 1
+ BCRMap "{66FB1D28692E44F5}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_BCR.edds"
+ NMOMap "{5E23A6BAB059166B}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_NMO.edds"
+ MetalnessScale 0
+}

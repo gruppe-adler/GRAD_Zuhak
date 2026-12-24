@@ -1,0 +1,16 @@
+Building {
+ ID "F6ADAE32184E6F08"
+ UndergroundStructure 1
+ components {
+  MeshObject "{1A0B3C149FBA546C}" {
+   Object "{209F316D9E32453E}Prefabs/Structures/ClayCompounds/ClayCompound_TunnelPlug.xob"
+  }
+  RigidBody "{1637F036707E88EB}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{34797B48639939D4}" {
+  }
+ }
+}

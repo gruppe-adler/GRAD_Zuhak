@@ -1,0 +1,47 @@
+MatPBRMulti {
+ SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{F3C8BE37D95D52C7}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Door_A_MASK.edds"
+ GlobalNMOMap "{6BB59E1111B2AB6D}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Door_A_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ DirtOpacity 0
+ Color_1 0.6 0.44 0.3 1
+ BCR_1 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_1 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_1 MatUVTransform "{ACFACEAA38757FD6}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.95 0.88 0.78 1
+ BCR_2 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_2 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_2 MatUVTransform "{7D2AAC5E07F8D2C5}" {
+  TilingU 0.83
+  TilingV 0.83
+ }
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.26 0.19 0.14 1
+ BCR_3 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_3 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_3 MatUVTransform "{2F24271CE9C398E5}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.34 0.22 0.13 1
+ BCR_4 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_4 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_4 MatUVTransform "{895B921FE169CF54}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_4 1
+ Metalness_4 0
+}

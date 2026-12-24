@@ -1,0 +1,14 @@
+GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSet_Base.et" {
+ ID "ADBDD0F57DBA73D3"
+ components {
+  MeshObject "{61B367470698533A}" {
+   Object "{A1C4023B47B28843}Prefabs/Structures/ClayCompounds/ClayCompound_DoorFrame.xob"
+  }
+ }
+ {
+  GenericEntity : "{69FA3E72CB806A74}Prefabs/Structures/ClayCompounds/ClayCompound_Door_B.et" {
+   ID "5AD63266DE36574D"
+   coords -0.4725 0 0
+  }
+ }
+}
