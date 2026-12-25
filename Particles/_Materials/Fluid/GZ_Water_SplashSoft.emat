@@ -1,17 +1,18 @@
 Particle {
- AlbedoMap "{C5F6406AFDB03C4C}Particles/_Textures/Water/Water_Splash_01.edds"
- NormalMap "{D60C31C252578351}Particles/_Textures/8x8_sphere_N.edds"
- Diffuse 0.503 0.503 0.503 1
+ Color 0.8 0.83 0.83 1
+ AlbedoMap "{9BA1A1AA85EE5903}Particles/_Textures/smoke_explosion_2.edds"
+ NormalMap "{156118516E971672}Particles/_Textures/smoke_explosion_2_N.edds"
  EmissiveAbsoluteLV 0
  ReceiveShadow 1
  ReceiveProbesLighting 1
  ReceiveLights 1
- AlphaMul 1.4
+ AlphaMul 1.5
  TileU 8
  TileV 8
- SphereSizeMultiplier 0.1
- NormalMapPower 0
- OverdrawWater 1
- Softness 0.2
+ SphereSizeMultiplier 0
+ NormalMapPower 0.6
+ Backlight 0.6
+ BacklightStretching 0.5
+ Softness 0.6
  CameraBlendFar 0.3
 }

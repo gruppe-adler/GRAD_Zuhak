@@ -6,13 +6,12 @@ Particle {
  ReceiveShadow 1
  ReceiveProbesLighting 1
  ReceiveLights 1
- AlphaMul 2.2
+ AlphaMul 1.6
  TileU 4
  TileV 2
  SphereSizeMultiplier 0
  NormalMapPower 0
- Backlight 0.5
- OverdrawWater 1
- Softness 0.1
+ Backlight 0.3
+ Softness 0.3
  CameraBlendFar 0.3
 }
