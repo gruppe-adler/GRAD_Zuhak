@@ -1,0 +1,10 @@
+MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_TerrShadows.emat" {
+ Color 1 0.82 0.62 1
+ BCRMap "{F301BAA2D2CD6434}Assets/Tunnels/Cave/Textures/Cave_Sediment_BCR.edds"
+ NMOMap "{CBD901300BBA36AA}Assets/Tunnels/Cave/Textures/Cave_Sediment_NMO.edds"
+ MetalnessScale 0
+ ClutterThresholdAngle 20
+ UseOnTerrainHeightmapShadows 0
+ MaterialBlendUseVertexColor R
+ MaterialBlendUseTerrainDistance 0
+}

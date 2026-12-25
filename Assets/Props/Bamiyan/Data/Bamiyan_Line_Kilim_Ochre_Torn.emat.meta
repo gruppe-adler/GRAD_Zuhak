@@ -1,17 +1,19 @@
 MetaFileClass {
  Name "{992376FC0A93016A}Assets/Props/Bamiyan/Data/Bamiyan_Line_Kilim_Ochre_Torn.emat"
  Configurations {
-  BaseResourceClass PC {
+  EMATResourceClass PC {
   }
-  BaseResourceClass XBOX_ONE : PC {
+  EMATResourceClass XBOX_ONE : PC {
   }
-  BaseResourceClass XBOX_SERIES : PC {
+  EMATResourceClass XBOX_SERIES : PC {
   }
-  BaseResourceClass PS4 : PC {
+  EMATResourceClass PS4 : PC {
   }
-  BaseResourceClass PS5 : PC {
+  EMATResourceClass PS5 : PC {
   }
-  BaseResourceClass HEADLESS : PC {
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass Xbox : PC {
   }
  }
 }

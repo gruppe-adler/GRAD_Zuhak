@@ -1,7 +1,19 @@
 MetaFileClass {
  Name "{B2E5F9028C3D922A}Assets/Props/Bamiyan/Data/Bamiyan_Curtain_Kilim_Teal_Torn.emat"
  Configurations {
-  BaseResourceClass PC {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass Xbox : PC {
   }
  }
 }

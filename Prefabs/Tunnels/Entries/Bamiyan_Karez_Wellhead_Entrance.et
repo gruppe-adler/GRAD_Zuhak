@@ -21,9 +21,16 @@ Building {
   }
  }
  {
+  GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+   ID "4DCBA7B2DA83C969"
+   coords 1.117 0.6 -0.645
+   angles 0 140 0
+   scale 0.88
+  }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "7718AB3586BB54F5"
-   coords 0 -1.5 0
+   coords 0 -2 0
+   Priority 7
    LVReflectionBrightness -5
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -5
@@ -32,14 +39,16 @@ Building {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "E360BC40437E7605"
      Box BoundingVolume "{B80E9D5B77485BED}" {
-      Size 3.0 3.0 3.0
+      Size 3.1 2.8 3.1
      }
+     BoxLerp 0.40
     }
    }
   }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "B019B1BB8B9B073F"
-   coords 0 -4.2 0
+   coords 0 -3.35 0
+   Priority 6
    LVReflectionBrightness -11
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -11
@@ -48,14 +57,16 @@ Building {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "D33A59C4370D8FCE"
      Box BoundingVolume "{AAD72BD06CB51659}" {
-      Size 3.0 3.0 3.0
+      Size 3.1 1.5 3.1
      }
+     BoxLerp 0.40
     }
    }
   }
   GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
    ID "2C94B7D0B5400E7C"
-   coords 0 -4.9 -2.2
+   coords 0 -4.95 -1.6
+   Priority 5
    LVReflectionBrightness -16
    ReflectionColor 1 1 1 1
    LVDiffuseBrightness -16
@@ -66,8 +77,9 @@ Building {
     ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
      ID "DBE558311345D4AA"
      Box BoundingVolume "{F2F86DD893AB43DB}" {
-      Size 3.2 2.8 5.2
+      Size 3.2 3.3 6.4
      }
+     BoxLerp 0.40
     }
    }
   }

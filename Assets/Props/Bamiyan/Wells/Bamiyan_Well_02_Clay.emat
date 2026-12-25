@@ -1,0 +1,48 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ MaskMap "{3B9EA6F62CCEA52F}Assets/Props/Bamiyan/Wells/Bamiyan_Well_Pulley_02_MASK.edds"
+ GlobalNMOMap "{85C2A29FE536EEA4}Assets/Props/Bamiyan/Wells/Bamiyan_Well_Pulley_02_NMO.edds"
+ GlobalLayerGlobalAO 0.8
+ DirtOpacity 0
+ Color_1 0.9 0.8 0.66 1
+ BCR_1 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
+ NMO_1 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ UVTransform_1 MatUVTransform "{7A4D17A1988D157F}" {
+  TilingU 2
+  TilingV 2
+ }
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.86 0.7 0.52 1
+ BCR_2 "{D02D1DEA9EC84D19}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_BCR.edds"
+ NMO_2 "{555BEDB340EC6B1E}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_NMO.edds"
+ UVTransform_2 MatUVTransform "{F3DE0732AE736CCA}" {
+  TilingU 2.6
+  TilingV 2.6
+ }
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.3 0.24 0.175 1
+ BCR_3 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
+ NMO_3 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ UVTransform_3 MatUVTransform "{7E7F112A703B56E9}" {
+  TilingU 2
+  TilingV 2
+ }
+ Roughness_3 0.55
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.52 0.42 0.3 1
+ BCR_4 "{D02D1DEA9EC84D19}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_BCR.edds"
+ NMO_4 "{555BEDB340EC6B1E}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_NMO.edds"
+ UVTransform_4 MatUVTransform "{D1FC1030F6578B35}" {
+  TilingU 1.6
+  TilingV 1.6
+ }
+ Roughness_4 1
+ Metalness_4 0
+}

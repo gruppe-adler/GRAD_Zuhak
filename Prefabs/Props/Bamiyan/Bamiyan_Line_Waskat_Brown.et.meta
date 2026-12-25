@@ -1,17 +1,19 @@
 MetaFileClass {
  Name "{4756C92AAE860966}Prefabs/Props/Bamiyan/Bamiyan_Line_Waskat_Brown.et"
  Configurations {
-  BaseResourceClass PC {
+  EntityTemplateResourceClass PC {
   }
-  BaseResourceClass XBOX_ONE : PC {
+  EntityTemplateResourceClass XBOX_ONE : PC {
   }
-  BaseResourceClass XBOX_SERIES : PC {
+  EntityTemplateResourceClass XBOX_SERIES : PC {
   }
-  BaseResourceClass PS4 : PC {
+  EntityTemplateResourceClass PS4 : PC {
   }
-  BaseResourceClass PS5 : PC {
+  EntityTemplateResourceClass PS5 : PC {
   }
-  BaseResourceClass HEADLESS : PC {
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass Xbox : PC {
   }
  }
 }

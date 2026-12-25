@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{4C69976B48A74124}Assets/Props/Bamiyan/Wells/Bamiyan_Well_Water.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{350F8BE3FABF5CCB}" {
+     SourceMaterial "TT_WaterSurface"
+     AssignedMaterial "{A7C20167D0DA5E5B}Assets/Tunnels/Cave/Data/TT_Cave_Water.emat"
+    }
+    MaterialAssignClass "{2FC32BDBF1DC0896}" {
+     SourceMaterial "TT_WaterFlow"
+     AssignedMaterial "{225D0E1BA81709F4}Terrains/Common/Water/River/UndergroundWater.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bamiyan_Well_Water {
+    }
+   }
+   Common TXOCommonClass "{4955EBD8BC93B222}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E65B1FB5F847B1C3}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{B9A6425E47639481}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{0DA294188E4E96CB}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6F31B7B44DE7E05A}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{12EBCC8E5B87FBA8}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{EA5977E91AF3BF86}" {
+   }
+  }
+ }
+}

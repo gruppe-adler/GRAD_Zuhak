@@ -3,33 +3,41 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{E71A9C30B42F5821}" {
+    MaterialAssignClass "{9BEE14081B048071}" {
      SourceMaterial "Well_FieldStone"
-     AssignedMaterial "{9DC105294E91FD74}Assets/Props/Bamiyan/Data/Bamiyan_Sandstone.emat"
+     AssignedMaterial "{4BA0821B43592060}Assets/Props/Bamiyan/Wells/Bamiyan_Well_01_Stone.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5822}" {
+    MaterialAssignClass "{9519951A9240F2EA}" {
      SourceMaterial "Well_ShaftStone"
-     AssignedMaterial "{A1D80DFAA6252E7B}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_InteriorStone.emat"
+     AssignedMaterial "{4BA0821B43592060}Assets/Props/Bamiyan/Wells/Bamiyan_Well_01_Stone.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5827}" {
+    MaterialAssignClass "{E96E9E7D70D1D821}" {
      SourceMaterial "Well_MortarMud"
-     AssignedMaterial "{C2A9F76CF0522B92}Assets/Props/Bamiyan/Data/Bamiyan_Mudbrick.emat"
+     AssignedMaterial "{BCA108F20CE62432}Assets/Props/Bamiyan/Wells/Bamiyan_Well_01_Ground.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5823}" {
+    MaterialAssignClass "{21FA24115FFE50B0}" {
      SourceMaterial "Well_PoplarTimber"
-     AssignedMaterial "{E71A9C30B42F5931}Assets/Props/Bamiyan/Data/Bamiyan_PoplarLog.emat"
+     AssignedMaterial "{752D928E1ED20B06}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5824}" {
+    MaterialAssignClass "{A51D6E9B35722B5B}" {
      SourceMaterial "Well_PulleyWood"
-     AssignedMaterial "{1B8A7F538A72A24D}Assets/Props/Bamiyan/Data/Bamiyan_Wood.emat"
+     AssignedMaterial "{752D928E1ED20B06}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5825}" {
+    MaterialAssignClass "{01F3484A580F3B25}" {
      SourceMaterial "Well_ForgedIron"
      AssignedMaterial "{D8DDAAAE78E2F36C}Prefabs/Structures/AfghanHouses/Data/AfghanHouse_ForgedIron.emat"
     }
-    MaterialAssignClass "{E71A9C30B42F5826}" {
+    MaterialAssignClass "{89FB26A280CE2828}" {
      SourceMaterial "Well_HempRope"
-     AssignedMaterial "{E71A9C30B42F5961}Assets/Props/Bamiyan/Data/Bamiyan_HempRope.emat"
+     AssignedMaterial "{043BC21428C05A5F}Assets/Props/Bamiyan/Wells/Bamiyan_Well_Rope.emat"
+    }
+    MaterialAssignClass "{A2B0A0E22D2DA599}" {
+     SourceMaterial "Well_WoodEnd"
+     AssignedMaterial "{AC347A3F9F51A99C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_WoodEnd.emat"
+    }
+    MaterialAssignClass "{A5F1672002678F28}" {
+     SourceMaterial "Well_Terrain"
+     AssignedMaterial "{7F963493749B4566}Assets/Props/Bamiyan/Wells/Bamiyan_Karez_Head_Terrain.emat"
     }
    }
    MeshParams {
@@ -37,7 +45,7 @@ MetaFileClass {
     }
    }
    GeometryParams {
-    GeometryParam UBX_Bamiyan_Well_Pulley_01_Curb {
+    GeometryParam UTM_Bamiyan_Well_Pulley_01_Stone {
      LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
@@ -45,23 +53,15 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Bamiyan_Well_Pulley_01_PostL {
+    GeometryParam UTM_Bamiyan_Well_Pulley_01_Ground {
      LayerPreset "BuildingFireView"
      SurfaceProperties {
-      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
      }
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Bamiyan_Well_Pulley_01_PostR {
-     LayerPreset "BuildingFireView"
-     SurfaceProperties {
-      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UBX_Bamiyan_Well_Pulley_01_Beam {
+    GeometryParam UTM_Bamiyan_Well_Pulley_01_Wood {
      LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
@@ -70,34 +70,34 @@ MetaFileClass {
      Margin 0
     }
    }
-   Common TXOCommonClass "{E71A9C30B42F5829}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{2F5E49D7268C932B}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
    ApplicationVendor "Blender Foundation"
    ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
+   ApplicationVersion "4.5.14 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
-   Common TXOCommonClass "{E71A9C30B42F582A}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6CC5AD293D36C665}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass XBOX_SERIES : PC {
-   Common TXOCommonClass "{E71A9C30B42F582B}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{0BFA133FA645255E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS4 : PC {
-   Common TXOCommonClass "{E71A9C30B42F582C}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{E97D7775CC7F16C4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass PS5 : PC {
-   Common TXOCommonClass "{E71A9C30B42F582D}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{DB06EC398DFEC751}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass HEADLESS : PC {
-   Common TXOCommonClass "{E71A9C30B42F582E}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{7F615E4FEBAE5562}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
    }
   }
   FBXResourceClass Xbox : PC {
-   Common TXOCommonClass "{E71A9C30B42F582F}" {
+   Common TXOCommonClass "{23D99B219E651C2A}" {
    }
   }
  }

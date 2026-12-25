@@ -41,7 +41,7 @@ ASSETS = {
     'StackLow': (V + 'Military/AmmoBoxes/EquipmentBoxStack/FIA/EquipmentBoxStack_FIA_01_V1', .85),
     'StackHigh': (V + 'Military/AmmoBoxes/EquipmentBoxStack/FIA/EquipmentBoxStack_FIA_01_V3', .85),
     'Rack': (V + 'Military/Camps/WeaponRackStand_01', .8),
-    'BolsterR': (C + 'Bolster_Crimson', 1), 'BolsterG': (C + 'Bolster_Green', 1), 'Lantern': (C + 'Lantern', 1), 'LowTable': (C + 'LowTable', 1.1),
+    'BolsterR': (C + 'Bolster_Crimson', 1), 'BolsterG': (C + 'Bolster_Green', 1), 'LowTable': (C + 'LowTable', 1.1),
     'Brick1': (C + 'Mudbrick_01', 1), 'Brick2': (C + 'Mudbrick_02', 1), 'PillowR': (C + 'Pillow_Crimson', 1), 'PillowG': (C + 'Pillow_Green', 1),
     'PillowK': (C + 'Pillow_Rug', 1), 'Bed': (C + 'Tushak', .82),
     'BlanketRed': (B + 'Bamiyan_Cloth_Rug_Red_Fallen', 1), 'BlanketBrown': (B + 'Bamiyan_Cloth_Shawl_Brown_Fallen', 1),
@@ -52,7 +52,7 @@ ASSETS = {
     'TeaCup': (F + 'Prop_TeaCup', 1), 'Teapot': (F + 'Prop_Teapot', 1), 'TeaTray': (F + 'Tea_And_Sweets_Tray', 1),
     'Jars': (F + 'Yogurt_And_Lassi_Jars', 1), 'Board': (F + 'Prop_ServingBoard', 1),
 }
-LAMP = 'LampBlue LampGreen Lantern'
+LAMP = 'LampBlue LampGreen'
 SEAT = 'PillowR PillowG PillowK'
 STOOL = 'Stool1 Stool2'
 TEA = 'TeaTray Teapot Kettle Nuts'
@@ -112,7 +112,7 @@ ROOMS = {
     'TT_Room_Prayer': [
         ('NICHE', 'BookStack BookOpen', 2, 2, None, ''),
         ('FLAT', 'Carpet3 Carpet2', 1, 1, (-2.4, -.6, 2.4, 1.6), ''), ('FLAT', 'Carpet1 Carpet2', 1, 2, (-2.9, -.6, 2.9, 1.9), ''), 
-        ('FLOOR', 'Lantern LampBlue', 1, 2, (-3, -.8, 3, 2.2), ''), ('FLOOR', 'Basin Bucket1', 0, 1, (-3, -2.2, 3, -1), '')],
+        ('FLOOR', 'LampBlue LampGreen', 1, 2, (-3, -.8, 3, 2.2), ''), ('FLOOR', 'Basin Bucket1', 0, 1, (-3, -2.2, 3, -1), '')],
     'TT_Room_Shura': [
         ('NICHE', 'LampS1 Teapot Jars BookStack ClayCup', 2, 5, None, ''),
         ('FLAT', 'Carpet3', 1, 1, (-2.6, .2, 2.6, 2.8), ''), ('FLAT', 'Carpet2 Carpet1', 1, 2, None, ''), ('WALL', 'Bed', 1, 3, (-3.2, .1, 3.2, 3), ''), ('ON', BOLSTER, 2, 3, None, 'Bed'),

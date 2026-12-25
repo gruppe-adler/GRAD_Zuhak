@@ -13,11 +13,17 @@ GenericEntity {
   }
  }
  {
-  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/Caves/Parts/Cave_WaterPlane.et" {
+  GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+   ID "D466B6A6463AA784"
+   coords 1.05 0.014 -0.72
+   angles 0 70 0
+   scale 0.88
+  }
+  GenericEntity : "{066E55F2A8C43DD6}Prefabs/Props/Bamiyan/Bamiyan_Well_Water.et" {
    ID "E71A9C30B42F5884"
    coords 0 0.22 0
    angles 0 0 0
-   scale 0.96
+   scale 1.5
   }
  }
 }

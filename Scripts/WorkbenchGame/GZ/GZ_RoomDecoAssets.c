@@ -141,7 +141,6 @@ class GZ_RoomDecoAssets
 		Add(list, "LampGreen", "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et", 0.85, "-0.098 -0.002 -0.089", "0.098 0.396 0.085");
 		Add(list, "LampS1", "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et", 0.62, "-0.098 -0.002 -0.089", "0.098 0.396 0.085");
 		Add(list, "LampS2", "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et", 0.62, "-0.098 -0.002 -0.089", "0.098 0.396 0.085");
-		Add(list, "Lantern", "{F27CFF34ECC96B1A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Lantern.et", 1, "-0.095 -0.422 -0.095", "0.095 0.005 0.095");
 		Add(list, "LowTable", "{98C1EBB9E8B89B24}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_LowTable.et", 1.1, "-0.36 -0.001 -0.244", "0.36 0.23 0.244");
 		Add(list, "Map", "{DCBC472CDA3EA9B2}Prefabs/Props/Civilian/WallMap_01.et", 0.75, "-0.721 -0.097 -0.014", "0.721 1.39 0.011");
 		Add(list, "Mat", "{7E9186C892E9F07F}Prefabs/Props/Garbage/Cardboard/Cardboard_01.et", 0.72, "-0.848 -0.002 -0.301", "0.848 0.023 0.301");
@@ -268,7 +267,7 @@ class GZ_RoomDecoAssets
 	{
 		r.Rule("WALL", "Bench", 1, 1, "");
 		r.Rule("WALL", "Crate CrateCube Box", 1, 2, "");
-		r.Rule("ON", "LampBlue LampGreen Lantern", 1, 1, "Crate CrateCube Box");
+		r.Rule("ON", "LampBlue LampGreen", 1, 1, "Crate CrateCube Box");
 		r.Rule("FLOOR", "Sack SackPile", 1, 2, "");
 		r.Rule("FLOOR", "Jerrycan Bucket1 Bucket2", 1, 2, "");
 		r.Rule("ON", "TeaCup ClayCup Mug Tin", 0, 1, "Bench Crate CrateCube Box");
@@ -300,7 +299,7 @@ class GZ_RoomDecoAssets
 		r.Rule("FLOOR", "Stool1 Stool2", 1, 1, "");
 		r.Rule("FLOOR", "Bucket1 Bucket2", 1, 2, "");
 		r.Rule("FLAT", "Bandages", 1, 2, "");
-		r.Rule("FLOOR", "LampBlue LampGreen Lantern", 1, 1, "");
+		r.Rule("FLOOR", "LampBlue LampGreen", 1, 1, "");
 		r.Path();
 		r.Point(-0.65, -2.7);
 		r.Point(-0.3, -0.2);
@@ -328,7 +327,7 @@ class GZ_RoomDecoAssets
 		r.Rule("FLAT", "Casings1 Casings2", 2, 3, "");
 		r.Zone(-2.4, 0.2, 1.8, 1.4);
 		r.Rule("FLOOR", "Brick1 Brick2", 2, 4, "");
-		r.Rule("ON", "LampBlue LampGreen Lantern", 1, 1, "Crate CrateCube Box");
+		r.Rule("ON", "LampBlue LampGreen", 1, 1, "Crate CrateCube Box");
 		r.Rule("ON", "TeaCup ClayCup Mug Tin", 0, 2, "Crate CrateCube Box");
 		r.Rule("FLOOR", "Jerrycan", 0, 1, "");
 		r.Path();
@@ -358,7 +357,7 @@ class GZ_RoomDecoAssets
 		r.Zone(-2.8, 2.35, 2.8, 5);
 		r.Rule("FLOOR", "Crate CrateCube Box Sack", 1, 2, "");
 		r.Zone(-5, -2, -2.7, 1.8);
-		r.Rule("LEDGE", "LampBlue LampGreen Lantern", 1, 1, "");
+		r.Rule("LEDGE", "LampBlue LampGreen", 1, 1, "");
 		r.Zone(1.2, -2, 3, 2);
 		r.Rule("LEDGE", "BookStack BookOpen Tin", 1, 2, "");
 		r.Zone(1.2, -2, 3, 2);
@@ -388,7 +387,7 @@ class GZ_RoomDecoAssets
 		r.Rule("LEDGE", "PillowR PillowG PillowK", 2, 3, "");
 		r.Rule("ON", "PillowR PillowG PillowK", 1, 2, "Bed");
 		r.Rule("ON", "BlanketRed BlanketBrown Shawl", 1, 2, "Bed");
-		r.Rule("LEDGE", "LampBlue LampGreen Lantern", 1, 2, "");
+		r.Rule("LEDGE", "LampBlue LampGreen", 1, 2, "");
 		r.Rule("WALL", "Box", 1, 2, "");
 		r.Rule("ON", "TeaCup ClayCup Mug", 1, 1, "Box");
 		r.Rule("FLOOR", "Sack", 1, 2, "");
@@ -421,7 +420,7 @@ class GZ_RoomDecoAssets
 		r.Rule("FLOOR", "SackPile", 1, 1, "");
 		r.Rule("FLOOR", "Jerrycan", 1, 3, "");
 		r.Rule("LEDGE", "Box Tin", 1, 2, "");
-		r.Rule("ON", "LampBlue LampGreen Lantern", 1, 1, "Crate CrateCube Box");
+		r.Rule("ON", "LampBlue LampGreen", 1, 1, "Crate CrateCube Box");
 		r.Rule("FLAT", "Cardboard", 0, 1, "");
 		r.Path();
 		r.Point(0.08, -2.7);
@@ -453,7 +452,7 @@ class GZ_RoomDecoAssets
 		r.Zone(-3.2, 1.7, 3.2, 3.7);
 		r.Rule("FLOOR", "Stool1 Stool2", 1, 1, "");
 		r.Zone(-3.7, -1.4, 3.7, 1.4);
-		r.Rule("FLOOR", "LampBlue LampGreen Lantern", 1, 1, "");
+		r.Rule("FLOOR", "LampBlue LampGreen", 1, 1, "");
 		r.Zone(-3.7, -1.4, 3.7, 1.4);
 		r.Path();
 		r.Point(3.6, 0);
@@ -482,7 +481,7 @@ class GZ_RoomDecoAssets
 		r.Rule("WALL", "Table", 1, 1, "");
 		r.Rule("ON", "Radio1 Radio2", 1, 1, "Table");
 		r.Rule("ON", "BookOpen BookStack Paper", 1, 2, "Table");
-		r.Rule("ON", "LampBlue LampGreen Lantern", 1, 1, "Table");
+		r.Rule("ON", "LampBlue LampGreen", 1, 1, "Table");
 		r.Rule("ROUND", "Stool1 Stool2", 1, 1, "Table");
 		r.Rule("HANG", "Map", 1, 1, "");
 		r.Rule("FLAT", "Carpet1 Carpet2", 1, 1, "");
@@ -513,7 +512,7 @@ class GZ_RoomDecoAssets
 	{
 		r.Rule("NICHE", "LampS1 LampS2 Tin Mug", 1, 3, "");
 		r.Rule("WALL", "Crate CrateCube Box", 1, 2, "");
-		r.Rule("ON", "LampBlue LampGreen Lantern", 1, 1, "Crate CrateCube Box");
+		r.Rule("ON", "LampBlue LampGreen", 1, 1, "Crate CrateCube Box");
 		r.Rule("FLOOR", "Sack SackPile", 1, 1, "");
 		r.Rule("FLOOR", "Jerrycan Bucket1 Bucket2", 1, 1, "");
 		r.Path();
@@ -555,7 +554,7 @@ class GZ_RoomDecoAssets
 		r.Rule("ON", "TeaCup ClayCup Mug", 0, 1, "Crate CrateCube Box");
 		r.Rule("FLOOR", "Stool1 Stool2", 1, 2, "");
 		r.Zone(-0.5, 0.2, 3, 3);
-		r.Rule("FLOOR", "LampBlue LampGreen Lantern", 1, 1, "");
+		r.Rule("FLOOR", "LampBlue LampGreen", 1, 1, "");
 		r.Zone(-0.5, 0.2, 3, 3);
 		r.Rule("FLOOR", "Sack SackPile", 1, 1, "");
 		r.Rule("FLAT", "Casings1 Cardboard", 0, 1, "");
@@ -590,7 +589,7 @@ class GZ_RoomDecoAssets
 		r.Rule("FLOOR", "Basket", 1, 1, "");
 		r.Rule("FLOOR", "Bucket1 Bucket2", 1, 2, "");
 		r.Rule("FLOOR", "Churn Basin", 1, 2, "");
-		r.Rule("FLOOR", "LampBlue LampGreen Lantern", 1, 1, "");
+		r.Rule("FLOOR", "LampBlue LampGreen", 1, 1, "");
 		r.Path();
 		r.Point(-0.9, -2);
 		r.Point(-0.85, 0.75);
@@ -610,7 +609,7 @@ class GZ_RoomDecoAssets
 		r.Zone(-2.4, -0.6, 2.4, 1.6);
 		r.Rule("FLAT", "Carpet1 Carpet2", 1, 2, "");
 		r.Zone(-2.9, -0.6, 2.9, 1.9);
-		r.Rule("FLOOR", "Lantern LampBlue", 1, 2, "");
+		r.Rule("FLOOR", "LampBlue LampGreen", 1, 2, "");
 		r.Zone(-3, -0.8, 3, 2.2);
 		r.Rule("FLOOR", "Basin Bucket1", 0, 1, "");
 		r.Zone(-3, -2.2, 3, -1);
@@ -648,7 +647,7 @@ class GZ_RoomDecoAssets
 		r.Rule("ROUND", "PillowR PillowG PillowK", 2, 4, "LowTable");
 		r.Rule("LEDGE", "Radio1 Radio2", 1, 1, "");
 		r.Zone(1.8, -2.5, 4.5, 3);
-		r.Rule("LEDGE", "LampBlue LampGreen Lantern", 1, 2, "");
+		r.Rule("LEDGE", "LampBlue LampGreen", 1, 2, "");
 		r.Rule("WALL", "Bench", 0, 1, "");
 		r.Zone(-3.2, -3, 3.2, 0);
 		r.Path();
@@ -678,7 +677,7 @@ class GZ_RoomDecoAssets
 		r.Rule("LEDGE", "Bed", 3, 5, "");
 		r.Rule("ON", "PillowR PillowG PillowK", 3, 5, "Bed");
 		r.Rule("ON", "BlanketRed BlanketBrown Shawl", 2, 4, "Bed");
-		r.Rule("LEDGE", "LampBlue LampGreen Lantern", 1, 2, "");
+		r.Rule("LEDGE", "LampBlue LampGreen", 1, 2, "");
 		r.Rule("FLOOR", "Sack Box", 1, 2, "");
 		r.Rule("FLOOR", "Kettle Bucket1 Bucket2", 1, 1, "");
 		r.Rule("LEDGE", "TeaCup ClayCup Mug Tin", 0, 2, "");

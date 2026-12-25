@@ -1,0 +1,48 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ MaskMap "{5AF65CB719E07542}Assets/Props/Bamiyan/Wells/TT_Bamiyan_Karez_Wellhead_Entrance_MASK.edds"
+ GlobalNMOMap "{D6FABC71E5A08D6E}Assets/Props/Bamiyan/Wells/TT_Bamiyan_Karez_Wellhead_Entrance_NMO.edds"
+ GlobalLayerGlobalAO 0.8
+ DirtOpacity 0
+ Color_1 1 0.82 0.62 1
+ BCR_1 "{F301BAA2D2CD6434}Assets/Tunnels/Cave/Textures/Cave_Sediment_BCR.edds"
+ NMO_1 "{CBD901300BBA36AA}Assets/Tunnels/Cave/Textures/Cave_Sediment_NMO.edds"
+ UVTransform_1 MatUVTransform "{D7B4CB833F82A145}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 1.6 1.3 0.97 1
+ BCR_2 "{F301BAA2D2CD6434}Assets/Tunnels/Cave/Textures/Cave_Sediment_BCR.edds"
+ NMO_2 "{CBD901300BBA36AA}Assets/Tunnels/Cave/Textures/Cave_Sediment_NMO.edds"
+ UVTransform_2 MatUVTransform "{255185CBBD61FA0C}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.85 0.66 0.47 1
+ BCR_3 "{F301BAA2D2CD6434}Assets/Tunnels/Cave/Textures/Cave_Sediment_BCR.edds"
+ NMO_3 "{CBD901300BBA36AA}Assets/Tunnels/Cave/Textures/Cave_Sediment_NMO.edds"
+ UVTransform_3 MatUVTransform "{3A69DEF637E7F1B1}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_3 0.6
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.12 0.095 0.07 1
+ BCR_4 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_4 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ UVTransform_4 MatUVTransform "{6676774C2C198552}" {
+  TilingU 0.3
+  TilingV 0.3
+ }
+ Roughness_4 0.2
+ Metalness_4 0
+}

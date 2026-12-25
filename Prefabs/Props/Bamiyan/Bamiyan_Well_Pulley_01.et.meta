@@ -1,7 +1,19 @@
 MetaFileClass {
  Name "{E71A9C30B42F5840}Prefabs/Props/Bamiyan/Bamiyan_Well_Pulley_01.et"
  Configurations {
-  BaseResourceClass PC {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass Xbox : PC {
   }
  }
 }
