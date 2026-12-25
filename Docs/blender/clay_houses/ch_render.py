@@ -18,7 +18,7 @@ for o in list(bpy.data.objects):
 
 
 def img(p, cs):
-    if not os.path.isabs(p) and not os.path.exists(os.path.join(ADDON, p)): p = os.path.join(os.path.dirname(B), os.path.basename(p))      # not installed yet
+    if not os.path.isabs(p) and not os.path.exists(os.path.join(ADDON, p)): p = os.path.join(KIT, os.path.basename(p))      # not installed yet
     i = bpy.data.images.load(p if os.path.isabs(p) else os.path.join(ADDON, p), check_existing=True); i.colorspace_settings.name = cs; i.alpha_mode = 'CHANNEL_PACKED'; return i
 
 
@@ -48,16 +48,17 @@ def mat(m, slot):
             else: L(v, x.inputs[k])
         return x.outputs[2]
     vm = lambda op, p, q=None: (lambda n: (setattr(n, 'operation', op), L(p, n.inputs[0]), q is not None and L(q, n.inputs[1]), n.outputs[0])[-1])(N('ShaderNodeVectorMath'))
-    if slot in SIMPLE:
+    if slot in SIMPLE and slot not in TILED:
         s = SIMPLE[slot]
         if MODE == 'clay': bs.inputs['Base Color'].default_value = (0.16, 0.11, 0.07, 1); return
         t = tex(s['tif'] + '_BCR' + s.get('ext', '.tif'), 'sRGB', 'Float2', s['tile']); L(mix(1.0, t.outputs[0], (*s['color'], 1), 'MULTIPLY'), bs.inputs['Base Color']); L(nrm(tex(s['tif'] + '_NMO' + s.get('ext', '.tif'), 'Non-Color', 'Float2', s['tile']).outputs[0], 'Float2'), bs.inputs['Normal']); return
-    door = slot.startswith('ClayCompound_Door') or slot in OWN; fn = os.path.join(KIT, slot) if door else os.path.join(B, '%s_%s' % (NAME, slot)); has = os.path.exists(fn + '_NMO.tif')
+    tl = TILED.get(slot); guv, gs = ('Float2', tl['mask']) if tl else ('Atlas', 1.0)      # matting and poles: mask and relief repeat on UV set 1
+    door = slot.startswith('ClayCompound_Door') or slot in OWN or bool(tl); fn = os.path.join(KIT, slot) if door else os.path.join(B, '%s_%s' % (NAME, slot)); has = os.path.exists(fn + '_NMO.tif')
     if not has: return
-    g = tex(fn + '_NMO.tif', 'Non-Color', 'Atlas'); nb = nrm(g.outputs[0], 'Atlas')
+    g = tex(fn + '_NMO.tif', 'Non-Color', guv, gs); nb = nrm(g.outputs[0], guv)
     if MODE == 'clay': L(nb, bs.inputs['Normal']); return
-    ms = N('ShaderNodeSeparateColor'); L(tex(fn + '_MASK.tif', 'Non-Color', 'Atlas').outputs[0], ms.inputs[0]); cur = None
-    for i, ly in enumerate(OWN.get(slot, DOOR_LAYERS) if door else layers(ID, slot)):
+    ms = N('ShaderNodeSeparateColor'); L(tex(fn + '_MASK.tif', 'Non-Color', guv, gs).outputs[0], ms.inputs[0]); cur = None
+    for i, ly in enumerate(tl['layers'] if tl else OWN.get(slot, DOOR_LAYERS) if door else layers(ID, slot)):
         c, n = tex(ly['tif'] + '_BCR.tif', 'sRGB', 'Float2', ly['tile']), tex(ly.get('nmo', ly['tif']) + '_NMO.tif', 'Non-Color', 'Float2', ly['tile']); v = (mix(1.0, c.outputs[0], (*ly['color'], 1), 'MULTIPLY'), n.outputs[0], c.outputs[1])
         cur = v if cur is None else tuple(mix(ms.outputs[i - 1], p, q) for p, q in zip(cur, v))
     L(mix(0.7, cur[0], g.outputs[1], 'MULTIPLY'), bs.inputs['Base Color']); L(cur[2], bs.inputs['Roughness']); L(vm('NORMALIZE', vm('ADD', nb, vm('SUBTRACT', nrm(cur[1], 'Float2'), N('ShaderNodeNewGeometry').outputs['Normal']))), bs.inputs['Normal'])

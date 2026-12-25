@@ -26,14 +26,12 @@ def child(cls, p, i, x, z, y, a=0, s=1, pitch=0): return '  %s : "%s" {\n   ID "
 def surface(d, t, i, slot):
     b = os.path.join(ST, 'build', PREFIX + i); [W.texture(os.path.join(b, t + '_%s.tif' % k), d + t + '_' + k, k) for k in ('MASK', 'NMO')]
     s = W.multi(i, slot, d, t)
-    if slot == 'Cellar': s = s.replace(' DiffuseIBL 0 0 0 1\n SpecularIBL 0 0 0 1\n Ambient 0 0 0 1\n', '')      # a stable has a gate: how dark it is, the probes say
     put(d + t + '.emat', s); meta(d + t + '.emat', 'EMATResourceClass'); return t, ref(d + t + '.emat')
 
 
 def probes(n, i, upper):
     r = [v for v in HOUSES[i]['rooms'].values() if v[6] == 'flat'][0]; s = '  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {\n   ID "%s"\n   coords %s\n   Priority 3\n  }\n' % (gid(n + 'house'), num((r[0] + r[1]) / 2, 1.5 + ZO, (r[2] + r[3]) / 2))
-    # -7 to -10 with the exposure limits of ProbeHouse_Base, as the vanilla church crypt (-8): W.probe() turns them round (90 / 55) below -12, and the picture jumped between bright and black
-    return s + W.dark_group(n, ''.join(W.probe(n + v, (*bx[:4], bx[4] + ZO, bx[5] + ZO), dk if v == 'stair0' else ((-10 if v != 'stair1' else -8) if upper else (-7 if v != 'stair1' else -8)), 6 + k) for k, (v, bx, dk) in enumerate(W.dark_boxes(i))))
+    return s                                                    # one probe for the whole house, stable and stairs too: see ch_lights.py
 
 
 def stage():

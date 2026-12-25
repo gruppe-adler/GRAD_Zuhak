@@ -4,7 +4,7 @@
 import hashlib, json, math, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 from ch_layout import *
-from ch_layers import layers, SIMPLE, DOOR_LAYERS, OWN
+from ch_layers import layers, SIMPLE, TILED, DOOR_LAYERS, OWN
 ADDON = os.path.abspath(os.path.join(HERE, '..', '..', '..')); ST = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_clay_houses'); EN = os.path.join(ST, 'engine')
 BASE = 'Prefabs/Structures/ClayCompounds/'
 gid = lambda s: hashlib.sha1(('claycompound:' + s).encode()).hexdigest()[:16].upper()
@@ -96,12 +96,22 @@ def texture(src, p, kind):
 
 def multi(i, slot, d, n):
     s = 'MatPBRMulti {\n SurfaceProperties "%s"\n' % DIRT
-    if slot == 'Cellar': s += ' DielectricReflectance 0.05\n DiffuseIBL 0 0 0 1\n SpecularIBL 0 0 0 1\n Ambient 0 0 0 1\n DisableFog 1\n'
+    if slot == 'Cellar': s += ' DielectricReflectance 0.05\n DisableFog 1\n'      # lit by the house's own probe like the rooms above: no edge of brightness on the stairs
     s += ' UVSrcGlobalMaps "UV set 2"\n UVSrcGlobNormal "UV set 2"\n MaskMap "%s"\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.7\n DirtOpacity 0\n' % (ref(d + n + '_MASK.edds'), ref(d + n + '_NMO.edds'))
     for k, l in enumerate(OWN[n] if n in OWN else DOOR_LAYERS if slot == 'Door' else layers(i, slot), 1):
         if k > 1: s += ' Enabled_%d 1\n' % k
         s += ' Color_%d %s 1\n BCR_%d "%s"\n NMO_%d "%s"\n UVTransform_%d MatUVTransform "{%s}" {\n  TilingU %g\n  TilingV %g\n }\n Roughness_%d 1\n Metalness_%d 0\n' % (k, ' '.join('%g' % c for c in l['color']), k, guid_of(l['tif'] + '_BCR'), k, guid_of(l.get('nmo', l['tif']) + '_NMO'), k, gid(n + str(k)), l['tile'], l['tile'], k, k)
     return s + '}'
+
+
+def tiled(m, gm, ex, d):                                        # matting and poles: four layers, mask and relief repeat on UV set 1 (ch_ceiling.py)
+    t = TILED[m]; uv = lambda k, v: ' %s MatUVTransform "{%s}" {\n  TilingU %g\n  TilingV %g\n }\n' % (k, gid(m + k), v, v)
+    s = 'MatPBRMulti {\n SurfaceProperties "%s"\n%s%s%s MaskMap "%s"\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.7\n DirtOpacity 0\n' % (gm, ex, uv('GlobalMapsUVTransform', t['mask']), uv('GlobalNMOUVTransform', t['mask']), ref(d + m + '_MASK.edds'), ref(d + m + '_NMO.edds'))
+    for k, l in enumerate(t['layers'], 1): s += (' Enabled_%d 1\n' % k if k > 1 else '') + ' Color_%d %s 1\n BCR_%d "%s"\n NMO_%d "%s"\n%s Roughness_%d 1\n Metalness_%d 0\n' % (k, ' '.join('%g' % c for c in l['color']), k, layer(l['tif'] + '_BCR'), k, layer(l['tif'] + '_NMO'), uv('UVTransform_%d' % k, l['tile']), k, k)
+    return s + '}'
+
+
+layer = lambda t: ref(t + '.edds') if 'ClayLayer_' in t else guid_of(t)
 
 
 def basic(tif, color, gm, extra=''):
@@ -125,33 +135,13 @@ def xob_meta(p, name, assigns, colliders, nbox, bsp):
 num = lambda *a: ' '.join('%g' % round(v, 4) for v in a)
 
 
-# Priority: the lowest number wins where probes meet. All probes of a prefab also claim the model's own volumes, so with equal numbers the rooms flickered between house and cellar
-def probe(n, b, dark, prio):                                         # Blender box -> engine x, z(up), y
-    c = [(b[2 * k] + b[2 * k + 1]) / 2 for k in range(3)]; s = [b[2 * k + 1] - b[2 * k] for k in range(3)]
-    return ('  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {\n   ID "%s"\n   coords %s\n   Priority %d\n   LVReflectionBrightness %d\n   ReflectionColor 1 1 1 1\n   LVDiffuseBrightness %d\n   DiffuseColor 1 1 1 1\n%s   {\n'
-            '    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {\n     ID "%s"\n     Box BoundingVolume "{%s}" {\n      Size %s\n     }\n    }\n   }\n  }\n') % (gid(n), num(c[0], c[2], c[1]), prio, dark, dark, '   VisiblePercentBlack 90\n   VisiblePercentWhite 55\n' if dark < -12 else '', gid(n + 'v'), gid(n + 'b'), num(s[0], s[2], s[1]))
-
-
-def dark_group(n, probes):                                          # own empty parent: a probe takes the light volumes (BOXVOL_) of the model it sits under as well, so dark ones directly under the house darken its rooms (vanilla: the church crypt is an entity of its own)
-    return '  GenericEntity {\n   ID "%s"\n   components {\n    Hierarchy "{%s}" {\n    }\n   }\n   {\n%s   }\n  }\n' % (gid(n + 'dark'), gid(n + 'darkhi'), ''.join('  ' + q + '\n' for q in probes.splitlines()))
-
-
-def dark_boxes(i):                                             # name, box, darkness: each cellar room (the one at the tunnel reaches 1.8 m past the joint), its passage, the stair in two halves
-    H = HOUSES[i]; out = []
-    for v, c in [(k, c) for k, c in H['rooms'].items() if c[6] in ('cellar', 'stable')]:
-        bx = [c[0] - 0.42, c[1] + 0.42, c[2] - 0.42, c[3] + 0.42, c[4] - 0.25, c[5] + 0.25]; s = H['socket']; k = 0 if s[2][0] else 1; g = s[2][k]; o = 1 - k      # k: the axis the tunnel leaves along
-        if (s[k] - (c[2 * k] + c[2 * k + 1]) / 2) * g > 0 and abs(s[k] - c[2 * k + (g > 0)]) < 1.6 and c[2 * o] < s[o] < c[2 * o + 1]: bx[2 * k + (g > 0)] = s[k] + 1.8 * g
-        out.append((v, bx, -16))
-    s = H['stairs'][0]; ak = 0 if s['dir'][0] else 1; g = s['dir'][ak]; a, e = s['start'][ak], s['start'][ak] + g * s['n'] * s['run']; y = s['start'][1 - ak]; m = (a + e) / 2 + g * 0.3
-    for k, (p, t, lo, hi, dk) in enumerate(((a - 0.3 * g, m + 0.1 * g, -2.35, 0.12, -6), (m, e + 0.1 * g, -3.85, 0.1, -11))): r_ = (min(p, t), max(p, t)); w_ = (y - 0.85, y + 0.85); out.append(('stair%d' % k, (*(r_ + w_ if ak == 0 else w_ + r_), lo, hi), dk))
-    return out
-
-
 def stage():
     shutil.rmtree(EN, ignore_errors=True); d = BASE + 'Data/'
     [texture(os.path.join(ST, 'build', 'ClayCompound_WoodEnd_%s.tif' % k), d + 'ClayCompound_WoodEnd_' + k, k) for k in ('BCR', 'NMO')]
+    for m in TILED: [texture(os.path.join(ST, 'build', m + '_%s.tif' % k), d + m + '_' + k, k) for k in ('MASK', 'NMO')]
+    for m in ('Reed', 'Rush', 'Stems', 'SmoothWood'): [texture(os.path.join(ST, 'build', 'ClayLayer_%s_%s.tif' % (m, k)), d + 'ClayLayer_%s_%s' % (m, k), k) for k in ('BCR', 'NMO')]
     for m, gm, ex in (('ClayCompound_Slab', STONEG, ''), ('ClayCompound_Wood', WOODG, ''), ('ClayCompound_WoodEnd', WOODG, ''), ('ClayCompound_Mat', WOODG, ' Cull none\n')):
-        s = SIMPLE[m]; put(d + m + '.emat', basic(s['tif'], s['color'], gm, ex)); meta(d + m + '.emat', 'EMATResourceClass')
+        s = SIMPLE[m]; put(d + m + '.emat', tiled(m, gm, ex, d) if m in TILED else basic(s['tif'], s['color'], gm, ex)); meta(d + m + '.emat', 'EMATResourceClass')
     put(d + 'ClayCompound_Brick.emat', basic('Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud', (0.72, 0.62, 0.50), DIRT, ' DiffuseIBL 0 0 0 1\n SpecularIBL 0 0 0 1\n Ambient 0 0 0 1\n DisableFog 1\n')); meta(d + 'ClayCompound_Brick.emat', 'EMATResourceClass')
     for m, t in (('PRT_ClayCompound_Door', ' BlockSound 0\n FadeInRange 20\n ProjectionMap ""\n'), ('PRT_ClayCompound_Window', '')):
         put(d + m + '.emat', 'MatLightPortal : "{956AF4DDF2A8C917}Assets/_SharedMaterials/Portals/PRT_Parent.emat" {\n%s}' % t); meta(d + m + '.emat', 'EMATResourceClass')
@@ -195,7 +185,6 @@ def stage():
             q += 1; kids += '  GenericEntity : "%s" {\n   ID "%s"\n   coords %s\n   angles 0 %s 0\n  }\n' % (ref(BASE + 'ClayCompound_DoorSet_%s.et' % 'BA'[(q - 1) % 2]), gid(n + 'door%d' % q), num(ox + dd[0] * 0.15, z, oy + dd[1] * 0.15), num(math.degrees(math.atan2(dd[0], dd[1])) % 360))
         r = [v for v in H['rooms'].values() if v[6] == 'flat'][0]
         kids += '  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {\n   ID "%s"\n   coords %s\n   Priority 3\n  }\n' % (gid(n + 'house'), num((r[0] + r[1]) / 2, 1.6, (r[2] + r[3]) / 2))
-        kids += dark_group(n, ''.join(probe(n + v, bx, dk, 6 + k) for k, (v, bx, dk) in enumerate(dark_boxes(i))))
         for q, (p, x_, y_, z_, yw, sc, nm) in enumerate(json.load(open(os.path.join(HERE, 'kitchens.json')))[i]):      # the kitchen
             kids += '  GenericEntity : "%s" {\n   ID "%s"\n   coords %s\n   angles 0 %g 0\n%s  }\n' % (p, gid(n + 'kitchen%d' % q), num(x_, z_, y_), yw, '' if sc == 1 else '   scale %g\n' % sc)
         if os.environ.get('CH_LATRINE_CHILD'):                      # off since 2026-12-24: the latrine is placed by hand, on its own

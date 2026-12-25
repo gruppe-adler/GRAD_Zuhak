@@ -21,7 +21,8 @@ class Wood:
         """open_: which end is seen in the open"""
         rs = s.r; p0, p1 = np.array(p0, float), np.array(p1, float); d = p1 - p0; L = np.linalg.norm(d); d /= L
         a = np.cross(d, [0, 0, 1.0]) if abs(d[2]) < 0.9 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); b = np.cross(d, a)
-        ph, ph2, tw = rs.uniform(0, 6.28, 3); u0, v0 = rs.uniform(0, 4, 2); lob = rs.uniform(-0.12, 0.12, 3); T = list(np.linspace(0, 1, segs + 1)); chk = []; ends = {}
+        ph, ph2, tw = rs.uniform(0, 6.28, 3); u0, v0 = rs.uniform(0, 4, 2); lob = rs.uniform(-0.12, 0.12, 3); segs = max(1, int(segs * 0.5 + 0.5)); T = list(np.linspace(0, 1, segs + 1));      # few rings: checks, knots and axe facets are in the relief map (ch_ceiling.py)
+        chk = []; ends = {}
         an = [6.28318 * k / sides for k in range(sides)]
         for e in (0, 1):
             if not open_[e]: continue
@@ -141,11 +142,9 @@ def build(H, ray):
 
     def mat_sheet(x0, x1, y0, y1, z, hole=None):
         """woven reed mats laid over the beams: they hang a little between them"""
-        gx, gy = [np.linspace(a, b, max(4, int((b - a) / 0.33)) + 1) for a, b in ((x0, x1), (y0, y1))]
+        gx, gy = [np.linspace(a, b, max(2, round((b - a) / 1.3)) + 1) for a, b in ((x0, x1), (y0, y1))]      # nearly flat: the laps and the sag are in the relief map
         if hole:                                               # grid lines along the edges of the stair hole
-            for g, lo, hi in ((gx, *hole[:2]), (gy, *hole[2:])):
-                for v in (lo, hi):
-                    if g[0] < v < g[-1]: g[1 + np.argmin(abs(g[1:-1] - v))] = v
+            cut_ = lambda g, lo, hi: (lambda e: np.array(sorted([v for v in g if v in (g[0], g[-1]) or all(abs(v - u) > 0.25 for u in e)] + e)))([v for v in (lo, hi) if g[0] < v < g[-1]]); gx, gy = cut_(gx, *hole[:2]), cut_(gy, *hole[2:])
             assert (np.diff(gx) > 0).all() and (np.diff(gy) > 0).all()
         nx_, ny_ = len(gx) - 1, len(gy) - 1; base = len(W.v); o = rng.uniform(0, 3, 2)
         pp = np.array([[x, y, 0] for x in gx for y in gy], np.float32); w = gn(pp, 1.4, H['seed'] + 88); W.v += [np.array([p[0], p[1], z + 0.022 * k]) for p, k in zip(pp, w)]

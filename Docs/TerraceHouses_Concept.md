@@ -107,3 +107,16 @@ stable, straight into the hill; own `_Tunnel` prefabs, the others have no openin
 - User's drawing "Terrassenfoermige Hangdoerfer" (roof as terrace, stable below, veranda, side stairs).
 - B. A. Kazimee, Int. J. Design & Nature and Ecodynamics, 2009, https://iieta.org/download/file/fid/46481: Nuristan houses stacked so that one roof is the next house's terrace, timber frame with stone infill, verandas (read as a search extract, not in full).
 - https://pamirs.org/about/the-pamiri-house: five posts and the stepped skylight of house C.
+
+## Light and ceilings (reworked 2026-12-25)
+
+- One light system per building: living rooms, stable, cellar and stairwell share one BSP hull and one probe. Separate dark probes for the
+  basement did not work: seen from the living room the stairs were lit by daylight, with a hard edge in between.
+- A door's light volume ends in the middle of the planks, so the leaf is dark inside and lit outside.
+- Volumes stay inside the walls: each side is straight or slants by 9 degrees or more (Workbench drops volumes with faces 1 to 5 degrees off), leaning walls get a lower
+  and an upper volume, deep niches and windows a box of their own, round corners five tangent planes.
+  Workbench needs all six straight faces in every volume and takes at most eight slanting ones; `ch_lights.py` ensures both.
+- `ch_cover.py` checks both ways: COVER = surface seen from indoors without a volume, OUTSIDE = surface seen from outdoors inside a volume.
+  A to D with tunnel report about 2 m2 OUTSIDE: that is the buried neck to the tunnel.
+- Ceilings and poles are tiling layers (reed and rush mats, bare stems, mud; four kinds of wood) mixed by a mask on UV set 1, with their detail
+  in a relief map (`ch_ceiling.py`). Flat matting has few triangles.

@@ -43,66 +43,6 @@ Building {
    coords 3 4.9 3.2
    Priority 3
   }
-  GenericEntity {
-   ID "8CFDC5EBF9ACB501"
-   components {
-    Hierarchy "{FF72379C349D9350}" {
-    }
-   }
-   {
-    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
-     ID "9B827A611C4D690B"
-     coords 3 1.475 3.2
-     Priority 6
-     LVReflectionBrightness -10
-     ReflectionColor 1 1 1 1
-     LVDiffuseBrightness -10
-     DiffuseColor 1 1 1 1
-     {
-      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
-       ID "E5BC066E34582D5D"
-       Box BoundingVolume "{C1E84753588F1B75}" {
-        Size 5.84 3.45 6.24
-       }
-      }
-     }
-    }
-    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
-     ID "18BE16E80EAA9682"
-     coords 5 2.285 4.0375
-     Priority 7
-     LVReflectionBrightness -6
-     ReflectionColor 1 1 1 1
-     LVDiffuseBrightness -6
-     DiffuseColor 1 1 1 1
-     {
-      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
-       ID "2F694135ABCCAED9"
-       Box BoundingVolume "{A0D7AFBD2EF36791}" {
-        Size 1.7 2.47 2.825
-       }
-      }
-     }
-    }
-    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
-     ID "601EE8FF19E3BE4F"
-     coords 5 1.525 1.7625
-     Priority 8
-     LVReflectionBrightness -8
-     ReflectionColor 1 1 1 1
-     LVDiffuseBrightness -8
-     DiffuseColor 1 1 1 1
-     {
-      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
-       ID "FD1566D818338A6B"
-       Box BoundingVolume "{A6392ACA8E02FB33}" {
-        Size 1.7 3.95 1.925
-       }
-      }
-     }
-    }
-   }
-  }
   GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
    ID "0C637FAC36787D36"
    coords 4.893 3.361 0.894

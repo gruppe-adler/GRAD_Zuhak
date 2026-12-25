@@ -1,8 +1,54 @@
-MatPBRBasic {
+MatPBRMulti {
  SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
- Color 0.62 0.5 0.38 1
- CavityFromAO 1
- BCRMap "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
- NMOMap "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
- MetalnessScale 0
+ GlobalMapsUVTransform MatUVTransform "{DCA3546520D2DDD0}" {
+  TilingU 0.2
+  TilingV 0.2
+ }
+ GlobalNMOUVTransform MatUVTransform "{1FDD544F3E579A47}" {
+  TilingU 0.2
+  TilingV 0.2
+ }
+ MaskMap "{C0921641F9524C6C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood_MASK.edds"
+ GlobalNMOMap "{676F0CE2D732E82B}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ DirtOpacity 0
+ Color_1 0.62 0.5 0.38 1
+ BCR_1 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_1 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_1 MatUVTransform "{1A7805836A23DC82}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.98 0.9 0.8 1
+ BCR_2 "{8D48989FB278F471}Prefabs/Structures/ClayCompounds/Data/ClayLayer_SmoothWood_BCR.edds"
+ NMO_2 "{F42A3962730E273F}Prefabs/Structures/ClayCompounds/Data/ClayLayer_SmoothWood_NMO.edds"
+ UVTransform_2 MatUVTransform "{2E1185EBE9645D1F}" {
+  TilingU 1.33
+  TilingV 1.33
+ }
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.8 0.7 0.6 1
+ BCR_3 "{D4F7E92958D75E59}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PoplarBark_BCR.edds"
+ NMO_3 "{E9E9157708C6E919}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PoplarBark_NMO.edds"
+ UVTransform_3 MatUVTransform "{3E8467392DA5E8ED}" {
+  TilingU 0.8
+  TilingV 0.8
+ }
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.2 0.15 0.11 1
+ BCR_4 "{AE011CC182198883}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_BCR.edds"
+ NMO_4 "{D8456803488AAB43}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Wood_NMO.edds"
+ UVTransform_4 MatUVTransform "{49114DD504470975}" {
+  TilingU 0.62
+  TilingV 0.62
+ }
+ Roughness_4 1
+ Metalness_4 0
 }

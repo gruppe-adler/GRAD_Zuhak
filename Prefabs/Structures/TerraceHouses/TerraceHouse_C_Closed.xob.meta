@@ -36,7 +36,7 @@ MetaFileClass {
      SourceMaterial "PRT_ClayCompound_Window"
      AssignedMaterial "{6BC7105FAE9A42AB}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Window.emat"
     }
-    MaterialAssignClass "{6B3231C5660C5E25}" {
+    MaterialAssignClass "{6B3297C98EBFD6B0}" {
      SourceMaterial "dummyvolume_D3975B51F51E6BD5"
      AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
     }
@@ -63,6 +63,31 @@ MetaFileClass {
      FarEvBias 0
     }
     VolumeParam BOXVOL_05 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_06 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_07 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_08 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_09 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_10 {
      Lerp 0
      Ev 0
      FarEvBias 0

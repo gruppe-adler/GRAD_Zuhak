@@ -1,9 +1,55 @@
-MatPBRBasic {
+MatPBRMulti {
  SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
  Cull none
- Color 0.75 0.66 0.5 1
- CavityFromAO 1
- BCRMap "{66FB1D28692E44F5}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_BCR.edds"
- NMOMap "{5E23A6BAB059166B}Assets/Props/Bamiyan/Textures/Bamiyan_Burlap_NMO.edds"
- MetalnessScale 0
+ GlobalMapsUVTransform MatUVTransform "{08436687347F7544}" {
+  TilingU 0.09375
+  TilingV 0.09375
+ }
+ GlobalNMOUVTransform MatUVTransform "{289E0BF048C063F8}" {
+  TilingU 0.09375
+  TilingV 0.09375
+ }
+ MaskMap "{93A262FBC914A206}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Mat_MASK.edds"
+ GlobalNMOMap "{AD66AF51C52151B6}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Mat_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ DirtOpacity 0
+ Color_1 0.5 0.47 0.5 1
+ BCR_1 "{A12675786A3A6A96}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Reed_BCR.edds"
+ NMO_1 "{8EC2A0CBA7416E08}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Reed_NMO.edds"
+ UVTransform_1 MatUVTransform "{6C00E0269FC50493}" {
+  TilingU 1.15
+  TilingV 1.15
+ }
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.66 0.53 0.37 1
+ BCR_2 "{1E13CD118E2ADE4C}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Rush_BCR.edds"
+ NMO_2 "{3C13D7ECD92FE74E}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Rush_NMO.edds"
+ UVTransform_2 MatUVTransform "{D16AD0778AECDF45}" {
+  TilingU 0.4167
+  TilingV 0.4167
+ }
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.98 0.74 0.47 1
+ BCR_3 "{A181E260F777F84C}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Stems_BCR.edds"
+ NMO_3 "{7562549B7BEBBD3E}Prefabs/Structures/ClayCompounds/Data/ClayLayer_Stems_NMO.edds"
+ UVTransform_3 MatUVTransform "{9E3BEE7A0137CEC7}" {
+  TilingU 1.4
+  TilingV 1.4
+ }
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.36 0.28 0.21 1
+ BCR_4 "{8696E4B22CABBB49}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_BCR.edds"
+ NMO_4 "{D7520BF984631329}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_NMO.edds"
+ UVTransform_4 MatUVTransform "{FD19D0C26F12A6E0}" {
+  TilingU 0.61
+  TilingV 0.61
+ }
+ Roughness_4 1
+ Metalness_4 0
 }
