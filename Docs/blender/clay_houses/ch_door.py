@@ -134,11 +134,11 @@ W, TOP, X, Z = 0.945, 2.015, (1, 0, 0), (0, 0, 1)          # leaf: 1.5 cm play i
 
 
 def leaf(name, seed, widths, ledges, brace, patch):
-    m = Model(name, seed); rs = m.rs; x = 0.030; k = (W - 0.030 - 0.004 * (len(widths) - 1)) / sum(widths); D = 0.030
+    m = Model(name, seed); rs = m.rs; x = 0.030; k = (W - 0.030) / sum(widths); D = 0.030
     m.piece((0.012, 0, -0.012), (0.012, 0, TOP + 0.025), X, 0.050, 0.050, segs=8, bow=0.002, rnd=1)      # the post it turns on
     for i, w in enumerate(widths):
-        w *= k; lean = rs.uniform(-.003, .003); last = i == len(widths) - 1
-        m.piece((x + w / 2 + lean, rs.uniform(-.002, .002), 0.018 + rs.uniform(0, .012)), (x + w / 2 - lean, rs.uniform(-.002, .002), TOP - rs.uniform(0, .02)), X, w, D * rs.uniform(.85, 1.05), segs=10, bow=0.0022, ragged=(rs.uniform(.008, .03), rs.uniform(.002, .012)), kind='edge' if last else 'plank'); x += w + 0.004
+        w *= k; lean = rs.uniform(-.002, .002); last = i == len(widths) - 1; lap = -0.0045 if i % 2 else 0.0045; y0, y1 = lap + rs.uniform(-.001, .001, 2); wl = w + (0.012 if not last and i else 0.006)      # planks lap over each other: no sun through the joints
+        m.piece((x + w / 2 + lean, y0, 0.018 + rs.uniform(0, .012)), (x + w / 2 - lean, y1, TOP - rs.uniform(0, .012)), X, wl, D * rs.uniform(.85, 1.05), segs=10, bow=0.0022, ragged=(rs.uniform(.008, .03), rs.uniform(.002, .012)), kind='edge' if last else 'plank'); x += w
     for z, h in ledges: m.piece((0.0, -0.030, z + rs.uniform(-.012, .012)), (W - rs.uniform(.03, .07), -0.030, z + rs.uniform(-.012, .012)), Z, h, 0.030, segs=6, bow=0.004, ragged=(0, .012))
     if brace: (za, zb) = brace; m.piece((0.07, -0.031, za), (W - 0.09, -0.031, zb), Z, 0.085, 0.028, segs=6, bow=0.004)
     if patch: px, pz, pw, ph = patch; m.piece((px, 0.026, pz), (px + 0.02, 0.027, pz + ph), X, pw, 0.020, segs=4, bow=0.003, ragged=(.01, .015))
@@ -156,6 +156,7 @@ f = Model('ClayCompound_DoorFrame', 12)
 for s in (-1, 1): f.piece((s * 0.533, 0, -0.12), (s * 0.535, 0, 2.12), X, 0.105, 0.125, segs=9, bow=0.003, rnd=0, kind='edge')
 f.piece((-0.72, 0.0, 2.085), (0.70, 0.0, 2.095), Z, 0.10, 0.15, segs=7, bow=0.005, ragged=(.02, .02)); f.piece((-0.60, 0, 0.0), (0.60, 0, -0.004), Z, 0.032, 0.15, segs=5, bow=0.002)
 f.piece((-0.482, -0.052, 0.02), (-0.482, -0.052, 2.03), X, 0.012, 0.02, segs=2, bow=0); f.piece((0.4685, -0.062, 0.016), (0.4685, -0.062, 2.04), X, 0.035, 0.028, segs=6, bow=0.002)   # stop strip
+f.piece((-0.482, -0.064, 2.012), (0.482, -0.064, 2.016), Z, 0.085, 0.028, segs=6, bow=0.003); f.piece((-0.482, -0.064, 0.026), (0.482, -0.064, 0.022), Z, 0.062, 0.028, segs=5, bow=0.002)      # and along the head and the sill, or the sun draws a line on the wall behind
 C = f, f.finish([((-0.585, -0.062, -0.1), (-0.48, 0.062, 2.12)), ((0.48, -0.062, -0.1), (0.585, 0.062, 2.12)), ((-0.6, -0.075, 2.04), (0.6, 0.075, 2.14))])
 
 if ARG:                                                        # ---- pictures with the shipped layers

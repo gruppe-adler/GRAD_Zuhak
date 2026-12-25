@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "47AF764B901010C5"
+ components {
+  MeshObject "{B1B5F43E451B4FD0}" {
+   Object "{496ACE520D8E53F9}Prefabs/Structures/ClayCompounds/ClayCompound_LatrinePile.xob"
+  }
+  RigidBody "{3D4A305B5D179571}" {
+   LayerPreset "PropFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{5A0FE91E3B555918}" {
+  }
+ }
+}

@@ -6,6 +6,7 @@ MatPBRMulti {
  Ambient 0 0 0 1
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
  MaskMap "{CDB043F33A4C09D0}Prefabs/Structures/ClayCompounds/Data/ClayCompound_02_Cellar_MASK.edds"
  GlobalNMOMap "{1764EDA35D65075E}Prefabs/Structures/ClayCompounds/Data/ClayCompound_02_Cellar_NMO.edds"
  GlobalLayerGlobalAO 0.7

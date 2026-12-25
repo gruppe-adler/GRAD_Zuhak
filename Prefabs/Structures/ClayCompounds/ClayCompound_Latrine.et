@@ -1,0 +1,38 @@
+Building {
+ ID "FBEE4FCFC2EF7102"
+ components {
+  MeshObject "{9E269457B3CABF3F}" {
+   Object "{DFF2A1865734DE2A}Prefabs/Structures/ClayCompounds/ClayCompound_Latrine.xob"
+  }
+  RigidBody "{A0DF1310A97DF92D}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{99A25EA26C3C797B}" {
+  }
+ }
+ {
+  GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+   ID "E0BE6A746340A61D"
+   coords 0.74 0.76 -0.3
+   angles 0 40 0
+   scale 0.55
+  }
+  GenericEntity : "{B2E5F9028C3D9214}Prefabs/Props/Bamiyan/Bamiyan_Curtain_Hazara_Ochre.et" {
+   ID "DDF591FC627D95C4"
+   coords -0.04 2.88 1.6
+   angles 0 90 0
+   scale 0.78
+  }
+  GenericEntity : "{7E97F447DE935A02}Prefabs/Structures/ClayCompounds/ClayCompound_LatrineFlapSet.et" {
+   ID "A547AC6129EA9E8B"
+   coords 0.295 0.405 -0.87
+   angles 0 180 90
+  }
+  GenericEntity : "{78E2F02B707FFAFA}Prefabs/Structures/ClayCompounds/ClayCompound_LatrinePile.et" {
+   ID "6DAEDE2939D7B940"
+   coords 0.1 -0.155 -0.06
+  }
+ }
+}

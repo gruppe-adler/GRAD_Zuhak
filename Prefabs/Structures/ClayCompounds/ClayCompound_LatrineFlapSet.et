@@ -1,0 +1,13 @@
+GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSet_Base.et" {
+ ID "7E97F447DE935A02"
+ components {
+  MeshObject "{61B367470698533A}" {
+   Object "{4FE511158AE44944}Prefabs/Structures/ClayCompounds/ClayCompound_LatrineFlapFrame.xob"
+  }
+ }
+ {
+  GenericEntity : "{594AEFEB39327EB3}Prefabs/Structures/ClayCompounds/ClayCompound_LatrineFlap.et" {
+   ID "0C66EAF2D3CEA96E"
+  }
+ }
+}

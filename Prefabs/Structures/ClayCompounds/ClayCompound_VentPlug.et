@@ -1,0 +1,16 @@
+Building {
+ ID "200D89A9ABF96AEA"
+ UndergroundStructure 1
+ components {
+  MeshObject "{E713501A9DABE7F1}" {
+   Object "{5755ABCC22D8FD5D}Prefabs/Structures/ClayCompounds/ClayCompound_VentPlug.xob"
+  }
+  RigidBody "{3F6BB49EA5D7A860}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{7AD5883D7DE4C800}" {
+  }
+ }
+}

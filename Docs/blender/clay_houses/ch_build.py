@@ -18,8 +18,8 @@ from ch_layout import *
 exec(compile(open(os.path.join(RR, 'rq_clay.py'), encoding='utf-8').read(), 'rq_clay', 'exec'))
 exec(compile(open(os.path.join(HERE, 'ch_surface.py'), encoding='utf-8').read(), 'ch_surface', 'exec'))
 E = os.environ.get
-ID = E('CH_HOUSE', '01'); H = HOUSES[ID]; NAME = 'ClayCompound_' + ID; SEED = H['seed']
-ROOT = E('CH_OUT', os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_clay_houses'))
+ID = E('CH_HOUSE', '01'); H = HOUSES[ID]; NAME = PREFIX + ID; CELL = H.get('cell'); SEED = H['seed']
+ROOT = E('CH_OUT', os.path.join(os.path.expanduser('~'), 'Documents', STAGE))
 OUT = os.path.join(ROOT, 'build', NAME); os.makedirs(OUT, exist_ok=True)
 assert 'addons' not in os.path.abspath(OUT).lower(), 'never stage inside the addon'
 VOX = float(E('CH_VOX', '0.045')); CLIP = 0.28; CUT = 0.30
@@ -34,10 +34,10 @@ def log(*a): print('[ch%s %6.1fs]' % (ID, time.time() - T0), *a, flush=True)
 ROOMS, OPEN, STAIRS = H['rooms'], H['openings'], H['stairs']
 UPV = lambda d: (-d[1], d[0])
 sx, sy, su = H['socket']; SP = np.array([sx, sy, FLOOR_C + 1.0]); SU = np.array([*su, 0.0]); SL = np.array([-su[1], su[0], 0.0])
-xs = [v for b in H['bodies'] for v in b[:2]] + [v for r in ROOMS.values() for v in r[:2]] + [sx] + list(H['landing'][:2]) + [st['start'][0] + (st['dir'][0] == 0) * k for st in STAIRS for k in (-.5, .5)]
-ys = [v for b in H['bodies'] for v in b[2:4]] + [v for r in ROOMS.values() for v in r[2:4]] + [sy] + list(H['landing'][2:4]) + [st['start'][1] + (st['dir'][1] == 0) * k for st in STAIRS for k in (-.5, .5)]
-top = max([b[4] + b[5] for b in H['bodies']] + [r[5] + 1.6 for r in ROOMS.values() if r[6] == 'dome']) + 0.45
-lo = np.array([min(xs) - 0.9, min(ys) - 0.9, FLOOR_C - 0.45]); hi = np.array([max(xs) + 0.9, max(ys) + 0.9, top])
+xs = [v for b in H['bodies'] for v in b[:2]] + [v for r in ROOMS.values() for v in r[:2]] + [sx] * ('closed' not in H) + list(H.get('landing', ())[:2]) + [st['start'][0] + (st['dir'][0] == 0) * k for st in STAIRS for k in (-.5, .5)]
+ys = [v for b in H['bodies'] for v in b[2:4]] + [v for r in ROOMS.values() for v in r[2:4]] + [sy] * ('closed' not in H) + list(H.get('landing', ())[2:4]) + [st['start'][1] + (st['dir'][1] == 0) * k for st in STAIRS for k in (-.5, .5)]
+top = max([b[4] + b[5] for b in H['bodies']] + [p[4] + p[5] for p in H.get('parapets', [])] + [r[5] + 1.6 for r in ROOMS.values() if r[6] == 'dome'] + [o[3] + o[4] for o in H.get('rounds', [])]) + 0.45
+lo = np.array([min(xs) - 0.9, min(ys) - 0.9, FLOOR_C - H.get('deep', 0.45)]); hi = np.array([max(xs) + 0.9, max(ys) + 0.9, top])
 ilo = np.floor(lo / VOX).astype(int); sh = np.ceil(hi / VOX).astype(int) - ilo
 ax = [((np.arange(sh[k]) + ilo[k]) * VOX).astype(np.float32) for k in range(3)]
 log('grid', sh.tolist(), '%.1f M' % (sh.prod() / 1e6))
@@ -72,6 +72,8 @@ wx = (0.13 * gn(Q, 0.33, SEED + 1) + 0.085 * gn(Q, 0.85, SEED + 2)) * fix * hs
 wy = (0.13 * gn(Q, 0.33, SEED + 3) + 0.085 * gn(Q, 0.85, SEED + 4)) * fix * hs
 wz = (0.05 * gn(Q, 0.45, SEED + 5) + 0.03 * gn(Q, 1.3, SEED + 6)) * fix
 rz = max(b[4] for b in H['bodies'])
+if CELL:                                                       # the borders of a cell stay where the grid wants them, the path over the roof stays level
+    b_ = ss(0.0, 0.9, np.minimum(np.minimum(CP[:, 0], CELL[0] - CP[:, 0]), CELL[1] - CP[:, 1])); wx, wy = wx * b_, wy * b_; wz = wz * (1 - 0.7 * ss(2.8, 3.2, CP[:, 2]) * ss(GAP - 0.6, GAP, CP[:, 1])) * (0.3 + 0.7 * b_)
 W_ = [up3(a.reshape(cs), sh) for a in (wx, wy, wz)]
 X = ax[0][:, None, None] + W_[0]; Y = ax[1][None, :, None] + W_[1]; Z_ = ax[2][None, None, :] + W_[2]
 Xr, Yr, Zr = np.broadcast_arrays(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :])
@@ -103,6 +105,24 @@ def cut(b, sd=None, k=0.02, **kw):
     g[s] = np.clip(np.minimum(a, v) - h_ * h_ * k / 4, -CLIP, CLIP)
 
 
+def decay():
+    """broken, knocked off and washed out: the lists of th_decay.py"""
+    n3 = lambda s, f, k: gn(np.stack([Xr[s], Yr[s], Zr[s]], -1).reshape(-1, 3).astype(np.float32), f, SEED + k).reshape(Xr[s].shape)
+    for x, y, z, rx, ry, rz_ in H.get('gouges', []):
+        cut((x - rx, x + rx, y - ry, y + ry, z - rz_, z + rz_), sd=lambda s: (np.sqrt(((X[s] - x) / rx) ** 2 + ((Y[s] - y) / ry) ** 2 + ((Z_[s] - z) / rz_) ** 2) - 1) * min(rx, ry, rz_) + 0.03 * n3(s, 3.5, 61), k=0.015)
+    for x, y, a_, w, z, dep in H.get('breaks', []):              # brick by brick: courses of 10 cm, half bricks of 14 cm
+        def f(s):
+            u, v = (Xr[s] - x, Yr[s] - y) if a_ == 0 else (Yr[s] - y, Xr[s] - x); o_ = 0.5 * np.mod(np.floor(Zr[s] / 0.1), 2); i = np.floor(u / 0.14 + o_); j = np.mod(np.sin(i * 12.9898 + SEED) * 43758.5453, 1.0); t = np.clip(1 - np.abs((i + 0.5 - o_) * 0.14 / w) ** 1.6, 0, 1); lv = z + 0.5 + 0.1 - (dep + 0.12) * t + 0.10 * (j - 0.5); lv = np.where(t > 0, np.ceil(lv / 0.1) * 0.1, 99)
+            return np.maximum(np.maximum(lv - Zr[s], np.abs(v) - 0.42), np.abs(u) - w)
+        cut((x - (w if a_ == 0 else 0.42), x + (w if a_ == 0 else 0.42), y - (0.42 if a_ == 0 else w), y + (0.42 if a_ == 0 else w), z, z + 0.9), sd=f, k=0.004)
+    for x, z1, z0 in H.get('gullies', []):
+        def f(s): r_ = 0.055 + 0.05 * (z1 - Zr[s]) / (z1 - z0); return np.maximum(np.hypot(X[s] - x - 0.05 * np.sin(2.1 * Zr[s] + x) - 0.018 * np.sin(7.3 * Zr[s]), Y[s] + r_ - 0.05) - r_, np.maximum(z0 - Zr[s], Zr[s] - z1))
+        cut((x - 0.2, x + 0.2, -0.2, 0.1, z0, z1), sd=f, k=0.03)
+    for x0, x1, z, h_ in H.get('coves', []):
+        def f(s): p = 1 - ((Zr[s] - z - h_ * 0.42) / (h_ / 2)) ** 2; e = ss(0.0, 0.3, np.minimum(Xr[s] - x0, x1 - Xr[s])); return np.where(p * e > 0, Y[s] - 0.10 * p * e * (0.75 + 0.6 * n3(s, 2.0, 63)), 0.3)
+        cut((x0, x1, -0.15, 0.15, z, z + h_), sd=f, k=0.02)
+
+
 def dome_sd(r, grow, H_, z0):
     a, b_ = (r[1] - r[0]) / 2 + grow, (r[3] - r[2]) / 2 + grow; cx, cy = (r[0] + r[1]) / 2, (r[2] + r[3]) / 2
 
@@ -115,14 +135,21 @@ def dome_sd(r, grow, H_, z0):
 
 TAPER = 0.03
 for bi, (x0, x1, y0, y1, zr, par) in enumerate(H['bodies']):
-    RD = (0.16, 0.30, 0.22, 0.36, 0.18, 0.26)[(bi + SEED) % 6]
-    add((x0, x1, y0, y1, -1.0, zr), taper=TAPER, rd=RD)
+    RD = H.get('rd', (0.16, 0.30, 0.22, 0.36, 0.18, 0.26)[(bi + SEED) % 6])
+    add((x0, x1, y0, y1, H.get('base', -1.0), zr), taper=H.get('taper', TAPER), rd=RD)
     if par:                                                   # parapet: worn down here, still standing there
         f = lambda s: np.maximum(np.maximum(np.maximum(boxsd((x0, x1, y0, y1, zr - 0.3, zr + par), s, taper=TAPER, rd=RD),
                                             -boxsd((x0 + 0.27, x1 - 0.27, y0 + 0.27, y1 - 0.27, zr - 1, zr + 3), s, taper=TAPER)), -9), PARN[s[0], s[1]][:, :, None] + Zr[s] - zr - par)
         g2 = np.stack(np.meshgrid(ax[0], ax[1], indexing='ij') + [np.zeros((sh[0], sh[1]), np.float32)], -1).reshape(-1, 3).astype(np.float32)
         PARN = (0.10 + 0.22 * gn(g2, 0.55, SEED + 21) + 0.12 * gn(g2, 1.7, SEED + 22) + 0.3 * ss(0.32, 0.5, gn(g2, 0.7, SEED + 23))).reshape(sh[0], sh[1])
         add((x0, x1, y0, y1, zr - 0.3, zr + par), sd=f, k=0.09)
+for x0, x1, y0, y1, zr, par in H.get('parapets', []):          # single runs of parapet, worn like the others
+    g2 = np.stack(np.meshgrid(ax[0], ax[1], indexing='ij') + [np.zeros((sh[0], sh[1]), np.float32)], -1).reshape(-1, 3).astype(np.float32)
+    PARN = (0.02 + 0.13 * gn(g2, 0.55, SEED + 21) + 0.09 * gn(g2, 1.7, SEED + 22) + 0.16 * ss(0.32, 0.5, gn(g2, 0.7, SEED + 23))).reshape(sh[0], sh[1])
+    add((x0, x1, y0, y1, zr - 0.3, zr + par + 0.12), sd=lambda s: np.maximum(boxsd((x0, x1, y0, y1, zr - 0.3, zr + par + 0.12), s, rd=0.05), PARN[s[0], s[1]][:, :, None] + Zr[s] - zr - par), k=0.09)
+for cx_, cy_, r_, zr, par in H.get('rounds', []):              # a round corner; on the roof its wall goes on as a breastwork, open towards the house
+    add((cx_ - r_, cx_ + r_, cy_ - r_, cy_ + r_, H.get('base', -1.0), zr), sd=lambda s: np.maximum(np.hypot(X[s] - cx_, Y[s] - cy_) - r_, Z_[s] - zr), k=0.09)
+    add((cx_ - r_, cx_ + r_, cy_ - r_, cy_ + r_, zr - 0.3, zr + par), sd=lambda s: np.maximum(np.maximum(np.abs(np.hypot(X[s] - cx_, Y[s] - cy_) - r_ + 0.17) - 0.17, np.minimum(X[s] - cx_, Y[s] - cy_) - 0.1), np.maximum(zr - 0.3 - Zr[s], Zr[s] - zr - par + 0.09 * np.sin(2.1 * X[s] + 1.3 * Y[s]) + 0.4 * W_[2][s])), k=0.09)
 for w in H.get('walls', []):
     add((*w[:4], -1.0, w[4]), taper=0.02, k=0.08)
 for w in H.get('kerb', []):
@@ -131,14 +158,14 @@ DOME_H = 1.32
 for n, r in ROOMS.items():
     if r[6] == 'dome':
         add((r[0] - 0.4, r[1] + 0.4, r[2] - 0.4, r[3] + 0.4, 1.5, r[5] + 2.0), sd=dome_sd(r, 0.27, DOME_H, r[5] - 0.15), k=0.16)
-(lx0, lx1, ly0, ly1, lz) = H['landing']; add((lx0, lx1, ly0, ly1, -1.0, lz), taper=0.01, k=0.04)
+if 'landing' in H: (lx0, lx1, ly0, ly1, lz) = H['landing']; add((lx0, lx1, ly0, ly1, -1.0, lz), taper=0.01, k=0.04)
 for x0, x1, y0, y1, z0 in H['gaps']: cut((x0, x1, y0, y1, z0, z0 + 2.6), k=0.10)
 for x0, x1, y0, y1, z1 in H['steps']: add((x0, x1, y0, y1, z1 - 0.7, z1), k=0.05)
 if 'ruin' in H:                                                # the fallen part: walls broken down in steps, lowest at the far corner
     g2 = np.stack(np.meshgrid(ax[0], ax[1], indexing='ij') + [np.zeros((sh[0], sh[1]), np.float32)], -1).reshape(-1, 3).astype(np.float32)
     brk = (2.95 - 2.0 * ss(0.4, 5.2, g2[:, 0] - 0.22 * g2[:, 1]) + 0.55 * gn(g2, 0.8, SEED + 31) + 0.30 * gn(g2, 2.1, SEED + 32) + 5 * (1 - ss(0.05, 0.5, g2[:, 0]))).reshape(sh[0], sh[1])
     g = np.minimum(g, np.clip((brk[:, :, None] - Zr) * 0.6, -CLIP, CLIP))
-g = np.maximum(g, np.clip(-0.36 - Zr, -CLIP, CLIP))          # the ground outside: closed far below the terrain, cut off later
+if GROUND is not None: g = np.maximum(g, np.clip(GROUND - Zr, -CLIP, CLIP))          # the ground outside: closed far below the terrain, cut off later
 VOIDS = []
 for n, (x0, x1, y0, y1, z0, z1, kind) in ROOMS.items():
     if kind == 'dome':
@@ -154,6 +181,11 @@ for n, (x0, x1, y0, y1, z0, z1, kind) in ROOMS.items():
         cut((x0, x1, y0, y1, z0, z1))
     VOIDS.append((x0, x1, y0, y1, z0, z1 + (DOME_H if kind == 'dome' else 0), kind))
 CELLS = []                                                     # stair voids: (box, tread z)
+for b in H.get('adds', []): add(b, k=0.05)
+for b in H.get('digs', []): cut(b, k=0.05)
+decay()
+if 'skylight' in H:                                            # a square hole in the roof with a kerb round it
+    kx, ky, kh = H['skylight']; add((kx - kh - 0.24, kx + kh + 0.24, ky - kh - 0.24, ky + kh + 0.24, rz - 0.2, rz + 0.15), k=0.06); cut((kx - kh, kx + kh, ky - kh, ky + kh, rz - 0.8, rz + 0.6), k=0.03)
 for st in STAIRS:
     if 'spiral' in st:
         cx, cy = st['spiral']; s = win_((cx - 1.4, cx + 1.4, cy - 1.4, cy + 1.4, FLOOR_C, 2.6))
@@ -173,6 +205,11 @@ for st in STAIRS:
             z = st['z'] + (i + 1) * st['rise']
             bx = [min(a[0], b[0]) - abs(q[0]) * st['w'] / 2, max(a[0], b[0]) + abs(q[0]) * st['w'] / 2, min(a[1], b[1]) - abs(q[1]) * st['w'] / 2, max(a[1], b[1]) + abs(q[1]) * st['w'] / 2]
             add((*bx, z - st['rise'] - 0.05 if i else (-1.0 if out_ else z - 0.4), z), raw=True, k=0.001)
+    if st.get('solid'):                                       # the flight stands in a room: solid mud down to the floor, its wall side runs into the wall
+        for i in range(st['n'] - 1):
+            a = [st['start'][k] + d[k] * i * st['run'] for k in (0, 1)]; b = [a[k] + d[k] * (st['run'] + 0.02) for k in (0, 1)]; lo_, hi_ = [st['w'] / 2 + (0.3 if st['side'] == v else 0) for v in (-1, 1)]
+            c_ = [(p[0] + q[0] * e, p[1] + q[1] * e) for p in (a, b) for e in (-lo_, hi_)]
+            add((min(v[0] for v in c_), max(v[0] for v in c_), min(v[1] for v in c_), max(v[1] for v in c_), FLOOR_C - 0.4, st['z'] - (i + 1) * st['rise']), raw=True, k=0.001)
     for i in range(st['n'] + (1 if st.get('landing') else 0)):
         land = i == st['n']
         a = [st['start'][k] + d[k] * i * st['run'] for k in (0, 1)]; b = [a[k] + d[k] * (st.get('landing', 0) if land else st['run']) for k in (0, 1)]
@@ -194,7 +231,7 @@ for x0, x1, y0, y1, hh in H.get('bench', []):
 for x, y, d, w, h, z, kind in OPEN:                            # doorways exact, windows and passages crooked
     q = UPV(d); L = 0.62 if kind != 'win' else 0.55
     b = (x - abs(d[0]) * L - abs(q[0]) * w / 2, x + abs(d[0]) * L + abs(q[0]) * w / 2, y - abs(d[1]) * L - abs(q[1]) * w / 2, y + abs(d[1]) * L + abs(q[1]) * w / 2, z, z + h)
-    if kind == 'pass':                                         # head arched
+    if kind in ('pass', 'gate'):                               # head arched
         def f(s, b=b):
             u = np.abs((X[s] - x) * q[0] + (Y[s] - y) * q[1]) / (w / 2)
             return np.maximum(boxsd(b, s), (Z_[s] - b[5] + 0.30 * np.minimum(u, 1.2) ** 2.6) * 0.8)
@@ -206,7 +243,7 @@ for x, y, d, w, h, z, kind in OPEN:                            # doorways exact,
         cut((b[0] - 0.2, b[1] + 0.2, b[2] - 0.2, b[3] + 0.2, b[4] - 0.1, b[5]), sd=f)
     else:
         cut(b, raw=True)
-        if z > -1 and z < 1:                                   # worn mud threshold outside
+        if z > -1 and z < 1 and not CELL:                      # worn mud threshold outside
             o = (x + d[0] * 0.55, y + d[1] * 0.55)
             add((o[0] - abs(d[0]) * 0.32 - abs(q[0]) * 0.75, o[0] + abs(d[0]) * 0.32 + abs(q[0]) * 0.75, o[1] - abs(d[1]) * 0.32 - abs(q[1]) * 0.75, o[1] + abs(d[1]) * 0.32 + abs(q[1]) * 0.75, -0.6, z - 0.09), k=0.05)
 for ni, (x, y, d, z, w, h, dep) in enumerate(H['niches']):     # hand-cut: floor level, sides lean, head low arch, every one another
@@ -238,7 +275,7 @@ def tube(s):                                                   # the tunnel's ri
     return np.maximum(np.hypot(np.maximum(a, 0), np.maximum(b, 0)) + np.minimum(np.maximum(a, b), 0) - 0.3, np.maximum(t - 0.4, -1.7 - t))
 
 
-cut(tb, sd=tube)
+if not H.get('closed'): cut(tb, sd=tube)
 
 
 def blur(a, sig):
@@ -267,7 +304,7 @@ mg = ((c < (ilo + 3) * VOX) | (c > (ilo + sh - 4) * VOX)).any(1)
 inv = np.zeros(len(F), bool)
 for v in VOIDS + [(sx - 1, sx + 1, sy - 1, sy + 1, FLOOR_C, -1, 'c')]:
     inv |= (c[:, 0] > v[0] - 0.25) & (c[:, 0] < v[1] + 0.25) & (c[:, 1] > v[2] - 0.25) & (c[:, 1] < v[3] + 0.25)
-F = F[~(mg | ((np.abs(c[:, 2] + 0.36) < 0.05) & (nz > 0.6) & ~inv))]
+F = F[~(mg | ((np.abs(c[:, 2] - (9e9 if GROUND is None else GROUND)) < 0.05) & (nz > 0.6) & ~inv))]
 
 
 def edges_of(F): return np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
@@ -335,37 +372,41 @@ def vnormals(P, F, it=0, ed=None):
 # ---------------------------------------------------------------------------------------------- 2 broad shape
 def zones(P, N):
     """0 outside, 1 rooms, 2 cellar and stairs down: asked a hand's breadth out in the air"""
-    Q = P + N * 0.09; z = np.zeros(len(P), int); best = np.full(len(P), 0.16)
+    Q = P + N * 0.09; z = np.zeros(len(P), int); best = np.full(len(P), 0.16); far, fk = np.full(len(P), 0.5), np.zeros(len(P), int)
     for v in VOIDS:
         d = np.max([v[0] - Q[:, 0], Q[:, 0] - v[1], v[2] - Q[:, 1], Q[:, 1] - v[3], (v[4] - 0.1 - Q[:, 2]), Q[:, 2] - v[5]], 0)
-        k = {'cellar': 2, 'stair': 2, 'open': 0, 'porch': 0}.get(v[6], 1)
+        k = {'cellar': 2, 'stable': 2, 'stair': 2, 'open': 0, 'porch': 0}.get(v[6], 1)
         if v[6] == 'stair': d = np.where(Q[:, 2] > -0.02, 9, d)
         if v[6] == 'dome':                                     # the dome's own shell, seen from the roof, is outside
             c_ = np.array([(v[0] + v[1]) / 2, (v[2] + v[3]) / 2, v[5] - DOME_H - 0.3]); d = np.where((Q[:, 2] > v[5] - DOME_H + 0.12) & (((P - c_) * N).sum(1) > 0), 9, d)
-        m = d < best - (0.0 if k == 2 else 0.0); z[m] = k; best[m] = d[m]
+        m = d < best - (0.0 if k == 2 else 0.0); z[m] = k; best[m] = d[m]; m = d < far; fk[m] = k; far[m] = d[m]
+    if ZO: deep = np.max([np.min([Q[:, 0] - b[0], b[1] - Q[:, 0], Q[:, 1] - b[2], b[3] - Q[:, 1], b[4] - Q[:, 2]], 0) for b in H['bodies']], 0) > 0.15; m = (best == 0.16) & deep; z[m] = fk[m]      # a wall worn away deeper than that is still indoors
     for x, y, d, w, h, zz, kind in OPEN:                       # through a wall: the outer half belongs outside
         t = (Q[:, 0] - x) * d[0] + (Q[:, 1] - y) * d[1]; u = np.abs((Q[:, 0] - x) * -d[1] + (Q[:, 1] - y) * d[0])
         m = (np.abs(t) < 0.5) & (u < w / 2 + 0.22) & (Q[:, 2] > zz - 0.15) & (Q[:, 2] < zz + h + 0.1) & (best > 0.0)
-        if zz < -1: z[m] = 2
-        elif kind == 'pass': z[m] = 1
-        else: z[m & (t <= 0.0)] = 1; z[m & (t > 0.0)] = 0
+        r_ = 2 if zz < -1 else 1
+        if kind == 'pass': z[m] = r_
+        else: z[m & (t <= 0.0)] = r_; z[m & (t > 0.0)] = 0
     for x, y, d, zz, w, h, dep in H['niches']:
         t = (Q[:, 0] - x) * d[0] + (Q[:, 1] - y) * d[1]; u = np.abs((Q[:, 0] - x) * -d[1] + (Q[:, 1] - y) * d[0])
         z[(t > -0.1) & (t < dep + 0.1) & (u < w / 2 + 0.1) & (np.abs(Q[:, 2] - zz - h / 2) < h / 2 + 0.1)] = 2 if zz < -1 else 1
     t, l, h_ = tl(Q); z[(t > -2) & (np.abs(l) < 1.3) & (h_ < 2.7)] = 2
+    if 'skylight' in H: kx, ky, kh = H['skylight']; m = (np.maximum(np.abs(Q[:, 0] - kx), np.abs(Q[:, 1] - ky)) < kh + 0.1) & (Q[:, 2] > 2.8); z[m] = np.where(Q[m, 2] < R - 0.16, 1, 0)
     if 'ruin' in H: z[(Q[:, 0] > 0.32) & (Q[:, 2] > 0.02) & (Q[:, 0] < 6)] = 0
     if 'spiral' in STAIRS[0]: z[(Q[:, 2] < 0.05) & (Q[:, 2] > FLOOR_C - 1) & (np.hypot(Q[:, 0] - STAIRS[0]['spiral'][0], Q[:, 1] - STAIRS[0]['spiral'][1]) < 1.6)] = 2
     return z
 
 
 NS = vnormals(P, F, 25, ED); ZN = zones(P, NS); P32 = P.astype(np.float32)
-CS = dict(BASE); CS.update(STYLES[['TT_Room_Cache', 'TT_Room_Barracks'][(int(ID) - 1) % 2]]); CS['seed'] = SEED + 500; CS['bellies'] = 10; CS['belly'] = 0.09
+CS = dict(BASE); CS.update(STYLES[['TT_Room_Cache', 'TT_Room_Barracks'][(int(ID.split('_')[0], 36) - 1) % 2]]); CS['seed'] = SEED + 500; CS['bellies'] = 10; CS['belly'] = 0.09
 IS = dict(BASE, seed=SEED + 300, tool='mixed', mark_deg=20, marks=0.10, bed=0.0, spall=0.12, crack=0.75, gouge=0.05, smear=1.25, drip=0.15)
 free = 1 - door_near(P32, 0.12, 0.8); stm = np.zeros(len(P))
 for bx, z0, z1 in CELLS:
     stm = np.maximum(stm, ((P[:, 0] > bx[0] - .06) & (P[:, 0] < bx[1] + .06) & (P[:, 1] > bx[2] - .06) & (P[:, 1] < bx[3] + .06) & (np.abs(P[:, 2] - z0) < 0.26)).astype(float))
 hc = broad_shape(P32 - np.array([0, 0, FLOOR_C], np.float32), NS, CS) * 0.75; hc *= np.where(NS[:, 2] > 0.6, 0.15, 1)
-ho = shape_outside(P32, NS, SEED, H); hi_ = shape_inside(P32, NS, SEED)
+ho = shape_outside(P32 + np.array([0, 0, ZO], np.float32), NS, SEED, H); hi_ = shape_inside(P32, NS, SEED)
+if CELL:                                                       # walls that touch a neighbour only ever swell into him, the roof path stays walkable
+    ds = np.minimum(np.abs(P[:, 0]), np.abs(CELL[0] - P[:, 0])); sw = 0.010 + 0.5 * np.abs(ho); ho = np.where((ds < 0.16) & (np.abs(NS[:, 0]) > 0.6) | (np.abs(P[:, 1] - CELL[1]) < 0.16) & (NS[:, 1] > 0.6), sw, ho); ho = np.where((NS[:, 2] > 0.7) & (P[:, 1] > GAP - 0.3) & (P[:, 2] > R - 0.3), 0.35 * ho, ho)
 hh = np.choose(ZN, [ho, hi_, hc]); hh = smooth_attr(hh, F, 6, ED) * free * (1 - 0.85 * smooth_attr(stm, F, 3, ED))
 P2 = P + NS * hh[:, None]
 RC = np.load(os.path.join(ROOT, 'kit.npz')); KL = RC['co']; ring = RC['ring']; rl = KL[ring]
@@ -385,6 +426,34 @@ D_BVH = BVHTree.FromPolygons(P.tolist(), F.tolist()); log('shape', REP['folded_f
 
 
 # ---------------------------------------------------------------------------------------------- 3 mid mesh, charts, atlas
+def cut_level(P, F, s):
+    """Cuts the mesh along s = 0.5 so that a material border runs as a smooth line, not from triangle to triangle: P, F, side of each face, face it came from"""
+    s = s - 0.5; P = P.copy(); e = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0); x = e[(s[e[:, 0]] > 0) != (s[e[:, 1]] > 0)]; f = s[x[:, 0]] / (s[x[:, 0]] - s[x[:, 1]])
+    a = np.concatenate([x[:, 0], x[:, 1]]); b = np.concatenate([x[:, 1], x[:, 0]]); w = np.concatenate([f, 1 - f]); o = np.argsort(w); a, b, w = a[o], b[o], w[o]; _, i = np.unique(a, return_index=True); i = i[w[i] < 0.25]; P0 = P.copy()      # a corner close to the line moves onto it: no slivers
+    P[a[i]] = P0[a[i]] + (P0[b[i]] - P0[a[i]]) * w[i, None]; s = s.copy(); s[a[i]] = 0; V, mid, out, side, src = P.tolist(), {}, [], [], []
+
+    def m(p, q):
+        k = (min(p, q), max(p, q))
+        if k not in mid: g = s[k[0]] / (s[k[0]] - s[k[1]]); mid[k] = len(V); V.append((P[k[0]] + (P[k[1]] - P[k[0]]) * g).tolist())
+        return mid[k]
+    sg = np.sign(s).astype(int); S3 = sg[F]; plain = ~((S3 > 0).any(1) & (S3 < 0).any(1))
+    for n, f_ in enumerate(F.tolist()):
+        if plain[n]: out.append(f_); side.append(S3[n].sum() > 0); src.append(n); continue
+        z = [k for k in range(3) if sg[f_[k]] == 0]
+        if z: k = z[0]; A, B, C = f_[k], f_[(k + 1) % 3], f_[(k + 2) % 3]; q = m(B, C); new = [(A, B, q, B), (A, q, C, C)]
+        else:
+            k = next(k for k in range(3) if sg[f_[k]] != sg[f_[(k + 1) % 3]] and sg[f_[k]] != sg[f_[(k + 2) % 3]]); A, B, C = f_[k], f_[(k + 1) % 3], f_[(k + 2) % 3]; q, r = m(A, B), m(C, A); new = [(A, q, r, A), (q, B, C, B), (q, C, r, C)]
+        for u, v, w_, h in new: out.append([u, v, w_]); side.append(sg[h] > 0); src.append(n)
+    return np.array(V), np.array(out), np.array(side), np.array(src)
+
+
+def jagged(P, F, z):
+    """mean turn (degrees) from edge to edge along the borders of the zones z"""
+    E3 = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); f = np.tile(np.arange(len(F)), 3); o = np.lexsort((E3[:, 1], E3[:, 0])); e, f = E3[o], f[o]; s = (e[1:] == e[:-1]).all(1); b = e[:-1][s][z[f[:-1][s]] != z[f[1:][s]]]; nx = {}
+    for p, q in b.tolist(): nx.setdefault(p, []).append(q); nx.setdefault(q, []).append(p)
+    r = [math.degrees((Vector(P[v]) - Vector(P[q[0]])).angle(Vector(P[q[1]]) - Vector(P[v]), 0)) for v, q in nx.items() if len(q) == 2]; return round(float(np.mean(r)), 1), len(b)
+
+
 def blender_decimate(P, F, target, fixed):
     me = bpy.data.meshes.new('d'); me.from_pydata(P.tolist(), [], F.tolist()); o = bpy.data.objects.new('d', me); bpy.context.scene.collection.objects.link(o)
     m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, target / len(F)); m.use_collapse_triangulate = True
@@ -396,9 +465,10 @@ def blender_decimate(P, F, target, fixed):
 t, l, z = tl(P); jrim = bd & (np.abs(l) < 1.3) & (np.abs(t + CUT + 0.045) < 0.01)
 M, MF = blender_decimate(P, F, int(E('CH_MID', '190000')), jrim)
 M, MF = compact(M, MF); log('mid', len(MF))
+med = edges_of(MF); fzv = zones(M, vnormals(M, MF, 3, med)); old_ = jagged(M, MF, np.median(fzv[MF], 1).astype(int)); s2, s0 = [smooth_attr((fzv == k).astype(float), MF, 5, med) for k in (2, 0)]
+nM_ = len(M); M, MF, c2, src = cut_level(M, MF, s2); med = edges_of(MF); s0 = smooth_attr((zones(M, vnormals(M, MF, 3, med)) == 0).astype(float), MF, 5, med); M, MF, c0, src = cut_level(M, MF, s0); fz = np.where(c2[src], 2, np.where(c0, 0, 1)); log('zone borders: mean turn, edges', old_, '->', jagged(M, MF, fz), 'faces', len(MF))
 HEAD = np.array([[math.cos(a), math.sin(a), 0] for a in np.arange(8) * math.pi / 4] + [[0, 0, 1], [0, 0, -1]])
 med = edges_of(MF); fn = np.cross(M[MF[:, 1]] - M[MF[:, 0]], M[MF[:, 2]] - M[MF[:, 0]]); fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]
-fzv = zones(M, vnormals(M, MF, 3, med)); fz = np.median(fzv[MF], 1).astype(int)
 sc = vnormals(M, MF, 2, med)[MF].mean(1); sc = (sc / np.linalg.norm(sc, axis=1)[:, None]) @ HEAD.T
 lab = sc.argmax(1); ok = (fn @ HEAD.T) > 0.58; lab = np.where(ok[np.arange(len(MF)), lab], lab, np.where(ok, sc, -9).argmax(1))
 # face neighbours
@@ -413,7 +483,7 @@ for _ in range(10):
         v = [key[j] for j in nb[i]]
         if len(v) == 3 and key[i] not in v[:3] or (len(v) == 3 and v.count(key[i]) == 1):
             for x in v:
-                if x != key[i] and v.count(x) >= 2 and ok[i, x % 10]: new[i] = x; ch_ += 1; break
+                if x != key[i] and x // 10 == key[i] // 10 and v.count(x) >= 2 and ok[i, x % 10]: new[i] = x; ch_ += 1; break
     key = new
     if not ch_: break
 
@@ -439,10 +509,11 @@ for _ in range(7):
         for i in gl:
             for j in nb[i]:
                 if key[j] != key[gl[0]]: vt[key[j]] = vt.get(key[j], 0) + 1
-        for x in sorted(vt, key=vt.get, reverse=True):
+        own = [x for x in vt if x // 10 == key[gl[0]] // 10]     # a small chart joins its own zone; only an island goes over to the other one
+        for x in sorted(own or vt, key=vt.get, reverse=True):
             if (fn[gl] @ HEAD[x % 10]).min() > (0.33 if len(gl) > 12 else 0.08): key[gl] = x; done = False; break
     if done: break
-CH, gr = groups(); NCH = len(gr); CK = np.array([key[g_[0]] for g_ in gr]); sizes = np.array([len(g_) for g_ in gr])
+CH, gr = groups(); log('zone borders in the charts', jagged(M, MF, key // 10), 'without area', int((np.linalg.norm(np.cross(M[MF[:, 1]] - M[MF[:, 0]], M[MF[:, 2]] - M[MF[:, 0]]), axis=1) < 1e-9).sum())); NCH = len(gr); CK = np.array([key[g_[0]] for g_ in gr]); sizes = np.array([len(g_) for g_ in gr])
 
 
 def axes(l):
@@ -486,6 +557,7 @@ for zi, zn in enumerate(('Outside', 'Inside', 'Cellar')):
 log('atlas', REP['atlas'])
 
 # ---------------------------------------------------------------------------------------------- 4 joint, LODs
+if H.get('closed'): KL = KL[:0]; ring = ring[:0]                 # no way into the tunnels: no ring, the wall behind the stable is whole
 KW = SP * [1, 1, 0] + np.array([0, 0, FLOOR_C]) + KL[:, :1] * SU + KL[:, 1:2] * SL + KL[:, 2:] * np.array([0, 0, 1.0])
 nM = len(M); V = np.concatenate([M, KW]); FL_, KEY, MAT = [tuple(f) for f in MF.tolist()], [(int(c),) * 3 for c in CH], [int(CK[c] // 10) for c in CH]; nI = len(FL_)
 nx = {}; de = set()
@@ -498,12 +570,12 @@ for a in list(nx):
     lp = []
     while a not in used and a in nx: used.add(a); lp.append(a); a = nx[a]
     if lp: loops.append(lp)
-t, l, z = tl(M); cand = [x for x in loops if np.abs(t[x] + CUT + 0.045).max() < 0.02 and np.abs(l[x]).max() < 1.4]; assert len(cand) == 1, [len(x) for x in cand]
+t, l, z = tl(M); cand = [[]] if H.get('closed') else [x for x in loops if np.abs(t[x] + CUT + 0.045).max() < 0.02 and np.abs(l[x]).max() < 1.4]; assert len(cand) == 1, [len(x) for x in cand]
 AL, BL = [int(i) + nM for i in ring], cand[0]
 ang = lambda ids: np.arctan2(tl(V[ids])[2] - 1.1, tl(V[ids])[1])
-if np.diff(np.unwrap(ang(AL))).mean() < 0: AL = AL[::-1]
-if np.diff(np.unwrap(ang(BL))).mean() < 0: BL = BL[::-1]
-j0 = int(((V[BL] - V[AL[0]]) ** 2).sum(1).argmin()); BL = BL[j0:] + BL[:j0]; i = j = 0; na, nb_ = len(AL), len(BL); vf1 = {}
+if AL and np.diff(np.unwrap(ang(AL))).mean() < 0: AL = AL[::-1]
+if AL and np.diff(np.unwrap(ang(BL))).mean() < 0: BL = BL[::-1]
+j0 = int(((V[BL] - V[AL[0]]) ** 2).sum(1).argmin()) if AL else 0; BL = BL[j0:] + BL[:j0]; i = j = 0; na, nb_ = len(AL), len(BL); vf1 = {}
 for fi_, f in enumerate(MF.tolist()):
     for v in f: vf1.setdefault(v, []).append(fi_)
 while i < na or j < nb_:
@@ -514,18 +586,20 @@ while i < na or j < nb_:
     if nn @ (axp - c0) < 0: tr = [tr[0], tr[2], tr[1]]; nn = -nn
     c = max({CH[x] for x in vf1[mv]}, key=lambda c_: HEAD[CK[c_] % 10] @ nn); FL_.append(tuple(tr)); KEY.append((int(c),) * 3); MAT.append(2)
 nS = len(FL_); KUV = {}; KN = RC['n'][..., :1] * SU + RC['n'][..., 1:2] * SL + RC['n'][..., 2:] * np.array([0, 0, 1.0]); GI = [k for k, n in enumerate(RC['names']) if 'Ground' in n]
-for i, f in enumerate(RC['F']):
+KIT_F = RC['F'][:0] if H.get('closed') else RC['F']
+for i, f in enumerate(KIT_F):
     ks = []
     for k in range(3):
         kk = (1000 + int(RC['mat'][i]), *np.round(RC['uv'][i, k], 5), *np.round(KN[i, k], 2)); KUV[kk] = (RC['uv'][i, k], KN[i, k]); ks.append(kk)
     FL_.append(tuple(int(x) + nM for x in f)); KEY.append(tuple(ks)); MAT.append(3 if RC['mat'][i] in GI else 2)
 lock = np.zeros(len(V), bool); lock[nM:] = True; rim = np.zeros(len(V), bool)
 kt = KL[:, 0]; cntk = {}
-for f in RC['F'].tolist():
+for f in KIT_F.tolist():
     for k in range(3): e = tuple(sorted((f[k], f[(k + 1) % 3]))); cntk[e] = cntk.get(e, 0) + 1
 for e, n in cntk.items():
     if n == 1: rim[[nM + e[0], nM + e[1]]] = True
-kr = rl[:, 1:3]; dk = np.array([np.hypot(*(kr - p[1:]).T).min() for p in KL]); rim[nM:] |= (np.abs(kt) < 0.02) & (dk < 0.12)
+kr = rl[:, 1:3]
+if len(KL): dk = np.array([np.hypot(*(kr - p[1:]).T).min() for p in KL]); rim[nM:] |= (np.abs(kt) < 0.02) & (dk < 0.12)
 TR = int(E('CH_TRIS', '84000')); wt = np.ones(len(FL_)); wt[nS:] = 0.15
 CI = np.array(MAT[:nS]); wt[:nS][CI == 0] = 0.8
 hl = [(len(x), M[x].mean(0).round(2).tolist()) for x in loops if x is not cand[0] and M[x][:, 2].max() > -0.25]; REP['holes'] = hl

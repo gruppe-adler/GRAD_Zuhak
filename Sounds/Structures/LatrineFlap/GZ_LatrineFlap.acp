@@ -1,0 +1,226 @@
+AudioClass {
+ sounds {
+  SoundClass {
+   id 2057
+   name "SOUND_OPEN_START"
+   version 5
+   tl -404.009 -60.547
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 3090
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 24583
+   static 1
+  }
+  SoundClass {
+   id 8201
+   name "SOUND_CLOSE_START"
+   version 5
+   tl -404.538 366.535
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 13330
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 24583
+   static 1
+  }
+ }
+ mixers {
+  MixerClass {
+   id 1035
+   name "OutputState 1"
+   version 4
+   tl 12.255 6.875
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass connections {
+     id 24583
+     links {
+      ConnectionClass connection {
+       id 2057
+       port 65
+      }
+      ConnectionClass connection {
+       id 8201
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    4096
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "ANM_Footsteps" "ANM_Voice" "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialogue" "Music" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb" "VON_Reverb" "Dialogue_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "UI" "ENV_AMB_3D_Reverb_Exterior"
+   }
+  }
+ }
+ shaders {
+  ShaderClass {
+   id 3090
+   name "Shader 3"
+   version 5
+   tl -650.298 -61.31
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 4124
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 5139
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 6165
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 11268
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7
+   }
+  }
+  ShaderClass {
+   id 13330
+   name "Shader 13"
+   version 5
+   tl -642.729 367.582
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 4124
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 5139
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 6165
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 17412
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass : "{9F8145144171C64B}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-40LUFS_to_-35LUFS.conf" {
+   id 5139
+   version 5
+   tl -1251.964 -13.242
+   parent "{9F8145144171C64B}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-40LUFS_to_-35LUFS.conf"
+  }
+ }
+ frequency {
+  FrequencyClass : "{78F58EE54E09AAA1}Sounds/_SharedData/Configs/Frequency/Structures/Frequency_Structures_Doors.conf" {
+   id 6165
+   version 5
+   tl -1251.964 66.758
+   parent "{78F58EE54E09AAA1}Sounds/_SharedData/Configs/Frequency/Structures/Frequency_Structures_Doors.conf"
+  }
+ }
+ banks_local {
+  BankLocalClass {
+   id 11268
+   name "Open_Start"
+   version 5
+   tl -875.667 -60.991
+   Volume -12
+   "Volume variance" 1
+   "Pitch variance" 0.5
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{54E43972D9B74BA6}Sounds/Structures/LatrineFlap/Samples/GZ_LatrineFlap_Open.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 17412
+   name "Close_Start"
+   version 5
+   tl -875.667 368.667
+   Volume -12
+   "Volume variance" 1
+   "Pitch variance" 0.5
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{826D93A829CFD88D}Sounds/Structures/LatrineFlap/Samples/GZ_LatrineFlap_Close.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass : "{DF58A600798E7BE4}Sounds/_SharedData/Configs/Spatiality/Structures/Spatiality_Structures_Doors.conf" {
+   id 4124
+   version 5
+   tl -1251.964 -93.242
+   parent "{DF58A600798E7BE4}Sounds/_SharedData/Configs/Spatiality/Structures/Spatiality_Structures_Doors.conf"
+  }
+ }
+ version 1
+}

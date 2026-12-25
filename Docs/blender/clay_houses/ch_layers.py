@@ -1,20 +1,21 @@
 """Material layers of the compounds (preview and .emat writer) and the preview cameras. Tiling is on UV set 1 (1/32 per metre): tile T
 repeats T/32 times a metre. Colours are linear multipliers. Mask order: layer 2 = R, 3 = G, 4 = B, each over what is below."""
-from ch_layout import HOUSES
+import os as _os
+from ch_layout import HOUSES, EXTRA, ZO
 _H, _D, _C, _T = 'Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_', 'Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_', 'Prefabs/Rocks/Cliffs/_Layers/CliffLayer_', 'Assets/Tunnels/TT/Support/Textures/TT_Sup_'
 
 
 # HouseLayer_ClayPlaster_NMO carries the relief of a thatched wall (fur up close): its colour is used with the relief of CliffLayer_Sand
 def layers(i, slot):
-    t = HOUSES[i]['tint']; c = lambda *a: tuple(round(x * y, 3) for x, y in zip(a, t))
+    t = (HOUSES.get(i) or EXTRA[i])['tint']; c = lambda *a: tuple(round(x * y, 3) for x, y in zip(a, t))
     if slot == 'Outside':
-        return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_D + 'Broken', tile=26, color=c(0.86, 0.78, 0.66)), dict(tif=_D + 'Plates', tile=20, color=c(0.92, 0.88, 0.82)), dict(tif=_D + 'Mud', tile=26, color=c(0.62, 0.53, 0.44))]
+        return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_D + 'Broken', tile=26, color=c(0.86, 0.78, 0.66)), dict(tif=_D + 'Plates', tile=20, color=c(0.92, 0.88, 0.82)), dict(tif=_D + 'Mud', tile=26, color=c(0.62, 0.53, 0.44))] if not ZO else [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_C + 'StoneTan', tile=20, color=c(0.62, 0.58, 0.53)), dict(tif=_D + 'Broken', tile=26, color=c(0.80, 0.71, 0.59)), dict(tif=_D + 'Mud', tile=26, color=c(0.60, 0.52, 0.43))]
     if slot == 'Inside':
         return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=24, color=c(0.92, 0.86, 0.78)), dict(tif=_D + 'Mud', tile=24, color=c(0.80, 0.72, 0.60)), dict(tif=_C + 'Sand', tile=34, color=(0.62, 0.60, 0.58)), dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=19, color=(0.13, 0.11, 0.10))]
     return [dict(tif=_T + 'Wall', tile=24, color=(0.8, 0.68, 0.54)), dict(tif=_C + 'StoneTan', tile=22, color=(0.42, 0.33, 0.23)), dict(tif=_C + 'Sand', tile=34, color=(0.40, 0.37, 0.35)), dict(tif=_T + 'Wall', tile=24, color=(0.17, 0.14, 0.12))]
 
 
-SIMPLE = {'ClayCompound_Wood': dict(tif=_D + 'Wood', tile=1.0, color=(0.62, 0.50, 0.38)), 'ClayCompound_Mat': dict(tif='Assets/Props/Bamiyan/Textures/Bamiyan_Burlap', tile=1.0, color=(0.75, 0.66, 0.50)), 'TT_Ground': dict(tif=_T + 'Wall', tile=24, color=(0.6, 0.5, 0.4))}
+SIMPLE = {'ClayCompound_Rope': dict(tif=_os.path.join(_os.path.expanduser('~'), 'Documents', 'Shashpul_terrace_houses', 'rope_preview', 'ST_Rope_BW'), ext='.png', maps=('{6D8FCF72B491F7C5}Assets/_SharedData/Fabric/ST_Rope_BW_BCR.edds', '{555774E06DE6A55B}Assets/_SharedData/Fabric/ST_Rope_BW_NMO.edds'), tile=1.0, color=(0.98, 0.76, 0.46)), 'ClayCompound_Slab': dict(tif=_C + 'StoneTan', tile=1.0, color=(0.66, 0.63, 0.59)), 'ClayCompound_WoodEnd': dict(tif='Prefabs/Structures/ClayCompounds/Data/ClayCompound_WoodEnd', tile=1.0, color=(0.66, 0.53, 0.40)), 'ClayCompound_Wood': dict(tif=_D + 'Wood', tile=1.0, color=(0.62, 0.50, 0.38)), 'ClayCompound_Mat': dict(tif='Assets/Props/Bamiyan/Textures/Bamiyan_Burlap', tile=1.0, color=(0.75, 0.66, 0.50)), 'TT_Ground': dict(tif=_T + 'Wall', tile=24, color=(0.6, 0.5, 0.4))}
 VIEWS = {
     '01': dict(out=dict(yard=((1.2, 5.6, 1.7), (-1.6, -2.4, 1.3), 68), hallfront=((0.2, 1.6, 1.7), (-2.2, -2.3, 1.45), 66), westfront=((-1.2, 3.2, 1.7), (-5.2, 0.9, 1.4), 62), close=((-3.75, -1.65, 1.35), (-3.9, -2.2, 1.2), 60), closefoot=((-0.45, -1.7, 0.75), (-0.5, -2.25, 0.35), 62), kitchen=((0.2, 3.6, 1.7), (4.6, 0.8, 1.6), 62)),
                **{'in': dict(hall=((-0.95, -3.1, 1.8), (-3.6, -6.0, 1.35), 82), hall2=((-3.8, -6.2, 1.8), (-1.2, -2.9, 1.4), 82), west=((-5.0, -2.3, 1.8), (-8.2, -5.4, 0.9), 84), living=((-5.8, 2.0, 1.8), (-7.6, -1.2, 1.2), 82), dome=((6.7, 2.5, 1.7), (4.4, -0.9, 1.9), 84), inclose=((-2.2, -6.05, 1.5), (-2.5, -6.65, 1.35), 62), stairdown=((-8.7, -4.4, 1.9), (-6.6, -5.4, -0.9), 80))},
@@ -35,3 +36,6 @@ VIEWS['05'] = dict(out=dict(court=((-1.9, 2.2, 1.7), (1.8, -2.4, 1.5), 82), cour
     cellar=dict(cellar=((-2.2, -3.6, -1.95), (1.4, -6.2, -2.5), 84), cellar2=((-3.5, -3.6, -1.95), (-6.2, -5.8, -2.5), 84), stairup=((1.0, -5.9, -2.0), (4.4, -6.1, -1.4), 78), tunnel=((-4.8, -4.0, -2.0), (-4.8, -7.6, -2.4), 72), cclose=((-1.2, -6.1, -2.2), (-1.2, -6.7, -2.4), 66)))
 # own doors: the scanned timber as base, then bleached (R), damp and rotten foot (G), dark and greasy from hands (B)
 DOOR_LAYERS = [dict(tif=_D + 'Wood', tile=1.0, color=(0.60, 0.44, 0.30)), dict(tif=_D + 'Wood', tile=0.83, color=(0.95, 0.88, 0.78)), dict(tif=_D + 'Wood', tile=1.0, color=(0.26, 0.19, 0.14)), dict(tif=_D + 'Wood', tile=1.0, color=(0.34, 0.22, 0.13))]
+# small own parts with a relief and a mask of their own (material name -> layers); the pile: old and dry, earth and ash thrown over it, fresh, straw
+_SOIL = [dict(tif=_D + 'Mud', tile=40, color=(0.25, 0.180, 0.128)), dict(tif=_C + 'Sand', tile=44, color=(0.40, 0.375, 0.345)), dict(tif=_D + 'Mud', tile=52, color=(0.115, 0.074, 0.046)), dict(tif=_D + 'Straw', tile=52, color=(0.40, 0.31, 0.22))]
+OWN = {'ClayCompound_LatrineFlap': DOOR_LAYERS, 'ClayCompound_LatrineFlapFrame': DOOR_LAYERS, 'ClayCompound_LatrinePile': _SOIL}

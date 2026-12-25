@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{AA05FC1FBDAB58C6}Prefabs/Structures/ClayCompounds/ClayCompound_LatrineFlap.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{08DF5BDCF11047ED}" {
+     SourceMaterial "ClayCompound_LatrineFlap"
+     AssignedMaterial "{84A55A5BF4F7AF3C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_LatrineFlap.emat"
+    }
+   }
+   MeshParams {
+    MeshParam ClayCompound_LatrineFlap {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_ClayCompound_LatrineFlap_00 {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{8B8170401AF3E27B}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{7A2D9951593C16EB}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{FB30570F126DDB93}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{E41B573E0988C891}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{426BEE5B2C48C3A4}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{BC8221198167A373}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{3CF01ED0408D19C6}" {
+   }
+  }
+ }
+}

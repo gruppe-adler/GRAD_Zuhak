@@ -14,6 +14,7 @@ Metres; Blender axes, front = +Y = engine +Z, terrain at z 0. ch_build.py adds t
 The cellar floor lies 3.6 m down: a tunnel piece with its 0.6 m shell then stays under the terrain."""
 FL = 0.2
 FLOOR_C = -3.6
+PREFIX, STAGE, GROUND, ZO = 'ClayCompound_', 'Shashpul_clay_houses', -0.36, 0.0      # names, staging folder, cut below the terrain, lift of the engine files
 CEIL_C = -1.15
 HOUSES = {}
 
@@ -134,3 +135,13 @@ HOUSES['05'] = dict(
     open={'gate': (-1, 1)}, walk=[(2.3, -1.9, 3.0), (4.0, -1.9, 3.0), (5.0, -1.0, 3.0), (5.0, -4.0, 3.0), (4.0, -5.05, 3.0), (0.0, -5.05, 3.2), (-4.5, -5.05, 3.0)],
     socket=(-4.8, -7.65, (0, -1)), beams={'sleep': 'y', 'hall': 'y', 'guest': 'x', 'east': 'x', 'stable': 'y', 'gate': 'x'},
     props=[(-0.4, -4.9), (0.9, -4.8), (-4.9, -4.4)], soot=[(-6.2, 5.6, 1.1), (-2.0, -6.1, 0.8)], bench=[(-6.75, -5.85, -5.7, -2.95, 0.5), (5.75, 6.65, -1.0, 1.4, 0.48)])
+
+# the latrine: not a house of its own but a prefab that leans on an outer wall. Ground 0, squatting floor 0.75 over a dry vault that is emptied from behind
+EXTRA = {'Latrine': dict(title='raised dry latrine, open to the sky', seed=911, tint=(1.0, 0.97, 0.92), rooms={}, openings=[], socket=(60.0, 60.0, (1, 0)), soot=[], niches=[], bodies=[(-1.34, 1.34, -0.95, 1.72, 2.75, 0.40)])}
+# where it stands: x, y, angle its steps look towards (Blender degrees, 0 = +Y), always on the far side from the kitchen
+# what hangs and lies in it: hinge of the flap (its far end; the leaf hangs down, outside = -Y), middle of the pile on the vault floor
+FLAP = (0.295, -0.870, 0.405)
+PILE = (0.10, -0.06, -0.155)
+import os, sys
+if os.environ.get('CH_SET') == 'terrace':                      # the terrace houses run through the same builder
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'terrace_houses')); from th_layout import *

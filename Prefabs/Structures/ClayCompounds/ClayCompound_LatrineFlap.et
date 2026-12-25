@@ -1,0 +1,57 @@
+GenericEntity {
+ ID "6FEC7331CC5E95DF"
+ components {
+  DoorComponent "{C1D59989CEDFC55B}" {
+   DoorAction GZ_LatrineFlapUserAction "{47F7498A2D929406}" {
+    ParentContextList {
+     "SCR_DoorUserAction"
+    }
+    UIInfo SCR_ActionUIInfo "{40DD47DB0C132752}" {
+     m_sIconName "open-door"
+    }
+   }
+   SoundFilename "{61FB724DE4B7D164}Sounds/Structures/LatrineFlap/GZ_LatrineFlap.acp"
+   SoundPoints {
+    SoundPointEventInfo "{23378F540A427FAF}" {
+     Offset 0.2 0.25 0
+    }
+    SoundPointEventInfo "{F912F2F663FE841A}" {
+     Offset 0.2 0.25 0
+     Event SOUND_CLOSE_START
+    }
+   }
+   DoorAnimationType WholeEntity
+   OpenTime 1.2
+   AngleRange -80
+  }
+  MeshObject "{13E94BAD2898429F}" {
+   Object "{AA05FC1FBDAB58C6}Prefabs/Structures/ClayCompounds/ClayCompound_LatrineFlap.xob"
+  }
+  RigidBody "{3659F016C505BB8F}" {
+   AngularSleepingThreashold 1
+   ResponseIndex "Normal"
+   ModelGeometry 1
+   Static 1
+   Kinematic 1
+  }
+  ActionsManagerComponent "{5C6B1D3FCB92B217}" {
+   ActionContexts {
+    UserActionContext "{E92FCA91B679B0FF}" {
+     UIInfo SCR_ActionUIInfo "{03FA6345BBB3B05E}" {
+      m_sIconName "open-door"
+     }
+     ContextName "SCR_DoorUserAction"
+     Position PointInfo "{4599812BFE051E4B}" {
+      Offset 0.29 0.25 0.05
+     }
+     Radius 0.5
+    }
+   }
+  }
+  RplComponent "{A7E1F10594EA0298}" {
+   RuntimeOnly 1
+  }
+  Hierarchy "{1A4F33FEF2202080}" {
+  }
+ }
+}

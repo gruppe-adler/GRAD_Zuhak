@@ -3,7 +3,7 @@ finished FBX:  blender --factory-startup -b --python-exit-code 1 --python ch_lig
 The hull is made of cells between snapped planes, no booleans: slivers make Workbench drop the whole tree ('Face is too thin', 'BSP mesh is not valid')."""
 import bpy, bmesh, json, os, sys
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 from ch_layout import *
 WL, SNAP, DOMEH = 0.28, 0.10, 1.32
@@ -28,6 +28,9 @@ def lights(H, lod0):
         if o[6] == 'pass': cuts.append(along(o, -0.4, 0.4)); continue
         r = [n for n, r in lit.items() if r[0] < o[0] - o[2][0] * 0.6 < r[1] and r[2] < o[1] - o[2][1] * 0.6 < r[3] and r[4] - 0.1 < o[5] < r[5]]; assert len(r) == 1, o
         own[k] = r[0]; cuts.append(along(o, -0.35, 0.36))
+    sky = None
+    if 'skylight' in H:                                         # a hole in the ceiling: portal lying in the ceiling's plane
+        kx, ky, kh = H['skylight']; sr = next(n for n, r in lit.items() if r[0] < kx < r[1] and r[2] < ky < r[3]); zt_ = top(lit[sr]); sky = (sr, len(cuts)); cuts.append((kx - kh, kx + kh, ky - kh, ky + kh, zt_ - 0.4, zt_ + WL + 0.1))
     shells = [(r[0] - WL, r[1] + WL, r[2] - WL, r[3] + WL, r[4] - WL, top(r) + WL) for r in lit.values()]
     shells += [tuple(v + (WL if i % 2 else -WL) for i, v in enumerate(along(o, -0.4 + WL, 0.4 - WL))) for o in ups if o[6] == 'pass']      # floor, sides and lintel of a passage where two walls stand apart
     grid = [[], [], []]                                          # planes: rooms first, then openings, then the outer skin; near ones become one
@@ -72,6 +75,10 @@ def lights(H, lod0):
         c = [(w, s, z) if a == 0 else (s, w, z) for s, z in ((b[2 - 2 * a], b[4]), (b[3 - 2 * a], b[4]), (b[3 - 2 * a], b[5]), (b[2 - 2 * a], b[5]))]; p = mesh('PRT_%02d' % n, c, [(0, 1, 2, 3)], MATS[o[6]])
         if p.data.polygons[0].normal.dot(Vector((*o[2], 0))) > 0: p.data.flip_normals()
         out.append(p)
+    if sky:
+        b = [grid[i // 2][j] for i, j in enumerate(sn(cuts[sky[1]]))]; w = grid[2][sn((*lit[sky[0]][:5], top(lit[sky[0]])))[5]]; n += 1; p = mesh('PRT_%02d' % n, [(b[0], b[2], w), (b[1], b[2], w), (b[1], b[3], w), (b[0], b[3], w)], [(0, 1, 2, 3)], MATS['win'])
+        if p.data.polygons[0].normal.z > 0: p.data.flip_normals()
+        out.append(p)
     rep['portals'] = n
     # flood from every room: the outdoors may only be reached through a portal, else the engine calls the model leaking
     stop = set()
@@ -79,6 +86,7 @@ def lights(H, lod0):
         c = sn(cuts[k]); e = sn((*lit[r][:5], top(lit[r]))); a = 0 if ups[k][2][0] else 1; w = e[2 * a + (ups[k][2][a] > 0)]; u = 1 - a
         for i in range(c[2 * u] + 1, c[2 * u + 1] + 1):
             for j in range(c[4] + 1, c[5] + 1): x = [0, 0, j]; x[u] = i; x[a] = w; stop.add((a, tuple(x)))
+    if sky: c = sn(cuts[sky[1]]); w = sn((*lit[sky[0]][:5], top(lit[sky[0]])))[5]; stop |= {(2, (i, j, w)) for i in range(c[0] + 1, c[1] + 1) for j in range(c[2] + 1, c[3] + 1)}
     rep['leaks'] = {}
     for r, b in lit.items():
         e = sn((*b[:5], top(b))); q = [(e[0] + 1, e[2] + 1, e[4] + 1)]; seen = {q[0]: None}
@@ -106,21 +114,29 @@ def lights(H, lod0):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); assert all(len(e.link_faces) == 2 for e in bm.edges); nb += 1; o = mesh('BOXVOL_%02d' % nb, [], [], dum); bm.to_mesh(o.data); bm.free(); out.append(o)
     X = ((1, 0), (-1, 0), (0, 1), (0, -1)); h = 0.5 ** 0.5; Dg = ((h, h), (h, -h), (-h, h), (-h, -h))
     for r in lit.values():
-        G = 0.275; zt = r[5] + 0.10 if r[6] != 'dome' else r[5] - 0.16; vol([((1, 0, 0), r[1] + G), ((-1, 0, 0), G - r[0]), ((0, 1, 0), r[3] + G), ((0, -1, 0), G - r[2]), ((0, 0, 1), zt), ((0, 0, -1), 0.14 - r[4])])
+        g_ = [max([0.30] + [n[6] + 0.10 for n in H['niches'] if tuple(n[2]) == d and r[0] - 0.1 < n[0] < r[1] + 0.1 and r[2] - 0.1 < n[1] < r[3] + 0.1 and r[4] - 0.1 < n[3] < r[5]] + [q + 0.08 for o in ups if o[6] == 'win' for q in [(o[0] - r[1] if d[0] > 0 else r[0] - o[0]) if d[0] else (o[1] - r[3] if d[1] > 0 else r[2] - o[1])] if tuple(o[2]) == d and 0 < q < 0.6 and (r[2] < o[1] < r[3] if d[0] else r[0] < o[0] < r[1])]) for d in X]      # as deep as the deepest niche or window recess of that wall
+        zt = r[5] + 0.10 if r[6] != 'dome' else r[5] - 0.16; vol([((1, 0, 0), r[1] + g_[0]), ((-1, 0, 0), g_[1] - r[0]), ((0, 1, 0), r[3] + g_[2]), ((0, -1, 0), g_[3] - r[2]), ((0, 0, 1), zt), ((0, 0, -1), 0.14 - r[4])])
         if r[6] != 'dome': continue
         cx, cy = (r[0] + r[1]) / 2, (r[2] + r[3]) / 2; Q = P[(P[:, 0] > r[0] - 0.12) & (P[:, 0] < r[1] + 0.12) & (P[:, 1] > r[2] - 0.12) & (P[:, 1] < r[3] + 0.12) & (P[:, 2] > zt - 0.1) & (P[:, 2] < r[5] + DOMEH + 0.2)] - (cx, cy, 0)
         t_ = np.clip((Q[:, 2] - r[5] + 0.15) / DOMEH, 0, 1.2); e_ = 2 + 7 * np.clip(1 - 1.8 * t_, 0, 1) ** 1.5; q_ = ((np.abs(Q[:, 0]) / ((r[1] - r[0]) / 2)) ** e_ + (np.abs(Q[:, 1]) / ((r[3] - r[2]) / 2)) ** e_) ** (1 / e_)
-        Q = Q[(np.hypot(q_, t_) - 1) * min(r[1] - r[0], r[3] - r[2]) / 2 < 0.09]; zz = Q[:, 2].max() + 0.04      # only the dome's own inner skin
-        cut = [zt] + [zt + (zz - zt) * f for f in (0.30, 0.55, 0.78, 1.0)]
+        Q = Q[(np.hypot(q_, t_) - 1) * min(r[1] - r[0], r[3] - r[2]) / 2 < 0.09]; zz = Q[:, 2].max() + 0.06      # only the dome's own inner skin
+        cut = [zt] + [zt + (zz - zt) * f for f in (0.38, 0.72, 1.0)]
         for z0, z1 in zip(cut, cut[1:]):
             q = Q[(Q[:, 2] > z0 - 0.07) & (Q[:, 2] < z1 + 0.07)]; pl = []; box = []
             for d in X + Dg:
                 R = q[:, 0] * d[0] + q[:, 1] * d[1]; best = None
                 for s in np.arange(0, 6.01, 0.05):                # the slope that leaves the least room around the clay
-                    m = (R + s * (q[:, 2] - z0)).max() + 0.02; c = m - s * (z1 - z0) / 2; best = min(best or (9e9,), (c, s, m))
+                    m = (R + s * (q[:, 2] - z0)).max() + 0.045; c = m - s * (z1 - z0) / 2; best = min(best or (9e9,), (c, s, m))
                 _, s, m = best; pl.append(((d[0], d[1], s), m + d[0] * cx + d[1] * cy + s * z0))
                 if d in X: box.append(((d[0], d[1], 0), m - 0.03 * s + d[0] * cx + d[1] * cy))
-            vol(box + [((0, 0, 1), z1 + 0.01), ((0, 0, -1), -z0)] + pl)
+            vol(box + [((0, 0, 1), z1 + 0.04), ((0, 0, -1), 0.05 - z0)] + pl)
+    # volumes must overlap: where two only meet, a line of daylight shows; and the arch between two rooms belongs to neither
+    for o in ups:
+        if o[6] == 'win': continue
+        b = along(o, -0.62, 0.62 if o[6] == 'pass' else 0.11)                    # a door leaf stands at 0.15: up to there it is indoors
+        a = 0 if o[2][0] else 1; e = 0.24; g = [0.0] * 4; g[2 * (1 - a)] = -e; g[2 * (1 - a) + 1] = e; b = [b[0] + g[0], b[1] + g[1], b[2] + g[2], b[3] + g[3], b[4] - 0.14, b[5] + 0.22]
+        vol([((1, 0, 0), b[1]), ((-1, 0, 0), -b[0]), ((0, 1, 0), b[3]), ((0, -1, 0), -b[2]), ((0, 0, 1), b[5]), ((0, 0, -1), -b[4])])
+    if sky: vol([((1, 0, 0), kx + kh + 0.26), ((-1, 0, 0), kh + 0.26 - kx), ((0, 1, 0), ky + kh + 0.26), ((0, -1, 0), kh + 0.26 - ky), ((0, 0, 1), zt_ + 0.29), ((0, 0, -1), 0.3 - zt_)])
     rep['volumes'] = nb; return out, rep
 
 
@@ -138,7 +154,7 @@ def snapshot():
 
 
 if __name__ == '__main__':
-    ID = sys.argv[sys.argv.index('--') + 1]; N = 'ClayCompound_' + ID; f = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_clay_houses', 'build', N, N + '.fbx'); t = f[:-4] + '_new.fbx'
+    ID = sys.argv[sys.argv.index('--') + 1]; N = PREFIX + ID; f = os.path.join(os.path.expanduser('~'), 'Documents', STAGE, 'build', N, N + '.fbx'); t = f[:-4] + '_new.fbx'
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=f); A = snapshot()
     for o in list(bpy.data.objects):
         if o.name.startswith(('BSP_', 'PRT_', 'BOXVOL_')): bpy.data.objects.remove(o, do_unlink=True)
@@ -156,4 +172,8 @@ if __name__ == '__main__':
         for i, (x, y) in enumerate(zip(A[k], B[k])): assert x.shape == y.shape, k; w[i] = max(w[i], float(np.abs(x - y).max()) if x.size else 0)
     print('LIGHTS', ID, 'largest change: matrix, vertex, face, material, normal, uv', ['%.1e' % x for x in w]); assert max(w[1:4]) < 1e-4 and w[4] < 0.02 and max(w[5:]) < 1e-5
     j = os.path.join(os.path.dirname(f), 'report.json'); R = json.load(open(j)); R['lights'] = rep; R['box_volumes'] = rep['volumes']; json.dump(R, open(j, 'w'), indent=1)
-    os.replace(t, f); print('LIGHTS', ID, 'written')
+    os.replace(t, f)
+    if ZO:                                                     # the engine's copy stands on the lower floor (as in ch_parts.py)
+        for o in [o for o in bpy.context.scene.objects if o.parent is None]: o.matrix_world = Matrix.Translation((0, 0, ZO)) @ o.matrix_world
+        bpy.context.view_layer.update(); [o.select_set(True) for o in bpy.context.scene.objects]; bpy.ops.export_scene.fbx(filepath=f[:-4] + '_engine.fbx', use_selection=True, object_types={'MESH', 'EMPTY'}, use_mesh_modifiers=True, mesh_smooth_type='EDGE', add_leaf_bones=False, bake_anim=False, path_mode='AUTO')
+    print('LIGHTS', ID, 'written')

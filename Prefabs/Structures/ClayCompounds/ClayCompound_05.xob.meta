@@ -28,6 +28,10 @@ MetaFileClass {
      SourceMaterial "ClayCompound_Mat"
      AssignedMaterial "{AB45ED6BCAC0B16F}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Mat.emat"
     }
+    MaterialAssignClass "{BBADD578F7C1BE2F}" {
+     SourceMaterial "ClayCompound_WoodEnd"
+     AssignedMaterial "{AC347A3F9F51A99C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_WoodEnd.emat"
+    }
     MaterialAssignClass "{68ABF5B5506EDFD8}" {
      SourceMaterial "PRT_ClayCompound_Door"
      AssignedMaterial "{123E84DEFAB5D0C8}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Door.emat"
@@ -36,7 +40,7 @@ MetaFileClass {
      SourceMaterial "PRT_ClayCompound_Window"
      AssignedMaterial "{6BC7105FAE9A42AB}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Window.emat"
     }
-    MaterialAssignClass "{6B30B5B422AEAE8A}" {
+    MaterialAssignClass "{6B30B5A1FA64C780}" {
      SourceMaterial "dummyvolume_D3975B51F51E6BD5"
      AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
     }
@@ -163,6 +167,46 @@ MetaFileClass {
      FarEvBias 0
     }
     VolumeParam BOXVOL_25 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_26 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_27 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_28 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_29 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_30 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_31 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_32 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_33 {
      Lerp 0
      Ev 0
      FarEvBias 0

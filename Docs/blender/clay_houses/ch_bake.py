@@ -11,11 +11,11 @@ T0 = time.time(); HERE = os.path.dirname(os.path.abspath(__file__)); RR = os.pat
 from rq_noise import *
 from ch_layout import *
 exec(compile(open(os.path.join(RR, 'rq_clay.py'), encoding='utf-8').read(), 'rq_clay', 'exec')); exec(compile(open(os.path.join(HERE, 'ch_surface.py'), encoding='utf-8').read(), 'ch_surface', 'exec'))
-E = os.environ.get; ID = E('CH_HOUSE', '01'); H = HOUSES[ID]; NAME = 'ClayCompound_' + ID; SEED = H['seed']; OUT = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_clay_houses', 'build', NAME); REP = {}; CORNER = 0.996
+E = os.environ.get; ID = E('CH_HOUSE', '01'); H = HOUSES.get(ID) or EXTRA[ID]; NAME = PREFIX + ID; SEED = H['seed']; OUT = os.path.join(os.path.expanduser('~'), 'Documents', STAGE, 'build', NAME); REP = {}; CORNER = 0.996
 ROOMS, OPEN = H['rooms'], H['openings']; sx, sy, su = H['socket']; SP = np.array([sx, sy, FLOOR_C + 1.0]); SU = np.array([*su, 0.0]); SL = np.array([-su[1], su[0], 0.0]); WANT = [x for x in E('CH_ZONES', '').split(',') if x]
 src = ast.parse(open(os.path.join(HERE, 'ch_build.py'), encoding='utf-8').read())   # helpers shared with the build
 exec(compile(ast.Module([n for n in src.body if isinstance(n, ast.FunctionDef) and n.name in ('log', 'door_near', 'tl', 'edges_of', 'smooth_attr', 'vnormals')], []), 'helpers', 'exec'))
-CS = dict(BASE); CS.update(STYLES[['TT_Room_Cache', 'TT_Room_Barracks'][(int(ID) - 1) % 2]]); CS['seed'] = SEED + 500; CS['bellies'] = 10; CS['belly'] = 0.09
+CS = dict(BASE); CS.update(STYLES[['TT_Room_Cache', 'TT_Room_Barracks'][(int(ID.split('_')[0], 36) - 1 if len(ID.split('_')[0]) < 3 else 0) % 2]]); CS['seed'] = SEED + 500; CS['bellies'] = 10; CS['belly'] = 0.09; CS['crack'] = 0.78 * CS['crack']
 z_ = np.load(os.path.join(OUT, 'state.npz')); P, F, D_N, ZN, stm = [z_[k] for k in ('P', 'F', 'D_N', 'ZN', 'stm')]; P32 = P.astype(np.float32); ED = edges_of(F)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(OUT, NAME + '.fbx')); o = bpy.data.objects[NAME + '_LOD0']; me = o.data; me.transform(o.matrix_world); sc = bpy.context.scene
 nl = len(me.loops); LV = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', LV); LV = LV.reshape(-1, 3); LP = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', LP); LP = LP.reshape(-1, 3)
@@ -41,11 +41,12 @@ A0 = dict(n=D_N.copy(), curv=curv, keep=1 - np.maximum(0.75 * door_near(P32, -0.
 wn = np.zeros(len(P)); st_ = np.zeros(len(P))
 for x, y, d, w, h, z, kind in OPEN:
     if kind != 'win': wn = np.maximum(wn, 1 - ss(0.4, 1.8, np.hypot(np.hypot(P[:, 0] - x, P[:, 1] - y), 1.3 * (P[:, 2] - z))))
-for x, y, r in H['soot']: st_ = np.maximum(st_, (1 - ss(0.3, r * 1.35, np.hypot(P[:, 0] - x, P[:, 1] - y))) * ss(0.1, 0.5, P[:, 2]) * (P[:, 2] < 3.4))
+for x, y, r in H['soot']: st_ = np.maximum(st_, (1 - ss(0.3, r * 1.35, np.hypot(P[:, 0] - x, P[:, 1] - y))) * ss(0.1, 0.5, P[:, 2] + ZO * 0.06) * (P[:, 2] < 3.4))
 tp = np.full(len(P), 9.0)
 for x0, x1, y0, y1, zr, par in H['bodies']:
     m = (P[:, 0] > x0 - 0.2) & (P[:, 0] < x1 + 0.2) & (P[:, 1] > y0 - 0.2) & (P[:, 1] < y1 + 0.2); a = P[:, 2] - zr - par + 0.1; tp = np.where(m & (np.abs(a) < np.abs(tp)), a, tp)
 A0.update(worn=np.maximum(wn, stm * 0.8), soot=st_, top=tp, plaster=np.zeros(len(P)), slump=np.zeros(len(P)), rub=wn * 0.8)
+for k, v in (('shade', 1.0), ('wet', 0.0)): A0[k] = z_[k] if k in z_ else np.full(len(P), v)      # latrine: the dark vault, the damp slot
 
 AK = list(A0); AM = np.concatenate([D_N, *[np.asarray(A0[k], float).reshape(len(P), -1) for k in AK if k != 'n']], 1).astype(np.float32); AK = [k for k in AK if k != 'n']
 # dense vertices in a 4 cm hash grid, sorted by cell
@@ -102,7 +103,7 @@ def spread(im, own, steps=(1, 1, 2, 2, 4, 4, 8, 8)):           # colour runs on 
             own |= o2
 
 
-for zi, (zn, rn, rm_) in enumerate((('Outside', 4096, 2048), ('Inside', 4096, 2048), ('Cellar', 2048, 1024))):
+for zi, (zn, rn, rm_) in enumerate((('Outside', 4096, 2048), ('Inside', 4096, 2048), ('Cellar', *((4096, 2048) if ZO else (2048, 1024))))):
     if WANT and zn not in WANT: continue
     rn = int(rn * float(E('CH_RES', '1'))); tr = np.flatnonzero((LM == SLOT[zn]) & ~(np.abs(LU - CORNER) < 1e-4).all((1, 2))); uv = LU[tr]; V3 = LP[LV[tr]]; N3 = LN[tr]
     # tangent frame as the engine builds it: per corner, averaged over the faces of a vertex inside one chart
@@ -116,12 +117,12 @@ for zi, (zn, rn, rm_) in enumerate((('Outside', 4096, 2048), ('Inside', 4096, 20
         ww, tt = w[s][..., None], t[s]; Q = (V3[tt] * ww).sum(1).astype(np.float32); N = (N3[tt] * ww).sum(1); N /= np.linalg.norm(N, axis=1)[:, None]; a, h0 = dense(Q, N); dn = a[:, :3] / np.maximum(np.linalg.norm(a[:, :3], axis=1), 1e-6)[:, None]
         A = {k: a[:, 3 + i] for i, k in enumerate(AK)}; A['n'] = dn; P3 = Q + N * h0[:, None]
         if zi == 1:                                            # an upper room is painted like one on the ground
-            for x0, x1, y0, y1, zf in H.get('lift', []): m = (P3[:, 0] > x0) & (P3[:, 0] < x1) & (P3[:, 1] > y0) & (P3[:, 1] < y1) & (P3[:, 2] > zf - 0.25); P3[m, 2] -= zf - FL
-        if zi == 0: hh, mk = detail_outside(P3, dn, A, SEED, H)
+            for x0, x1, y0, y1, zf in H.get('lift', []): m = (P3[:, 0] > x0) & (P3[:, 0] < x1) & (P3[:, 1] > y0) & (P3[:, 1] < y1) & (P3[:, 2] > zf - 0.25); P3[m, 2] -= zf - 0.2
+        if zi == 0: hh, mk = detail_outside(P3 + np.array([0, 0, ZO], np.float32), dn, A, SEED, H)
         elif zi == 1: hh, mk = detail_inside(P3, dn, A, SEED)
         else: hh, mk = clay_detail(P3 - np.array([0, 0, FLOOR_C], np.float32), dn, A, CS); mk = mk * A['keep'][:, None]
-        return (hh * A['keep']).astype(np.float32), mk.astype(np.float32), dn.astype(np.float32), A['curv']
-    hh, mk, dn, cv = chunks(one, len(yx)); log(zn, 'relief rms mm', round(float(hh.std() * 1000), 1))
+        mk = np.stack([mk[:, 0] * (1 - A['wet']), mk[:, 1] * (1 - A['wet']), np.maximum(mk[:, 2], A['wet'])], 1); return (hh * A['keep']).astype(np.float32), mk.astype(np.float32), dn.astype(np.float32), A['curv'], A['shade'].astype(np.float32)
+    hh, mk, dn, cv, shd = chunks(one, len(yx)); log(zn, 'relief rms mm', round(float(hh.std() * 1000), 1))
     im = np.zeros((rn, rn), np.float32); im.ravel()[yx] = hh; spread([im], own, (1,)); o1 = own.copy(); [o1.__ior__(np.roll(own, s_, a_)) for a_ in (0, 1) for s_ in (1, -1)]
     sm, n_s = im.copy(), np.full_like(im, 1.0)                  # a crack one texel wide would show its steps: soften by half a texel
     for ax in (0, 1):
@@ -140,7 +141,7 @@ for zi, (zn, rn, rm_) in enumerate((('Outside', 4096, 2048), ('Inside', 4096, 20
         n = dn[s] - gr; q = np.stack([(n * T).sum(1), (n * B).sum(1), (n * N).sum(1)], 1); q[:, 2] = np.maximum(q[:, 2], 0.05); q /= np.linalg.norm(q, axis=1)[:, None]; return (q.astype(np.float32),)
     q, = chunks(two, len(yx)); x, y = q[:, 0], q[:, 1]; rad = np.hypot(x, y); k = np.minimum(1, 0.88 / np.maximum(rad, 1e-6))
     px = float(np.median(np.sqrt(np.abs(det) * rn * rn / np.maximum(np.linalg.norm(np.cross(e1, e2), axis=1), 1e-12)))); r1, r2 = max(1, int(0.012 * px)), max(3, int(0.045 * px))    # shade in cracks and hollows: two reaches
-    ao = 1 - np.clip((blur(im, own, r1).ravel()[yx] - hh) / 0.010, 0, 1) * 0.45 - np.clip((blur(im, own, r2).ravel()[yx] - hh) / 0.030, 0, 1) * 0.45; ao *= 1 - 0.35 * ss(0.002, 0.020, cv); ao = np.clip(ao, 0.2, 1)
+    ao = 1 - np.clip((blur(im, own, r1).ravel()[yx] - hh) / 0.010, 0, 1) * 0.45 - np.clip((blur(im, own, r2).ravel()[yx] - hh) / 0.030, 0, 1) * 0.45; ao *= 1 - 0.35 * ss(0.002, 0.020, cv); ao = np.clip(ao, 0.2, 1) * shd
     nmo = np.zeros((rn, rn, 4), np.float32); nmo[...] = (0.5, 0.5, 0, 1); nmo.reshape(-1, 4)[yx] = np.stack([0.5 + 0.5 * x * k, 0.5 - 0.5 * y * k, 0 * x, ao], 1); ms = np.zeros((rn, rn, 3), np.float32); ms.reshape(-1, 3)[yx] = mk; spread([nmo, ms], own)
     c_ = int(rn * (1 - 0.0085)); nmo[c_:, c_:] = (0.5, 0.5, 0, 1); ms[c_:, c_:] = 0; ms = ms.reshape(rn // 2, 2, rn // 2, 2, 3).mean((1, 3))
     REP[zn] = dict(res=rn, px_per_m=round(px), tilt_mean_deg=round(float(np.degrees(np.arcsin(np.clip(rad, 0, 1))).mean()), 1), ao=round(float(ao.mean()), 2), mask=[round(float(mk[:, i].mean()), 3) for i in range(3)], rms_mm=round(float(hh.std() * 1000), 1))
