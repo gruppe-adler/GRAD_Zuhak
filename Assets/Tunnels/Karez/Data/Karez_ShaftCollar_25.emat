@@ -6,6 +6,7 @@ MatPBRMulti {
  Cull none
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
  MaskMap "{7ADE3211B1132618}Assets/Tunnels/Karez/Karez_ShaftCollar_25_MASK.edds"
  GlobalNMOMap "{0EF789255480B584}Assets/Tunnels/Karez/Karez_ShaftCollar_25_NMO.edds"
  GlobalLayerGlobalAO 0.8

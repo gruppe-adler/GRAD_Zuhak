@@ -85,7 +85,7 @@ def emat_text(room):
     Cull none) so the room sits with the tunnels"""
     layers = LAYERS.get(room, LAYERS['default'])
     L = ['MatPBRMulti {', ' DielectricReflectance 0.05', ' DiffuseIBL 0 0 0 1', ' SpecularIBL 0 0 0 1', ' Ambient 0 0 0 1',
-         ' Cull none', ' DisableFog 1', ' UVSrcGlobalMaps "UV set 2"',
+         ' Cull none', ' DisableFog 1', ' UVSrcGlobalMaps "UV set 2"', ' UVSrcGlobNormal "UV set 2"',
          ' MaskMap "{%s}%s"' % (guid(tex_rel(room, 'MASK')), tex_rel(room, 'MASK')),
          ' GlobalNMOMap "{%s}%s"' % (guid(tex_rel(room, 'NMO')), tex_rel(room, 'NMO')),
          ' GlobalLayerGlobalAO 0.7', ' DirtOpacity 0']

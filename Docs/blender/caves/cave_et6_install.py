@@ -56,7 +56,7 @@ def put_textures(model):
 
 def baked_emat(model):
     t = open(os.path.join(MOD, 'TT_Cave_Shell.emat'), encoding='utf-8').read().replace('\r\n', '\n')
-    new = ' MaskMap "{%s}%s%s_MASK.edds"\n GlobalNMOMap "{%s}%s%s_NMO.edds"\n GlobalLayerGlobalAO %s\n' % (
+    new = ' UVSrcGlobNormal "UV set 2"\n MaskMap "{%s}%s%s_MASK.edds"\n GlobalNMOMap "{%s}%s%s_NMO.edds"\n GlobalLayerGlobalAO %s\n' % (
         guid(model + '.mask'), REL, model, guid(model + '.nmo'), REL, model, GLOBAL_AO)
     t, n = re.subn(r' MaskMap "[^"]*"\n', lambda m: new, t, count=1)
     assert n == 1 and 'GlobalNMOMap' in t

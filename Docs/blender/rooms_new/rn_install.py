@@ -128,7 +128,7 @@ def multi_emat(model, slot, spec, underground=None):
     if under:
         t += [' DielectricReflectance 0.045', ' DiffuseIBL 0 0 0 1', ' SpecularIBL 0 0 0 1', ' Ambient 0 0 0 1', ' DisableFog 1']
     t += [' Color %s 1' % ' '.join('%g' % c for c in colour), ' SurfaceProperties "%s"' % ROCK_HARD,
-          ' UVSrcGlobalMaps "UV set 2"',
+          ' UVSrcGlobalMaps "UV set 2"', ' UVSrcGlobNormal "UV set 2"',
           ' MaskMap "{%s}%s%s_MASK.edds"' % (guid(model + '.mask'), REL_ROOMS, model),
           ' GlobalNMOMap "{%s}%s%s_NMO.edds"' % (guid(model + '.nmo'), REL_ROOMS, model),
           ' NormalPower 1.25', ' GlobalLayerGlobalAO 1.2', ' CavityFromAO 0.2',

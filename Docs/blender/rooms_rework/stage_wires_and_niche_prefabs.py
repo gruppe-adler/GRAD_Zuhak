@@ -162,7 +162,7 @@ L = [
     ' Ambient 0 0 0 1',
     ' Cull none',
     ' DisableFog 1',
-    ' UVSrcGlobalMaps "UV set 2"',
+    ' UVSrcGlobalMaps "UV set 2"', ' UVSrcGlobNormal "UV set 2"',
     ' MaskMap "{%s}%s"' % (guid('niche:' + msk_rel), msk_rel),
     ' GlobalNMOMap "{%s}%s"' % (guid('niche:' + nmo_rel), nmo_rel),
     ' GlobalLayerGlobalAO 0.7',

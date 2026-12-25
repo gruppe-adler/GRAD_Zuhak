@@ -73,7 +73,7 @@ for k in baked:
             shutil.copy2(os.path.join(build, 'TT_Deco_%s%s' % (k, suf)), os.path.join(ADDON, REL, 'TT_Deco_%s%s' % (k, suf)))
     if '--textures' in sys.argv:       # first pass: maps only, so Workbench has the .edds before any material names it
         continue
-    new = ' MaskMap "%s"\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.6\n' % (mask_res, nmo_res)
+    new = ' UVSrcGlobNormal "UV set 2"\n MaskMap "%s"\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.6\n' % (mask_res, nmo_res)
     text, cnt = re.subn(r' MaskMap "[^"]*"\n', lambda m: new, read(os.path.join(ISL, 'TT_Cave_Island.emat')), count=1)
     assert cnt == 1
     kind_emat[k] = '{%s}%sTT_Deco_%s.emat' % (guid(k + '.emat'), REL, k)

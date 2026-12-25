@@ -6,6 +6,7 @@ MatPBRMulti {
  Cull none
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
  MaskMap "{0C75F30A6EF70E4D}Assets/Tunnels/TT/Data/TT_Room_Cache_MASK.edds"
  GlobalNMOMap "{AE07087D140B202C}Assets/Tunnels/TT/Data/TT_Room_Cache_NMO.edds"
  GlobalLayerGlobalAO 0.7

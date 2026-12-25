@@ -30,7 +30,7 @@ txt = open(emat, encoding='utf-8').read()
 if 'GlobalNMOMap' in txt:
     new_txt = re.sub(r' GlobalNMOMap "[^"]*"\n', ' GlobalNMOMap "{%s}%s"\n' % (guid, nmo_res), txt)
 else:
-    new_txt = re.sub(r'( MaskMap "[^"]*"\n)', r'\1 GlobalNMOMap "{%s}%s"\n GlobalLayerGlobalAO %s\n' % (guid, nmo_res, GLOBAL_AO), txt, count=1)
+    new_txt = re.sub(r'( MaskMap "[^"]*"\n)', r'\1 UVSrcGlobNormal "UV set 2"\n GlobalNMOMap "{%s}%s"\n GlobalLayerGlobalAO %s\n' % (guid, nmo_res, GLOBAL_AO), txt, count=1)
 assert new_txt != txt, 'emat unchanged: no MaskMap line?'
 
 steps = [

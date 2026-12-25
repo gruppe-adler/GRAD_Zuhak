@@ -239,7 +239,7 @@ def emat_text(name):
     # rim was 3-4 times as bright as the rock beside it although maps, colours and AO agree)
     light = [] if mouth else [' DielectricReflectance 0.045', ' DiffuseIBL 0 0 0 1', ' SpecularIBL 0 0 0 1', ' Ambient 0 0 0 1',
                               ' Cull none', ' DisableFog 1']
-    L = ['MatPBRMulti {'] + light + [' UVSrcGlobalMaps "UV set 2"',
+    L = ['MatPBRMulti {'] + light + [' UVSrcGlobalMaps "UV set 2"', ' UVSrcGlobNormal "UV set 2"',
          ' MaskMap "{%s}%s"' % (guid(tex_rel(model, 'MASK')), tex_rel(model, 'MASK')),
          ' GlobalNMOMap "{%s}%s"' % (guid(tex_rel(model, 'NMO')), tex_rel(model, 'NMO')),
          ' GlobalLayerGlobalAO %g' % ({'K_Outlet': 0.6}.get(name, 1.2) if mouth else 0.8), ' DirtOpacity 0']

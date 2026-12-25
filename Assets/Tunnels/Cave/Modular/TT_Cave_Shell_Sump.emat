@@ -5,6 +5,7 @@ MatPBRMulti {
  Ambient 0 0 0 1
  DisableFog 1
  UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
  MaskMap "{4AED729A1F82FB41}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Sump_MASK.edds"
  GlobalNMOMap "{16C92EE51F4A65AB}Assets/Tunnels/Cave/Modular/TT_Cave_Shell_Sump_NMO.edds"
  GlobalLayerGlobalAO 0.6
