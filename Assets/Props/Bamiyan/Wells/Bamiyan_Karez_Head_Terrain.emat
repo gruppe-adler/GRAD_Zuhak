@@ -5,6 +5,9 @@ MatTerrainObject : "{003244BB00581E06}Common/Materials/default_MatTerrainObj_Ter
  MetalnessScale 0
  ClutterThresholdAngle 20
  UseOnTerrainHeightmapShadows 0
+ FallbackColor 1 0.82 0.62 1
  MaterialBlendUseVertexColor R
  MaterialBlendUseTerrainDistance 0
+ MaterialBlendUseHeightMap 0
+ MaterialBlendExponent 1
 }
