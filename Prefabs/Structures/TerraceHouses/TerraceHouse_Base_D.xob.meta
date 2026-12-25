@@ -1,0 +1,73 @@
+MetaFileClass {
+ Name "{A38D4EC4C83E6E22}Prefabs/Structures/TerraceHouses/TerraceHouse_Base_D.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{ECC4D6A0279E3B07}" {
+     SourceMaterial "TerraceHouse_Base_D_Outside"
+     AssignedMaterial "{E37F669F713F7120}Prefabs/Structures/TerraceHouses/Data/TerraceHouse_Base_D_Outside.emat"
+    }
+    MaterialAssignClass "{6635B4CC7175CD9E}" {
+     SourceMaterial "ClayCompound_Wood"
+     AssignedMaterial "{752D928E1ED20B06}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood.emat"
+    }
+    MaterialAssignClass "{C39AA738FD6E9519}" {
+     SourceMaterial "ClayCompound_WoodEnd"
+     AssignedMaterial "{AC347A3F9F51A99C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_WoodEnd.emat"
+    }
+   }
+   MeshParams {
+    MeshParam TerraceHouse_Base_D {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TerraceHouse_Base_D_Clay {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_TerraceHouse_Base_D_Wood {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{ECD5AABAAE057BB5}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{7351E397583076DC}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{0C271C7A4A827E51}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{A46B1C49B58BD843}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{C773A083151FE2ED}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{1F7F00799E4737F8}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{1990136F9916C501}" {
+   }
+  }
+ }
+}

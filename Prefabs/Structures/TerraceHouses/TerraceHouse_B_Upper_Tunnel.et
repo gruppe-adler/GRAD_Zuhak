@@ -1,0 +1,260 @@
+Building {
+ ID "CC0EEE7661915828"
+ UndergroundStructure 1
+ components {
+  MeshObject "{51EC1CF4D17D9B7F}" {
+   Object "{CD4D02DF7EF9001F}Prefabs/Structures/TerraceHouses/TerraceHouse_B.xob"
+  }
+  RigidBody "{08C104089AC02B98}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{2A12E6521A148A9F}" {
+  }
+  GZ_TunnelExposureComponent "{011800BE91E06A85}" {
+   m_bEntrance 1
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GenericEntity : "{ADBDD0F57DBA73D3}Prefabs/Structures/ClayCompounds/ClayCompound_DoorSet_B.et" {
+   ID "9F253C2ADCCA5680"
+   coords 6.1 3.4 2.4
+   angles 0 180 0
+  }
+  GenericEntity : "{02BDE59157564ED0}Prefabs/Structures/ClayCompounds/ClayCompound_DoorSet_A.et" {
+   ID "BA90974465EC9040"
+   coords 9.6 3.4 2.4
+   angles 0 180 0
+  }
+  Building : "{DB701A9AAE5B1C7E}Prefabs/Structures/ClayCompounds/ClayCompound_TunnelPlug.et" {
+   ID "73B01948A99BFDD9"
+   coords 9.2 0 0.25
+   angles 0 180 0
+  }
+  Building : "{631E23346BF38603}Prefabs/Structures/ClayCompounds/ClayCompound_VentPlug.et" {
+   ID "AFEC3778E0A588E9"
+   coords 2.7 1.5 0.25
+   angles 0 180 0
+  }
+  Building : "{631E23346BF38603}Prefabs/Structures/ClayCompounds/ClayCompound_VentPlug.et" {
+   ID "A220C9FF35F28CAE"
+   coords 7.4 1.5 0.25
+   angles 0 180 0
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "5C33D5B8817363D7"
+   coords 2.3 4.9 3.2
+   Priority 3
+  }
+  GenericEntity {
+   ID "602D573A8A7AB635"
+   components {
+    Hierarchy "{92152DFE21FC9787}" {
+    }
+   }
+   {
+    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+     ID "11083F64A2D04917"
+     coords 2.3 1.475 3.2
+     Priority 6
+     LVReflectionBrightness -10
+     ReflectionColor 1 1 1 1
+     LVDiffuseBrightness -10
+     DiffuseColor 1 1 1 1
+     {
+      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+       ID "3822EC9A1337BC20"
+       Box BoundingVolume "{7785CB288768E88C}" {
+        Size 4.44 3.45 6.24
+       }
+      }
+     }
+    }
+    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+     ID "9148E3BA193D7FAA"
+     coords 8.05 1.475 4.565
+     Priority 7
+     LVReflectionBrightness -10
+     ReflectionColor 1 1 1 1
+     LVDiffuseBrightness -10
+     DiffuseColor 1 1 1 1
+     {
+      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+       ID "B3FE20C9393349C0"
+       Box BoundingVolume "{EA68E83226B9D700}" {
+        Size 7.74 3.45 8.97
+       }
+      }
+     }
+    }
+    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+     ID "D455CF2A21778804"
+     coords 1 2.285 4.0375
+     Priority 8
+     LVReflectionBrightness -6
+     ReflectionColor 1 1 1 1
+     LVDiffuseBrightness -6
+     DiffuseColor 1 1 1 1
+     {
+      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+       ID "1DA412C512BFD9FC"
+       Box BoundingVolume "{42F8FD193C018E6C}" {
+        Size 1.7 2.47 2.825
+       }
+      }
+     }
+    }
+    GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+     ID "02C8B68ABCE44683"
+     coords 1 1.525 1.7625
+     Priority 9
+     LVReflectionBrightness -8
+     ReflectionColor 1 1 1 1
+     LVDiffuseBrightness -8
+     DiffuseColor 1 1 1 1
+     {
+      ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+       ID "AEF8B8825AD47E0F"
+       Box BoundingVolume "{5D75FEEC80F341B7}" {
+        Size 1.7 3.95 1.925
+       }
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "CE899EDF42F77097"
+   coords 11.087 3.39 5.274
+   angles 0 314.6 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "5250346B41EB4800"
+   coords 10.882 3.39 5.515
+   angles 0 319.7 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "11AAFE0712F15C99"
+   coords 11.124 3.39 5.563
+   angles 0 227.8 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "0B4265132BAD1B91"
+   coords 11.111 3.476 5.28
+   angles 0 314.6 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "F88FC269632B0EA2"
+   coords 10.874 3.476 5.5
+   angles 0 309.2 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "C32FB4229D54DFDF"
+   coords 11.154 3.476 5.548
+   angles 0 229.4 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "D44B6DB6A1C140A0"
+   coords 11.091 3.562 5.268
+   angles 0 313 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "5F347A39CA2E354E"
+   coords 10.878 3.562 5.5
+   angles 0 319.8 0
+  }
+  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   ID "173E7495E3732360"
+   coords 11.135 3.562 5.561
+   angles 0 222.2 0
+  }
+  GenericEntity : "{86E0D915D8BCC7F7}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kindling.et" {
+   ID "669A600B82CE83A2"
+   coords 10.965 3.394 5.365
+   angles 0 219.4 0
+   scale 0.7
+  }
+  GenericEntity : "{81DF9ACCBF2F948B}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Kettle.et" {
+   ID "FCB321737B138405"
+   coords 10.986 3.652 5.386
+   angles 0 241.5 0
+   scale 1.15
+  }
+  GenericEntity : "{07861B2A748EA91F}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_02.et" {
+   ID "694665F18AAB9F07"
+   coords 10.579 3.403 5.227
+   angles 0 351.2 0
+  }
+  GenericEntity : "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et" {
+   ID "916ED66B0A052883"
+   coords 11.195 3.401 4.624
+   angles 0 256.1 0
+  }
+  GenericEntity : "{203A49DD72BF3D0C}Prefabs/Props/Bamiyan/Bamiyan_CookingPot_Deg.et" {
+   ID "DA72BCCFA5BE4301"
+   coords 11.277 3.397 4.081
+   angles 0 247.7 0
+  }
+  GenericEntity : "{F4CA533A99B20DAE}Prefabs/Props/Civilian/SackUniversal_01.et" {
+   ID "851B1488B6ED68D9"
+   coords 8.822 3.438 3.675
+   angles 0 96.4 0
+   scale 0.62
+  }
+  GenericEntity : "{BD5F39501B0520F4}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ServingBoard.et" {
+   ID "57AC9C46EB0024A4"
+   coords 9.334 3.392 5.624
+   angles 0 173.1 0
+  }
+  GenericEntity : "{965E566EC6270707}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Naan_Stack.et" {
+   ID "1DA1EF590EB2ADB2"
+   coords 9.292 3.428 5.622
+   angles 0 161.3 0
+   scale 0.9
+  }
+  GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+   ID "6554720A587EBD39"
+   coords 10.323 3.392 5.667
+   angles 0 166.3 0
+   scale 0.8
+  }
+  GenericEntity : "{C92C5C56EE06BA92}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Yogurt_And_Lassi_Jars.et" {
+   ID "3FFBD6ECF0874BBA"
+   coords 10.694 3.4 2.991
+   angles 0 341.3 0
+  }
+  GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+   ID "7ECE5C112953E5E4"
+   coords 8.823 3.398 5.563
+   angles 0 81.1 0
+   scale 0.85
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "A9F2A0FE90660145"
+   coords 9.78 4.415 6.013
+   angles 0 203.2 0
+  }
+  GenericEntity : "{253E56A0C0637A02}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ChutneyBowl.et" {
+   ID "AB0DDF0F1D8708A4"
+   coords 9.6 4.412 6.013
+   angles 0 239.6 0
+  }
+  GenericEntity : "{9668964C01E747F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_ClayCup.et" {
+   ID "AEA7EE71B7A13825"
+   coords 9.42 4.409 6.013
+   angles 0 154.1 0
+  }
+  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   ID "DBE0C19EEFFB0774"
+   coords 11.604 4.437 3.6
+   angles 0 261.9 0
+  }
+  Building : "{6A3E7F7192508BC2}Prefabs/Structures/TerraceHouses/TerraceHouse_Base_B.et" {
+   ID "51DABDDF94C5527D"
+   coords 0 0 0
+  }
+ }
+}

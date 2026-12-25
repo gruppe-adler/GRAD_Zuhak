@@ -1,0 +1,133 @@
+MetaFileClass {
+ Name "{FBE7AEB42A7BA0EC}Prefabs/Structures/TerraceHouses/TerraceHouse_D_Closed.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{1022E248C32086D5}" {
+     SourceMaterial "TerraceHouse_D_Closed_Outside"
+     AssignedMaterial "{A6ED51DF37529038}Prefabs/Structures/TerraceHouses/Data/TerraceHouse_D_Closed_Outside.emat"
+    }
+    MaterialAssignClass "{4F5889D33483F8AD}" {
+     SourceMaterial "TerraceHouse_D_Closed_Inside"
+     AssignedMaterial "{9D60409382C6470B}Prefabs/Structures/TerraceHouses/Data/TerraceHouse_D_Closed_Inside.emat"
+    }
+    MaterialAssignClass "{22227F7BDDA1543B}" {
+     SourceMaterial "TerraceHouse_D_Closed_Cellar"
+     AssignedMaterial "{035A0A51A6E9BD77}Prefabs/Structures/TerraceHouses/Data/TerraceHouse_D_Closed_Cellar.emat"
+    }
+    MaterialAssignClass "{F14446332E96F001}" {
+     SourceMaterial "ClayCompound_Wood"
+     AssignedMaterial "{752D928E1ED20B06}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Wood.emat"
+    }
+    MaterialAssignClass "{4FD16EC465B10428}" {
+     SourceMaterial "ClayCompound_Mat"
+     AssignedMaterial "{AB45ED6BCAC0B16F}Prefabs/Structures/ClayCompounds/Data/ClayCompound_Mat.emat"
+    }
+    MaterialAssignClass "{585B85854AF3179B}" {
+     SourceMaterial "ClayCompound_WoodEnd"
+     AssignedMaterial "{AC347A3F9F51A99C}Prefabs/Structures/ClayCompounds/Data/ClayCompound_WoodEnd.emat"
+    }
+    MaterialAssignClass "{205FEC40FF7687FB}" {
+     SourceMaterial "PRT_ClayCompound_Door"
+     AssignedMaterial "{123E84DEFAB5D0C8}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Door.emat"
+    }
+    MaterialAssignClass "{1F0D0BEC7F1BCABA}" {
+     SourceMaterial "PRT_ClayCompound_Window"
+     AssignedMaterial "{6BC7105FAE9A42AB}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Window.emat"
+    }
+    MaterialAssignClass "{6B3231C56F4544E0}" {
+     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
+     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
+    }
+   }
+   VolumeParams {
+    VolumeParam BOXVOL_01 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_02 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_03 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_04 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+    VolumeParam BOXVOL_05 {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+   }
+   MeshParams {
+    MeshParam TerraceHouse_D_Closed {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_TerraceHouse_D_Closed_Clay {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+      "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_TerraceHouse_D_Closed_Wood {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{078BED2CACEE372A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{05693D21FFEBD362}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{0126EC439BD6B54B}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{E2BAE774880C5D7E}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{9662F9A74811874B}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{8246C3B190EB1CC5}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{28ABBD1A225EC1C1}" {
+    GenerateBSP 1
+   }
+  }
+ }
+}

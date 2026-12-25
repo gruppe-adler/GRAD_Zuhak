@@ -40,3 +40,6 @@ Prefabs/Vegetation/Vegetables/Potato/**/*.dds
 Prefabs/Structures/DirtWall_01/**/*.fbx
 Prefabs/Structures/DirtWall_01/**/*.fbx.bak
 Prefabs/Structures/DirtWall_01/**/*.tif
+
+# Terrace houses: texture sources stay local (over 1 GB, written by Docs/blender/clay_houses/ch_bake.py); the built .edds, .xob and the .fbx are committed
+Prefabs/Structures/TerraceHouses/Data/*.tif

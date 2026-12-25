@@ -1,0 +1,15 @@
+Building {
+ ID "8693F6F4ECA8C849"
+ components {
+  MeshObject "{552A62910DDC0EA7}" {
+   Object "{473F0F53E5E9FA02}Prefabs/Structures/TerraceHouses/TerraceHouse_Base_E.xob"
+  }
+  RigidBody "{47940E2FB135D817}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{F2A8325AFF3512BF}" {
+  }
+ }
+}
