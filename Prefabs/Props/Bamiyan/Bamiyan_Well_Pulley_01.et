@@ -1,0 +1,29 @@
+GenericEntity {
+ ID "E71A9C30B42F5840"
+ components {
+  MeshObject "{E71A9C30B42F5842}" {
+   Object "{E71A9C30B42F5820}Assets/Props/Bamiyan/Bamiyan_Well_Pulley_01.xob"
+  }
+  RigidBody "{E71A9C30B42F5843}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{E71A9C30B42F5841}" {
+  }
+ }
+ {
+  GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
+   ID "E71A9C30B42F5844"
+   coords 0.35 0.715 -0.45
+   angles 0 28 0
+   scale 0.88
+  }
+  GenericEntity : "{9A4B2E1F7C08D314}Prefabs/Tunnels/Caves/Parts/Cave_WaterPlane.et" {
+   ID "E71A9C30B42F5845"
+   coords 0 0.22 0
+   angles 0 0 0
+   scale 0.78
+  }
+ }
+}
