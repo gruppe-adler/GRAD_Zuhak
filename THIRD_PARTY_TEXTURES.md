@@ -2,7 +2,7 @@
 
 This document tracks the provenance and license of every texture set shipped in or referenced by **GRAD Zuhak** (`Shashpul`). Sets from external PBR libraries are re-packed into Enfusion's channel layout (`BCR` = sRGB base colour + roughness in alpha; `NMO` = DirectX normal X/Y + metalness + ambient occlusion) and are frequently colour-graded, tiled, or baked onto custom geometry in Blender.
 
-Status as of **2026-12-02**.
+Status as of **2026-12-25**.
 
 ---
 
@@ -77,6 +77,17 @@ Status as of **2026-12-02**.
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_ClayPlasterPale_BCR` (recoloured to pale loess; uses `Bamiyan_ClayPlaster_NMO`) | `clay_plaster` |
 | **Bamiyan food props** (`Assets/Props/Bamiyan/Textures/Baked`) | `Bamiyan_Food_*_{BCR,NMO}` (baked from high-poly models in `Docs/blender/props/food_v2`) | textures `macro_flour`, `rough_linen`, `gingham_check`, `metal_plate_02`, `rusty_metal_04`, `brown_mud_dry`, `burned_ground_01`, `clay_plaster`, `leather_white`, `brown_leather`, `wood_table_worn`; models `food_pomegranate_01`, `wooden_bowl_01`, `tea_set_01` (teapot), `brass_pan_01` (trays) |
 | **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `red_dirt_mud_01_diff_4k`, `red_dirt_mud_01_N` | `red_dirt_mud_01` |
+| **Wells** (`Assets/Props/Bamiyan/Wells`) | `WellLayer_FieldStone_{BCR,NMO}` (`4096x4096`, tinted in the materials; its height map also shapes the stones of the mesh) | `old_stone_wall` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ClayPlaster_{BCR,NMO}` (recoloured; the relief also carries `reed_roof_03`) ¹ | `clay_plaster` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_CrackedPlaster_{BCR,NMO}` (colour of the first set, relief mainly of the second) ¹ | `worn_plaster_wall`, `cracked_red_ground` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ForgedIron_{BCR,NMO}` ¹ | `green_metal_rust` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_MudBrick_{BCR,NMO}` ¹ | `clay_block_wall` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_PoplarBark_{BCR,NMO}` ¹ | `bark_willow_02` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ReedCeiling_{BCR,NMO}` ¹ | `reed_roof_03` |
+| **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_WeatheredPlanks_{BCR,NMO}` ¹ | `wood_planks_dirt` |
+| **Tunnel support kit** (`Assets/Tunnels/TT/Support/Textures`) | `TT_Sup_Timber_{BCR,NMO}`, `TT_Sup_Wall_{BCR,NMO}`, `TT_Sup_Rubble_{BCR,NMO}`, `TT_Sup_Stone_{BCR,NMO}` (packed by `Docs/blender/tunnel_support/ts_textures.py`) | `rough_wood`, `brown_mud_dry`, `rocks_ground_08`, `rocky_trail` |
+
+¹ The source was not written down when these layers were made. It was found on 2026-12-25 by comparing each relief map with the documented sets of this addon.
 
 ---
 
@@ -91,6 +102,7 @@ Status as of **2026-12-02**.
 | **Old Castle (`Castle3`)** (`Assets/Structures/Castle3/Textures`) | `Bricks083_1K-JPG_Color_BCR`, `Bricks083_1K-JPG_NormalDX` | `Bricks083` |
 | **Tunnel rooms, window tarps** (`Assets/Tunnels/Rooms/Props/Textures`, planned: written by `Docs/blender/rooms_new/rn_install.py`, not installed yet) | `RoomProp_Plastic_{BCR,NMO}` (blue/grey tarp plastic; Color, Roughness and NormalDX of the 2K-JPG set re-packed to BCR / NMO, tinted in the emats) | `Plastic010` |
 | **Tunnel rooms, front screen films** (`Assets/Tunnels/Rooms/Props/Textures`, planned: written by `Docs/blender/rooms_new/rn_install.py`, not installed yet) | `RoomProp_Plastic{Blue,Grey,Clear}_BCR` (Plastic010 colour and roughness with the film colour baked in; dust laid on from the Color and Opacity maps of the overlay set, dusty spots matt; packed by `rn_pack_plastic.py`) | `Plastic010` + `SurfaceImperfections017` |
+| **Tunnel rooms, front screen films** (`Assets/Tunnels/Rooms/Props/Textures`) | `RoomProp_PlasticFilm_A` (opacity of the film: dust from the overlay set; packed by `rn_pack_plastic.py`) | `SurfaceImperfections017` |
 
 ---
 
@@ -102,6 +114,7 @@ Status as of **2026-12-02**.
 | Addon Path / Asset Group | Local Texture Stems | Notes |
 |---|---|---|
 | **Legacy Gate Prototype** (`Assets/Structures/Gate`) | `gate_BC`, `gate_MAC`, `gate_N` | UV-baked texture atlas exported directly from Meshy AI alongside `gate_collider_manual.fbx` (superseded by `Prefabs/Structures/FarewellGate_01`). |
+| **Red Rock cliffs** (`Prefabs/Rocks/Cliffs/Cliff_RedRockCliff01` to `05`) | `Cliff_RedRockCliff0{1..5}_MCR` | Baked from Meshy AI cliff models of December 2026 (`Docs/blender/cliffs/integrate_meshy_cliffs.py`). The subscription tier is not recorded: **to be confirmed**; under the Free tier these need attribution. |
 
 ---
 
@@ -113,7 +126,9 @@ All files below were authored or baked in-house for this project (All Rights Res
 |---|---|---|
 | `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Cairn_Marker_{BCR,NMO}`, `Bamiyan_CookingPot_StoneFire_{BCR,NMO}`, `Bamiyan_Field_WaterTrough_Stone_{BCR,NMO}`, `Bamiyan_Field_WovenBaskets_{BCR,NMO}`, `Bamiyan_Food_Kebab_Skewers_Grill_EM` (glow mask; the other food maps are in section 1), `Bamiyan_Kiln_Lime_Dome_{BCR,NMO}`, `Bamiyan_Kiln_Pottery_Beehive_{BCR,NMO}`, `Bamiyan_Tandoor_Oven_{NMO,MASK,DIRT}` (masks only, no photo texture), `Bamiyan_Ziyarat_{BCR,NMO}` | Baked in Blender 4.5 Cycles (`Docs/blender/props/`) from in-house sculpted high-poly meshes, procedural Cycles shaders, and the CC0 Poly Haven scans in `Assets/Props/Bamiyan/Textures` and `Assets/Tunnels/Cave/Textures` (`Cave_Sandstone`). |
 | `Assets/Props/Bamiyan/Textures` | `Bamiyan_Dirt_{BCR,NMO}` | Procedurally generated in-house in Blender 4.5 as a seamless 2K loess-dust heightfield + DirectX normal map (predates rule 2 in [AGENTS.md](AGENTS.md); used only as subtle secondary dust blend in baked props). |
-| `Assets/Tunnels/Cave`, `Assets/Structures/Castle3/{Data,Textures}`, `Prefabs/Rocks/{Cliffs,Debris,StairStones}`, `Prefabs/Structures/{CitadelTower_01,FarewellGate_01,Mosque_01,ZohakCastle_01}` | All `*_MASK`, `*_DirtMASK`, per-asset global `*_NMO`, `*_AO`, `*_Dirt_BCR`, `*_Flat_VFX`, `clay_multimat_MASK*`, `GZ_StairStones_NMO`, `GateLayer_DarkInterior_{BCR,NMO}` | Geometry masks, ambient occlusion, cavity, and surface-normal maps baked directly from our own 3D models in Blender (`Docs/blender/`). |
+| `Assets/Tunnels/Cave`, `Assets/Structures/Castle3/{Data,Textures}`, `Prefabs/Rocks/{Cliffs,Debris,StairStones}`, `Prefabs/Structures/{CitadelTower_01,ClayCompounds,DirtWall_01,FarewellGate_01,Mosque_01,TerraceHouses,ZohakCastle_01}`, `Assets/Props/Bamiyan/Wells` | All `*_MASK`, `*_DirtMASK`, `*_DIRT`, per-asset global `*_NMO`, `*_AO`, `*_Dirt_BCR`, `*_Flat_VFX`, `clay_multimat_MASK*`, `GZ_StairStones_NMO`, `GateLayer_DarkInterior_{BCR,NMO}` | Geometry masks, ambient occlusion, cavity, and surface-normal maps baked directly from our own 3D models in Blender (`Docs/blender/`). |
+| `Assets/Tunnels/Cave/Islands` | `TT_Island_I{1,2,3}_A` | Opacity of the island rims, generated from our own meshes. |
+| `Docs/blender/coalmine/staging/textures` (not in the game) | `CoalMine_*_MCR`, `Mine_Cage_01_MCR` | Mask bakes of our own meshes for the discarded coal mine. |
 | `Prefabs/Structures/FarewellGate_01` | `FarewellGate_01_Plaques_{BCR,NMO}` | 4K relief and calligraphy atlas rendered and composited in Blender (`Docs/blender/farewell_gate/make_textures.py`) over CC0 Poly Haven scans (`cracked_red_ground`, `beige_wall_001`) plus `MosqueLayer_Marble` (see Section 6). Persian and English text was drafted with Gemini. |
 | `Assets/Structures/Castle3/Textures`, `worlds/raw_textures`, `Prefabs/Rocks/StairStones/Earth/Data` | `lehm_albedo`, `lehm_normal`, `lehm3_albedo`, `lehm3_normal`, `lehm3_{albedo_co,normal_nml,roughness,AO,depth}`, `GZ_StairEarth_Ground_{BCR,NMO}` | Clay PBR textures generated in-house with Google Gemini (`GZ_StairEarth_Ground_*` is graded from `lehm3` and unused in the final `MatTerrainObject` blend). |
 | `Assets/Tunnels/Rooms` (planned, not installed yet) | `TT_Room_Alcove_{NMO,MASK,DIRT}`, `TT_Room_CliffDwelling_{NMO,MASK,DIRT}` | Baked in-house in Blender from the room meshes by `Docs/blender/rooms_new/rn_build.py` (normal map from a high mesh, ambient occlusion, layer mask, soot mask). They carry no photo texture; the rock layers they mask are the existing cliff layers in `Prefabs/Rocks/Cliffs/_Layers`. |
@@ -163,6 +178,12 @@ The following pre-existing sets were imported into the repository before source 
 | `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_StoneDark_{BCR,NMO}` | 4K stone layers used on `CitadelTower_01` base and `GZ_StairStone_*`, imported prior to `Prefabs/Rocks/Cliffs/_Layers/layers.json`. `DirtWallLayer_Stone_BCR` (`Prefabs/Structures/DirtWall_01/_Layers`) is a recolour of `CliffLayer_StoneDark_BCR`, and the dirt walls use `CliffLayer_StoneDark_NMO` by GUID. |
 | `Assets/Structures/Irrigation/Graben/Data` | `Graben_Lehm_{BCR,NMO}` | Repacked by `Docs/blender/graben_export.py` from external `GRABEN_Lehm_{diff,rough,nor_dx,ao}_2k.jpg` files (Poly Haven filename convention, likely CC0, exact slug unrecorded). |
 | `Prefabs/Structures/Infrastructure/Power/Powerlines/GZ_Connector` | `metal_bc`, `metal_n`, `porcelain_bc`, `porcelain_n` | Imported alongside `old_electrical_connector2.fbx` (`WroughtIron.emat` uses `metal_bc`/`metal_n`; `porcelain_*` is unused by `Porcelain.emat`). |
+| `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_CliffBlocks_{BCR,NMO}`, `CliffLayer_CliffBlocksCream_BCR` | Added 2026-12-09/10 with the Meshy cliffs; matches no documented set. |
+| `Prefabs/Structures/AfghanHouses/_Layers` | `HouseLayer_RubbleStone_{BCR,NMO}` | Same scan as `CliffLayer_StoneDark` above, source unknown for both. |
+| `Particles/_Materials/Fluid` | `T_RiverCurrent_FoamRipples_8x8_{2048,4096}_BCR` | Foam flipbook added 2026-12-06, origin not recorded. |
+| `Assets/Props/Bamiyan/Textures` | `Bamiyan_PoplarLog_{BCR,NMO}`, `Bamiyan_AfghanThatch_{BCR,NMO}` | Made for the first version of the wells (2026-12-25). The log is probably Google Gemini output, the thatch is unrecorded. No longer used by any model. |
+| `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Tandoor_Oven_BCR` | Colour bake of the first oven, no longer used by any material. |
+| `Assets/Tunnels/Cave/Textures` | `TT_NuttyPutty_Diagram` | Crop of a published illustration of the 2009 Nutty Putty accident, author and licence unknown. **Not cleared**: replace with an own drawing or get permission. |
 
 ---
 
@@ -184,4 +205,4 @@ The following pre-existing sets were imported into the repository before source 
 | `Assets/Decals/Bamiyan/Textures` | `Bamiyan_Decal_Billboard_Peace_{BCR,A}`, `Bamiyan_Decal_Billboard_AfghanConnect_{BCR,A}`, `Bamiyan_Decal_Mural_WomansGarden_{BCR,A}` | **Google Gemini (Nano Banana)** `2:1` Bamiyan Peace & Heritage billboard and Woman's Garden folk mural (`2048x1024`), plus existing project `GZ_billboard.png` formatted as `2:1` decal. |
 | `Assets/Props/Bamiyan/Textures` | `Bamiyan_Curtain_Kilim_Red_BCR`, `Bamiyan_Curtain_Hazara_Ochre_BCR`, `Bamiyan_Curtain_Kilim_Teal_BCR` (`2048x2048`) | **Google Gemini (Nano Banana)** handwoven Afghan tribal kilim & Hazara striped wool rug-curtain textures (2026-12-24), paired with existing CC0 `Bamiyan_RugFabric_NMO` micro-weave detail normal. |
 | `Assets/Props/Bamiyan/Textures` | `Bamiyan_Line_*_{BCR,NMO}` (`20` sets, `2048x2048`: `Perahan_{White,Indigo,Olive,Slate}`, `Partug_{Tan,Navy}`, `Chapan_Striped`, `Waskat_Brown`, `Kuchi_{Emerald,Saffron}`, `Child_Terracotta`, `Burqa_SkyBlue`, `Kilim_{Crimson,Ochre,Indigo}`, `Carpet_Brown`, `Patu_{Camel,Charcoal}`, `Dupatta_Saffron`, `Quilt_Patchwork`) | Generated via connected **Tripo Studio MCP** (`HD v3.1-20260211`, 2K PBR, delit, 2026-12-24) and repacked to Enfusion `BCR`/`NMO` (DirectX Y-flip) by `Docs/blender/process_tripo_line20.py`, paired with existing `Bamiyan_RugFabric_NMO` detail normal and `Bamiyan_Cloth_Torn_A` tear opacity mask. Verify Tripo plan commercial/redistribution terms before publishing. |
-| `Assets/Props/Bamiyan/Textures` | `Bamiyan_Well_Pulley_01_{BCR,NMO}`, `Bamiyan_Well_Pulley_02_{BCR,NMO}` (`2048x2048`) | Base photogrammetry geometry & PBR maps generated via **Tripo Studio MCP** (`HD v3.1-20260211`, detailed, 2K PBR, delit, 2026-12-25), cleaned/retopologized in Blender (`Docs/blender/retopo_clean_tripo_wells.py`), 1:1 UV albedos super-resolved with **Google Gemini (Nano Banana)**, and repacked with multi-scale Sobel + Tripo DirectX normals, cavity AO, and `ST_Mud_01_NMO` micro-bump detail (`Docs/blender/pack_tripo_wells_pbr.py`). Verify Tripo plan commercial/redistribution terms before publishing. |
+| `Assets/Props/Bamiyan/Textures` | `Bamiyan_Well_Pulley_01_{BCR,NMO}`, `Bamiyan_Well_Pulley_02_{BCR,NMO}` (`2048x2048`) | **No longer used by any model** (the wells were rebuilt 2026-12-25, see section 1). Base photogrammetry geometry & PBR maps generated via **Tripo Studio MCP** (`HD v3.1-20260211`, detailed, 2K PBR, delit, 2026-12-25), cleaned/retopologized in Blender (`Docs/blender/retopo_clean_tripo_wells.py`), 1:1 UV albedos super-resolved with **Google Gemini (Nano Banana)**, and repacked with multi-scale Sobel + Tripo DirectX normals, cavity AO, and `ST_Mud_01_NMO` micro-bump detail (`Docs/blender/pack_tripo_wells_pbr.py`). Verify Tripo plan commercial/redistribution terms before publishing. |
