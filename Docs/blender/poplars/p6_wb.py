@@ -13,6 +13,8 @@ import re
 import shutil
 import sys
 
+import p6_barkset
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 STAGE = "C:/Users/nomisum/Documents/GZ_Poplar_work/stage"
@@ -65,7 +67,9 @@ def fmt(v):
 TEMPLATES = {"colour": "Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_BCR.edds.meta",
              "normal": "Prefabs/Rocks/Cliffs/Stairs_DesertStone_01/Stairs_DesertStone_01_NMO.edds.meta",
              "onechannel": "worlds/raw_textures/lehm3_AO.edds.meta"}
-TEXTURES = {"Bark_BCR": "colour", "Bark_NMO": "normal", "Crown_BCR": "colour", "Crown_NTC": "normal",
+TEXTURES = {"%s_%s" % (v["file"], kind): form for v in p6_barkset.VARIANTS.values()
+            for kind, form in (("BCR", "colour"), ("NMO", "normal"))}
+TEXTURES |= {"Crown_BCR": "colour", "Crown_NTC": "normal",
             "Crown_A": "onechannel", "Impostor_BCR": "colour", "Impostor_NTC": "normal", "Impostor_A": "onechannel"}
 # the opacity maps are DDS sources with their own mip chain (p6_mips.py), the others are tif
 SOURCE = {tag: "dds" if kind == "onechannel" else "tif" for tag, kind in TEXTURES.items()}
@@ -88,6 +92,7 @@ def tex(tag):
 # ------------------------------------------------------------------ materials
 # the vanilla AO volumes are absolute metres, so they are scaled to this tree (one set per tree size)
 BARK = """MatPBRTreeTrunk : "{A68AAB1ACF2741E8}Assets/Vegetation/_Data/trunk_base.emat" {
+ Color %s 1
  DielectricReflectance 0.02
  CavityFromAO 0.3
  GlobalAOPower 0.7
@@ -310,7 +315,9 @@ for NAME in NAMES:
     span = H - zb
     cen = zb + 0.52 * span
     w = max(0.6, 1.5 * rad / 2.2)
-    bark = BARK % (tex("Bark_BCR"), tex("Bark_NMO"), fmt(0.08 * H), fmt(max(0.8, 2.7 * rad / 2.2)),
+    sheet, tint = p6_barkset.TREES[NAME]
+    sheet = p6_barkset.VARIANTS[sheet]["file"]
+    bark = BARK % (" ".join(map(fmt, tint)), tex(sheet + "_BCR"), tex(sheet + "_NMO"), fmt(0.08 * H), fmt(max(0.8, 2.7 * rad / 2.2)),
                fmt(zb + 0.6 * span), fmt(0.48 * span), fmt(max(1.0, 4 * rad / 2.2)))
     crown = CROWN % (tex("Crown_BCR"), tex("Crown_A"), tex("Crown_NTC"), fmt(cen), fmt(0.60 * span), fmt(w),
                fmt(cen), fmt(0.43 * span), fmt(w))

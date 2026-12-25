@@ -11,9 +11,10 @@ import json
 import os
 import numpy as np
 from PIL import Image
+import p6_barkset
 from p6_mips import solid
 
-WORK = "C:/Users/nomisum/Documents/GZ_Poplar_work"
+WORK = p6_barkset.WORK
 ATLAS, STAGE = WORK + "/atlas", WORK + "/stage"
 SIZE = 2048
 TREES = ('GZ_Poplar_6m', 'GZ_Poplar_7m', 'GZ_Poplar_8m', 'GZ_Poplar_9m', 'GZ_Poplar_12m', 'GZ_Poplar_15m',
@@ -30,22 +31,16 @@ FAR_W, FAR_H, FAR_COLS = 227, 341, 9
 LEAF_TONE = (0.65, 0.63, 0.74)
 LEAF_AO = (0.30, 0.55)  # NTC alpha = base + share * baked occlusion; mean near vanilla's 0.72
 # billboards lack 3D self-shadowing (NormalsToCamera 1, GeometryAOIntensity 0): bake AO-driven darkening into foliage,
-# trim excess blue, slightly darken flat bark, and fill empty cell background with foliage mean (not whitened trunk)
+# trim excess blue, slightly darken flat bark, and fill empty cell background with foliage mean (not trunk)
 IMPOSTOR_LEAF_SHADE = (0.56, 0.34)  # base + share * ao (sRGB multiplier)
 IMPOSTOR_LEAF_TINT = (1.0, 1.0, 0.90)
 IMPOSTOR_WOOD_SHADE = 0.82
-BARK_GREY, BARK_GAIN, BARK_LIFT = 0.55, 1.1, 0.21  # towards grey, then lifted (vanilla poplar bark: mean 87 sRGB)
 # billboards: the light trunk darkens over FAR_FADE (share of its height, at least FAR_FADE_MIN m) up to where it forks
 FAR_FADE, FAR_FADE_MIN = 0.15, 0.5
 FORK_SPAN = 1.8  # a row this many times as wide as the lower trunk is where the limbs part
 os.makedirs(STAGE, exist_ok=True)
 info = json.load(open(ATLAS + "/cells.json"))
 cw, ch = info['cell_w'], info['cell_h']
-
-
-def whiten(c):
-    grey = (c @ np.array((0.2126, 0.7152, 0.0722), np.float32))[..., None]
-    return np.clip((c + (grey - c) * BARK_GREY) * BARK_GAIN + BARK_LIFT, 0, 1).astype(np.float32)
 
 
 def load(cell, kind, size):
@@ -114,11 +109,17 @@ def atlas(prefix, cells, cw, ch, rows):
         n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-4)
         thick, rough, ao = data[..., 0], data[..., 1], data[..., 2]
         colour = (albedo[..., :3] * np.array(LEAF_TONE, np.float32)).astype(np.float32)  # twigs belong to the foliage
-        if cell['role'] == 'impostor':  # only the bare trunk below the crown is bark; whitened twigs would speckle it
+        if cell['role'] == 'impostor':  # only the bare trunk below the crown is bark; light twigs would speckle it
             lines = np.arange(ch)[:, None]
             metres = cell['y1'] - (lines - cell['py0']) / (cell['py1'] - cell['py0']) * (cell['y1'] - cell['y0'])
             light = (light_bark(cell, a, metres) * (thick > 0.5))[..., None]
-            colour = (colour + (whiten(albedo[..., :3]) - colour) * light).astype(np.float32)
+            # the same sheet tone and tint as the bark material of this tree, mean for mean
+            wood = p6_barkset.to_linear(albedo[..., :3])
+            shown = (light[..., 0] > 0.5) & have
+            if shown.any():
+                sheet, tint = p6_barkset.TREES[cell['tree']]
+                wood = p6_barkset.to_srgb(p6_barkset.tone(wood, sheet, tint, float((wood[shown] @ p6_barkset.LUMA).mean())))
+                colour = (colour + (np.clip(wood, 0, 1) - colour) * light).astype(np.float32)
             leaf_mul = (IMPOSTOR_LEAF_SHADE[0] + IMPOSTOR_LEAF_SHADE[1] * ao)[..., None] * np.array(IMPOSTOR_LEAF_TINT, np.float32)
             mul = leaf_mul * (1.0 - thick[..., None]) + IMPOSTOR_WOOD_SHADE * thick[..., None]
             colour = (colour * mul).astype(np.float32)
@@ -165,84 +166,8 @@ for t, name in enumerate(TREES):
                               pixels_per_metre=cell['pixels_per_metre'] * sy))
 alpha_far = atlas("Impostor", far_cells, FAR_W, FAR_H, (max(c['row'] for c in far_cells) + 1))
 
-# ---------------------------------------------------------------- bark: source photos + the source material's curves
-SRC = ("C:/Users/nomisum/Downloads/Poplar 6 - Populus nigra (6,6m - 8,6m)/"
-       "Poplar 6 -  Populus nigra (6,6m - 8,6m)/textures/")
-Image.MAX_IMAGE_PIXELS = None
-curves = json.load(open(ATLAS + "/bark_curves.json"))
-
-
-def to_linear(x):
-    return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
-
-
-def to_srgb(x):
-    return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.maximum(x, 0) ** (1 / 2.4) - 0.055)
-
-
-# One bark sheet for the whole tree: the trunk's own unwrap uses u 0..0.67, the tiling branch bark goes into
-# the free strip u 0.69..1 (two tiles stacked, so it still repeats in v).
-SIZE_B, STRIP = 2048, int(0.69 * 2048)
-
-
-def bark(key, diff, normal, size):
-    lin = to_linear(np.asarray(Image.open(SRC + diff).convert("RGB").resize(size, Image.LANCZOS), np.float32) / 255.0)
-    lut = np.array(curves[key]['colour'], np.float32)
-    grid = np.linspace(0, 1, len(lut))
-    colour = to_srgb(np.dstack([np.interp(lin[..., i], grid, lut[:, i]) for i in range(3)]))
-    grey = lin @ np.array((0.2126, 0.7152, 0.0722), np.float32)
-    rough = np.clip(np.interp(grey, grid, np.array(curves[key]['rough'], np.float32)) + 0.25, 0.6, 0.9)
-    n = np.asarray(Image.open(SRC + normal).convert("RGB").resize(size, Image.LANCZOS), np.float32) / 255.0
-    nmo = np.dstack([n[..., 0], 1 - n[..., 1], np.zeros(n.shape[:2]), np.ones(n.shape[:2])])  # DirectX green
-    return np.dstack([whiten(colour), rough]).astype(np.float32), nmo.astype(np.float32)
-
-
-def lookup(photo, uvs):
-    """Bilinear samples of a photo (rows top-down) at UVs (v up)."""
-    h, w = photo.shape[:2]
-    x = np.clip(np.nan_to_num(uvs[..., 0]) * w - 0.5, 0, w - 1.001)
-    y = np.clip((1.0 - np.nan_to_num(uvs[..., 1])) * h - 0.5, 0, h - 1.001)
-    x0, y0 = x.astype(int), y.astype(int)
-    fx, fy = (x - x0)[..., None], (y - y0)[..., None]
-    top = photo[y0, x0] * (1 - fx) + photo[y0, x0 + 1] * fx
-    low = photo[y0 + 1, x0] * (1 - fx) + photo[y0 + 1, x0 + 1] * fx
-    return top * (1 - fy) + low * fy
-
-
-def columns(photo, uv_map, tile, layout):
-    """The two cylindrical trunk columns (p6_bark.py), v up: the foot, which fades into the repeating stem."""
-    rows = layout['sheet']
-    tile = np.dstack([np.asarray(Image.fromarray(tile[..., i], "F").resize((layout['width'], rows // 2), Image.LANCZOS))
-                      for i in range(tile.shape[2])])
-    stem = np.vstack([tile, tile])[::-1]
-    foot = lookup(photo, uv_map['foot'])
-    z = (np.arange(rows) + 0.5) / rows * layout['foot_m']
-    # the foot's top becomes the stem column exactly as it continues there (stem v = 0 at z = foot_m)
-    into = np.clip((z - (layout['foot_m'] - layout['fade_m'])) / layout['fade_m'], 0, 1)[:, None, None]
-    index = np.floor(((z - layout['foot_m']) / layout['stem_m']) % 1.0 * rows).astype(int) % rows
-    foot = foot * (1 - into) + stem[index] * into
-    return foot, stem
-
-
-layout = json.load(open(ATLAS + "/bark_layout.json"))
-uv_map = np.load(ATLAS + "/bark_map.npz")
-sheet = bark('trunk', "Poplar_V6_trunk_diff.jpg", "Poplar_V6_trunk_normal.jpg", (SIZE_B, SIZE_B))
-photo = bark('trunk', "Poplar_V6_trunk_diff.jpg", "Poplar_V6_trunk_normal.jpg", (2 * SIZE_B, 2 * SIZE_B))
-strip = bark('branch', "Poplar_V6_bark1 diff.jpg", "Poplar_V6_bark1 normal.jpg", (SIZE_B - STRIP, SIZE_B // 2))
-for target, source, part, tag in zip(sheet, photo, strip, ("BCR", "NMO")):
-    for column, start in zip(columns(source, uv_map, part, layout), (layout['foot_px'], layout['stem_px'])):
-        wide = np.pad(column, ((0, 0), (layout['pad'], layout['pad']), (0, 0)), mode='wrap')
-        left = start - layout['pad']
-        target[:, left:left + wide.shape[1]] = wide[::-1]  # image rows run downwards
-    tall = np.vstack([part, part])
-    target[:, STRIP:] = tall
-    pad = int(0.67 * SIZE_B)
-    target[:, pad:STRIP] = tall[:, :1]
-    Image.fromarray(u8(target), "RGBA").save("%s/GZ_Poplar_Bark_%s.tif" % (STAGE, tag), compression="tiff_lzw")
-for old in ("Trunk_BCR", "Trunk_NMO", "Branch_BCR", "Branch_NMO"):
-    path = "%s/GZ_Poplar_%s.tif" % (STAGE, old)
-    if os.path.exists(path):
-        os.remove(path)
+# ---------------------------------------------------------------- bark
+p6_barkset.main(STAGE)
 
 # ---------------------------------------------------------------- card outlines: a tight hexagon around each sprite
 
