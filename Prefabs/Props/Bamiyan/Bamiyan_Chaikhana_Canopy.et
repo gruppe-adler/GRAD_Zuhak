@@ -12,105 +12,103 @@ GenericEntity {
  }
  coords 0 0 0
  {
-  GenericEntity : "{F3F3D6ACD5633501}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Takht.et" {
-   ID "2812B229994746A4"
-   coords -0.0800 0.0000 0.0800
-   angles 0.0 -2.0 0.0
-  }
-  GenericEntity : "{F85A5203AAB544C7}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Tushak.et" {
-   ID "F19F2B3B623E0F26"
-   coords -0.0800 0.4100 0.0800
-   angles 0.0 -2.0 0.0
-  }
-  GenericEntity : "{72F1E5689182B82A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Crimson.et" {
-   ID "C792F9A1D67DD638"
-   coords -0.5744 0.5330 0.4830
-   angles 0.0 -5.0 0.0
-  }
-  GenericEntity : "{72F1E5689182B82A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Crimson.et" {
-   ID "7207A93AE09C3075"
-   coords 0.3654 0.5330 0.5058
-   angles 0.0 2.0 0.0
-  }
-  GenericEntity : "{B3EF21CA171F5ABB}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Green.et" {
-   ID "55121A81CF87E229"
-   coords -0.8960 0.5330 -0.0486
-   angles 0.0 -90.0 0.0
-  }
-  GenericEntity : "{C0A2F043FC471A12}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Rug.et" {
-   ID "6DC1F0EB4104EC8D"
-   coords -0.6445 0.5350 0.2004
-   angles 0.0 -30.0 0.0
+  $grp GenericEntity : "{07861B2A748EA91F}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_02.et" {
+   {
+    ID "4ADF479A855CA402"
+    coords -1.84 0 -0.4
+    angles 0 -66 0
+   }
+   {
+    ID "732519B5C4600B47"
+    coords 1.78 0 0.46
+    angles 0 32 0
+   }
   }
   GenericEntity : "{347ECD2490949D38}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Crimson.et" {
    ID "8B7E6D30041A3524"
-   coords -0.0659 0.5350 0.2506
-   angles 0.0 12.0 0.0
+   coords -0.066 0.535 0.251
+   angles 0 12 0
+  }
+  $grp GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
+   {
+    ID "C2D135A1A41C7221"
+    coords -0.114 0.793 -0.081
+    angles 0 -40 0
+   }
+   {
+    ID "EEA7B5524C4B90F6"
+    coords -0.049 0.793 -0.239
+    angles 0 15 0
+   }
   }
   GenericEntity : "{4E51722D4A0AE447}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Green.et" {
    ID "B4277AE91EECBFE3"
-   coords 0.6354 0.5350 0.2251
-   angles 0.0 20.0 0.0
+   coords 0.635 0.535 0.225
+   angles 0 20 0
+  }
+  $grp GenericEntity : "{72F1E5689182B82A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Crimson.et" {
+   {
+    ID "7207A93AE09C3075"
+    coords 0.365 0.533 0.506
+    angles 0 2 0
+   }
+   {
+    ID "C792F9A1D67DD638"
+    coords -0.574 0.533 0.483
+    angles 0 -5 0
+   }
   }
   GenericEntity : "{98C1EBB9E8B89B24}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_LowTable.et" {
    ID "610A3A443A1196C4"
-   coords 0.0676 0.5360 -0.1350
-   angles 0.0 1.0 0.0
-  }
-  GenericEntity : "{F27CFF34ECC96B1A}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Lantern.et" {
-   ID "964872EE7C6C5715"
-   coords 0.8800 1.9758 -1.1800
-   angles 0.0 18.0 0.0
-  }
-  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
-   ID "50D3B663BD636503"
-   coords -1.8200 0.0000 -0.6800
-   angles 0.0 -16.0 0.0
-  }
-  GenericEntity : "{07861B2A748EA91F}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_02.et" {
-   ID "4ADF479A855CA402"
-   coords -1.8400 0.0000 -0.4000
-   angles 0.0 -66.0 0.0
-  }
-  GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
-   ID "0762BA6309B9DC02"
-   coords 1.7600 0.0000 0.1400
-   angles 0.0 -75.0 0.0
-  }
-  GenericEntity : "{07861B2A748EA91F}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_02.et" {
-   ID "732519B5C4600B47"
-   coords 1.7800 0.0000 0.4600
-   angles 0.0 32.0 0.0
-  }
-  GenericEntity : "{A80AE93D73873981}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Dastarkhan.et" {
-   ID "F0B135BB89D59F86"
-   coords 0.0676 0.7670 -0.1350
-   angles 0.0 1.0 0.0
-  }
-  GenericEntity : "{BEEC6B19EC27D73F}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Tea_And_Sweets_Tray.et" {
-   ID "023041BFCAB09A6C"
-   coords 0.0476 0.7770 -0.1357
-   angles 0.0 -12.0 0.0
-  }
-  GenericEntity : "{AAF78BD4F5F91868}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Teapot.et" {
-   ID "D7D2B9467DA84100"
-   coords 0.1661 0.7930 -0.0915
-   angles 0.0 33.0 0.0
-  }
-  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
-   ID "EEA7B5524C4B90F6"
-   coords -0.0488 0.7930 -0.2391
-   angles 0.0 15.0 0.0
-  }
-  GenericEntity : "{366338AA61C491B0}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_TeaCup.et" {
-   ID "C2D135A1A41C7221"
-   coords -0.1144 0.7930 -0.0813
-   angles 0.0 -40.0 0.0
+   coords 0.068 0.536 -0.135
+   angles 0 1 0
   }
   GenericEntity : "{9EC02B6551A291F2}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_SweetsDish.et" {
    ID "757FA8E251E84EF3"
-   coords -0.3800 0.6360 1.0900
-   angles 0.0 12.0 0.0
+   coords -0.38 0.636 1.09
+   angles 0 12 0
+  }
+  GenericEntity : "{A80AE93D73873981}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Prop_Dastarkhan.et" {
+   ID "F0B135BB89D59F86"
+   coords 0.068 0.767 -0.135
+   angles 0 1 0
+  }
+  GenericEntity : "{B3EF21CA171F5ABB}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Bolster_Green.et" {
+   ID "55121A81CF87E229"
+   coords -0.896 0.533 -0.049
+   angles 0 -90 0
+  }
+  GenericEntity : "{BEEC6B19EC27D73F}Prefabs/Props/Bamiyan/Food/Bamiyan_Food_Tea_And_Sweets_Tray.et" {
+   ID "023041BFCAB09A6C"
+   coords 0.048 0.777 -0.136
+   angles 0 -12 0
+  }
+  GenericEntity : "{C0A2F043FC471A12}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Pillow_Rug.et" {
+   ID "6DC1F0EB4104EC8D"
+   coords -0.645 0.535 0.2
+   angles 0 -30 0
+  }
+  $grp GenericEntity : "{D6FBAB82F88C256C}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Mudbrick_01.et" {
+   {
+    ID "0762BA6309B9DC02"
+    coords 1.76 0 0.14
+    angles 0 -75 0
+   }
+   {
+    ID "50D3B663BD636503"
+    coords -1.82 0 -0.68
+    angles 0 -16 0
+   }
+  }
+  GenericEntity : "{F3F3D6ACD5633501}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Takht.et" {
+   ID "2812B229994746A4"
+   coords -0.08 0 0.08
+   angles 0 -2 0
+  }
+  GenericEntity : "{F85A5203AAB544C7}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Tushak.et" {
+   ID "F19F2B3B623E0F26"
+   coords -0.08 0.41 0.08
+   angles 0 -2 0
   }
  }
 }

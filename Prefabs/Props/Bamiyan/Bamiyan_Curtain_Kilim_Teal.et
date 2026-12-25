@@ -1,6 +1,8 @@
 GenericEntity {
  ID "B2E5F9028C3D9224"
  components {
+  Hierarchy "{B2E5F9028C3D9225}" {
+  }
   MeshObject "{B2E5F9028C3D9201}" {
    Object "{B2E5F9028C3D9223}Assets/Props/Bamiyan/Bamiyan_Curtain_Kilim_Teal.xob"
   }
@@ -8,6 +10,31 @@ GenericEntity {
    LayerPreset "FireGeo"
    SimState Collision
    ModelGeometry 1
+  }
+  GZ_HangingClothComponent "{B2E5F9028C3D9226}" {
+   m_fRopeU -1
+   m_fWindWeight 0.72
+   m_fStiffness 5.5
+   m_fDamping 2.2
+   m_sTornMaterial "{B2E5F9028C3D922A}Assets/Props/Bamiyan/Data/Bamiyan_Curtain_Kilim_Teal_Torn.emat"
+   m_sTornBackMaterial "{B2E5F9028C3D922A}Assets/Props/Bamiyan/Data/Bamiyan_Curtain_Kilim_Teal_Torn.emat"
+   m_fTearHealthRatio 0.65
+   m_bStandaloneWind 1
+   m_bAllowDetach 0
+  }
+  GZ_HangingClothDestructionComponent "{B2E5F9028C3D9227}" {
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     ColliderNames {
+      "UBX_Bamiyan_Curtain_Kilim_Teal"
+     }
+     MaxHealth 200
+     DamageReduction 0
+     DamageThreshold 0
+    }
+   }
+  }
+  RplComponent "{B2E5F9028C3D9228}" {
   }
  }
 }

@@ -35,10 +35,17 @@ class GZ_HangingClothComponent : ScriptComponent
 	[Attribute("0.65", UIWidgets.Slider, "Health fraction below which the garment visibly rips/tears", "0.05 0.95 0.05")]
 	float m_fTearHealthRatio;
 
+	[Attribute("0", UIWidgets.CheckBox, "Run standalone wind simulation without a parent GZ_ClotheslineComponent (e.g. doorway curtains)")]
+	bool m_bStandaloneWind;
+
+	[Attribute("1", UIWidgets.CheckBox, "Allow garment to detach and fall when destroyed (disable for doorway curtains with fixed rods)")]
+	bool m_bAllowDetach;
+
 	// Runtime state (client-side visual simulation)
 	protected float m_fLocalRoll;
 	protected float m_fAngVel;
 	protected float m_fPhaseOffset;
+	protected float m_fStandalonePhase;
 	protected bool m_bDetached;
 	protected bool m_bTorn;
 	protected int m_iFallState; // 0 = hanging, 1 = falling, 2 = collapsing on ground, 3 = landed
@@ -73,6 +80,12 @@ class GZ_HangingClothComponent : ScriptComponent
 		m_vBaseRight = Vector(1, 0, 0);
 		m_vBaseUp = Vector(0, 1, 0);
 		m_vBaseFwd = Vector(0, 0, 1);
+
+		if (m_bStandaloneWind && !System.IsConsoleApp() && GetGame() && GetGame().InPlayMode())
+		{
+			owner.SetFlags(EntityFlags.ACTIVE, false);
+			SetEventMask(owner, EntityEvent.FRAME);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -115,7 +128,7 @@ class GZ_HangingClothComponent : ScriptComponent
 			lower.ToLower();
 			if (lower.Contains("_back") && !backMat.IsEmpty())
 				remap += string.Format("$remap '%1' '%2';", materials[i], backMat);
-			else if (!frontMat.IsEmpty() && (lower.Contains("cloth") || lower.Contains("rug") || lower.Contains("dress") || lower.Contains("shawl") || lower.Contains("dupatta")))
+			else if (!frontMat.IsEmpty() && (lower.Contains("cloth") || lower.Contains("rug") || lower.Contains("dress") || lower.Contains("shawl") || lower.Contains("dupatta") || lower.Contains("curtain") || lower.Contains("kilim") || lower.Contains("line_")))
 				remap += string.Format("$remap '%1' '%2';", materials[i], frontMat);
 		}
 
@@ -195,16 +208,20 @@ class GZ_HangingClothComponent : ScriptComponent
 
 		if (m_bHasBones)
 		{
-			// Keep the top pin pivot subtle (~15% of wind angle) so clothespins stay vertical on the rope
-			float pinRoll = m_fLocalRoll * 0.18;
-			float c = Math.Cos(pinRoll);
-			float s = Math.Sin(pinRoll);
-			vector mat[4];
-			mat[0] = m_vBaseRight * c + m_vBaseUp * s;
-			mat[1] = m_vBaseUp * c - m_vBaseRight * s;
-			mat[2] = m_vBaseFwd;
-			mat[3] = m_vBaseLocalPos;
-			owner.SetLocalTransform(mat);
+			// For standalone doorway curtains, keep entity + wooden lintel rod 100% rigid in the wall
+			if (!m_bStandaloneWind)
+			{
+				// Keep the top pin pivot subtle (~15% of wind angle) so clothespins stay vertical on the rope
+				float pinRoll = m_fLocalRoll * 0.18;
+				float c = Math.Cos(pinRoll);
+				float s = Math.Sin(pinRoll);
+				vector mat[4];
+				mat[0] = m_vBaseRight * c + m_vBaseUp * s;
+				mat[1] = m_vBaseUp * c - m_vBaseRight * s;
+				mat[2] = m_vBaseFwd;
+				mat[3] = m_vBaseLocalPos;
+				owner.SetLocalTransform(mat);
+			}
 
 			// Traveling cloth wave down torso_1 -> torso_2 -> torso_3 (SetBone angles are in RADIANS!)
 			// Keep each bone's bend gentle (0.08 - 0.28 rad = ~5 - 16 deg) so the chain forms a smooth fabric curve
@@ -274,6 +291,14 @@ class GZ_HangingClothComponent : ScriptComponent
 	{
 		if (m_bDetached)
 			return;
+
+		// Fixed-rod doorway curtains tear and kick heavily on destruction instead of dropping the wall rod
+		if (!m_bAllowDetach)
+		{
+			ApplyTornState();
+			ApplyHitImpulse(3.5);
+			return;
+		}
 
 		m_bDetached = true;
 		IEntity owner = GetOwner();
@@ -367,7 +392,7 @@ class GZ_HangingClothComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
-		if (m_iFallState == 0 || m_iFallState == 3 || !owner || timeSlice <= 0)
+		if (!owner || timeSlice <= 0)
 			return;
 
 		BaseWorld world = owner.GetWorld();
@@ -375,6 +400,36 @@ class GZ_HangingClothComponent : ScriptComponent
 			return;
 
 		float dt = Math.Min(timeSlice, 0.05);
+
+		// Standalone wind simulation for doorway curtains / rugs not attached to a clothesline
+		if (m_iFallState == 0)
+		{
+			if (!m_bStandaloneWind || m_bDetached)
+				return;
+
+			// Distance cull beyond 80m from camera so distant houses cost nothing
+			vector camMat[4];
+			world.GetCurrentCamera(camMat);
+			if (vector.DistanceSq(camMat[3], owner.GetOrigin()) > 6400.0)
+				return;
+
+			vector windVec = GetWorldWindVector(world);
+			float windSpeed = windVec.Length();
+			float gustSpeed = 1.15 + Math.Clamp(windSpeed * 0.14, 0.0, 1.8);
+			m_fStandalonePhase += dt * gustSpeed;
+
+			vector wMat[4];
+			owner.GetWorldTransform(wMat);
+			// Curtain normal is local X (wMat[0]); project world wind across the curtain plane
+			float perpWind = vector.Dot(windVec, wMat[0]);
+			float targetRoll = Math.Clamp(perpWind * 0.085, -0.55, 0.55);
+
+			StepSwing(dt, targetRoll, m_fStandalonePhase);
+			return;
+		}
+
+		if (m_iFallState == 3)
+			return;
 
 		// Phase 2: Fast 0.14s vertical accordion collapse onto the ground (ZERO entity rotation!)
 		if (m_iFallState == 2)

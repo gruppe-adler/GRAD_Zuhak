@@ -2,6 +2,7 @@ MetaFileClass {
  Name "{B2E5F9028C3D9213}Assets/Props/Bamiyan/Bamiyan_Curtain_Hazara_Ochre.xob"
  Configurations {
   FBXResourceClass PC {
+   ExportSkinning 1
    MaterialAssigns {
     MaterialAssignClass "{9E1F7B053E16A811}" {
      SourceMaterial "Bamiyan_Curtain_Hazara_Ochre"
@@ -30,7 +31,7 @@ MetaFileClass {
    }
    ApplicationVendor "Blender Foundation"
    ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.14 LTS"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{9E1F7B053E16A814}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
