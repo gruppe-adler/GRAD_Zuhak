@@ -15,7 +15,7 @@ Status as of **2026-12-25**.
 | **In-house procedural, Cycles bakes & terrain masks** | Project license (All Rights Reserved by Gruppe Adler / authors until a repo license is chosen; underlying scans are CC0) | Internal | Yes |
 | **In-house AI-generated textures (Google Gemini)** | [Google Generative AI Terms](https://policies.google.com/terms/generative-ai) (project-owned output) | No | Yes |
 | **Meshy AI** (`https://www.meshy.ai`) | [Meshy Terms of Use](https://www.meshy.ai/terms-of-use): Paid tier = commercial ownership; Free tier = [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Yes if Free tier (`Gate` prototype) | Yes (verify tier / attribute if Free) |
-| **Bohemia Interactive (Base Game & Takistan)** | [Bohemia Interactive Game Content Usage Rules / Arma Reforger Tools EULA](https://www.bohemia.net/community/game-content-usage-rules) (non-commercial, Arma ecosystem only) | Yes (BI credit) | Derived retextures in Arma Workshop addons only; base `.edds` referenced by GUID |
+| **Bohemia Interactive (Base Game)** | [Bohemia Interactive Game Content Usage Rules / Arma Reforger Tools EULA](https://www.bohemia.net/community/game-content-usage-rules) (non-commercial, Arma ecosystem only) | Yes (BI credit) | Derived retextures in Arma Workshop addons only; base `.edds` referenced by GUID |
 
 ---
 
@@ -49,13 +49,13 @@ Status as of **2026-12-25**.
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Band_{BCR,NMO}`, `MosqueV5Layer_Rib_{BCR,NMO}` | `beige_wall_002` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Joint_{BCR,NMO}`, `MosqueV5Layer_Trim_{BCR,NMO}` | `white_stucco` |
 | **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_PlasterOld_{BCR,NMO}` | `worn_plaster_wall` |
-| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Concrete_{BCR,NMO}`, `MosqueV5Layer_ConcreteDark_{BCR,NMO}` | `concrete_floor_worn_02` |
+| **`Mosque_01` v5** (`Prefabs/Structures/Mosque_01/_Layers`) | `MosqueV5Layer_Concrete_{BCR,NMO}`, `MosqueV5Layer_ConcreteDark_BCR` (`ConcreteDark_NMO` deduplicated into `Concrete_NMO` 2026-12-25) | `concrete_floor_worn_02` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`, see `LICENSE.txt` there) | `Cave_Flowstone_{BCR,NMO}` | `marble_rock_02` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Wall_{BCR,NMO}` | `rock_face_03` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_WallDark_{BCR,NMO}` | `dark_rock_02` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Floor_{BCR,NMO}` | `dry_riverbed_rock` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Riverbed_{BCR,NMO}` | `river_small_rocks` |
-| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Limestone_{BCR,NMO}` | `marble_rock_03` |
+| **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Limestone_{BCR,NMO}` (removed 2026-12-25, unused) | `marble_rock_03` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Dripstone_{BCR,NMO}` | `marble_cliff_05` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Mud_{BCR,NMO}` | `brown_mud_02` |
 | **Cave & Tunnel Kit** (`Assets/Tunnels/Cave/Textures`) | `Cave_Chalk_{BCR,NMO}` | `rock_boulder_dry` |
@@ -70,6 +70,8 @@ Status as of **2026-12-25**.
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_WhitePlaster_{BCR,NMO}` | `damaged_plaster` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_ReedThatch_{BCR,NMO}` | `reed_roof_03` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_Burlap_{BCR,NMO}` | `hessian_230` |
+| **Fuel station canopies** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_TarpLayer_Synthetic_{BCR,NMO}` (colour removed, dyed in the materials) | `terlenka` |
+| **Fuel station canopies** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_TarpLayer_Canvas_{BCR,NMO}` (colour removed, dyed in the materials) | `rough_linen` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_WeatheredPlanks_{BCR,NMO}` | `wood_planks_dirt` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_RustCoarse_{BCR,NMO}` | `rust_coarse_01` |
 | **Bamiyan Props** (`Assets/Props/Bamiyan/Textures`) | `Bamiyan_Rubber_{BCR,NMO}` | `rubber_tiles` |
@@ -128,10 +130,11 @@ All files below were authored or baked in-house for this project (All Rights Res
 | `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Cairn_Marker_{BCR,NMO}`, `Bamiyan_CookingPot_StoneFire_{BCR,NMO}`, `Bamiyan_Field_WaterTrough_Stone_{BCR,NMO}`, `Bamiyan_Field_WovenBaskets_{BCR,NMO}`, `Bamiyan_Food_Kebab_Skewers_Grill_EM` (glow mask; the other food maps are in section 1), `Bamiyan_Kiln_Lime_Dome_{BCR,NMO}`, `Bamiyan_Kiln_Pottery_Beehive_{BCR,NMO}`, `Bamiyan_Tandoor_Oven_{NMO,MASK,DIRT}` (masks only, no photo texture), `Bamiyan_Ziyarat_{BCR,NMO}` | Baked in Blender 4.5 Cycles (`Docs/blender/props/`) from in-house sculpted high-poly meshes, procedural Cycles shaders, and the CC0 Poly Haven scans in `Assets/Props/Bamiyan/Textures` and `Assets/Tunnels/Cave/Textures` (`Cave_Sandstone`). |
 | `Assets/Props/Bamiyan/Textures` | `Bamiyan_Dirt_{BCR,NMO}` | Procedurally generated in-house in Blender 4.5 as a seamless 2K loess-dust heightfield + DirectX normal map (predates rule 2 in [AGENTS.md](AGENTS.md); used only as subtle secondary dust blend in baked props). |
 | `Assets/Tunnels/Cave`, `Assets/Structures/Castle3/{Data,Textures}`, `Prefabs/Rocks/{Cliffs,Debris,StairStones}`, `Prefabs/Structures/{CitadelTower_01,ClayCompounds,DirtWall_01,FarewellGate_01,Mosque_01,TerraceHouses,ZohakCastle_01}`, `Assets/Props/Bamiyan/Wells` | All `*_MASK`, `*_DirtMASK`, `*_DIRT`, per-asset global `*_NMO`, `*_AO`, `*_Dirt_BCR`, `*_Flat_VFX`, `clay_multimat_MASK*`, `GZ_StairStones_NMO`, `GateLayer_DarkInterior_{BCR,NMO}` | Geometry masks, ambient occlusion, cavity, and surface-normal maps baked directly from our own 3D models in Blender (`Docs/blender/`). |
+| `Assets/Structures/TerrainCoreHouses/Data` | `TCH_*_{VFX,MCR}` | Dust, wear and bleaching maps drawn in `Docs/blender/atc_houses/` from the shape of the ArmaTerrainCore houses, broken up with the pattern of our own `DirtWallLayer_Plates` and `MosqueV5Layer_Concrete` scans. The houses' masks, tiles and far pictures stay in ArmaTerrainCore (Arma Public License) and are referenced by GUID only. |
 | `Assets/Tunnels/Cave/Islands` | `TT_Island_I{1,2,3}_A` | Opacity of the island rims, generated from our own meshes. |
 | `Docs/blender/coalmine/staging/textures` (not in the game) | `CoalMine_*_MCR`, `Mine_Cage_01_MCR` | Mask bakes of our own meshes for the discarded coal mine. |
 | `Prefabs/Structures/FarewellGate_01` | `FarewellGate_01_Plaques_{BCR,NMO}` | 4K relief and calligraphy atlas rendered and composited in Blender (`Docs/blender/farewell_gate/make_textures.py`) over CC0 Poly Haven scans (`cracked_red_ground`, `beige_wall_001`) plus `MosqueLayer_Marble` (see Section 6). Persian and English text was drafted with Gemini. |
-| `Assets/Structures/Castle3/Textures`, `worlds/raw_textures`, `Prefabs/Rocks/StairStones/Earth/Data` | `lehm_albedo`, `lehm_normal`, `lehm3_albedo`, `lehm3_normal`, `lehm3_{albedo_co,normal_nml,roughness,AO,depth}`, `GZ_StairEarth_Ground_{BCR,NMO}` | Clay PBR textures generated in-house with Google Gemini (`GZ_StairEarth_Ground_*` is graded from `lehm3` and unused in the final `MatTerrainObject` blend). |
+| `Assets/Structures/Castle3/Textures`, `worlds/raw_textures`, `Prefabs/Rocks/StairStones/Earth/Data` | `lehm_albedo`, `lehm_normal`, `lehm3_albedo`, `lehm3_normal`, `lehm3_{normal_nml,roughness,AO,depth}` (`worlds/raw_textures/lehm3_albedo_co` deduplicated into `Castle3/Textures/lehm3_albedo` 2026-12-25), `GZ_StairEarth_Ground_{BCR,NMO}` | Clay PBR textures generated in-house with Google Gemini (`GZ_StairEarth_Ground_*` is graded from `lehm3` and unused in the final `MatTerrainObject` blend). |
 | `Assets/Tunnels/Rooms` (planned, not installed yet) | `TT_Room_Alcove_{NMO,MASK,DIRT}`, `TT_Room_CliffDwelling_{NMO,MASK,DIRT}` | Baked in-house in Blender from the room meshes by `Docs/blender/rooms_new/rn_build.py` (normal map from a high mesh, ambient occlusion, layer mask, soot mask). They carry no photo texture; the rock layers they mask are the existing cliff layers in `Prefabs/Rocks/Cliffs/_Layers`. |
 | `Assets/Tunnels/TT/Data` (rooms rework pilot, installed 2026-12-22) | `TT_Room_Kitchen_{NMO,MASK}` | Baked in-house in Blender 4.5 from the room's own mesh by `Docs/blender/rooms_rework/rw_room.py` (global normal + cavity AO from a displaced high mesh; layer mask fresh earth / floor grit / soot). No photo texture of their own; the layers they mask are existing addon textures: `TT_Sup_Wall_{BCR,NMO}` (the tunnel earth, provenance row still missing, pre-existing gap), `CliffLayer_StoneTan_{BCR,NMO}`, `CliffLayer_Sand_{BCR,NMO}`. |
 | `Assets/Props/Commercial/SignPub_01/Data`, `Assets/ME_Sign/Billboard` | `shashpul_pubsigns`, `GZ_billboard` | Chalkboard menu sign and AfghanConnect billboard artwork generated in-house with Google Gemini. |
@@ -149,7 +152,7 @@ All files below were authored or baked in-house for this project (All Rights Res
 |---|---|---|
 | `Assets/Structures/Walls/Stone/Data` | `StoneWall_01_MLOD_sand_BCR`, `StoneWall_02_MLOD_sand_BCR` | Neutral sand-tinted distant-LOD (`MLOD`) retextures created for vanilla Bohemia Interactive `StoneWall_01` and `StoneWall_02` wall prefabs. |
 | `Assets/Props/Bamiyan/Data`, `Terrains/Common/Surfaces`, `Prefabs/**` | Base-game `.edds` / `.emat` GUID references (e.g. `Assets/_SharedData/Foliage/Hay_01_*`, `Hay_02_*`, `Assets/_SharedData/Dirt/ST_*`, `Terrains/Common/Surfaces/Data/Crop_Field_*`) | Referenced by GUID from the Arma Reforger base game (`58D0FB3206B6F859`); no base-game texture binaries are copied into this repository. |
-| `worlds/gradzuhak_Layers`, `Terrains/Common` | External Workshop addon GUID references listed in `addon.gproj` (`60B524F7A5AE96A8`, `61F0D506562D9BC9`, `61F2B96F0D3F27D4`, `698515F5892B7E51`, `615EEBD9BDFEEE9B` Takistan, `662D4D48EBB10146`) | Referenced by GUID only, not redistributed here (see [Docs/Takistan_Dependency.txt](Docs/Takistan_Dependency.txt)). |
+| `worlds/gradzuhak_Layers`, `Terrains/Common` | External Workshop addon GUID references listed in `addon.gproj` (`60B524F7A5AE96A8`, `61F0D506562D9BC9`, `61F2B96F0D3F27D4`; Takistan `615EEBD9BDFEEE9B` removed 2026-12-25) | Referenced by GUID only, not redistributed here. |
 
 ---
 

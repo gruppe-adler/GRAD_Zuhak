@@ -1,0 +1,25 @@
+SCR_DestructibleBuildingEntity : "{11F6A51BF6F04ABB}Prefabs/Structures/Military/Houses/Barracks_E_02/Barracks_E_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{6B81A4C3E93F4111}" {
+     SourceMaterial "Barracks_E_02_EXT_Walls"
+     AssignedMaterial "{6B81A4C3E93F4001}Assets/Structures/Military/Houses/Barracks_E_02/Data/Barracks_E_02_GZ_Sand_Walls.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F4112}" {
+     SourceMaterial "Barracks_E_02_EXT_Base"
+     AssignedMaterial "{6B81A4C3E93F4002}Assets/Structures/Military/Houses/Barracks_E_02/Data/Barracks_E_02_GZ_Sand_Base.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F4113}" {
+     SourceMaterial "Barracks_E_02_EXT_Chimneys"
+     AssignedMaterial "{6B81A4C3E93F4003}Assets/Structures/Military/Houses/Barracks_E_02/Data/Barracks_E_02_GZ_Sand_Chimneys.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F4114}" {
+     SourceMaterial "Barracks_E_02_EXT_MLOD"
+     AssignedMaterial "{6B81A4C3E93F4004}Assets/Structures/Military/Houses/Barracks_E_02/Data/Barracks_E_02_GZ_Sand_MLOD.emat"
+    }
+   }
+  }
+ }
+}

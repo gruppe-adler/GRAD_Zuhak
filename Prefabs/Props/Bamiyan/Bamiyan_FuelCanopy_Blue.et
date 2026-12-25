@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6B81A4C3E93F3501"
+ components {
+  MeshObject "{6B81A4C3E93F3511}" {
+   Object "{6B81A4C3E93F3111}Assets/Props/Bamiyan/Bamiyan_FuelCanopy_Blue.xob"
+  }
+  RigidBody "{6B81A4C3E93F3521}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+ }
+}

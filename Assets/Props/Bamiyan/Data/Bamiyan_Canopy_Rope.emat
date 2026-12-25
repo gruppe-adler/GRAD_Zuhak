@@ -1,0 +1,53 @@
+MatPBRMulti {
+ SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+ MaskMap "{EFD0DD5FB0D3EFE3}Assets/Props/Bamiyan/Textures/Bamiyan_CanopyRope_MASK.edds"
+ GlobalMapsUVTransform MatUVTransform "{DD28095FF339E096}" {
+  TilingU 1
+  TilingV 0.0416667
+ }
+ DirtOpacity 0
+ MudOpacity 0
+ Color_1 1.05 1 0.94 1
+ BCR_1 "{4435EEC4D41AE543}Assets/Props/Bamiyan/Wells/WellLayer_Rope_BCR.edds"
+ NMO_1 "{E5E59F5390040112}Assets/Props/Bamiyan/Wells/WellLayer_Rope_NMO.edds"
+ UVTransform_1 MatUVTransform "{9F2B3DD4FCC5E9B5}" {
+  TilingU 1
+  TilingV 1
+ }
+ DetNormal_1 1
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 1.75 1.78 1.82 1
+ BCR_2 "{4435EEC4D41AE543}Assets/Props/Bamiyan/Wells/WellLayer_Rope_BCR.edds"
+ NMO_2 "{E5E59F5390040112}Assets/Props/Bamiyan/Wells/WellLayer_Rope_NMO.edds"
+ UVTransform_2 MatUVTransform "{608356B09070A347}" {
+  TilingU 1
+  TilingV 1
+ }
+ DetNormal_2 1
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.8 1.1 1.5 1
+ BCR_3 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_3 "{E5E59F5390040112}Assets/Props/Bamiyan/Wells/WellLayer_Rope_NMO.edds"
+ UVTransform_3 MatUVTransform "{1462A3C7104FFE41}" {
+  TilingU 1
+  TilingV 1
+ }
+ DetNormal_3 0.8
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.4 0.36 0.31 1
+ BCR_4 "{4435EEC4D41AE543}Assets/Props/Bamiyan/Wells/WellLayer_Rope_BCR.edds"
+ NMO_4 "{E5E59F5390040112}Assets/Props/Bamiyan/Wells/WellLayer_Rope_NMO.edds"
+ UVTransform_4 MatUVTransform "{9B702F6398909AC8}" {
+  TilingU 1
+  TilingV 1
+ }
+ DetNormal_4 1
+ Roughness_4 1
+ Metalness_4 0
+}

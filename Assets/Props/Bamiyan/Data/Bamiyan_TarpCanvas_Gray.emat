@@ -1,0 +1,65 @@
+MatPBRMulti {
+ SurfaceProperties "{13581C35484F3000}Common/Materials/Game/fabric.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ MaskMap "{29B99BCEE5F0F434}Assets/Props/Bamiyan/Textures/Bamiyan_FuelCanopy_Gray_MASK.edds"
+ GlobalNMOMap "{CAEA7F6F82F0991D}Assets/Props/Bamiyan/Textures/Bamiyan_FuelCanopy_Gray_NMO.edds"
+ GlobalLayerGlobalAO 0.8
+ DirtOpacity 0
+ MudOpacity 0
+ Color_1 0.44 0.42 0.36 1
+ BCR_1 "{BA819FC1F64F5B6B}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_BCR.edds"
+ NMO_1 "{858E1BD517073114}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_NMO.edds"
+ UVTransform_1 MatUVTransform "{2387A6325B12C31A}" {
+  TilingU 2.6
+  TilingV 2.6
+ }
+ DetNormal_1 1
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.92 0.88 0.77 1
+ BCR_2 "{BA819FC1F64F5B6B}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_BCR.edds"
+ NMO_2 "{858E1BD517073114}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_NMO.edds"
+ MaskSharpness_2 0.2
+ MaskOffset_2 0
+ Mask_2 "{FC7330716A9E08A7}Assets/_SharedData/DetailMask/ST_Plaster_Brizolit_01_MASK1.edds"
+ MaskUVScale_2 0.62
+ UVTransform_2 MatUVTransform "{690102EFD167E5BF}" {
+  TilingU 2.6
+  TilingV 2.6
+ }
+ DetNormal_2 1
+ Roughness_2 1.05
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.9 1.29 1.84 1
+ BCR_3 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ NMO_3 "{858E1BD517073114}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_NMO.edds"
+ MaskSharpness_3 0.9
+ MaskOffset_3 -0.02
+ Mask_3 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_3 0.37
+ UVTransform_3 MatUVTransform "{3424424C0421C3C9}" {
+  TilingU 2.6
+  TilingV 2.6
+ }
+ DetNormal_3 1
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.21 0.185 0.14 1
+ BCR_4 "{BA819FC1F64F5B6B}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_BCR.edds"
+ NMO_4 "{858E1BD517073114}Assets/Props/Bamiyan/Textures/Bamiyan_TarpLayer_Canvas_NMO.edds"
+ MaskSharpness_4 0.7
+ MaskOffset_4 0
+ Mask_4 "{8A50472D717443E4}Assets/_SharedData/DetailMask/ST_Dirt_02_Mask1.edds"
+ MaskUVScale_4 0.51
+ UVTransform_4 MatUVTransform "{06726ACF895C53C6}" {
+  TilingU 2.6
+  TilingV 2.6
+ }
+ DetNormal_4 1
+ Roughness_4 1
+ Metalness_4 0
+}
