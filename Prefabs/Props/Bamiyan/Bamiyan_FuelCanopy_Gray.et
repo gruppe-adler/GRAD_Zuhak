@@ -2,12 +2,29 @@ GenericEntity {
  ID "6B81A4C3E93F3502"
  components {
   MeshObject "{6B81A4C3E93F3512}" {
-   Object "{6B81A4C3E93F3112}Assets/Props/Bamiyan/Bamiyan_FuelCanopy_Gray.xob"
+   Object "{C00B06D82840C9D7}Assets/Props/Bamiyan/Bamiyan_FuelCanopy_Gray_Frame.xob"
   }
   RigidBody "{6B81A4C3E93F3522}" {
    LayerPreset "BuildingFireView"
    SimState Collision
    ModelGeometry 1
+  }
+  Hierarchy "{80196E1A8033D347}" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "09631F31D23E57EA"
+   components {
+    MeshObject "{5B3DAE2A3775B6B7}" {
+     Object "{53653BB3EF487C5E}Assets/Props/Bamiyan/Bamiyan_FuelCanopy_Gray_Cloth.xob"
+    }
+    Hierarchy "{35B64A6BEC2CE426}" {
+    }
+    GZ_CanopyWindComponent "{5BEF0B3FDA815B8E}" {
+    }
+   }
+   coords 0 0 0
   }
  }
 }

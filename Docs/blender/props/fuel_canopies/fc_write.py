@@ -1,6 +1,6 @@
 """Scans to layers, materials and metas of the two canopies at the fuel station -> <staging>/engine (same tree as the addon). Names and GUIDs of models, prefabs and tarp materials stay.
   python fc_write.py                                    stage
-  python fc_write.py install textures | materials | models      one step into the addon, in this order; wait for the .edds in between"""
+  python fc_write.py install textures | materials | models | prefabs      one step into the addon, in this order; wait for the .edds in between; prefabs only once GZ_CanopyWindComponent is compiled"""
 import glob, os, re, shutil, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; argv, sys.argv = sys.argv, sys.argv[:1]; sys.path[:0] = [os.path.join(HERE, '..', '..', 'clay_houses')]
 import ch_write as cw; sys.argv = argv
@@ -69,18 +69,55 @@ def stage():
     fabrics(); rope_mask()
     multi('Bamiyan_Canopy_Rope', cw.WOODG, ' MaskMap "%s"\n%s' % (ref(T + 'Bamiyan_CanopyRope_MASK.edds'), uv('GlobalMapsUVTransform', 'rope', (1, 0.0416667))), CORD)
     old = open(os.path.join(WORK, 'before', 'Bamiyan_TarpCanvas_Patch.emat'), encoding='utf-8').read(); old = re.sub(r'\n Color [^\n]+', '\n Color 0.62 0.56 0.45 1', old); old = old if 'SurfaceProperties' in old else old.replace('{\n', '{\n SurfaceProperties "%s"\n' % FABRIC, 1); put(D + 'Bamiyan_TarpCanvas_Patch.emat', re.sub(r'SurfaceProperties "[^"]+"', 'SurfaceProperties "%s"' % FABRIC, old)); meta(D + 'Bamiyan_TarpCanvas_Patch.emat')
+    tarp = lambda k: [('Bamiyan_TarpCanvas_' + k, keep(D + 'Bamiyan_TarpCanvas_%s.emat' % k)), ('Bamiyan_TarpCanvas_Patch', keep(D + 'Bamiyan_TarpCanvas_Patch.emat'))]; metal, rope = ('Bamiyan_Metal', keep(D + 'Bamiyan_Metal.emat')), ('Bamiyan_Well_Rope', keep(D + 'Bamiyan_Canopy_Rope.emat'))
     for k in ('Blue', 'Gray'):
         n = 'Bamiyan_FuelCanopy_' + k; b = os.path.join(WORK, 'build', n, n)
-        if not os.path.exists(b + '.fbx'): continue
+        if not os.path.exists(b + '_Cloth.fbx'): continue
         for m in ('MASK', 'NMO'): Image.fromarray(np.load('%s_%s.npy' % (b, m))).save('%s_%s.tif' % (b, m), compression='tiff_lzw'); cw.texture('%s_%s.tif' % (b, m), T + n + '_' + m, m)
         multi('Bamiyan_TarpCanvas_' + k, FABRIC, ' UVSrcGlobalMaps "UV set 2"\n UVSrcGlobNormal "UV set 2"\n MaskMap "%s"\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.8\n' % (ref(T + n + '_MASK.edds'), ref(T + n + '_NMO.edds')), TARP[k])
-        r0 = cw.ref; cw.ref = lambda p: keep(p) if p.endswith('.xob') else r0(p)
-        cw.xob_meta(P + n + '.xob', n, [('Bamiyan_TarpCanvas_' + k, keep(D + 'Bamiyan_TarpCanvas_%s.emat' % k)), ('Bamiyan_TarpCanvas_Patch', keep(D + 'Bamiyan_TarpCanvas_Patch.emat')), ('Bamiyan_PoplarBark', WOODM), ('Bamiyan_Metal', keep(D + 'Bamiyan_Metal.emat')), ('Bamiyan_Well_Rope', r0(D + 'Bamiyan_Canopy_Rope.emat')), ('Bamiyan_PoplarEnd', ENDM)], [('UTM_%s_Wood' % n, [cw.WOODG]), ('UTM_%s_Cloth' % n, [FABRIC])], 0, False); cw.ref = r0
-        f = os.path.join(EN, P + n + '.xob.meta'); t = open(f, encoding='utf-8').read().replace('   ExportSceneHierarchy 1\n', ''); open(f, 'w', newline='\n', encoding='utf-8').write(t); shutil.copyfile(b + '.fbx', os.path.join(EN, P + n + '.fbx'))
+        cw.xob_meta(P + n + '_Frame.xob', n + '_Frame', [('Bamiyan_PoplarBark', WOODM), metal, rope, ('Bamiyan_PoplarEnd', ENDM)], [('UTM_%s_Wood' % n, [cw.WOODG]), ('UTM_%s_Cloth' % n, [FABRIC])], 0, False); cw.xob_meta(P + n + '_Cloth.xob', n + '_Cloth', tarp(k) + [metal, rope], [], 0, False)
+        for part in ('_Frame', '_Cloth'): f = os.path.join(EN, P + n + part + '.xob.meta'); t = open(f, encoding='utf-8').read().replace('   ExportSceneHierarchy 1\n', '   ExportSkinning 1\n' if part == '_Cloth' else ''); open(f, 'w', newline='\n', encoding='utf-8').write(t); shutil.copyfile(b + part + '.fbx', os.path.join(EN, P + n + part + '.fbx'))
+        put('Prefabs/Props/Bamiyan/%s.et' % n, prefab(k, n))
+
+
+def prefab(k, n):
+    """the prefab keeps its IDs: rigid frame with the colliders, the roof hangs in it as a child that the wind moves"""
+    old = open(os.path.join(WORK, 'before', n + '.et'), encoding='utf-8').read(); i = re.search(r'ID "([0-9A-F]+)"', old).group(1); a, b = re.findall(r'(?:MeshObject|RigidBody) "(\{[0-9A-F]+\})"', old); g = lambda x: '{%s}' % gid(n + x)
+    return """GenericEntity {
+ ID "%s"
+ components {
+  MeshObject "%s" {
+   Object "%s"
+  }
+  RigidBody "%s" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "%s" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "%s"
+   components {
+    MeshObject "%s" {
+     Object "%s"
+    }
+    Hierarchy "%s" {
+    }
+    GZ_CanopyWindComponent "%s" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}
+""" % (i, a, ref(P + n + '_Frame.xob'), b, g('hier'), gid(n + 'cloth'), g('cmesh'), ref(P + n + '_Cloth.xob'), g('chier'), g('wind'))
 
 
 def install(step):
-    pick = dict(textures=('.tif', '.edds.meta'), materials=('.emat', '.emat.meta', '.xob.meta'), models=('.fbx',))[step]
+    pick = dict(textures=('.tif', '.edds.meta'), materials=('.emat', '.emat.meta', '.xob.meta'), models=('.fbx',), prefabs=('.et',))[step]
     for r, _, F in os.walk(EN):
         for f in sorted(F, key=lambda f: not f.endswith('.meta')):      # metas first
             if not f.endswith(pick): continue

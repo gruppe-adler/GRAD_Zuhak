@@ -3,15 +3,31 @@
 With both, they stand as at the fuel station: 3.565 m apart. FC_LOD 0..3, FC_RES, FC_SAMPLES, FC_GROUND 0 = without ground"""
 import bpy, math, os, re, sys
 from mathutils import Matrix, Vector
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(HERE, '..', '..', 'barracks')); import bk_mat
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', 'barracks')]; import bk_mat, fc_wind
 ADDON = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..')); DOCS = os.path.join(os.path.expanduser('~'), 'Documents'); ROOT, WHO, OUT, TAG, SHOTS = sys.argv[sys.argv.index('--') + 1:][:5]; bk_mat.ROOTS = [ROOT, ADDON] + [os.path.join(DOCS, d, 'vanilla') for d in ('Shashpul_barracks', 'Shashpul_wells')]; LOD = os.environ.get('FC_LOD', '0')
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; P = 'Assets/Props/Bamiyan/'
+WIND = eval(os.environ.get('FC_WIND', 'None'))                 # (speed, degrees, phase): the roof as the wind bends it
 for i, k in enumerate(WHO.split(',')):
-    n = 'Bamiyan_FuelCanopy_' + k; old = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=os.path.join(ROOT, P + n + '.fbx'), colors_type='LINEAR'); new = [o for o in bpy.data.objects if o not in old]; asg = dict(re.findall(r'SourceMaterial "([^"]+)"\s+AssignedMaterial "([^"]+)"', open(os.path.join(ROOT, P + n + '.xob.meta'), encoding='utf-8').read()))
-    for o in new:
-        if not o.name.split('.')[0].endswith('LOD' + LOD): bpy.data.objects.remove(o); continue
-        o.data.transform(o.matrix_world); o.matrix_world = Matrix.Translation((3.565 * i, 0, 0)); bk_mat.UV = [u.name for u in o.data.uv_layers]; bk_mat.TINT = o.data.color_attributes[0].name if len(o.data.color_attributes) else None
-        for j, m in enumerate(o.data.materials): m2 = bpy.data.materials.new(m.name + k); bk_mat.build(m2, bk_mat.res(asg[m.name.split('.')[0]])); o.data.materials[j] = m2
+    for part in ('_Frame', '_Cloth'):
+        n = 'Bamiyan_FuelCanopy_' + k + part; old = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=os.path.join(ROOT, P + n + '.fbx'), colors_type='LINEAR'); new = [o for o in bpy.data.objects if o not in old]; asg = dict(re.findall(r'SourceMaterial "([^"]+)"\s+AssignedMaterial "([^"]+)"', open(os.path.join(ROOT, P + n + '.xob.meta'), encoding='utf-8').read())); rest = {}
+        for o in new:
+            if o.type == 'ARMATURE': rest = {b.name: o.matrix_world @ b.head_local for b in o.data.bones}
+        names = [b for b in rest if b != 'root']
+        for o in new:
+            if o.type != 'MESH': continue
+            if not o.name.split('.')[0].endswith('LOD' + LOD): bpy.data.objects.remove(o); continue
+            o.modifiers.clear(); M = o.matrix_world.copy(); o.parent = None; o.data.transform(M); o.matrix_world = Matrix.Translation((3.565 * i, 0, 0)); bk_mat.UV = [u.name for u in o.data.uv_layers]; bk_mat.TINT = o.data.color_attributes[0].name if len(o.data.color_attributes) else None
+            if WIND and rest:
+                sp, dg, ph = WIND; a = math.radians(dg); off = {b: fc_wind.offset(b, x, (rest[b][0], rest[b][2], rest[b][1]), (math.cos(a), math.sin(a)), fc_wind.blow(sp), ph) for x, b in enumerate(names)}; gn = {g.index: g.name for g in o.vertex_groups}; NN = [tuple(c.vector) for c in o.data.corner_normals]; print('largest shift mm', round(1000 * max(math.hypot(*v) for v in off.values()), 1))
+                for v in o.data.vertices:
+                    for g in v.groups:
+                        d = off.get(gn[g.group])
+                        if d: v.co += Vector((d[0], d[2], d[1])) * g.weight
+                o.data.normals_split_custom_set(NN)
+            for j, m in enumerate(o.data.materials): m2 = bpy.data.materials.new(m.name + k); bk_mat.build(m2, bk_mat.res(asg[m.name.split('.')[0]])); o.data.materials[j] = m2
+        for o in new:
+            try: o.type == 'ARMATURE' and bpy.data.objects.remove(o)
+            except ReferenceError: pass
 sc.render.engine = 'CYCLES'
 try:
     pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'HIP'; pr.get_devices()

@@ -1,13 +1,13 @@
 """The two canopies at the fuel station: Bamiyan_FuelCanopy_Blue (synthetic tarpaulin that falls over all four sides) and Bamiyan_FuelCanopy_Gray (cotton canvas, open gables,
 corners drawn to the posts). Poplar poles lashed together; the cloth falls onto them (fc_cloth.py), cords go through its eyelets and round the posts and are pulled tight
 against the real wood (we_rope.py of the wells), guy ropes are clove-hitched to the corner posts and to pegs in the ground.
-  blender --factory-startup -b --python-exit-code 1 --python fc_build.py -- blue|gray      -> <staging>/build/<name>/ (fbx, MASK and NMO as .npy, report)"""
+  blender --factory-startup -b --python-exit-code 1 --python fc_build.py -- blue|gray      -> <staging>/build/<name>/ (two fbx: _Frame = wood, lashings, colliders; _Cloth = roof with bones that the wind moves; MASK and NMO as .npy, report)"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', 'wells')]
 from we_kit import *
 import we_kit
 from we_rope import curve, eased, settle, spaced, tree, tube, unit
-import fc_cloth as fc
+import fc_cloth as fc, fc_rope, fc_wind
 WHICH = sys.argv[sys.argv.index('--') + 1]; BLUE = WHICH == 'blue'; NAME = 'Bamiyan_FuelCanopy_' + ('Blue' if BLUE else 'Gray'); OUT = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_canopies', 'build', NAME); os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); V3 = lambda *a: np.array(a, float); UP = V3(0, 0, 1)
 K = Parts(21 if BLUE else 34); q = K.r; PY = (-2.05, 0.0, 2.05); PX, ZB = 1.55, (2.07 if BLUE else 2.03); ZR = ZB + (0.49 if BLUE else 0.43); poles = []
@@ -41,7 +41,7 @@ for sx, i, s in ([(-1, 0, 1), (1, 2, -1)] if BLUE else [(1, 0, 1), (-1, 2, -1), 
     for f, o in ((0.055, -1), (0.94, 1)): c = u + (v - u) * f; K.nail(c - V3(sx, 0, 0) * 0.0225, V3(-sx, 0, 0), 0.006)
 
 # --- lashings: before the cloth, which lies over them ---
-lashed = lambda *a, **k: K.lash(*a, **k)
+lashed = lambda *a, **k: fc_rope.lash(K, *a, **k)
 for (sx, i), p in posts.items():                               # post, eave pole and tie in one lashing
     c = at(p, 2, ZB); b = at(eaves[sx], 1, p[-1][1]); lashed((c[:3] + b[:3]) / 2 - V3(0, 0, 0.012), UP, [0, 1, 0], r=0.0050, turns=3, tails=(q.uniform(0.06, 0.10), q.uniform(0.09, 0.16)), front=(-sx, 0, 0))
 for i in range(3):
@@ -49,6 +49,22 @@ for i in range(3):
 for (sx, k), X_ in raft.items():
     y1 = X_[-1][1]; e = at(eaves[sx], 1, y1); lashed([e[0], y1, e[2] + e[3] * 0.6], unit(X_[-1][:3] - X_[0][:3]), [0, 1, 0], r=0.0040, turns=1, tails=(q.uniform(0.03, 0.06), q.uniform(0.05, 0.10)), front=(-sx * 0.4, 0, -1))      # the knot sits below, where the hands reach
     if sx == 1: y0 = (X_[0][1] + raft[-1, k][0][1]) / 2; e = at(ridge, 1, y0); lashed([e[0], y0, e[2] + e[3] * 0.6], [1, 0, 0], [0, 1, 0], r=0.0040, turns=1, tails=(0.04, 0.07), front=(0, 0, -1))      # both rafters of a pair and the ridge
+
+def slack():
+    """how taut the lashings are: where rope touches nothing it must run straight. Bend = turn in degrees per centimetre of free rope; knot = gap between knot and wood"""
+    W_ = tree(np.array(K.v), np.array(K.f)); out_ = []
+    for l in K.lines:
+        if 'knot' not in l: continue
+        P = np.asarray(l['P']); r = l['r']; n = len(P); gap = lambda Q: np.array([(lambda h: h[3] if h[0] else 0.2)(W_.find_nearest(Vector(p), 0.2)) for p in Q]) - r; g = gap(P); D = np.linalg.norm(P[:, None] - P[None], axis=2); D[np.abs(np.arange(n)[:, None] - np.arange(n)[None]) < 9] = 1; free = (g > 0.003) & (D.min(1) > 2.6 * r); free[:n // 7] = free[-n // 7:] = False
+        t = P[3:] - P[:-3]; t /= np.linalg.norm(t, axis=1)[:, None]; b = np.degrees(np.arccos((t[3:] * t[:-3]).sum(1).clip(-1, 1))) / (3 * np.linalg.norm(np.diff(P, axis=0), axis=1).mean() * 100); f = free[3:-3][:len(b)]; k = P[np.linalg.norm(P - l['knot'][2], axis=1) < 3.2 * r]; out_.append((round(float(np.median(b[f])), 1) if f.any() else 0.0, round(1000 * float(gap(k).min()), 1) if len(k) else -1, round(float(g[n // 7:-n // 7].max()) * 1000, 1), round(r * 1000, 1), P.mean(0).round(2).tolist()))
+    print('SLACK bend of free rope (degrees/cm), gap under the knot mm, largest gap mm, radius, where'); [print('  ', *x) for x in sorted(out_, reverse=True)]
+
+
+from mathutils import Vector
+if os.environ.get('FC_LASH'):                                  # only wood and lashings: quick look at the knots
+    slack(); r_ = K.rope_mesh(0)
+    for n, v, f, c in (('wood', K.v, K.f, (0.20, 0.12, 0.07)), ('rope', r_[0], r_[1], (0.55, 0.42, 0.25))): me = bpy.data.meshes.new(n); me.from_pydata([list(map(float, x)) for x in v], [], [list(map(int, x)) for x in f]); m = bpy.data.materials.new(n); m.use_nodes = True; next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (*c, 1); me.materials.append(m); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); bpy.context.scene.collection.objects.link(bpy.data.objects.new(n, me))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'lash.blend')); sys.exit(0)
 
 # --- the cloth -----------------------------------------------------------------------------------------------------------------------------------------------------------
 WD, LN = (4.14, 5.04) if BLUE else (4.08, 4.70); E = 0.036; HX, HY = WD / 2 - E, LN / 2 - E; low = ZB - 0.195; ties_ = []; pins = []
@@ -92,8 +108,9 @@ print('threads', (np.linalg.norm(np.diff(X, axis=1), axis=2).max() / 0.04).round
 if os.environ.get('FC_CLOTH'): sys.exit(0)
 grid = lambda A, u: fc.finer(U, A, np.clip(np.asarray(u, float), [-WD / 2, -LN / 2], [WD / 2 - 1e-6, LN / 2 - 1e-6]).reshape(1, -1, 2))[0]; surf = lambda u: grid(X, u); face = lambda u: (lambda n: n / np.linalg.norm(n, axis=1)[:, None])(grid(N, u))
 
+EY = []
 # eyelets along the hem: brass rings pressed into the cloth; those at the posts are tied, a few others have a bit of old cord left
-def eyelet(f, r=0.0105): g, n = surf([f])[0], face([f])[0]; K.lathe(g, n, [(r - 0.001, -0.0030), (r + 0.004, -0.0046), (r + 0.0095, -0.0022), (r + 0.0095, 0.0022), (r + 0.004, 0.0046), (r - 0.001, 0.0030), (r - 0.001, -0.0030)], 10, IRON, 'iron', 0.3); return g, n
+def eyelet(f, r=0.0105): g, n = surf([f])[0], face([f])[0]; EY.append(g); K.lathe(g, n, [(r - 0.001, -0.0030), (r + 0.004, -0.0046), (r + 0.0095, -0.0022), (r + 0.0095, 0.0022), (r + 0.004, 0.0046), (r - 0.001, 0.0030), (r - 0.001, -0.0030)], 10, IRON, 'iron', 0.3); return g, n
 
 
 loose = [(sx * HX, y) for sx in (-1, 1) for y in ((-HY, -1.03, 1.03, HY) if BLUE else (-1.55, -0.78, 0.78, 1.55))] + [(x, s * HY) for s in (-1, 1) for x in (-1.03, 0.0, 1.03)]
@@ -103,11 +120,13 @@ for f, sx, i in ties_:                                         # cord: from the 
     g, n = eyelet(f); n = n if n @ V3(sx, 0, 0) > 0 else -n; c = at(posts[sx, i], 2, g[2]); d = unit((g - c[:3]) * (1, 1, 0)); p = np.cross(UP, d); r = RC; D = np.linalg.norm((g - c[:3])[:2]); R = c[3] + 1.6 * r; ring = lambda a, z: c[:3] + (d * math.cos(a) + p * math.sin(a)) * R + V3(0, 0, z)
     e = surf([(f[0] + math.copysign(E * 0.93, f[0]), f[1])])[0]; L = [ring(a, 0.004) for a in np.linspace(2.75, 1.35, 7)] + [g - n * 0.016 + p * 0.004, g - n * 0.006, g + n * 0.007, g + n * 0.011 + (e - g) * 0.45, e + n * 0.008 + (e - g) * 0.12, e - n * 0.010 + (e - g) * 0.10 - d * 0.004] + [ring(a, -0.010) for a in np.linspace(-1.35, -2.75, 7)]
     bead = curve(surf(np.c_[np.full(9, f[0] + math.copysign(E * 0.93, f[0])), f[1] + np.linspace(-0.05, 0.05, 9) if abs(f[1]) < HY - 0.05 else np.clip(f[1] + np.linspace(-0.08, 0.08, 9), -LN / 2, LN / 2)]), 0.004); L = curve(L, r); V, F, _, _ = tube(bead, 0.0022, 6, 0.0003); lo, hi = L.min(0) - 0.05, L.max(0) + 0.05; Fa = np.r_[np.array(K.f), F + len(K.v)]; wood = tree(np.r_[np.array(K.v), V], Fa, L)
-    k = c[:3] - d * (c[3] + 2.9 * r) + V3(0, 0, -0.003); Y = K.knotted(L, k, p, UP, -d, r, (q.uniform(0.05, 0.09), q.uniform(0.08, 0.15)), wood, K.done(L), 420, seed=q.randint(999)); report.append(round(float(np.linalg.norm(Y - g, axis=1).min()) * 1000, 1))
+    for h_, n_ in ((2.2, 200), (1.4, 160)): L = settle([L], r, wood, steps=n_, T=0.9, stiff=0.03, mu=0.05, h=h_, hold=1, still=K.done(L))[0]      # first pulled taut, its ends held on the wood
+    L = spaced(L, r); k = c[:3] - d * (c[3] + 2.45 * r) + V3(0, 0, -0.003); Y = K.knotted(L, k, p, UP, -d, r, (q.uniform(0.05, 0.09), q.uniform(0.08, 0.15)), wood, K.done(L), 420, seed=q.randint(999)); report.append(round(float(np.linalg.norm(Y - g, axis=1).min()) * 1000, 1))
 print('cords pass the middle of their eyelets at mm', report)
 for m, f in enumerate(loose):
-    g, n = eyelet(f)
+    g, n = eyelet(f); first = len(K.lines)
     if m % 3 == 1: S = K.solid(np.array([g - 0.3, g + 0.3])); a = K.tail(np.array([g - n * 0.004, g + n * 0.002, g + n * 0.008]), 0.0030, S, None, q.randint(999)) if False else None; L1 = q.uniform(0.07, 0.17); P1 = spaced([g - n * 0.003, g + n * (L1)], 0.003); P2 = spaced([g + n * 0.003, g - n * (0.20 - L1 * 0.6)], 0.003); A1, A2 = K.tail(P1, 0.0030, S, None, q.randint(999)), K.tail(P2, 0.0030, S, None, q.randint(999)); K.lay(eased(np.r_[A2[::-1][:-2], A1[2:]], 0.003, 1), 0.0030)
+    for l in K.lines[first:]: l['on'] = g                      # moves with its eyelet
 
 # guy ropes: round turns and a clove hitch on the corner post, the same on a peg driven in at a slant
 RG = 0.0055
@@ -123,7 +142,7 @@ def patch(c, a, sz):
     nx, ny = 9, 7; u, v = np.meshgrid(np.linspace(-0.5, 0.5, nx), np.linspace(-0.5, 0.5, ny)); wob = 0.012 * noise(np.c_[u.ravel(), v.ravel(), 0 * u.ravel()] * 1.0 + c[0], 0.35, 7).reshape(u.shape); lu, lv = u * sz[0] * (1 + wob * 2), v * sz[1] * (1 - wob * 2); R = lambda x, y: np.stack([c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a)], -1); W_ = R(lu, lv); P, n = surf(W_.reshape(-1, 2)), face(W_.reshape(-1, 2)); edge = (np.abs(u) > 0.49) | (np.abs(v) > 0.49); P = P + n * np.where(edge, 0.0030, 0.0052).ravel()[:, None]; I = np.arange(nx * ny).reshape(ny, nx); F = np.concatenate([np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:]], -1).reshape(-1, 3), np.stack([I[:-1, :-1], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 3)]); uv = np.stack([lu, lv], -1).reshape(-1, 2) * 1.0 + q.uniform(0, 1, 2); sheets.append((P, F, uv, n))
     per = [(x, y) for x, y in zip(np.linspace(-0.5, 0.5, int(sz[0] / 0.026)), np.full(99, -0.5))] + [(0.5, y) for y in np.linspace(-0.5, 0.5, int(sz[1] / 0.026))[1:]] + [(x, 0.5) for x in np.linspace(0.5, -0.5, int(sz[0] / 0.026))[1:]] + [(-0.5, y) for y in np.linspace(0.5, -0.5, int(sz[1] / 0.026))[1:-1]]
     for x, y in per:                                           # overcast stitches, by hand: never quite the same
-        i_, o_ = V3(x * sz[0], y * sz[1], 0), unit(V3(0 if abs(y) == 0.5 and abs(x) < 0.5 else x, 0 if abs(x) == 0.5 and abs(y) < 0.5 else y, 0)); sk = V3(-o_[1], o_[0], 0) * q.uniform(0.002, 0.008); a_, b_ = i_ - o_ * q.uniform(0.010, 0.015), i_ + o_ * q.uniform(0.004, 0.008) + sk; w = R(np.array([a_[0], (a_ + b_)[0] / 2, b_[0]]), np.array([a_[1], (a_ + b_)[1] / 2, b_[1]])); p, n = surf(w), face(w); K.lay(p + n * np.array([[0.0050], [0.0062], [0.0008]]), 0.0013, cap=(False, False), sides=(3, 3, 0, 0)); K.lines[-1]['fibre'] = True
+        i_, o_ = V3(x * sz[0], y * sz[1], 0), unit(V3(0 if abs(y) == 0.5 and abs(x) < 0.5 else x, 0 if abs(x) == 0.5 and abs(y) < 0.5 else y, 0)); sk = V3(-o_[1], o_[0], 0) * q.uniform(0.002, 0.008); a_, b_ = i_ - o_ * q.uniform(0.010, 0.015), i_ + o_ * q.uniform(0.004, 0.008) + sk; w = R(np.array([a_[0], (a_ + b_)[0] / 2, b_[0]]), np.array([a_[1], (a_ + b_)[1] / 2, b_[1]])); p, n = surf(w), face(w); K.lay(p + n * np.array([[0.0050], [0.0062], [0.0008]]), 0.0013, cap=(False, False), sides=(3, 3, 0, 0)); K.lines[-1].update(fibre=True, on='cloth')
 
 
 [patch(*s) for s in spots]
@@ -159,15 +178,61 @@ SL = ['Bamiyan_TarpCanvas_' + ('Blue' if BLUE else 'Gray'), 'Bamiyan_TarpCanvas_
 for l_ in K.lines:                                             # lashings and cords: thin, so rounder than six sides nobody can tell; gone at the last LOD
     if not l_['sides'] and l_['r'] < 0.0055 and l_['mat'] == ROPE: l_.update(sides=(6, 4, 3, 0), stray=2.6)
 print('ropes', [len(K.rope_mesh(i)[1]) for i in range(4)], K.costs())
-for i, n in enumerate((6400, 2600, 900, 260)):
-    S = Sheets(); V, F, uv, nn = cloth(n); V = clear(V, F, nn, 0.0024) if i < 3 else V; far = (V, F) if i == 2 else far; b = np.minimum(WD / 2 - np.abs(uv[:, 0]), LN / 2 - np.abs(uv[:, 1])); t = (0.0010 + 0.0014 * ss(0.040, 0.030, b))[:, None]; m = len(V); T = SL[0]
 
-    def add(P, F_, u, w_, N_, slot): S.v.append(P); S.f.append(F_ + S.k); S.u.append(u); S.w.append(w_); S.n.append(N_); S.m.append(np.full(len(F_), slot)); S.k += len(P)
-    u1 = uv; add(V + nn * t, F, u1[F], to(uv)[F], nn[F], T); B = F[:, ::-1]; add(V - nn * t, B, u1[B], to(uv, 1)[B], -nn[B], T)
+
+# --- bones: each moves one free piece of cloth. The weights end at every pole, cord and lashing, so what is tied stays tied ---
+ya = {sx: [raft[sx, k][np.argsort(np.abs(raft[sx, k][:, 0]))] for k in range(5)] for sx in (-1, 1)}; BONES = ['root']; LO, HI = {}, {}
+bumpf = lambda t: ss(0.06, 0.5, t) * ss(0.94, 0.5, t)
+
+
+def weights(P):
+    """how much each bone moves the points P"""
+    P = np.asarray(P, float); W = {}
+    for sx, h in ((-1, 'L'), (1, 'R')):
+        E_ = eaves[sx][np.argsort(eaves[sx][:, 1])]; ex, ez, er = (np.interp(P[:, 1], E_[:, 1], E_[:, k]) for k in (0, 2, 3)); ax, ex = P[:, 0] * sx, np.abs(ex); pp = (ax - 0.045) / (ex - er - 0.01 - 0.045); on = (ax > 0) & (pp > 0) & (pp < 1); Y = [np.interp(ax, np.abs(R[:, 0]), R[:, 1]) for R in ya[sx]]; low_ = ss(0.30, 0.70, pp)
+        for k in range(4): q_ = (P[:, 1] - Y[k]) / (Y[k + 1] - Y[k]); w_ = np.where(on & (q_ > 0) & (q_ < 1), bumpf(pp) * bumpf(q_), 0); W['panel_%s%da' % (h, k)] = w_ * (1 - low_); W['panel_%s%db' % (h, k)] = w_ * low_
+        for k, e, sg in ((0, 'F', -1), (4, 'B', 1)): W['gable_%s%s' % (h, e)] = np.where(on, bumpf(pp) * ss(0.055, 0.26, (P[:, 1] - Y[k]) * sg), 0)
+        hang_ = np.where(ax > ex, ss(ez + er * 0.6, ez - 0.17, P[:, 2]), 0); T_ = sorted(f[1] for f, s_, _ in ties_ if s_ == sx)
+        for k, (a, b_) in enumerate(zip(T_, T_[1:])): q_ = (P[:, 1] - a) / (b_ - a); W['flap_%s%d' % (h, k)] = np.where((q_ > 0) & (q_ < 1), hang_ * bumpf(q_), 0)
+        if T_[-1] < HY - 0.1: W['corner_%sF' % h], W['corner_%sB' % h] = hang_ * ss(0.05, 0.40, T_[0] - P[:, 1]), hang_ * ss(0.05, 0.40, P[:, 1] - T_[-1])
+    return W
+
+
+w0 = weights(X.reshape(-1, 3)); BONES += [n for n in w0 if w0[n].max() > 0.2]; REST = {n: (X.reshape(-1, 3) * (w0[n] ** 2)[:, None]).sum(0) / (w0[n] ** 2).sum() for n in BONES[1:]}; print('bones', len(BONES), {n: round(float(w0[n].max()), 2) for n in BONES[1:]})
+wmat = lambda P: np.stack([weights(P)[n] for n in BONES[1:]], 1)
+RL = [l for l in K.lines if 'on' in l]; FL = [l for l in K.lines if 'on' not in l]
+
+
+def ropes(L, i):
+    keep_ = K.lines; K.lines = L; o = K.rope_mesh(i); K.lines = keep_; return o
+
+
+def split(a):
+    """wood arrays -> frame, and the eyelets that belong to the cloth"""
+    c = a[0][a[1]].mean(1); e = (np.linalg.norm(c[:, None] - np.array(EY)[None], axis=2).min(1) < 0.030) & (a[3] == IRON)
+    def part(k): used, F_ = np.unique(a[1][k], return_inverse=True); return a[0][used], F_.reshape(-1, 3), a[2][k], a[3][k], a[4][k]
+    return part(~e), part(e)
+
+
+def joined(P):
+    k = np.cumsum([0] + [len(p[0]) for p in P]); return tuple(np.concatenate([p[c] + (k[i] if c == 1 else 0) for i, p in enumerate(P)]) for c in range(5))
+
+
+def plain(a): return (a[0], a[1], a[2], np.full((len(a[1]), 3, 2), 0.998), a[4], [we_kit.WSLOT[int(m)] for m in a[3]])
+
+
+frames, roofs, TOP = [], [], []
+for i, n in enumerate((6400, 2600, 900, 260)):
+    S = Sheets(); SW = []; V, F, uv, nn = cloth(n); V = clear(V, F, nn, 0.0024) if i < 3 else V; far = (V, F) if i == 2 else far; b = np.minimum(WD / 2 - np.abs(uv[:, 0]), LN / 2 - np.abs(uv[:, 1])); t = (0.0010 + 0.0014 * ss(0.040, 0.030, b))[:, None]; m = len(V); T = SL[0]
+
+    def add(P, F_, u, w_, N_, slot, on=None): S.v.append(P); S.f.append(F_ + S.k); S.u.append(u); S.w.append(w_); S.n.append(N_); S.m.append(np.full(len(F_), slot)); S.k += len(P); SW.append(wmat(P if on is None else on))
+    u1 = uv; add(V + nn * t, F, u1[F], to(uv)[F], nn[F], T, V); B = F[:, ::-1]; add(V - nn * t, B, u1[B], to(uv, 1)[B], -nn[B], T, V)
     e = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1); D = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]; _, inv, cnt = np.unique(e, axis=0, return_inverse=True, return_counts=True); D = D[cnt[inv.ravel()] == 1]
-    if i < 3: P = np.r_[V + nn * t, V - nn * t]; Q = np.r_[np.c_[D[:, 1], D[:, 0], D[:, 0] + m], np.c_[D[:, 1], D[:, 0] + m, D[:, 1] + m]]; uu = np.r_[uv, uv + 0.003]; fn = np.cross(P[Q[:, 1]] - P[Q[:, 0]], P[Q[:, 2]] - P[Q[:, 0]]); fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]; add(P, Q, uu[Q], to(np.r_[uv, uv])[Q], np.repeat(fn[:, None], 3, 1), T)
+    if i < 3: P = np.r_[V + nn * t, V - nn * t]; Q = np.r_[np.c_[D[:, 1], D[:, 0], D[:, 0] + m], np.c_[D[:, 1], D[:, 0] + m, D[:, 1] + m]]; uu = np.r_[uv, uv + 0.003]; fn = np.cross(P[Q[:, 1]] - P[Q[:, 0]], P[Q[:, 2]] - P[Q[:, 0]]); fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]; add(P, Q, uu[Q], to(np.r_[uv, uv])[Q], np.repeat(fn[:, None], 3, 1), T, np.r_[V, V])
     for P, F_, u, n_ in sheets: add(P, F_, u[F_], np.full((len(F_), 3, 2), 0.998), n_[F_], SL[1])
-    r = K.rope_mesh(i); a = LV[i]; lods.append((S, tuple(np.concatenate([x, y + (len(a[0]) if k == 1 else 0)]) for k, (x, y) in enumerate(zip(a[:5], r)))))
+    fr, ey = split(LV[i]); q_ = [p for p in [ropes([l], i) if l['sides'] is None or l['sides'][i] else None for l in RL] if p is not None]; on_ = [np.repeat(np.asarray(l['on'])[None], len(p[0]), 0) if not isinstance(l['on'], str) else p[0] for l, p in zip([l for l in RL if l['sides'] is None or l['sides'][i]], q_)]
+    G = [S.v, S.f, S.u, S.w, S.n]; TOP.append(len(S.f[0])); base = tuple(np.concatenate(g) for g in G); names_ = [str(x) for m_ in S.m for x in m_]; more = joined([ey] + q_) if q_ else ey; pm = plain(more); k0 = len(base[0]); roofs.append((np.r_[base[0], pm[0]], np.r_[base[1], pm[1] + k0], np.r_[base[2], pm[2]], np.r_[base[3], pm[3]], np.r_[base[4], pm[4]], names_ + pm[5], np.concatenate(SW + [wmat(ey[0])] + [wmat(o) for o in on_])))
+    fl = [l for l in FL if l['sides'] is None or l['sides'][i]]; frames.append(plain(joined([fr, ropes(fl, i)]) if fl else fr))
 
 
 # --- wear: masks and relief on the flat sheet ------------------------------------------------------------------------------------------------------------------------------
@@ -203,11 +268,31 @@ def tint(slots, C):
     n = noise(P, 0.13, 62), noise(P, 0.045, 63); c[rope] = 1 - (0.34 * ss(-0.25, 0.45, n[0] + 0.5 * n[1]))[rope][:, None] * (0.85, 1.0, 1.10); c[rope] *= 1 - (0.55 * lowk)[rope][:, None] * (0.75, 0.95, 1.15); c[wood_] *= 1 - (0.42 * lowk)[wood_][:, None] * (0.65, 0.95, 1.25); return c.reshape(C.shape[0], 3, 3).clip(0, 1)
 
 
-def export_(cols):
-    """like we_kit.export, but the colour of a corner is a colour, not one value"""
-    keep = np.ones_like; real = bpy.types.Mesh; t = {}; rep = we_kit.export(NAME, OUT, lods, SL, cols, (), lambda s, C: (t.setdefault('c', []).append(tint(s, C)), np.ones(C.shape[:2]))[1]); i = 0
-    for o in [o for o in bpy.data.objects if o.name.startswith(NAME + '_LOD')]: k = int(o.name[-1]); c = np.ones((len(t['c'][k]), 3, 4), np.float32); c[..., :3] = t['c'][k]; o.data.color_attributes['Col'].data.foreach_set('color', c.ravel())
-    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, NAME + '.fbx'), use_selection=True, object_types={'MESH', 'EMPTY'}, use_mesh_modifiers=True, mesh_smooth_type='EDGE', add_leaf_bones=False, bake_anim=False, path_mode='STRIP', colors_type='LINEAR'); return rep
+def out(name, lods, slots, colliders=(), bones=()):
+    """one FBX: LODs with two UV sets and a vertex colour, colliders, and bones if the wind is to move it"""
+    mats = {n: bpy.data.materials.get(n) or bpy.data.materials.new(n) for n in slots + [c[3] for c in colliders]}; link = bpy.context.scene.collection.objects.link; obs, rep, arm = [], [], None
+    if bones:
+        a = bpy.data.armatures.new(name + '_Armature'); arm = bpy.data.objects.new('Armature', a); link(arm); bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT'); root = a.edit_bones.new('root'); root.head, root.tail = (0, 0, 2.0), (0, 0, 2.2)
+        for n in bones: b_ = a.edit_bones.new(n); b_.head = REST[n]; b_.tail = REST[n] + V3(0, 0, 0.12); b_.parent = root
+        bpy.ops.object.mode_set(mode='OBJECT'); obs.append(arm)
+    for i, (V, F, U1, U2, N_, sl, *W) in enumerate(lods):
+        used = np.unique(F); r = -np.ones(len(V), int); r[used] = np.arange(len(used)); me = bpy.data.meshes.new(name); me.from_pydata(V[used].tolist(), [], r[F].tolist()); [me.materials.append(mats[n]) for n in slots]; sl = np.array(sl); me.polygons.foreach_set('material_index', np.array([slots.index(x) for x in sl], np.int32))
+        for n, a in (('Float2', U1), ('Atlas', U2)): me.uv_layers.new(name=n).data.foreach_set('uv', a.astype(np.float32).ravel())
+        c = np.ones((len(F), 3, 4), np.float32); c[..., :3] = tint(sl, V[F]); me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', c.ravel()); me.uv_layers.active = me.uv_layers[0]; me.uv_layers[0].active_render = True; me.polygons.foreach_set('use_smooth', np.ones(len(F), bool)); me.update(); me.normals_split_custom_set(N_.reshape(-1, 3).tolist())
+        o = bpy.data.objects.new('%s_LOD%d' % (name, i), me); link(o); obs.append(o); rep.append({n: int((sl == n).sum()) for n in slots} | {'all': len(F)})
+        if bones:
+            w = W[0][used].clip(0, 1); w = np.where(w < np.sort(w, 1)[:, -3:-2], 0, w); w = np.where(w < 0.004, 0, w); w /= np.maximum(w.sum(1), 1)[:, None]; full = np.c_[1 - w.sum(1), w]      # at most three bones and the root
+            for k, n in enumerate(['root'] + list(bones)): g = o.vertex_groups.new(name=n); [g.add([int(v)], float(full[v, k]), 'REPLACE') for v in np.flatnonzero(full[:, k] > 0)]
+            o.parent = arm; o.modifiers.new('Armature', 'ARMATURE').object = arm
+    for n, V, F, m in colliders: used = np.unique(F); r = -np.ones(len(V), int); r[used] = np.arange(len(used)); me = bpy.data.meshes.new(n); me.from_pydata(np.array(V)[used].tolist(), [], r[np.array(F)].tolist()); me.materials.append(mats[m]); o = bpy.data.objects.new(n, me); link(o); obs.append(o)
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in obs]; bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, name + '.fbx'), use_selection=True, object_types={'MESH', 'ARMATURE'} if bones else {'MESH'}, use_mesh_modifiers=False, mesh_smooth_type='EDGE', add_leaf_bones=False, bake_anim=False, path_mode='STRIP', colors_type='LINEAR'); print('OUT', name, [x['all'] for x in rep], rep[0]); return rep
 
 
-rep = export_([('UTM_%s_Wood' % NAME, np.array(K.cv), np.array(K.cf), SL[2]), ('UTM_%s_Cloth' % NAME, far[0], far[1], SL[0])]); json.dump(rep, open(os.path.join(OUT, 'report.json'), 'w'), indent=1); P0 = lods[0][0]; print('LODS', [r['all'] for r in rep], rep[0], 'colliders', len(K.cf), len(far[1]))
+def storm():
+    """what fc_storm.py needs to see whether wood or rope comes through the roof when it moves"""
+    P = np.concatenate([spaced(l['P'], 0.006) for l in FL]); R_ = np.concatenate([np.full(len(spaced(l['P'], 0.006)), l['r']) for l in FL]); sk = skin(0.02); P = np.r_[P, sk]; R_ = np.r_[R_, np.zeros(len(sk))]; hi = P[:, 2] > ZB - 0.25; np.savez_compressed(os.path.join(OUT, 'storm.npz'), P=P[hi], R=R_[hi], names=np.array(BONES[1:]), rest=np.array([REST[n] for n in BONES[1:]]), **{'%s%d' % (k, i): v for i in range(3) for k, v in (('V', roofs[i][0]), ('F', roofs[i][1][:TOP[i]]), ('W', roofs[i][6]))})
+
+
+SF, SC_ = [SL[2], SL[3], SL[4], SL[5]], [SL[0], SL[1], SL[3], SL[4]]
+rep = {'frame': out(NAME + '_Frame', frames, SF, [('UTM_%s_Wood' % NAME, np.array(K.cv), np.array(K.cf), SL[2]), ('UTM_%s_Cloth' % NAME, far[0], far[1], SL[0])]), 'cloth': out(NAME + '_Cloth', roofs, SC_, (), BONES[1:]), 'bones': {n: REST[n].round(3).tolist() for n in BONES[1:]}}; json.dump(rep, open(os.path.join(OUT, 'report.json'), 'w'), indent=1); storm()
