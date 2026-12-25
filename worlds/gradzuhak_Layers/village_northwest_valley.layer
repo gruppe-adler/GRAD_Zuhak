@@ -7,6 +7,44 @@ $grp GenericEntity {
   coords 448.783 -31.334 535.03
   angles 0 -11.082 0
  }
+ {
+  coords 333.664 -29.578 428.759
+ }
+}
+$grp ParticleEffectEntity {
+ {
+  coords 632.48 -34.923 845.23
+  EffectPath "{C4F51BB9618A535D}Particles/Enviroment/Water/GZ_CurrentSplashSmall.ptc"
+ }
+ {
+  coords 632.769 -34.547 845.61
+  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
+ }
+ {
+  coords 632.485 -31.186 844.793
+  angles 0 68.026 0
+  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
+ }
+ {
+  coords 632.292 -31.186 845.927
+  angles 0 68.026 0
+  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
+ }
+ {
+  coords 632.867 -31.186 844.501
+  angles 0 68.026 0
+  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
+ }
+ {
+  coords 632.429 -31.186 845.904
+  angles 0 68.026 0
+  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
+ }
+ {
+  coords 633.332 -34.043 845.161
+  angles 0 -100.69 0
+  EffectPath "{C4F51BB9618A535D}Particles/Enviroment/Water/GZ_CurrentSplashSmall.ptc"
+ }
 }
 $grp PolylineShapeEntity {
  {
@@ -28442,6 +28480,9 @@ GenericEntity : "{21D8B083C93DA5E7}Prefabs/Structures/Irrigation/Canal/GZ_Canal_
  coords 6.358 -28.411 396.708
  angles 0.222 -164.934 0
 }
+ParticleEffectEntity : "{21DF3F9831E89E73}Prefabs/Particles/Insects/Flies.et" {
+ coords 409.465 -27.901 428.169
+}
 Tree : "{23C0BE9D80929DBD}Prefabs/Vegetation/Bush/b_salix_cinerea_1w.et" {
  coords 526.693 0 539.263
 }
@@ -28765,6 +28806,10 @@ $grp GenericEntity : "{509EA7F1A0D8D214}Prefabs/Structures/Irrigation/Canal/GZ_C
   angles -2.74 -49.99 0
  }
 }
+GenericEntity : "{53BAFE3791F07CE3}Prefabs/Structures/TerraceHouses/TerraceVillage_Sample.et" {
+ coords 365.469 -21.488 424.279
+ angles 0 162.436 0
+}
 $grp GenericEntity : "{56E134469888A157}Prefabs/Structures/DirtWall_01/DirtWall_01_XSB.et" {
  {
   coords 461.706 -30.91 530.216
@@ -28782,9 +28827,14 @@ $grp GenericEntity : "{56E134469888A157}Prefabs/Structures/DirtWall_01/DirtWall_
 SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
  coords 971.011 51.018 234.681
 }
-GenericEntity : "{5CC0B163A663C5F9}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Canopy.et" {
- coords 452.012 -31.144 530.894
- angles 0 35.523 0
+$grp GenericEntity : "{5CC0B163A663C5F9}Prefabs/Props/Bamiyan/Bamiyan_Chaikhana_Canopy.et" {
+ {
+  coords 452.012 -31.144 530.894
+  angles 0 35.523 0
+ }
+ {
+  coords 334.263 -29.4 423.853
+ }
 }
 $grp GenericEntity : "{63DAC42790E54358}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_Curve_5_R.et" {
  {
@@ -30672,6 +30722,10 @@ $grp GenericEntity : "{8419D92090DDFBE7}Prefabs/Structures/DirtWall_01/DirtWall_
 Tree : "{84D41925E6153AAF}Prefabs/Vegetation/Vegetables/PumpkinCrop_01.et" {
  coords 465.802 -0.066 518.198
 }
+Building : "{8594269CEBBD1590}Prefabs/Structures/ClayCompounds/ClayCompound_01_Tunnel.et" {
+ coords 409.225 -28.221 421.127
+ angles 0 -32.022 0
+}
 Building : "{85BBED6240C3A913}Prefabs/Tunnels/Karez/K_Shaft.et" {
  coords 369.016 -19.418 322.725
  angles 0 145.706 0
@@ -31786,6 +31840,10 @@ $grp GenericEntity : "{8D8F408D7E969AA7}Prefabs/Structures/Irrigation/Canal/GZ_C
   angles -1.466 -19.931 0
  }
 }
+Building : "{920599284BC864F4}Prefabs/Structures/ClayCompounds/ClayCompound_01.et" {
+ coords 397.028 -28.566 437.557
+ angles 0 60.531 0
+}
 $grp GenericEntity : "{9250C2C8B8C04AF5}Prefabs/Structures/Irrigation/Canal/GZ_Canal_L_Curve_10_L.et" {
  {
   coords 398.942 -30.403 484.439
@@ -32316,6 +32374,10 @@ $grp GenericEntity : "{9EEEB946B29593E9}Prefabs/Structures/DirtWall_01/DirtWall_
   coords 414.121 -31.191 540.431
   angles 0 55 0
  }
+}
+Building : "{9FD5C54FC95268C8}Prefabs/Structures/ClayCompounds/ClayCompound_04.et" {
+ coords 375.79 -29.58 440.685
+ angles 0 56.759 0
 }
 SCR_DestructibleBuildingEntity : "{A47428CD4AAD8A76}Prefabs/Structures/Bulding/HouseK/House_K_7_EP1_Full_Green.et.et" {
  coords 990.619 51.67 226.818
@@ -32859,6 +32921,9 @@ $grp SCR_DestructibleBuildingEntity : "{E37664A99BA0A360}Prefabs/Structures/Buld
 GenericEntity : "{E537DCDB9B3F2278}Prefabs/Props/Agriculture/Farm/HayPile_01.et" {
  coords 508.615 -29.541 514.285
  angles -3.846 0 0
+}
+GenericEntity : "{E71A9C30B42F5840}Prefabs/Props/Bamiyan/Bamiyan_Well_Pulley_01.et" {
+ coords 334.585 -29.556 427.326
 }
 GenericEntity : "{F30189BE3244B0F1}Prefabs/Structures/Irrigation/Canal/GZ_Canal_M_CarBridge.et" {
  components {
@@ -37904,6 +37969,16 @@ $grp GenericEntity : "{FCE7B95F2FF803B1}Prefabs/Structures/Irrigation/Canal/GZ_C
  {
   coords 147.347 -29.135 464.681
   angles 0.711 45.057 0
+ }
+}
+Building : "{FE5445EFF59E61B8}Prefabs/Structures/ClayCompounds/ClayCompound_Latrine.et" {
+ coords 409.285 -28.137 428.691
+ {
+  GenericEntity {
+   ID "6DAEDE2939D7B940"
+   coords 0.1 0.085 -0.06
+   scale 1.481
+  }
  }
 }
 Building : "{FFCF393DEEB6BDDB}Prefabs/Tunnels/Karez/Karez_ShaftCollar.et" {
