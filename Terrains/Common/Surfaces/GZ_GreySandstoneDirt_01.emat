@@ -1,7 +1,22 @@
-TerrainMaterial : "{A32410815EBEA300}Terrains/Common/Surfaces/DirtTakistan_Dark.emat" {
- Color 1 0.817 0.761 1
+TerrainMaterial {
+ Color 0.25 0.20 0.18 1
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ BCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NHOMap "{673E42D25E21105F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NHO.edds"
+ ScaleUV 2.4
+ ParallaxScale 0.02
  SatMapBlend 0
- PlantMat "{028436859D6FC4D3}Assets/Clutter/Procedural/Takistan_Grass.emat"
- DebugColor 0.202 0.193 0.168 1
- MiddleColor 0.171 0.143 0.134 1
+ DetailMaxDistance 150
+ DetailBlendDistance 150
+ ClutterConfig "{E3F4E9B5238C950F}Configs/Clutter/Sets/c_set_Dirt_01_grey.conf"
+ DebugColor 0.32 0.27 0.25 1
+ MiddleColor 1 1 1 1
+ BCRMiddleMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NHOMiddleMap "{673E42D25E21105F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NHO.edds"
+ MiddleScaleUV 40
+ MiddleBCRBlend 0.22
+ WetnessScale 0.8
+ WaterAccumDetail 0.8
+ WaterAccumMiddle 1.4
+ WetnessFadeSize 250
 }

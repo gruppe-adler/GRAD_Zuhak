@@ -2,7 +2,7 @@
 
 This document tracks the provenance and license of every texture set shipped in or referenced by **GRAD Zuhak** (`Shashpul`). Sets from external PBR libraries are re-packed into Enfusion's channel layout (`BCR` = sRGB base colour + roughness in alpha; `NMO` = DirectX normal X/Y + metalness + ambient occlusion) and are frequently colour-graded, tiled, or baked onto custom geometry in Blender.
 
-Status as of **2026-12-25**.
+Status as of **2026-12-26**.
 
 ---
 
@@ -30,6 +30,7 @@ Status as of **2026-12-25**.
 | **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_SandstonePale_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandstonePaleCream_BCR` | `worn_rock_natural_01` |
 | **Cliffs & Terrain Surfaces** (`Prefabs/Rocks/Cliffs/_Layers`, `Terrains/Common/Surfaces`) | `CliffLayer_Sand_{BCR,NMO,NHO,T_BCR,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_SandCream_BCR` | `sandy_gravel_02` |
 | **Terrain Surface** (`Terrains/Common/Surfaces/Data`) | `GZ_TanSandstoneDirt_{BCR,NHO}` (4K sandstone-tinted recolour; BCR.A = roughness; NHO = DirectX normal) | `dry_mud_field_001` |
+| **Terrain Surface** (`Terrains/Common/Surfaces/Data`) | `GZ_TanSandstoneSand_{BCR,NHO}` (4 m tile, three scans mixed and recoloured; NHO.B = height, NHO.A = occlusion) | `dirt_floor`, `gravelly_sand`, `dry_mud_field_001` |
 | **Cliffs** (`Prefabs/Rocks/Cliffs/_Layers`) | `CliffLayer_Scree_{BCR,NMO,RAW_BCR,RAW_NMO,DETAIL_MASK}`, `CliffLayer_ScreeCream_BCR`, `CliffLayer_ScreeWarm_BCR` | `red_laterite_soil_stones` |
 | **Rock Debris** (`Prefabs/Rocks/Debris/_Layers`) | `RockLayer_Rock05_{BCR,NMO}`, `RockLayer_Rock05Cream_BCR` | `rock_05` |
 | **`ZohakCastle_01`** (`Prefabs/Structures/ZohakCastle_01/_Layers`) | `ZohakLayer_Strata_{BCR,NMO}` | `cliff_side` |
@@ -82,6 +83,10 @@ Status as of **2026-12-25**.
 | **Wells** (`Assets/Props/Bamiyan/Wells`) | `WellLayer_FieldStone_{BCR,NMO}` (`4096x4096`, tinted in the materials; its height map also shapes the stones of the mesh) | `old_stone_wall` |
 | **Wells** (`Assets/Props/Bamiyan/Wells`) | `WellLayer_Rope_{BCR,NMO}` (`1024x2048`, fibres of the scan laid along three strands; the relief of the strands is computed) | `thatch_roof_angled` |
 | **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ClayPlaster_{BCR,NMO}` (recoloured; the relief also carries `reed_roof_03`) ¹ | `clay_plaster` |
+| **`TerrainCoreHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_MudCourses_{BCR,NMO}` (recoloured) | `slumped_mortar_brick` |
+| **`TerrainCoreHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_PlasterWorn_{BCR,NMO}` (4 m tile mixed from our own `HouseLayer_ClayPlaster` and `MosqueV5Layer_Concrete`) | `clay_plaster`, `reed_roof_03`, `concrete_floor_worn_02` |
+| **`TerrainCoreHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ConcreteWorn_{BCR,NMO}` (4 m tile mixed from our own `MosqueV5Layer_Concrete`) | `concrete_floor_worn_02` |
+| **`TerrainCoreHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_FiredBrickPale_{BCR,NMO}` (recoloured, brick colours evened out) | `brown_brick_02` |
 | **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_CrackedPlaster_{BCR,NMO}` (colour of the first set, relief mainly of the second) ¹ | `worn_plaster_wall`, `cracked_red_ground` |
 | **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_ForgedIron_{BCR,NMO}` ¹ | `green_metal_rust` |
 | **`AfghanHouses`**, **`ClayCompounds`**, **`TerraceHouses`** (`Prefabs/Structures/AfghanHouses/_Layers`) | `HouseLayer_MudBrick_{BCR,NMO}` ¹ | `clay_block_wall` |

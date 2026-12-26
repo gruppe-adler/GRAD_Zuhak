@@ -6,16 +6,19 @@ The village houses, courtyard walls and small mosques come from the addon ArmaTe
 
 - Each new `.emat` has the **dependency's own path and GUID**, so it replaces the original for every house, already placed or not. No world layer is changed.
 - To get an original back, delete our file and its `.meta`.
+- **Write every setting.** The game appears to merge our file into the original: what our file leaves out keeps the original's value. `AO_3 0` of the original turned the cracked mud of `House_L_1` pitch black in the shade; old roughness and specular values made stone and wood shine blue. `full()` in `ah_write.py` adds the neutral value for everything a recipe does not set. A Blender preview cannot show this fault, it only reads our file.
+- `MudUserOpacity 1` / `DirtUserOpacity 1` multiply the layer by a value of the placed object, 0 if it has none (read from the shader). They stay 0 here, otherwise bare patches and dust are invisible.
 - Prefabs of the dependency are never copied, that is likely against its terms. Parts that have no material there (see below) stay white.
 
 ## What a material consists of
 
 | Part | Source |
 |---|---|
-| Layers | Our photo scans (clay, mud, cracked plates, lime plaster, concrete), the game's bricks, field stones and wood |
+| Layers | Our photo scans (clay, mud, cracked plates, lime plaster, concrete, `MUDBRICK`, `FIRED`, worn plaster `OLD`, worn concrete `CONW`; the last four from `ah_bricks.py`), the game's field stones and wood |
 | Where which layer goes | The mask the dependency painted for that house |
 | Weathering in colour | `TCH_<house>_MCR`: run-off below parapets, sills and beam ends, damp foot, soot over some doors and windows, darker below eaves, bleached tops, repairs, paint washed down |
-| Dust and missing plaster | `TCH_<house>_VFX`: red = dust on ledges, tops and at the foot, green = plaster gone; the material shows bricks or rough earth there |
+| Dust and missing plaster | `TCH_<house>_VFX`: red = dust on ledges, tops and at the foot, green = plaster gone; the material shows what is below: sun-dried mud brick in the wall's own colour on village houses (`ADOBE`), rough rammed earth on a few (`EARTH`), pale fired brick in earth mortar in the bazaar and on the mosques (`FB`) |
+| Cracks | Relief on smooth clay (`nmo='MUD'`), weakened by `ao`; the scan of cracked plates only in patches. Covering whole walls with it looked wrong in the game |
 | Relief of the house | `TCH_<house>_NMO`: thickness of the broken plaster edges, eroded foot, uneven hand-laid surface |
 | Far models | The dependency's picture says only where wall and opening are; the colour is that of the new walls |
 
@@ -26,6 +29,9 @@ The village houses, courtyard walls and small mosques come from the addon ArmaTe
 `ah_maps.py` works on the positions of the model, not on the picture, so nothing breaks at a UV seam:
 
 - **Water** starts at every surface that faces up and at every beam, shutter and roof edge. A streak ends after 0.4 to 3 m, different for each.
+- Bricks only show where the maps say so. Where the dependency's mask asks for a whole wall of bricks, the rough coat of clay under the lime lies there instead. No red European brick (user, 2026-12-26).
+- Large plain surfaces (flat roofs, whole walls) must not use a layer with stains or seams one can recognise: `MosqueV5Layer_PlasterOld` and the game's `ST_Concrete_Bare_01` showed the same blobs every 2 m on every roof. `OLD` and `CONW` are 4 m tiles laid three times over themselves instead.
+- `stain` = strength of the run-off, 0.55 for walls, 1 for sheet iron.
 - **Plaster** breaks off at outward corners, round openings and at the foot. `off` is the share of the outer walls.
 - **Soot** sits only over openings 0.5 to 2.2 m wide, and only over some of them.
 - Photo scans break up all edges. Options per house stand in `MAPS` in `ah_spec.py` (`streak`, `off`, `rise` = height of the damp foot, `brown` = warm stains for lime walls, `paint` = colour running down from painted bands).

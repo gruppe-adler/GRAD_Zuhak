@@ -7,7 +7,6 @@ MatPBRMulti {
  MaskGreenScale 1
  MaskBlueScale 1
  MudOpacity 0
- DirtUserOpacity 1
  DirtOpacity 0.15
  DirtLayerSharpness 1
  DirtColor 0.929 0.973 1 1
@@ -19,6 +18,7 @@ MatPBRMulti {
   TilingV 1.058
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  Enabled_2 1
  Color_2 0.48 0.349 0.267 1
@@ -33,10 +33,12 @@ MatPBRMulti {
   TilingV 1.587
   OffsetU 0.37
   OffsetV 0.21
+  Rotation 0
  }
  DetNormal_2 1
  Roughness_2 1
  Metalness_2 0
+ AO_2 1
  Color_1 0.322 0.274 0.225 1
  BCR_1 "{881354997C629FF8}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_BCR.edds"
  NMO_1 "{B0CBEF0BA515CD66}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_NMO.edds"
@@ -45,8 +47,27 @@ MatPBRMulti {
   TilingV 1.323
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  DetNormal_1 1
  Roughness_1 1
  Metalness_1 0.6
+ AO_1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ AOScale 1
+ SpecularMul 1
+ NormalPower 1
+ Color 1 1 1 1
+ OverlayBlackPower 0.8
+ OverlayWhitePower 0.8
+ MCROpacityBlend 0
+ GlobalAOPower 1
+ MudAO 1
+ MudUserOpacity 0
+ DirtUserOpacity 0
+ UVSrcGlobNormal "UV set 1"
+ GlobalMCRMap "{4745D7D6470B2B87}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_MCR.edds"
+ Enabled_3 0
+ Enabled_4 0
 }

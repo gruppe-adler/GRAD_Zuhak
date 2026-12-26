@@ -9,7 +9,6 @@ MatPBRMulti {
  NormalPower 1
  GlobalNMOMap "{83B6ED29973F28AF}Assets/Structures/TerrainCoreHouses/Data/TCH_TWall_NMO.edds"
  GlobalLayerGlobalAO 0.7
- MudUserOpacity 1
  MudOpacity 0.9
  MudColor 0.405 0.409 0.385 1
  MudRoughness 1
@@ -23,8 +22,8 @@ MatPBRMulti {
   TilingV 8.333
   OffsetU 0.31
   OffsetV 0.17
+  Rotation 0
  }
- DirtUserOpacity 1
  DirtOpacity 0.2
  DirtLayerSharpness 1
  DirtColor 0.929 0.973 1 1
@@ -36,6 +35,7 @@ MatPBRMulti {
   TilingV 6.667
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  Enabled_2 1
  Color_2 0.47 0.474 0.456 1
@@ -50,10 +50,12 @@ MatPBRMulti {
   TilingV 5.882
   OffsetU 0.37
   OffsetV 0.21
+  Rotation 0
  }
  DetNormal_2 0.5
  Roughness_2 1
  Metalness_2 0
+ AO_2 1
  Color_1 0.74 0.748 0.726 1
  BCR_1 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
  NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
@@ -62,8 +64,26 @@ MatPBRMulti {
   TilingV 4.762
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  DetNormal_1 0.5
  Roughness_1 1
  Metalness_1 0
+ AO_1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ AOScale 1
+ SpecularMul 1
+ Color 1 1 1 1
+ OverlayBlackPower 0.8
+ OverlayWhitePower 0.8
+ MCROpacityBlend 0
+ GlobalAOPower 1
+ MudAO 1
+ MudUserOpacity 0
+ DirtUserOpacity 0
+ UVSrcGlobalMaps "UV set 1"
+ UVSrcGlobNormal "UV set 1"
+ Enabled_3 0
+ Enabled_4 0
 }

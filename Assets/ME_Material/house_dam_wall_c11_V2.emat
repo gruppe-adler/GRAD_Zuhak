@@ -11,22 +11,21 @@ MatPBRMulti {
  NormalPower 1
  GlobalNMOMap "{B55D5DA118E353EB}Assets/Structures/TerrainCoreHouses/Data/TCH_C11Yard_NMO.edds"
  GlobalLayerGlobalAO 0.7
- MudUserOpacity 1
  MudOpacity 0.9
- MudColor 0.722 0.604 0.492 1
+ MudColor 0.756 0.757 0.718 1
  MudRoughness 1
  MudMetalness 0
- MudDetNormal 1.5
- MudBCRMap "{7F64F91EB998BF3B}Assets/_SharedData/Brick/ST_Bricks_03_BCR.edds"
- MudNMOMap "{47BC428C60EFEDA5}Assets/_SharedData/Brick/ST_Bricks_03_NMO.edds"
+ MudDetNormal 1.2
+ MudBCRMap "{95FF13B4797ACD93}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_FiredBrickPale_BCR.edds"
+ MudNMOMap "{1BD2DF705C79DBD7}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_FiredBrickPale_NMO.edds"
  MudMaskMap "{CBD042945A4747A5}Assets/_SharedData/DetailMask/ST_Concrete_03_Mask1.edds"
  MudUVTransform MatUVTransform "{903AB72A80DA9AAE}" {
-  TilingU 2.288
-  TilingV 2.288
+  TilingU 6.588
+  TilingV 6.588
   OffsetU 0.31
   OffsetV 0.17
+  Rotation 0
  }
- DirtUserOpacity 1
  DirtOpacity 0.7
  DirtLayerSharpness 1
  DirtColor 0.929 0.973 1 1
@@ -38,58 +37,65 @@ MatPBRMulti {
   TilingV 2.288
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  Enabled_4 1
- Color_4 0.719 0.715 0.672 1
- BCR_4 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
- NMO_4 "{1C5B574FA1CE7490}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_NMO.edds"
+ Color_4 0.737 0.735 0.697 1
+ BCR_4 "{C02A83A6784D3479}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ConcreteWorn_BCR.edds"
+ NMO_4 "{497D0A60910CF79D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ConcreteWorn_NMO.edds"
  MaskSharpness_4 1
  MaskOffset_4 0
  Mask_4 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  MaskUVScale_4 0.7
  UVTransform_4 MatUVTransform "{3A0D38B154B0D78C}" {
-  TilingU 2.070
-  TilingV 2.070
+  TilingU 0.941
+  TilingV 0.941
   OffsetU 1.11
   OffsetV 0.63
+  Rotation 0
  }
  DetNormal_4 1
  Roughness_4 1
  Metalness_4 0
+ AO_4 1
  Enabled_3 1
- Color_3 0.869 0.728 0.57 1
- BCR_3 "{7F64F91EB998BF3B}Assets/_SharedData/Brick/ST_Bricks_03_BCR.edds"
- NMO_3 "{47BC428C60EFEDA5}Assets/_SharedData/Brick/ST_Bricks_03_NMO.edds"
+ Color_3 0.905 0.862 0.839 1
+ BCR_3 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
+ NMO_3 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
  MaskSharpness_3 3
  MaskOffset_3 0.05
  Mask_3 "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
  MaskUVScale_3 0.6
  UVTransform_3 MatUVTransform "{B9C611347720CD72}" {
-  TilingU 2.288
-  TilingV 2.288
+  TilingU 2.558
+  TilingV 2.558
   OffsetU 0.74
   OffsetV 0.42
+  Rotation 0
  }
- DetNormal_3 1
+ DetNormal_3 1.1
  Roughness_3 1
  Metalness_3 0
+ AO_3 1
  Enabled_2 1
  Color_2 1 1 0.909 1
- BCR_2 "{81E5E5D7576DB3F8}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_BCR.edds"
- NMO_2 "{F63AAC8ABAA54905}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld_NMO.edds"
+ BCR_2 "{621641DB463C97B8}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_BCR.edds"
+ NMO_2 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  MaskSharpness_2 1
  MaskOffset_2 0
  Mask_2 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  MaskUVScale_2 0.7
  UVTransform_2 MatUVTransform "{9FE2ECACC9E70EF1}" {
-  TilingU 2.415
-  TilingV 2.415
+  TilingU 1.098
+  TilingV 1.098
   OffsetU 0.37
   OffsetV 0.21
+  Rotation 0
  }
  DetNormal_2 1
  Roughness_2 1
  Metalness_2 0
+ AO_2 1
  Color_1 0.981 1 1 1
  BCR_1 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
  NMO_1 "{0296560C63886F14}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_NMO.edds"
@@ -98,8 +104,22 @@ MatPBRMulti {
   TilingV 2.558
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  DetNormal_1 1
  Roughness_1 1
  Metalness_1 0
+ AO_1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ AOScale 1
+ SpecularMul 1
+ Color 1 1 1 1
+ OverlayBlackPower 0.8
+ OverlayWhitePower 0.8
+ MCROpacityBlend 0
+ GlobalAOPower 1
+ MudAO 1
+ MudUserOpacity 0
+ DirtUserOpacity 0
 }

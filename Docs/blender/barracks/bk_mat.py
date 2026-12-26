@@ -58,7 +58,7 @@ def build(m, f):
     mk = tex('MaskMap', 'Non-Color', ch=c1); mk = sep(mk.outputs[0]) if mk else (0.0, 0.0, 0.0); cur = None
     for i in range(1, 5):
         if 'BCR_%d' % i not in r or (i > 1 and 'Enabled_%d' % i not in r): continue
-        s = 'UVTransform_%d' % i; b, n = tex('BCR_%d' % i, 'sRGB', s), tex('NMO_%d' % i, 'Non-Color', s); v = [mix(1.0, b.outputs[0], col('Color_%d' % i), 'MULTIPLY'), M('MULTIPLY', b.outputs[1], g('Roughness_%d' % i), True), M('MULTIPLY', n.outputs[1], 1.0) if n else 1.0, vm('SUBTRACT', nrm(n, g('DetNormal_%d' % i)), GEO) if n else (0.0, 0.0, 0.0)]
+        s = 'UVTransform_%d' % i; b, n = tex('BCR_%d' % i, 'sRGB', s), tex('NMO_%d' % i, 'Non-Color', s); v = [mix(1.0, b.outputs[0], col('Color_%d' % i), 'MULTIPLY'), M('MULTIPLY', b.outputs[1], g('Roughness_%d' % i), True), M('MULTIPLY', n.outputs[1], g('AO_%d' % i), True) if n else 1.0, vm('SUBTRACT', nrm(n, g('DetNormal_%d' % i)), GEO) if n else (0.0, 0.0, 0.0)]
         if cur is None: cur = v; continue
         S = g('MaskSharpness_%d' % i); d = tex('Mask_%d' % i, 'Non-Color', s, extra=g('MaskUVScale_%d' % i)); a = M('MULTIPLY', mk[i - 2], g('Mask%sScale' % ('Red', 'Green', 'Blue')[i - 2]), True); w = M('ADD', M('SUBTRACT', M('MULTIPLY', M('ADD', a, g('MaskOffset_%d' % i, 0)), S + 1), S), M('MULTIPLY', sep(d.outputs[0])[0], S) if d else S, True)
         cur = [mix(w, cur[0], v[0]), M('ADD', M('MULTIPLY', cur[1], M('SUBTRACT', 1.0, w)), M('MULTIPLY', v[1], w)), M('ADD', M('MULTIPLY', cur[2], M('SUBTRACT', 1.0, w)), M('MULTIPLY', v[2], w)) if not isinstance(cur[2], float) else v[2], mix(w, cur[3], v[3])]

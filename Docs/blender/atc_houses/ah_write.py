@@ -26,7 +26,7 @@ def pic(k, kind):
     if k in GPIC: b, n, p, _ = GPIC[k]; return '{%s}%s%s_%s.edds' % (b if kind == 'BCR' else n, SH, p, kind) if not (kind == 'NMO' and n == '543B8FCED4B5AB77') else '{%s}%sRoof/ST_Roof_Rust_02_NMO.edds' % (n, SH)
     if k in OWNPIC: return ATC[OWNPIC[k][0 if kind == 'BCR' else 1].lower()]
     p = LAYER[k][2 if kind == 'NMO' and len(LAYER[k]) > 2 else 0]
-    return re.search(r'Name "([^"]+)"', open(os.path.join(ADDON, p + '_%s.edds.meta' % kind), encoding='utf-8').read()).group(1)
+    return re.search(r'Name "([^"]+)"', open(next(f for f in (os.path.join(r, p + '_%s.edds.meta' % kind) for r in (ADDON, EN)) if os.path.exists(f)), encoding='utf-8').read()).group(1)
 
 
 def tint(k, want):
@@ -36,9 +36,26 @@ def tint(k, want):
     return np.minimum(f, 1.0)
 
 
+# The game merges a file with a dependency's path into the original: whatever is not written here keeps the ORIGINAL's value (AO_3 0 turned the cracked mud of House_L_1 black).
+# So every setting is written, with the engine's neutral value where nothing else is wanted. UserOpacity 1 would hide dust and bare patches on every house that does not set its own value.
+NEUTRAL = dict(RoughnessScale=1, MetalnessScale=1, AOScale=1, SpecularMul=1, NormalPower=1, Color='1 1 1 1')
+RARE = dict(DielectricReflectance=0.04, DiffuseIBL='1 1 1 1', CavityFromAO=1, TopDownProjectionAngleEnd=90)          # only where the original has set them
+NEUTRAL_MULTI = dict(OverlayBlackPower=0.8, OverlayWhitePower=0.8, MCROpacityBlend=0, GlobalAOPower=1, MudAO=1, MudUserOpacity=0, DirtUserOpacity=0, MaskRedScale=1, MaskGreenScale=1, MaskBlueScale=1, UVSrcGlobalMaps='"UV set 1"', UVSrcGlobNormal='"UV set 1"')
+
+
+def full(t, q=''):
+    b = os.path.join(W, 'base', q); b = open(b, encoding='utf-8').read() if q and os.path.exists(b) else ''; d = dict(NEUTRAL, **{k: v for k, v in RARE.items() if '\n %s ' % k in b})
+    if t.startswith('MatPBRMulti'):
+        d.update(NEUTRAL_MULTI); d['GlobalMCRMap'] = '"%s"' % ref(TEX + 'TCH_Flat_MCR.edds')
+        for i in (2, 3, 4):
+            if ' Enabled_%d ' % i not in t: d['Enabled_%d' % i] = 0
+            else: d['MaskUVScale_%d' % i] = 1; d['Mask_%d' % i] = '"%s"' % ref(TEX + 'TCH_White_VFX.edds')
+    have = set(re.findall(r'^ (\w+) ', t, re.M)); add = ''.join(' %s %s\n' % x for x in d.items() if x[0] not in have); return re.sub(r'\n\}\s*$', lambda m: '\n' + add + '}\n', t)
+
+
 def multi(path, s):
     n = path; f = lambda c: ' '.join('%.3g' % x for x in c); d = s['d']
-    uv = lambda k, size, o=(0, 0), rot=0: ' %s MatUVTransform "{%s}" {\n  TilingU %.3f\n  TilingV %.3f\n  OffsetU %g\n  OffsetV %g\n%s }\n' % ((k, gid(n + k)) + ((1 / (size * d),) * 2 if not isinstance(size, tuple) else size) + tuple(o) + ('  Rotation %g\n' % rot if rot else '',))
+    uv = lambda k, size, o=(0, 0), rot=0: ' %s MatUVTransform "{%s}" {\n  TilingU %.3f\n  TilingV %.3f\n  OffsetU %g\n  OffsetV %g\n%s }\n' % ((k, gid(n + k)) + ((1 / (size * d),) * 2 if not isinstance(size, tuple) else size) + tuple(o) + ('  Rotation %g\n' % rot,))
     t = 'MatPBRMulti {\n SurfaceProperties "%s"\n' % GM[s.get('gm', 'dirt')]; m = s.get('maps')
     if m: t += ' GlobalMCRMap "%s"\n' % ref(TEX + 'TCH_%s_MCR.edds' % m)
     fl = ref(TEX + 'TCH_Flat_VFX.edds')
@@ -47,19 +64,19 @@ def multi(path, s):
     for c, v in zip(('Red', 'Green', 'Blue'), s.get('scale', (1, 1, 1))): t += ' Mask%sScale %g\n' % (c, v)
     if m and s.get('relief', 1): t += ('' if s.get('uv0') else ' UVSrcGlobNormal "UV set 2"\n') + ' NormalPower 1\n GlobalNMOMap "%s"\n GlobalLayerGlobalAO 0.7\n' % ref(TEX + 'TCH_%s_NMO.edds' % m)
     elif s.get('relief'): k, size, p = s['relief']; t += ' NormalPower %g\n GlobalNMOMap "%s"\n' % (p, pic(k, 'NMO')) + uv('GlobalNMOUVTransform', size)
-    if s.get('mud'): k, want, size, mask, op, nrm = s['mud'][:6]; rel = (s['mud'] + (k,))[6]; t += ' MudUserOpacity 1\n MudOpacity %g\n MudColor %s 1\n MudRoughness 1\n MudMetalness 0\n MudDetNormal %g\n MudBCRMap "%s"\n MudNMOMap "%s"\n%s' % (op, f(tint(k, want)), nrm, pic(k, 'BCR'), pic(rel, 'NMO'), ' MudMaskMap "%s"\n' % pic(mask, '') if mask else '') + uv('MudUVTransform', size, (0, 0) if isinstance(size, tuple) else (0.31, 0.17))
+    if s.get('mud'): k, want, size, mask, op, nrm = s['mud'][:6]; rel = (s['mud'] + (k,))[6]; t += ' MudOpacity %g\n MudColor %s 1\n MudRoughness 1\n MudMetalness 0\n MudDetNormal %g\n MudBCRMap "%s"\n MudNMOMap "%s"\n%s' % (op, f(tint(k, want)), nrm, pic(k, 'BCR'), pic(rel, 'NMO'), ' MudMaskMap "%s"\n' % pic(mask, '') if mask else '') + uv('MudUVTransform', size, (0, 0) if isinstance(size, tuple) else (0.31, 0.17))
     else: t += ' MudOpacity 0\n'
-    k, want, size, mask, op, sharp = s['dirt']; t += ' DirtUserOpacity 1\n DirtOpacity %g\n DirtLayerSharpness %g\n DirtColor %s 1\n DirtRoughness 1\n DirtBCRMap "%s"\n DirtMaskMap "%s"\n' % (op, sharp, f(tint(k, want)), pic(k, 'BCR'), pic(mask, '')) + uv('DirtUVTransform', size)
+    k, want, size, mask, op, sharp = s['dirt']; t += ' DirtOpacity %g\n DirtLayerSharpness %g\n DirtColor %s 1\n DirtRoughness 1\n DirtBCRMap "%s"\n DirtMaskMap "%s"\n' % (op, sharp, f(tint(k, want)), pic(k, 'BCR'), pic(mask, '')) + uv('DirtUVTransform', size)
     for i in range(len(s['layers']), 0, -1):
         l = s['layers'][i - 1]
         if not l: continue
-        k, want, size = l[:3]; x = l[-1] if isinstance(l[-1], dict) else {}; t += (' Enabled_%d 1\n' % i if i > 1 else '') + ' Color_%d %s 1\n BCR_%d "%s"\n NMO_%d "%s"\n' % (i, f(tint(k, want)), i, pic(k, 'BCR'), i, pic(x.get('nmo', k), 'NMO'))
+        k, want, size = l[:3]; size = size * GROW[k] if k in GROW else size; x = l[-1] if isinstance(l[-1], dict) else {}; t += (' Enabled_%d 1\n' % i if i > 1 else '') + ' Color_%d %s 1\n BCR_%d "%s"\n NMO_%d "%s"\n' % (i, f(tint(k, want)), i, pic(k, 'BCR'), i, pic(x.get('nmo', k), 'NMO'))
         if i > 1: mask, sharp, off, ms = l[3:7]; t += ' MaskSharpness_%d %g\n MaskOffset_%d %g\n' % (i, sharp, i, off) + (' Mask_%d "%s"\n MaskUVScale_%d %g\n' % (i, pic(mask, ''), i, ms) if mask else '')
-        t += uv('UVTransform_%d' % i, size, x.get('at', (0.37 * (i - 1), 0.21 * (i - 1))), x.get('rot', 0)) + ' DetNormal_%d %g\n Roughness_%d %g\n Metalness_%d %g\n' % (i, x.get('nrm', 1), i, x.get('rough', 1), i, x.get('metal', 0))
-    return t + '}\n'
+        t += uv('UVTransform_%d' % i, size, x.get('at', (0.37 * (i - 1), 0.21 * (i - 1))), x.get('rot', 0)) + ' DetNormal_%d %g\n Roughness_%d %g\n Metalness_%d %g\n AO_%d %g\n' % (i, x.get('nrm', 1), i, x.get('rough', 1), i, x.get('metal', 0), i, x.get('ao', 1))
+    return full(t + '}\n', path)
 
 
-def basic(s): return 'MatPBRBasic {\n SurfaceProperties "%s"\n Color %s 1\n%s BCRMap "%s"\n%s MetalnessScale 0\n}\n' % (GM[s.get('gm', 'dirt')], ' '.join('%.3g' % x for x in s['color']), ' RoughnessScale %g\n' % s['rough'] if 'rough' in s else '', ATC[s['atlas'].lower()], ' NMOMap "%s"\n' % ATC[s['nmo'].lower()] if 'nmo' in s else '')
+def basic(s, q=''): return full('MatPBRBasic {\n SurfaceProperties "%s"\n Color %s 1\n%s BCRMap "%s"\n%s MetalnessScale 0\n}\n' % (GM[s.get('gm', 'dirt')], ' '.join('%.3g' % x for x in s['color']), ' RoughnessScale %g\n' % s['rough'] if 'rough' in s else '', ATC[s['atlas'].lower()], ' NMOMap "%s"\n' % ATC[s['nmo'].lower()] if 'nmo' in s else ''), q)
 
 
 
@@ -74,10 +91,10 @@ def switches(q, t):
 def stage():
     shutil.rmtree(EN, ignore_errors=True) if '--fresh' in sys.argv else None; L = []
     for p, s in MAT.items():
-        name = ATC[p.lower()]; q = name[18:]; put(q, switches(q, multi(q, s) if 'layers' in s else basic(s))); meta(q, name, 'EMATResourceClass'); L.append(q)
-    from PIL import Image as I; os.makedirs(os.path.join(EN, TEX), exist_ok=True); I.new('RGBA', (16, 16), (128, 128, 0, 255)).save(os.path.join(EN, TEX, 'TCH_Flat_VFX.tif'))
-    for m in list(MAPS) + ['Flat']:
-        for kind, like in (('VFX', 'Mask'), ('MCR', 'MCRMap'), ('NMO', 'NType'))[:1 if m == 'Flat' else 3]: n = TEX + 'TCH_%s_%s' % (m, kind); t = open(os.path.join(ADDON, TPL[kind]), encoding='utf-8').read(); put(n + '.edds.meta', re.sub(r'Name "[^"]+"', 'Name "%s"' % ref(n + '.edds'), t, count=1))
+        name = ATC[p.lower()]; q = name[18:]; put(q, switches(q, multi(q, s) if 'layers' in s else basic(s, q))); meta(q, name, 'EMATResourceClass'); L.append(q)
+    from PIL import Image as I; os.makedirs(os.path.join(EN, TEX), exist_ok=True); I.new('RGBA', (16, 16), (128, 128, 0, 255)).save(os.path.join(EN, TEX, 'TCH_Flat_VFX.tif')); I.new('RGBA', (16, 16), (128, 128, 128, 128)).save(os.path.join(EN, TEX, 'TCH_Flat_MCR.tif')); I.new('RGBA', (16, 16), (255, 255, 255, 255)).save(os.path.join(EN, TEX, 'TCH_White_VFX.tif'))
+    for m in list(MAPS) + ['Flat', 'White']:
+        for kind, like in (('VFX', 'Mask'), ('MCR', 'MCRMap'), ('NMO', 'NType'))[:{'Flat': 2, 'White': 1}.get(m, 3)]: n = TEX + 'TCH_%s_%s' % (m, kind); t = open(os.path.join(ADDON, TPL[kind]), encoding='utf-8').read(); put(n + '.edds.meta', re.sub(r'Name "[^"]+"', 'Name "%s"' % ref(n + '.edds'), t, count=1))
     for p, (slot, mat) in list(PREFABS.items()) + list(ASK.items()):
         t = open(os.path.join(W, 'atc', p), encoding='utf-8').read(); t, n = re.subn(r'(  MeshObject "\{\w+\}" \{\n   Object "[^"]+"\n)', lambda m: m[1] + '   Materials {\n    MaterialAssignClass "{%s}" {\n     SourceMaterial "%s"\n     AssignedMaterial "%s"\n    }\n   }\n' % (gid(p + slot), slot, ATC[mat.lower()]), t, count=1); assert n == 1, p
         if p in PREFABS: put(p, t); meta(p, ATC[p.lower()], 'EntityTemplateResourceClass'); continue
@@ -99,7 +116,7 @@ def one(m):
 
 def maps(only=()):
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(5) as ex:
         for r in ex.map(one, [m for m in MAPS if not only or m in only]): print(r, flush=True)
 
 
