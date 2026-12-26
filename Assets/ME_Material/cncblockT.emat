@@ -1,0 +1,69 @@
+MatPBRMulti {
+ SurfaceProperties "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+ GlobalMCRMap "{3AA5CCC521CDB1BF}Assets/Structures/TerrainCoreHouses/Data/TCH_TWall_MCR.edds"
+ MaskMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ VFXMap "{735C7CDBA08AC0A2}Assets/Structures/TerrainCoreHouses/Data/TCH_TWall_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ NormalPower 1
+ GlobalNMOMap "{83B6ED29973F28AF}Assets/Structures/TerrainCoreHouses/Data/TCH_TWall_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ MudUserOpacity 1
+ MudOpacity 0.9
+ MudColor 0.405 0.409 0.385 1
+ MudRoughness 1
+ MudMetalness 0
+ MudDetNormal 1.2
+ MudBCRMap "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
+ MudNMOMap "{1C5B574FA1CE7490}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_NMO.edds"
+ MudMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ MudUVTransform MatUVTransform "{53330BDF0AEEE544}" {
+  TilingU 8.333
+  TilingV 8.333
+  OffsetU 0.31
+  OffsetV 0.17
+ }
+ DirtUserOpacity 1
+ DirtOpacity 0.2
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{546F3590DFA7A709}" {
+  TilingU 6.667
+  TilingV 6.667
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_2 1
+ Color_2 0.47 0.474 0.456 1
+ BCR_2 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
+ NMO_2 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
+ MaskSharpness_2 1
+ MaskOffset_2 0
+ Mask_2 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_2 0.7
+ UVTransform_2 MatUVTransform "{F73686311C53152A}" {
+  TilingU 5.882
+  TilingV 5.882
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 0.5
+ Roughness_2 1
+ Metalness_2 0
+ Color_1 0.74 0.748 0.726 1
+ BCR_1 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
+ NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{53C33135D547F827}" {
+  TilingU 4.762
+  TilingV 4.762
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 0.5
+ Roughness_1 1
+ Metalness_1 0
+}

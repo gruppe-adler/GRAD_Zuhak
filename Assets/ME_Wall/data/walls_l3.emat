@@ -1,0 +1,105 @@
+MatPBRMulti {
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ GlobalMCRMap "{A1595DFEF7F3525E}Assets/Structures/TerrainCoreHouses/Data/TCH_Pillar_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{620785D61E9F3841}Assets/ME_Wall/data/walls_l3_mask.edds"
+ VFXMap "{641734F169F88846}Assets/Structures/TerrainCoreHouses/Data/TCH_Pillar_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 0.55
+ MaskBlueScale 1
+ UVSrcGlobNormal "UV set 2"
+ NormalPower 1
+ GlobalNMOMap "{7DAE132CCE9B3129}Assets/Structures/TerrainCoreHouses/Data/TCH_Pillar_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ MudUserOpacity 1
+ MudOpacity 0.9
+ MudColor 0.903 0.865 0.792 1
+ MudRoughness 1
+ MudMetalness 0
+ MudDetNormal 1
+ MudBCRMap "{D02D1DEA9EC84D19}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_BCR.edds"
+ MudNMOMap "{555BEDB340EC6B1E}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Broken_NMO.edds"
+ MudMaskMap "{CBD042945A4747A5}Assets/_SharedData/DetailMask/ST_Concrete_03_Mask1.edds"
+ MudUVTransform MatUVTransform "{E2CB437D0E16E7A8}" {
+  TilingU 2.299
+  TilingV 2.299
+  OffsetU 0.31
+  OffsetV 0.17
+ }
+ DirtUserOpacity 1
+ DirtOpacity 0.75
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ DirtUVTransform MatUVTransform "{7A70BE824A627514}" {
+  TilingU 1.815
+  TilingV 1.815
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_4 1
+ Color_4 0.8 0.703 0.59 1
+ BCR_4 "{D73CA0CEAFFD646B}Assets/_SharedData/Stone/ST_Stonewall_04_BCR.edds"
+ NMO_4 "{EFE41B5C768A36F5}Assets/_SharedData/Stone/ST_Stonewall_04_NMO.edds"
+ MaskSharpness_4 2
+ MaskOffset_4 0.1
+ Mask_4 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_4 0.8
+ UVTransform_4 MatUVTransform "{170C7496BBF19E5B}" {
+  TilingU 1.724
+  TilingV 1.724
+  OffsetU 1.11
+  OffsetV 0.63
+ }
+ DetNormal_4 1
+ Roughness_4 1
+ Metalness_4 0
+ Enabled_3 1
+ Color_3 0.758 0.716 0.636 1
+ BCR_3 "{4434F27C851F7539}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_BCR.edds"
+ NMO_3 "{5857E65FC209F8D2}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Plates_NMO.edds"
+ MaskSharpness_3 1.2
+ MaskOffset_3 0
+ Mask_3 "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ MaskUVScale_3 0.6
+ UVTransform_3 MatUVTransform "{9F37EF22CBAE7CF4}" {
+  TilingU 1.815
+  TilingV 1.815
+  OffsetU 0.74
+  OffsetV 0.42
+ }
+ DetNormal_3 1
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_2 1
+ Color_2 0.844 0.821 0.756 1
+ BCR_2 "{D3D74ED87619370D}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayPlaster_BCR.edds"
+ NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ MaskSharpness_2 1.2
+ MaskOffset_2 0.35
+ Mask_2 "{CBD042945A4747A5}Assets/_SharedData/DetailMask/ST_Concrete_03_Mask1.edds"
+ MaskUVScale_2 0.7
+ UVTransform_2 MatUVTransform "{614920B66EEC9C50}" {
+  TilingU 2.155
+  TilingV 2.155
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1.9
+ Roughness_2 1
+ Metalness_2 0
+ Color_1 0.712 0.676 0.617 1
+ BCR_1 "{8696E4B22CABBB49}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_BCR.edds"
+ NMO_1 "{D7520BF984631329}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_NMO.edds"
+ UVTransform_1 MatUVTransform "{057938D0E8E417FF}" {
+  TilingU 2.155
+  TilingV 2.155
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 1
+ Roughness_1 1
+ Metalness_1 0
+}

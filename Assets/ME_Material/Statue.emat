@@ -1,0 +1,52 @@
+MatPBRMulti {
+ SurfaceProperties "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ VFXMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ MudOpacity 0
+ DirtUserOpacity 1
+ DirtOpacity 0.15
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{7CF406FAFA0C6179}" {
+  TilingU 1.058
+  TilingV 1.058
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_2 1
+ Color_2 0.48 0.349 0.267 1
+ BCR_2 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_2 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_2 4
+ MaskOffset_2 0.08
+ Mask_2 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_2 1
+ UVTransform_2 MatUVTransform "{B17DC76E9BCECE15}" {
+  TilingU 1.587
+  TilingV 1.587
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1
+ Roughness_2 1
+ Metalness_2 0
+ Color_1 0.322 0.274 0.225 1
+ BCR_1 "{881354997C629FF8}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_BCR.edds"
+ NMO_1 "{B0CBEF0BA515CD66}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_NMO.edds"
+ UVTransform_1 MatUVTransform "{23B166228C0881A5}" {
+  TilingU 1.323
+  TilingV 1.323
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 1
+ Roughness_1 1
+ Metalness_1 0.6
+}

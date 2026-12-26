@@ -1,0 +1,52 @@
+MatPBRMulti {
+ SurfaceProperties "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ VFXMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ MudOpacity 0
+ DirtUserOpacity 1
+ DirtOpacity 0.22
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{9D02130975A85AEF}" {
+  TilingU 1.802
+  TilingV 1.802
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_2 1
+ Color_2 0.106 0.066 0.0383 1
+ BCR_2 "{1AA12E733F4CD6D9}Assets/_SharedData/Wood/ST_WoodPlain_Mid_01_BCR.edds"
+ NMO_2 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ MaskSharpness_2 3
+ MaskOffset_2 0.12
+ Mask_2 "{40C5F6C5EAB5C60E}Assets/_SharedData/DetailMask/ST_Wood_01_Mask1.edds"
+ MaskUVScale_2 1
+ UVTransform_2 MatUVTransform "{FC836D10C4ECB8BE}" {
+  TilingU 2.252
+  TilingV 2.252
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1.3
+ Roughness_2 1
+ Metalness_2 0
+ Color_1 0.307 0.198 0.116 1
+ BCR_1 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_1 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{87AA1EAF00A8B90D}" {
+  TilingU 1.802
+  TilingV 1.802
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 1.2
+ Roughness_1 1
+ Metalness_1 0
+}

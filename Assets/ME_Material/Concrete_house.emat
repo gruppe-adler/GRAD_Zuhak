@@ -1,0 +1,52 @@
+MatPBRMulti {
+ SurfaceProperties "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ VFXMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ MudOpacity 0
+ DirtUserOpacity 1
+ DirtOpacity 0.2
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{F9F86A5450CB0609}" {
+  TilingU 2.222
+  TilingV 2.222
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_2 1
+ Color_2 0.421 0.425 0.4 1
+ BCR_2 "{1624A684A875CD76}Assets/_SharedData/Concrete/ST_Concrete_Bare_01_BCR.edds"
+ NMO_2 "{1C5B574FA1CE7490}Assets/_SharedData/Concrete/ST_Concrete_Rough_01_NMO.edds"
+ MaskSharpness_2 3
+ MaskOffset_2 0.05
+ Mask_2 "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ MaskUVScale_2 0.6
+ UVTransform_2 MatUVTransform "{488FAA85B321F2F7}" {
+  TilingU 1.754
+  TilingV 1.754
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1
+ Roughness_2 1
+ Metalness_2 0
+ Color_1 0.613 0.625 0.601 1
+ BCR_1 "{A2A79511EE59A8AD}Assets/_SharedData/Concrete/ST_Concrete_Wood_01_BCR.edds"
+ NMO_1 "{9A7F2E83372EFA33}Assets/_SharedData/Concrete/ST_Concrete_Wood_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{A08ACCB4FC248328}" {
+  TilingU 1.587
+  TilingV 1.587
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 1
+ Roughness_1 1
+ Metalness_1 0
+}

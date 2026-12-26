@@ -1,0 +1,104 @@
+MatPBRMulti {
+ DisableInteriorProbes 1
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ GlobalMCRMap "{FA6AF37A29EB3150}Assets/Structures/TerrainCoreHouses/Data/TCH_BigMinaret_MCR.edds"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{6E69D390CE80EC0B}Assets/ME_Data/mosque/mosque_big_minaret_2_mask.edds"
+ VFXMap "{2C2762E7244FF78D}Assets/Structures/TerrainCoreHouses/Data/TCH_BigMinaret_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ UVSrcGlobNormal "UV set 2"
+ NormalPower 1
+ GlobalNMOMap "{690B6BB2F865AF0A}Assets/Structures/TerrainCoreHouses/Data/TCH_BigMinaret_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ MudUserOpacity 1
+ MudOpacity 0.9
+ MudColor 0.64 0.563 0.481 1
+ MudRoughness 1
+ MudMetalness 0
+ MudDetNormal 1.5
+ MudBCRMap "{7F64F91EB998BF3B}Assets/_SharedData/Brick/ST_Bricks_03_BCR.edds"
+ MudNMOMap "{47BC428C60EFEDA5}Assets/_SharedData/Brick/ST_Bricks_03_NMO.edds"
+ MudMaskMap "{CBD042945A4747A5}Assets/_SharedData/DetailMask/ST_Concrete_03_Mask1.edds"
+ MudUVTransform MatUVTransform "{4D18855EE48C3A9D}" {
+  TilingU 1.949
+  TilingV 1.949
+  OffsetU 0.31
+  OffsetV 0.17
+ }
+ DirtUserOpacity 1
+ DirtOpacity 0.22
+ DirtLayerSharpness 1
+ DirtColor 0.929 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ DirtUVTransform MatUVTransform "{22FF69ABD5C5FE6B}" {
+  TilingU 1.949
+  TilingV 1.949
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_4 1
+ Color_4 1 1 1 1
+ BCR_4 "{049EA21390F5C356}Assets/ME_Data/mosque/tile4x4_mosque01_co.edds"
+ NMO_4 "{14208CD8503C3694}Assets/ME_Data/mosque/tile_mosque01_nohq.edds"
+ MaskSharpness_4 1
+ MaskOffset_4 0
+ UVTransform_4 MatUVTransform "{6757E3CE1B424AD8}" {
+  TilingU 1.000
+  TilingV 1.000
+  OffsetU 1.11
+  OffsetV 0.63
+ }
+ DetNormal_4 1
+ Roughness_4 0.38
+ Metalness_4 0
+ Enabled_3 1
+ Color_3 1 1 1 1
+ BCR_3 "{0A80E65BAD02CC8C}Assets/ME_Data/mosque/tile4x4_mosque02_co.edds"
+ NMO_3 "{14208CD8503C3694}Assets/ME_Data/mosque/tile_mosque01_nohq.edds"
+ MaskSharpness_3 1
+ MaskOffset_3 0.2
+ Mask_3 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_3 1
+ UVTransform_3 MatUVTransform "{B3F30BE8DE419558}" {
+  TilingU 1.000
+  TilingV 1.000
+  OffsetU 0.74
+  OffsetV 0.42
+ }
+ DetNormal_3 1
+ Roughness_3 0.38
+ Metalness_3 0
+ Enabled_2 1
+ Color_2 1 1 1 1
+ BCR_2 "{0A80E65BAD02CC8C}Assets/ME_Data/mosque/tile4x4_mosque02_co.edds"
+ NMO_2 "{14208CD8503C3694}Assets/ME_Data/mosque/tile_mosque01_nohq.edds"
+ MaskSharpness_2 1
+ MaskOffset_2 0.2
+ Mask_2 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_2 1
+ UVTransform_2 MatUVTransform "{30E0D168EA770593}" {
+  TilingU 1.000
+  TilingV 1.000
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1
+ Roughness_2 0.38
+ Metalness_2 0
+ Color_1 0.797 0.746 0.622 1
+ BCR_1 "{616C60878377F4C5}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint_BCR.edds"
+ NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{300690CEF5C6A842}" {
+  TilingU 1.852
+  TilingV 1.852
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 0.5
+ Roughness_1 1
+ Metalness_1 0
+}

@@ -1,0 +1,70 @@
+MatPBRMulti {
+ Cull none
+ SurfaceProperties "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ VFXMap "{CAFF7C2A2CF39A33}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_VFX.edds"
+ MaskRedScale 1
+ MaskGreenScale 1
+ MaskBlueScale 1
+ MudOpacity 0
+ DirtUserOpacity 1
+ DirtOpacity 0.14
+ DirtLayerSharpness 1
+ DirtColor 0.876 0.973 1 1
+ DirtRoughness 1
+ DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtMaskMap "{490DFFF4475F7EC7}Assets/_SharedData/DetailMask/ST_Dirt_09_Mask1.edds"
+ DirtUVTransform MatUVTransform "{72812F2623BF08E8}" {
+  TilingU 2.222
+  TilingV 2.222
+  OffsetU 0
+  OffsetV 0
+ }
+ Enabled_3 1
+ Color_3 0.584 0.371 0.267 1
+ BCR_3 "{C5EEAF752073C75C}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_BCR.edds"
+ NMO_3 "{FD3614E7F90495C2}Assets/_SharedData/Metal/ST_Metal_Rust_Coarse01_1m_NMO.edds"
+ MaskSharpness_3 6
+ MaskOffset_3 -0.1
+ Mask_3 "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ MaskUVScale_3 0.8
+ UVTransform_3 MatUVTransform "{E5F3790E814FA183}" {
+  TilingU 1.100
+  TilingV 0.800
+  OffsetU 0.74
+  OffsetV 0.42
+ }
+ DetNormal_3 1
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_2 1
+ Color_2 0.509 0.535 0.553 1
+ BCR_2 "{6E3195AD6C06CB70}Assets/_SharedData/Metal/ST_Metal_Galv_01_BCR.edds"
+ NMO_2 "{B0CBEF0BA515CD66}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_NMO.edds"
+ MaskSharpness_2 5
+ MaskOffset_2 -0.48
+ Mask_2 "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ MaskUVScale_2 0.8
+ UVTransform_2 MatUVTransform "{B2F78A9A201CDC90}" {
+  TilingU 5.000
+  TilingV 5.000
+  OffsetU 0.37
+  OffsetV 0.21
+ }
+ DetNormal_2 1
+ Roughness_2 1.2
+ Metalness_2 0.8
+ Color_1 1 0.777 0.337 1
+ BCR_1 "{881354997C629FF8}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_BCR.edds"
+ NMO_1 "{B0CBEF0BA515CD66}Assets/_SharedData/Metal/ST_metal_painted_rusted_02_NMO.edds"
+ UVTransform_1 MatUVTransform "{5B53EA6BEC453DCA}" {
+  TilingU 5.000
+  TilingV 5.000
+  OffsetU 0
+  OffsetV 0
+ }
+ DetNormal_1 1
+ Roughness_1 1.35
+ Metalness_1 0
+}
