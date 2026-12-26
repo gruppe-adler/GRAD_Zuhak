@@ -57,11 +57,11 @@ $grp PolylineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   WallGeneratorEntity : "{87535EE3C887AAAE}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_Takistan_02.et" {
+   WallGeneratorEntity : "{1F4AEFBB6E04F477}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_02_sand.et" {
     Flags 0x100003 0
     m_iSeed 20971
     {
-     $grp SCR_DestructibleEntity : "{1BF9335AB2008B33}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v2.et" {
+     $grp SCR_DestructibleEntity : "{DE5BE9D73BD9B538}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v2_sand.et" {
       {
        coords -4.475 -0.369 -27.594
        angles 0 -212.376 0
@@ -71,7 +71,7 @@ $grp PolylineShapeEntity {
        angles 0 -186.955 0
       }
      }
-     $grp SCR_DestructibleEntity : "{6B08AEEC99A1CFE8}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v1.et" {
+     $grp SCR_DestructibleEntity : "{A20F29C2A16B2AC5}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v1_sand.et" {
       {
        coords 1.649 -0.024 0.545
        angles 0 14.809 0
@@ -181,11 +181,11 @@ $grp PolylineShapeEntity {
        angles 0 1.644 0
       }
      }
-     SCR_DestructibleEntity : "{AA29DDBF1CD8EE47}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_start.et" {
+     SCR_DestructibleEntity : "{8CF10DA4EACE0BEB}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_start_sand.et" {
       coords -4.897 0.095 1.073
       angles 0 1.644 0
      }
-     SCR_DestructibleEntity : "{D84A36F4699A8743}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_end.et" {
+     SCR_DestructibleEntity : "{7BA66F042CB0C922}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_end_sand.et" {
       coords 1.586 -0.023 0.561
       angles 0 14.809 0
      }
@@ -224,15 +224,15 @@ $grp PolylineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   WallGeneratorEntity : "{87535EE3C887AAAE}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_Takistan_02.et" {
+   WallGeneratorEntity : "{1F4AEFBB6E04F477}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_02_sand.et" {
     Flags 0x100003 0
     m_iSeed 20134
     {
-     SCR_DestructibleEntity : "{1BF9335AB2008B33}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v2.et" {
+     SCR_DestructibleEntity : "{DE5BE9D73BD9B538}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v2_sand.et" {
       coords 12.04 0.189 9.845
       angles 0 -84.05 0
      }
-     $grp SCR_DestructibleEntity : "{6B08AEEC99A1CFE8}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v1.et" {
+     $grp SCR_DestructibleEntity : "{A20F29C2A16B2AC5}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_4m_v1_sand.et" {
       {
        coords -0.615 0.003 -0.221
        angles 0 4.629 0
@@ -258,11 +258,11 @@ $grp PolylineShapeEntity {
        angles 0 -179.545 0
       }
      }
-     SCR_DestructibleEntity : "{AA29DDBF1CD8EE47}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_start.et" {
+     SCR_DestructibleEntity : "{8CF10DA4EACE0BEB}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_start_sand.et" {
       coords 8.784 0.308 13.729
       angles 0 -179.545 0
      }
-     SCR_DestructibleEntity : "{D84A36F4699A8743}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_end.et" {
+     SCR_DestructibleEntity : "{7BA66F042CB0C922}Prefabs/Structures/Walls/Stone/StoneWall_02/StoneWall_02_end_sand.et" {
       coords -0.68 0.003 -0.215
       angles 0 4.629 0
      }
@@ -298,11 +298,11 @@ $grp PolylineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   WallGeneratorEntity : "{2781482CFE270E77}Prefabs/WEGenerators/Walls/Brick/WG_BrickWall_02.et" {
+   WallGeneratorEntity : "{6B81A4C3E93F2108}Prefabs/WEGenerators/Walls/Brick/WG_BrickWall_02_sand.et" {
     Flags 0x100003 0
     m_iSeed 20361
     {
-     $grp SCR_DestructibleEntity : "{28CE5B48712C5438}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_Takistan_4m.et" {
+     $grp SCR_DestructibleEntity : "{6B81A4C3E93F2102}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_sand.et" {
       {
        coords 12.982 -0.055 -5.976
        angles 0 -156.691 0
@@ -320,11 +320,11 @@ $grp PolylineShapeEntity {
        angles 0 -5.072 0
       }
      }
-     SCR_DestructibleEntity : "{D1A7F179B35C2F96}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_Takistan_Pole.et" {
+     SCR_DestructibleEntity : "{6B81A4C3E93F2105}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_Pole_sand.et" {
       coords 20.946 -0.271 17.885
       angles 0 -12.253 0
      }
-     $grp SCR_DestructibleEntity : "{FF9F22E572547ED5}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_Takistan_8m.et" {
+     $grp SCR_DestructibleEntity : "{6B81A4C3E93F2104}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_8m_sand.et" {
       {
        coords 20.17 -0.055 -9.073
        angles 0 -156.691 0

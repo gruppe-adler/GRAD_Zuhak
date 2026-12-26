@@ -1,0 +1,11 @@
+MatPBRBasic {
+ Color 0.26 0.19 0.16 1
+ SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+ RoughnessScale 1.15
+ MetalnessScale 0
+ BCRMap "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
+ GlobalMapsUVTransform MatUVTransform "{6B81A4C3E93F2341}" {
+  TilingU 3
+  TilingV 3
+ }
+}

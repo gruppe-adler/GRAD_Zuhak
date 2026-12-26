@@ -1361,13 +1361,13 @@ $grp SplineShapeEntity {
    }
   }
   {
-   RoadGeneratorEntity : "{80D6D7DAC5EE2464}PrefabLibrary/Generators/Roads/Asphalt/RoadTakistan_Main.et" {
+   RoadGeneratorEntity : "{6B81A4C3E93F2211}Prefabs/WEGenerators/Roads/Asphalt/RG_Road_Asphalt_GZ_Main.et" {
     coords 0 0 0
     RoadWidth 8
     FalloffStartWidth 0
     {
      RoadEntity {
-      ID "616D342044F73BD3"
+      ID "556C655491CDCD64"
       SplinePoints {
        ShapePoint "{556C6554868CB1B0}" {
         Position 0.493 0.814 0
@@ -5320,7 +5320,7 @@ $grp SCR_DestructibleBuildingEntity : "{A24E20F839D2EB6F}Prefabs/Structures/Stai
   angles 0 70.033 0
  }
 }
-SCR_IndestructibleEnvironmentalEntity : "{F760B11775512C5E}Prefabs/Rocks/Desert/DesertCliff_NS_02.et" {
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5102}Prefabs/Rocks/Granite/GZ_DesertCliff_02.et" {
  coords 1737.143 -65.115 1266.05
  angles 11.503 -79.232 0
 }

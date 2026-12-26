@@ -178318,46 +178318,28 @@ $grp SplineShapeEntity {
   }
  }
 }
-SCR_DestructibleBuildingEntity : "{1748316CFCAE8117}Prefarbs/USE_THIS_New_buildings/Damaged_house_01_WinDoor.et" {
- coords 382.674 0 902.707
- angles 0 138.513 0
-}
 DecalEntity : "{22F9041142B00E5A}PrefabLibrary/DefaultLibrary/Decals/Stains/Decal_OilStain_01_extralarge.et" {
  coords 1282.937 0 1124.399
  angles -90 -134.317 -180
  scale 3.546
 }
-SCR_DestructibleBuildingEntity : "{4AB6E149C6CB0A50}Prefarbs/USE_THIS_New_buildings/Shed_02_WinDoor.et" {
- coords 372.355 -0.56 894.333
- angles 0 144.405 0
-}
 SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
  coords 413.207 -8.305 887.347
  angles 0 -101.653 0
 }
-SCR_DestructibleBuildingEntity : "{70789EA714968E0B}Prefabs/Structures/Bulding/HouseK/House_K_1_EP1.et" {
- coords 351.369 -3.996 882.104
- angles 0 -122.249 0
-}
-SCR_DestructibleBuildingEntity : "{B56CBC1D463F9A16}Prefarbs/USE_THIS_New_buildings/Shed_01_WinDoor.et" {
- coords 328.559 0 881.767
- angles 0 -109.867 0
-}
-SCR_DestructibleBuildingEntity : "{B69D520D1514EF48}Prefabs/Structures/Bulding/Favella Shed/F_Blue_Shed_04.et" {
- coords 434.585 0.007 888.812
- angles 0 76.196 0
-}
-GameEnvironmentProbeEntity : "{B6B6A21399C5571B}Prefabs/World/DefaultWorld/EnvProbe_Default.et" {
- coords 1430.203 -37.1 987.364
-}
-DecalEntity : "{BD7194E89FF448BA}PrefabLibrary/DefaultLibrary/Decals/Stains/Decal_OilStain_01_large.et" {
- coords 1279.408 0 1128.438
- angles -90 -63.278 -180
- scale 2.223
-}
-SCR_DestructibleBuildingEntity : "{BE064DA02A8D9D0A}Prefarbs/USE_THIS_New_buildings/House_03_WinDoor.et" {
- coords 316.44 0.005 931.851
+Building : "{60FA6F4A48968DA5}Prefabs/Structures/ClayCompounds/ClayCompound_02.et" {
+ coords 316.44 -1.446 931.851
  angles 0 163.267 0
+}
+$grp Building : "{691BB70E2FD1283F}Prefabs/Structures/AfghanHouses/AfghanHouse_01.et" {
+ {
+  coords 372.355 -3.997 894.333
+  angles 0 144.405 0
+ }
+ {
+  coords 328.559 -4.557 881.767
+  angles 0 -109.867 0
+ }
 }
 $grp StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/HaystackSmall_01.et" {
  {
@@ -178374,8 +178356,6 @@ $grp StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/Hayst
   angles 0 91.045 0
   scale 1.25
  }
-}
-$grp StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/HaystackSmall_01.et" {
  {
   coords 1458.009 -39.172 963.514
   angles -5.39 0 0
@@ -178394,6 +178374,26 @@ $grp StaticModelEntity : "{6BEDCCDEE119AC7C}Prefabs/Props/Agriculture/Farm/Hayst
   coords 1473.008 -39.736 966.084
   angles 0 118.261 -6.458
  }
+}
+SCR_DestructibleBuildingEntity : "{70789EA714968E0B}Prefabs/Structures/Bulding/HouseK/House_K_1_EP1.et" {
+ coords 351.369 -3.996 882.104
+ angles 0 -122.249 0
+}
+Building : "{920599284BC864F4}Prefabs/Structures/ClayCompounds/ClayCompound_01.et" {
+ coords 382.674 -3.997 902.707
+ angles 0 138.513 0
+}
+SCR_DestructibleBuildingEntity : "{B69D520D1514EF48}Prefabs/Structures/Bulding/Favella Shed/F_Blue_Shed_04.et" {
+ coords 434.585 0.007 888.812
+ angles 0 76.196 0
+}
+GameEnvironmentProbeEntity : "{B6B6A21399C5571B}Prefabs/World/DefaultWorld/EnvProbe_Default.et" {
+ coords 1430.203 -37.1 987.364
+}
+DecalEntity : "{BD7194E89FF448BA}PrefabLibrary/DefaultLibrary/Decals/Stains/Decal_OilStain_01_large.et" {
+ coords 1279.408 0 1128.438
+ angles -90 -63.278 -180
+ scale 2.223
 }
 GenericEntity : "{D9A0A009D0724216}Prefabs/Structures/CitadelTower_01.et" {
  coords 1732.306 16.328 961.721

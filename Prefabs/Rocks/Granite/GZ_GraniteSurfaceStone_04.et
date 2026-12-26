@@ -8,6 +8,10 @@ SCR_IndestructibleEnvironmentalEntity : "{B94DDC61F0B7F9D7}Prefabs/Rocks/Rock_Ba
      SourceMaterial "Common/Materials/Game/stone"
      AssignedMaterial "{F9292DEB0A52B583}Assets/Rocks/Granite/Data/GZ_GraniteSurfaceStone_04.emat"
     }
+    MaterialAssignClass "{6B81A4C3E93F2704}" {
+     SourceMaterial "MLOD"
+     AssignedMaterial "{6B81A4C3E93F2301}Assets/Rocks/Granite/Data/GZ_DesertRocks_MLOD.emat"
+    }
    }
    LODFactors {
     100 40 20 10 2 1

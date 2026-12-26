@@ -1,0 +1,18 @@
+StaticModelEntity : "{349DC19D27EDAE42}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_Gate_base.et" {
+ ID "0000000000000001"
+ components {
+  MeshObject "{56DE7C8DCD0F4E0A}" {
+   Object "{77AC8D32E9932EC4}Assets/Structures/Walls/Brick/BrickWall_02_Gate.xob"
+   Materials {
+    MaterialAssignClass "{6B81A4C3E93F212C}" {
+     SourceMaterial "brick_wall_02"
+     AssignedMaterial "{6B81A4C3E93F2001}Assets/Structures/Walls/Brick/Data/BrickWall_02_sand.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F212D}" {
+     SourceMaterial "brick_wall_02_MLOD"
+     AssignedMaterial "{6B81A4C3E93F2002}Assets/Structures/Walls/Brick/Data/BrickWall_02_MLOD_sand.emat"
+    }
+   }
+  }
+ }
+}

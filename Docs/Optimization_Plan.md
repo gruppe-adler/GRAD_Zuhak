@@ -1,6 +1,6 @@
 # Release size optimization plan
 
-Status: **plan only, nothing applied.** Written 2026-12-18 after the texture audit (memory note `texture-sharing-audit-2026-12-18`).
+Status: **Step 1 duplicates, `Cave_Limestone`, and 4 unplaced `Cliff_Sandstone_*` cliffs applied 2026-12-25** (59 files / 169.7 MB disk / 56.7 MB shipped removed; `CliffLayer_ScreeWarm_BCR` pilot and Steps 2–5 still pending). Written 2026-12-18 after the texture audit (memory note `texture-sharing-audit-2026-12-18`).
 
 Release size today (compiled files only: `.xob`, `.edds`, materials, prefabs, layers, terrain): **about 6.4 GB**, summed from the working folder, not from a built pak.
 Cliffs are 2.4 GB of that, cave and tunnel models 1.05 GB.
@@ -103,7 +103,7 @@ Not in this plan: the cave models (805 MB `.xob`) and tunnel kit models (248 MB)
 
 | Step | Pilot | Verdict | Limit / note | Date |
 |---|---|---|---|---|
-| 1 duplicates, Limestone | hash check | | | |
+| 1 duplicates, Limestone, 4 unplaced `Cliff_Sandstone_*` | hash & GUID check | Accepted & verified | 59 files removed (169.7 MB disk / 56.7 MB shipped); verified clean in `logs_2026-12-25_20-57-07` | 2026-12-25 |
 | 1 ScreeWarm | Stairs_DesertStone_01 | | | |
 | 2 cave masks | TT_Room_Drip_A | | | |
 | 3 cliff masks | DesertFortress, DesertRockSpire04 | | | |

@@ -3573,12 +3573,12 @@ $grp SplineShapeEntity {
       }
       {
        coords 98.409 3.94 -216.34
-       angles 1.776 -175.138 -0
+       angles 1.776 -175.138 0
        scale 0.444
       }
       {
        coords 98.802 3.827 -215.837
-       angles -1.479 178.072 -0
+       angles -1.479 178.072 0
        scale 0.401
       }
       {
@@ -4282,7 +4282,7 @@ $grp SplineShapeEntity {
       }
       {
        coords 130.92 5.685 -329.93
-       angles -0 -53.604 -0.352
+       angles 0 -53.604 -0.352
        scale 0.921
       }
       {
@@ -8173,7 +8173,6 @@ $grp SplineShapeEntity {
       {
        coords 190.104 8.684 -419.176
        angles 2.792 107.384 -0.6
-       scale 1
       }
       {
        coords 170.282 13.437 -594.706
@@ -8905,16 +8904,6 @@ $grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_ste
   EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
  }
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{0D51E91E4EA4162A}Prefabs/Rocks/Desert/Desert_Cluster_05.et" {
- {
-  coords 1716.827 0 1253.247
-  angles 36.808 42.356 46.564
- }
- {
-  coords 1715.7 0 1253.507
-  angles 46.707 21.88 28.888
- }
-}
 $grp DecalEntity : "{104C79BFAFEE06A9}Prefabs/Decals/Asphalt/Decal_Asphalt_Crossroad_02.et" {
  {
   coords 1545.212 0.05 1351.352
@@ -8936,64 +8925,13 @@ SCR_DestructibleBuildingEntity : "{12981279D4DB92D3}Prefabs/Structures/Infrastru
  coords 1534.056 -38.642 1336.599
  angles 0 -50.409 0
 }
-SCR_IndestructibleEnvironmentalEntity : "{12FCFDEE79B4BB35}Prefabs/Rocks/Desert/DesertCliff_NS_03.et" {
- coords 1479.159 -43.704 1332.079
- angles 2.716 141.716 -87.009
-}
-SCR_IndestructibleEnvironmentalEntity : "{1992D09E64EA7F89}Prefabs/Rocks/Desert/DesertRock_03.et" {
- coords 1716.351 -50.717 1263.313
- angles 0 67.003 0
-}
-$grp SCR_IndestructibleEnvironmentalEntity : "{3065CC263BC89F1D}Prefabs/Rocks/Desert/Desert_Cluster_02.et" {
- {
-  coords 1720.175 -0.003 1250.16
-  angles -6.87 -1.599 13.134
- }
- {
-  coords 1711.214 0.001 1251.783
-  angles 23.66 8.469 20.357
- }
- {
-  coords 647.101 -0.282 849.187
-  angles 0 49.57 0
- }
-}
-$grp SCR_IndestructibleEnvironmentalEntity : "{31A97C95563D6F75}Prefabs/Rocks/Desert/Desert_Stone_03.et" {
- {
-  coords 1714.693 -1.502 1253.032
- }
- {
-  coords 634.289 -0.65 847.75
- }
-}
-SCR_IndestructibleEnvironmentalEntity : "{39412454BDA355FF}Prefabs/Rocks/Desert/DesertSurfaceStone_04.et" {
- coords 1735.755 -48.907 1199.532
- angles 14.654 -88.771 0
-}
-SCR_IndestructibleEnvironmentalEntity : "{3EA83F7ADE809234}Prefabs/Rocks/Desert/Desert_Boulder_01.et" {
- coords 645.23 -1.425 851.456
- angles 0 -154.951 0
-}
 StaticModelEntity : "{528AB2322A646026}Prefabs/Terrain/Erosion/ErodedEmbankment_01/ErodedEmbankment_01_forest_wave.et" {
  coords 701.48 -39.153 872.818
  angles 0 -7.348 0
 }
-SCR_IndestructibleEnvironmentalEntity : "{52FC0B9A62441D1A}Prefabs/Rocks/Desert/Desert_Boulder_02.et" {
- coords 637.307 -1.95 849.429
-}
 SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
  coords 1741.418 -45.47 1194.706
  angles 0 87.34 0
-}
-$grp SCR_IndestructibleEnvironmentalEntity : "{5C31F8C6870C1034}Prefabs/Rocks/Desert/Desert_Cluster_03.et" {
- {
-  coords 1716.4 0 1250.181
-  angles -2.326 -0.748 17.823
- }
- {
-  coords 1712.955 -0.25 1252.59
-  angles 37.034 17.804 22.115
- }
 }
 $grp StaticModelEntity : "{5E7DCD0C74688ADE}PrefabLibrary/DefaultLibrary/Terrain/Erosion/ErodedEmbankment_01_forest_turnin.et" {
  {
@@ -9008,6 +8946,140 @@ $grp StaticModelEntity : "{5E7DCD0C74688ADE}PrefabLibrary/DefaultLibrary/Terrain
 GenericEntity : "{64E50CAD66237A04}Prefabs/Rocks/Debris/Rock_DesertMonolith_A_SandstoneGrey.et" {
  coords 1752.723 -44.546 1161.337
  scale 1.93
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2311}Prefabs/Rocks/Granite/GZ_GraniteRock_01.et" {
+ {
+  coords 1487.674 -34.47 1349.457
+ }
+ {
+  coords 1717.311 -52.588 1261.559
+  angles 0 18.083 0
+ }
+ {
+  coords 651.882 -42.254 851.28
+  angles 0 53.492 0
+ }
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2312}Prefabs/Rocks/Granite/GZ_GraniteRock_02.et" {
+ {
+  coords 1478.081 -33.204 1338.33
+  angles 0 103.469 0
+ }
+ {
+  coords 1716.402 -51.332 1281.813
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2313}Prefabs/Rocks/Granite/GZ_GraniteRock_03.et" {
+ coords 1716.351 -50.717 1263.313
+ angles 0 67.003 0
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2314}Prefabs/Rocks/Granite/GZ_GraniteBoulder_01.et" {
+ coords 645.23 -1.425 851.456
+ angles 0 -154.951 0
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2315}Prefabs/Rocks/Granite/GZ_GraniteBoulder_02.et" {
+ coords 637.307 -1.95 849.429
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2316}Prefabs/Rocks/Granite/GZ_GraniteBeachStone_01.et" {
+ {
+  coords 1715.822 -46.227 1252.607
+  angles 30.818 20.885 36.679
+ }
+ {
+  coords 642.516 -1.06 846.273
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2317}Prefabs/Rocks/Granite/GZ_GraniteBeachStone_02.et" {
+ coords 1717.235 -46.511 1254.315
+ angles 33.01 30.958 47.755
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2318}Prefabs/Rocks/Granite/GZ_GraniteBeachStone_03.et" {
+ {
+  coords 1714.693 -45.206 1253.032
+  angles 29.389 17.633 32.931
+ }
+ {
+  coords 634.289 -0.65 847.75
+ }
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2319}Prefabs/Rocks/Granite/GZ_GraniteBeachCluster_02.et" {
+ {
+  coords 1720.175 -48.063 1250.16
+  angles -4.519 -1.26 8.153
+ }
+ {
+  coords 1711.214 -44.752 1251.783
+  angles 23.66 8.469 20.357
+ }
+ {
+  coords 647.101 -0.282 849.187
+  angles 0 49.57 0
+ }
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2320}Prefabs/Rocks/Granite/GZ_GraniteCluster_01.et" {
+ {
+  coords 1716.4 -47.048 1250.181
+  angles -2.326 -0.748 17.823
+ }
+ {
+  coords 1712.955 -44.801 1252.59
+  angles 37.034 17.804 22.115
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2321}Prefabs/Rocks/Granite/GZ_GraniteCluster_02.et" {
+ coords 1714.658 -46.391 1251.108
+ angles 17.474 6.915 22.977
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2322}Prefabs/Rocks/Granite/GZ_GraniteCluster_03.et" {
+ {
+  coords 1716.827 -46.183 1253.247
+  angles 36.808 42.356 46.564
+ }
+ {
+  coords 1715.7 -45.236 1253.507
+  angles 46.707 21.88 28.888
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2323}Prefabs/Rocks/Granite/GZ_GraniteCluster_Large_01.et" {
+ coords 636.789 -0.224 846.676
+}
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5101}Prefabs/Rocks/Granite/GZ_DesertCliff_01.et" {
+ {
+  coords 1493.335 -38.972 1345.887
+  angles 28.873 159.553 -87.967
+ }
+ {
+  coords 1530.151 -38.962 1358.345
+  angles 45.836 160.405 86.499
+ }
+ {
+  coords 1476.466 -32.14 1332.837
+  angles 41.04 126.901 92.087
+ }
+ {
+  coords 1718.153 -66.198 1276.359
+  angles 0 79.529 0
+ }
+ {
+  coords 658.958 -51.717 858.638
+  angles 0 -16.538 0
+ }
+ {
+  coords 683.767 -39.58 869.301
+  angles 0 -24.226 -90
+ }
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5102}Prefabs/Rocks/Granite/GZ_DesertCliff_02.et" {
+ coords 1477.585 -42.337 1329.224
+ angles 0.159 113.041 83.373
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5103}Prefabs/Rocks/Granite/GZ_DesertCliff_03.et" {
+ coords 1479.159 -43.704 1332.079
+ angles 2.716 141.716 -87.009
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5104}Prefabs/Rocks/Granite/GZ_DesertSurfaceStone_04.et" {
+ coords 1735.755 -48.907 1199.532
+ angles 14.654 -88.771 0
 }
 GenericEntity : "{75F1550A245FBB10}Prefabs/Rocks/Debris/Rock_DesertMonolith_G_Sandstone.et" {
  coords 1746.929 -46.355 1172.001
@@ -9034,48 +9106,9 @@ $grp DecalEntity : "{7C184D5F132A8987}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   scale 3.5
  }
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{905AA887D4CB67CC}Prefabs/Rocks/Desert/DesertRock_01.et" {
- {
-  coords 1487.674 -34.47 1349.457
- }
- {
-  coords 1717.311 -52.588 1261.559
-  angles 0 18.083 0
- }
- {
-  coords 651.882 -42.254 851.28
-  angles 0 53.492 0
- }
-}
 StaticModelEntity : "{9AF0242036F3D3D3}PrefabLibrary/DefaultLibrary/Terrain/Erosion/ErodedEmbankment_01_dirt_straight.et" {
  coords 1532.186 -43.367 1039.808
  angles 0 140.135 0
-}
-$grp SCR_IndestructibleEnvironmentalEntity : "{9B3485F7C995A370}Prefabs/Rocks/Desert/DesertCliff_NS_01.et" {
- {
-  coords 1493.335 -38.972 1345.887
-  angles 28.873 159.553 -87.967
- }
- {
-  coords 1530.151 -38.962 1358.345
-  angles 45.836 160.405 86.499
- }
- {
-  coords 1476.466 -32.14 1332.837
-  angles 41.04 126.901 92.087
- }
- {
-  coords 1718.153 -66.198 1276.359
-  angles 0 79.529 0
- }
- {
-  coords 658.958 -51.717 858.638
-  angles 0 -16.538 0
- }
- {
-  coords 683.767 -39.58 869.301
-  angles 0 -24.226 -90
- }
 }
 StaticModelEntity : "{9C7477A3F066F74F}Prefabs/Terrain/Erosion/ErodedEmbankment_01/ErodedEmbankment_01_forest_straight.et" {
  coords 689.217 -37.894 868.696
@@ -9110,21 +9143,10 @@ GenericEntity : "{B84361CE05171B1B}Prefabs/Rocks/Debris/Rock_RuststoneRelic_Sand
  coords 1751.377 -44.294 1158.952
  scale 2.36
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{B861048CE61C7730}Prefabs/Rocks/Desert/Desert_Stone_01.et" {
- {
-  coords 1715.822 -1.56 1252.607
- }
- {
-  coords 642.516 -1.06 846.273
- }
-}
 SCR_DestructibleBuildingEntity : "{C7B5580451331562}PrefabLibrary/DefaultLibrary/Infrastructure/Bridges/ConcreteBridge_01_Narrow_PillarSmall.et" {
  coords 1834.638 -40.953 1074.157
  angles 0 -40.653 0
  scale 0.73
-}
-SCR_IndestructibleEnvironmentalEntity : "{D435306C5AD8F81E}Prefabs/Rocks/Desert/Desert_Stone_02.et" {
- coords 1717.092 -2.313 1254.579
 }
 SCR_DestructibleBuildingEntity : "{D97095FEEDBD5613}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_Long_PillarSmall.et" {
  coords 1726.14 -43.825 1272.853
@@ -9160,28 +9182,8 @@ DecalEntity : "{E17AA67AA04985C0}PrefabLibrary/DefaultLibrary/Decals/Dirt/Decal_
  angles -89.972 0 69.524
  scale 4.2
 }
-SCR_IndestructibleEnvironmentalEntity : "{E8CDA5E742418141}Prefabs/Rocks/Desert/Desert_Cluster_04.et" {
- coords 1714.658 0 1251.108
- angles 17.474 6.915 22.977
-}
 GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
  coords 1746.14 -46.049 1171.178
-}
-SCR_IndestructibleEnvironmentalEntity : "{F760B11775512C5E}Prefabs/Rocks/Desert/DesertCliff_NS_02.et" {
- coords 1477.585 -42.337 1329.224
- angles 0.159 113.041 83.373
-}
-$grp SCR_IndestructibleEnvironmentalEntity : "{FC0E9C67680FE8E2}Prefabs/Rocks/Desert/DesertRock_02.et" {
- {
-  coords 1478.081 -33.204 1338.33
-  angles 0 103.469 0
- }
- {
-  coords 1716.402 -51.332 1281.813
- }
-}
-SCR_IndestructibleEnvironmentalEntity : "{FD097CAA28268B10}Prefabs/Rocks/Desert/Desert_Cluster_Large_01.et" {
- coords 636.789 -0.224 846.676
 }
 SCR_DestructibleEntity : "{FD30015A06179120}Prefabs/Structures/Infrastructure/Piping/DieselPipe_01_connector_low_high.et" {
  coords 1278.942 -33.411 1106.079

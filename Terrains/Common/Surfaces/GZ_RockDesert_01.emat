@@ -1,0 +1,21 @@
+TerrainMaterial {
+ Color 0.24 0.18 0.155 1
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ BCRMap "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
+ NHOMap "{673E42D25E21105F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NHO.edds"
+ ScaleUV 3.0
+ ParallaxScale 0.025
+ SatMapBlend 0
+ DetailMaxDistance 150
+ DetailBlendDistance 150
+ DebugColor 0.36 0.29 0.26 1
+ MiddleColor 0.22 0.165 0.145 1
+ BCRMiddleMap "{9598FAFD0CDD8E8F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePaleCream_BCR.edds"
+ NHOMiddleMap "{673E42D25E21105F}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NHO.edds"
+ MiddleScaleUV 18
+ MiddleBCRBlend 1
+ WetnessScale 0.75
+ WaterAccumDetail 0.7
+ WaterAccumMiddle 1.2
+ WetnessFadeSize 250
+}

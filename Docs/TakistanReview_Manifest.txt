@@ -1,0 +1,53 @@
+# GZ Swap Review Manifest - Takistan Dependency Removal Verification
+# Format: id|category|area|layer|old|new|x|y|z|yaw|radius|dist|summary
+1|STRUCTURE|Fuel Station|fuelstation.layer|CanvasCover_Medium_Takistan_Blue|Bamiyan_FuelCanopy_Blue|1076.43|-28.36|1031.66|-19.5|3.0|9.5|Custom Bamiyan blue canvas fuel canopy next to hut2 (check clearance, posts, weave)
+2|STRUCTURE|Fuel Station|fuelstation.layer|CanvasCover_Medium_Takistan_Gray|Bamiyan_FuelCanopy_Gray|1079.85|-28.36|1032.68|-18.9|3.0|9.5|Custom Bamiyan weathered gray canvas fuel canopy beside blue bay
+3|STRUCTURE|Village Garrison|village.layer|Barracks_E_Takistan_02|Barracks_E_02_GZ_Sand|1421.11|0.00|1296.47|151.9|18.0|40.0|Sand-plaster barracks retexture (check walls, plinth, chimneys, doors, MLOD)
+4|ROAD|Town East (Start)|Town_east.layer|RG_TrailGravel_Takistan|RG_TrailGravel_GZ_Tan|1829.09|-40.18|1277.86|0.0|6.0|18.0|Road spline start (16 pts) - check dusty surface & alignment
+5|ROAD|Town East (Mid)|Town_east.layer|RG_TrailGravel_Takistan|RG_TrailGravel_GZ_Tan|1895.95|-28.21|1281.69|0.0|6.0|22.0|Road spline midpoint (16 pts) - check road blends & heightmap
+6|ROAD|Town East (Start)|Town_east.layer|RG_Road_Dirt_Takistan|RG_Road_Dirt_GZ_Tan|1834.46|-40.18|1325.95|0.0|6.0|18.0|Road spline start (6 pts) - check dusty surface & alignment
+7|ROAD|Town East (Mid)|Town_east.layer|RG_Road_Dirt_Takistan|RG_Road_Dirt_GZ_Tan|1826.60|-40.18|1269.68|0.0|6.0|22.0|Road spline midpoint (6 pts) - check road blends & heightmap
+8|ROAD|East Main Road (Start)|roads.layer|RoadTakistan_Main|RG_Road_Asphalt_GZ_Main|1741.83|-43.67|1269.95|0.0|6.0|18.0|Road spline start (11 pts) - check dusty surface & alignment
+9|ROAD|East Main Road (Mid)|roads.layer|RoadTakistan_Main|RG_Road_Asphalt_GZ_Main|1949.14|-33.97|1010.64|0.0|6.0|22.0|Road spline midpoint (11 pts) - check road blends & heightmap
+10|GATE|Town East Gate 1|Town_east.layer|BrickWall_Takistan_Gate|BrickWall_02_Gate_sand|1914.79|-0.01|1258.35|70.7|4.0|12.0|Sand-brick gate replacement (check masonry, doors & adjacent walls)
+11|GATE|Womans Garden Gate 2|womansgarden.layer|BrickGate_Takistan|BrickGate_01_sand|1244.15|-30.98|1088.41|-30.7|4.0|12.0|Sand-brick gate replacement (check masonry, doors & adjacent walls)
+12|GATE|Womans Garden Gate 3|womansgarden.layer|BrickGate_Takistan|BrickGate_01_sand|1232.09|-31.34|1108.93|-30.7|4.0|12.0|Sand-brick gate replacement (check masonry, doors & adjacent walls)
+13|GATE|Womans Garden Gate 4|womansgarden.layer|BrickGate_Takistan|BrickGate_01_sand|1283.60|-33.09|1135.98|-26.9|4.0|12.0|Sand-brick gate replacement (check masonry, doors & adjacent walls)
+14|WALL_RUN|Town East Brick Wall|Town_east.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1914.76|-24.74|1258.21|0.0|8.0|18.0|Brick Wall run (19 generated segments) - check color, tiling, gaps & MLOD
+15|WALL_RUN|Compounds Stone Wall|compounds.layer|WG_StoneWall_Takistan_02|WG_StoneWall_02_sand|349.95|-30.88|541.59|0.0|8.0|18.0|Stone Wall run (33 generated segments) - check color, tiling, gaps & MLOD
+16|WALL_RUN|Compounds Stone Wall|compounds.layer|WG_StoneWall_Takistan_02|WG_StoneWall_02_sand|374.41|-30.90|549.57|0.0|8.0|18.0|Stone Wall run (10 generated segments) - check color, tiling, gaps & MLOD
+17|WALL_RUN|Compounds Brick Wall|compounds.layer|WG_BrickWall_02|WG_BrickWall_02_sand|379.88|-30.47|560.05|0.0|8.0|18.0|Brick Wall run (10 generated segments) - check color, tiling, gaps & MLOD
+18|WALL_RUN|Village Stone Wall|village.layer|WG_StoneWall_Takistan_02|WG_StoneWall_02_sand|54.83|-26.98|626.41|0.0|8.0|18.0|Stone Wall run (2 generated segments) - check color, tiling, gaps & MLOD
+19|WALL_RUN|Village Central Brick Wall|village_central.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1599.39|-41.89|1131.54|0.0|8.0|18.0|Brick Wall run (17 generated segments) - check color, tiling, gaps & MLOD
+20|WALL_RUN|Walls Brick Wall|walls.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1132.92|-34.97|1033.69|0.0|8.0|18.0|Brick Wall run (10 generated segments) - check color, tiling, gaps & MLOD
+21|WALL_RUN|Walls Stone Wall|walls.layer|WG_StoneWall_Takistan_02|WG_StoneWall_02_sand|1422.62|-38.70|895.32|0.0|8.0|18.0|Stone Wall run (14 generated segments) - check color, tiling, gaps & MLOD
+22|WALL_RUN|Walls Brick Wall|walls.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1210.53|-31.34|1060.09|0.0|8.0|18.0|Brick Wall run (12 generated segments) - check color, tiling, gaps & MLOD
+23|WALL_RUN|Womansgarden Brick Wall|womansgarden.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1286.97|-37.33|1033.06|0.0|8.0|18.0|Brick Wall run (32 generated segments) - check color, tiling, gaps & MLOD
+24|WALL_RUN|Womansgarden Brick Wall|womansgarden.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1233.40|-31.76|1082.72|0.0|8.0|18.0|Brick Wall run (17 generated segments) - check color, tiling, gaps & MLOD
+25|WALL_RUN|Womansgarden Brick Wall|womansgarden.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1240.90|-31.33|1113.77|0.0|8.0|18.0|Brick Wall run (17 generated segments) - check color, tiling, gaps & MLOD
+26|WALL_RUN|Womansgarden Brick Wall|womansgarden.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1299.25|-33.37|1129.18|0.0|8.0|18.0|Brick Wall run (5 generated segments) - check color, tiling, gaps & MLOD
+27|WALL_RUN|Womansgarden Brick Wall|womansgarden.layer|WG_BrickWall_02|WG_BrickWall_02_sand|1280.93|-33.09|1134.78|0.0|8.0|18.0|Brick Wall run (3 generated segments) - check color, tiling, gaps & MLOD
+28|ROCKS|Town East Cluster 1|Town_east.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|1823.16|-61.58|1297.32|0.0|14.0|34.0|5 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+29|ROCKS|Town East Cluster 2|Town_east.layer|DesertCliff_NS_02|GZ_GraniteCliff_02|1877.05|-63.99|1494.99|0.0|14.0|34.0|2 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+30|ROCKS|Checkpoint Cluster 3|checkpoint.layer|DesertCliff_NS_02 (+1 types)|GZ_GraniteBoulder_02 (+1 types)|1468.83|-22.07|1300.43|0.0|14.0|34.0|2 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+31|ROCKS|Houses Cluster 4|houses.layer|DesertCliff_NS_01|GZ_GraniteCliff_01|1744.95|-46.47|1097.33|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+32|ROCKS|River Cluster 5|river.layer|DesertCliff_NS_01 (+10 types)|GZ_GraniteBeachCluster_02 (+10 types)|1715.98|-16.18|1257.56|0.0|14.0|34.0|14 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+33|ROCKS|River Cluster 6|river.layer|DesertCliff_NS_01 (+4 types)|GZ_GraniteCliff_01 (+4 types)|1482.05|-37.47|1337.97|0.0|14.0|34.0|6 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+34|ROCKS|River Cluster 7|river.layer|DesertCliff_NS_01 (+7 types)|GZ_GraniteBeachCluster_02 (+7 types)|644.26|-12.45|850.09|0.0|14.0|34.0|8 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+35|ROCKS|River Cluster 8|river.layer|DesertSurfaceStone_04|GZ_GraniteSurfaceStone_04|1735.76|-48.91|1199.53|0.0|9.0|22.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+36|ROCKS|River Cluster 9|river.layer|DesertCliff_NS_01|GZ_GraniteCliff_01|1530.15|-38.96|1358.35|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+37|ROCKS|River Cluster 10|river.layer|DesertCliff_NS_01|GZ_GraniteCliff_01|683.77|-39.58|869.30|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+38|ROCKS|Roads Cluster 11|roads.layer|DesertCliff_NS_02|GZ_GraniteCliff_02|1737.14|-65.11|1266.05|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+39|ROCKS|Village Cluster 12|village.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|539.62|-24.66|901.44|0.0|14.0|34.0|4 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+40|ROCKS|Village Cluster 13|village.layer|DesertCliff_NS_02 (+1 types)|GZ_GraniteCliff_02 (+1 types)|486.86|-23.96|867.88|0.0|14.0|34.0|2 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+41|ROCKS|Village Cluster 14|village.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|90.49|-40.64|644.48|0.0|14.0|34.0|4 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+42|ROCKS|Village Cluster 15|village.layer|DesertCliff_NS_01 (+3 types)|GZ_GraniteCliff_01 (+3 types)|896.87|-29.28|1073.37|0.0|14.0|34.0|6 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+43|ROCKS|Village Cluster 16|village.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|932.08|-31.66|1080.31|0.0|14.0|34.0|6 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+44|ROCKS|Village Cluster 17|village.layer|DesertCliff_NS_02|GZ_GraniteCliff_02|55.59|-30.42|622.33|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+45|ROCKS|Village Cluster 18|village.layer|DesertRock_02|GZ_GraniteRock_02|603.27|-22.87|909.48|0.0|9.0|22.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+46|ROCKS|Womansgarden Cluster 19|womansgarden.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|1204.49|-45.57|1069.89|0.0|14.0|34.0|3 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+47|ROCKS|Womansgarden Cluster 20|womansgarden.layer|DesertCliff_NS_01 (+2 types)|GZ_GraniteCliff_01 (+2 types)|1298.27|-50.85|1105.42|0.0|14.0|34.0|10 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+48|ROCKS|Womansgarden Cluster 21|womansgarden.layer|DesertCliff_NS_01|GZ_GraniteCliff_01|1252.00|-49.41|1095.45|0.0|14.0|34.0|1 sandstone rock/cliff pieces - check palette, MLOD & ground sit
+49|TERRAIN|Valley Dirt & Fields|Terrain.terr|DirtTakistan_Dark / Crop_Field_Takistan|Owned standalone surfaces|1150.00|0.00|1080.00|0.0|18.0|38.0|Verify converted standalone dark dirt, dry grass & crop field surfaces + GZ_cp_grass_dry clutter
+50|TERRAIN|Rocky Slopes & Scree|Terrain.terr|RockTakistan_Desert / DebrisTakistan_Rock|GZ_RockDesert_01 / GZ_DebrisRock_01|1580.00|0.00|1180.00|0.0|22.0|48.0|Verify swapped Terrain.terr slots 6 & 7 (rock desert & debris rock) + cliff transition clutter
+51|WATER|Irrigation Canal|bamiyan_canal.emat|Takistan water gamemat|Base Game water.gamemat|1425.00|0.00|1268.00|0.0|8.0|18.0|Verify bamiyan_canal water rendering & sound/footstep surface properties near garrison

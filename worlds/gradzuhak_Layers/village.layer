@@ -370,7 +370,7 @@ $grp PolylineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   WallGeneratorEntity : "{87535EE3C887AAAE}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_Takistan_02.et" {
+   WallGeneratorEntity : "{1F4AEFBB6E04F477}Prefabs/WEGenerators/Walls/Stone/WG_StoneWall_02_sand.et" {
     Flags 0x100003 0
     m_iSeed 3453
     FirstObject "{416B7DC556DF2D00}Prefabs/Structures/Walls/Wooden/WoodenRural_01/WoodenRural_01_4m.et"
@@ -9745,7 +9745,7 @@ GenericEntity : "{0FE68974238CC78D}Prefabs/Structures/Mosque_01.et" {
   }
  }
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{12FCFDEE79B4BB35}Prefabs/Rocks/Desert/DesertCliff_NS_03.et" {
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5103}Prefabs/Rocks/Granite/GZ_DesertCliff_03.et" {
  {
   coords 541.478 -30.592 908.177
   angles 0 -112.106 0
@@ -10028,7 +10028,7 @@ SCR_DestructibleBuildingEntity : "{987B9E8B6F63F372}Prefabs/Structures/Bulding/H
  coords 649.534 -17.831 1000.633
  angles 0 -10.668 0
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{9B3485F7C995A370}Prefabs/Rocks/Desert/DesertCliff_NS_01.et" {
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5101}Prefabs/Rocks/Granite/GZ_DesertCliff_01.et" {
  {
   coords 531.45 -29.884 887.358
   angles 0 -15 0
@@ -10079,7 +10079,7 @@ SCR_DestructibleBuildingEntity : "{A53CF2AC7B5F0931}Prefabs/Structures/Bulding/D
  coords 888.706 -18.608 1065.126
  angles 0 -14.569 0
 }
-SCR_DestructibleBuildingEntity : "{A7E607D1C1A1B240}Prefabs/Structures/Military/Houses/Barracks_E_02/Barracks_E_Takistan_02.et" {
+SCR_DestructibleBuildingEntity : "{6B81A4C3E93F4101}Prefabs/Structures/Military/Houses/Barracks_E_02/Barracks_E_02_GZ_Sand.et" {
  coords 1421.112 0 1296.471
  angles 0 151.899 0
 }
@@ -10946,7 +10946,7 @@ $grp SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Buld
   angles 0 -105 0
  }
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{F760B11775512C5E}Prefabs/Rocks/Desert/DesertCliff_NS_02.et" {
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5102}Prefabs/Rocks/Granite/GZ_DesertCliff_02.et" {
  {
   coords 544.665 -29.119 891.449
   angles 0 -28.146 0
@@ -11077,7 +11077,7 @@ GenericEntity : "{FBAD3E320F88F397}Prefabs/Structures/Wreck/tractor_2.et" {
  coords 513.535 -17.599 839.124
  angles 0 -174.42 0
 }
-$grp SCR_IndestructibleEnvironmentalEntity : "{FC0E9C67680FE8E2}Prefabs/Rocks/Desert/DesertRock_02.et" {
+$grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2312}Prefabs/Rocks/Granite/GZ_GraniteRock_02.et" {
  {
   coords 603.274 -22.872 909.481
   angles 0 -137.404 0

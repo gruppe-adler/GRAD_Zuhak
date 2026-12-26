@@ -1,0 +1,23 @@
+SCR_IndestructibleEnvironmentalEntity : "{B94DDC61F0B7F9D7}Prefabs/Rocks/Rock_Base.et" {
+ ID "1133272B892A2239"
+ components {
+  MeshObject "{6B81A4C3E93F2408}" {
+   Object "{5E94AD3AC425CEA0}Assets/Rocks/Granite/GraniteBeachCluster_02.xob"
+   Materials {
+    MaterialAssignClass "{6B81A4C3E93F2680}" {
+     SourceMaterial "GraniteBeachCluster_02"
+     AssignedMaterial "{6B81A4C3E93F2304}Assets/Rocks/Granite/Data/GZ_DesertSandstone_Cluster.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F2681}" {
+     SourceMaterial "08__Default"
+     AssignedMaterial "{6B81A4C3E93F2301}Assets/Rocks/Granite/Data/GZ_DesertRocks_MLOD.emat"
+    }
+   }
+  }
+  RigidBody "{6B81A4C3E93F2508}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ Flags 0x10503 0x80000
+}

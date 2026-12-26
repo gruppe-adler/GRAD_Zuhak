@@ -56,9 +56,9 @@ class GZ_TunnelGenSettings
 	bool m_bAvoidExisting = true;
 	bool m_bAvoidWorld = true;
 	bool m_bIgnorePlants = true;
-	bool m_bLightBlockers = true;
+	bool m_bLightBlockers = false;
 	float m_fMaxStraightRun = 6;
-	int m_iKit = 0;
+	int m_iKit = GZ_TunnelCatalog.KIT_TT;
 	float m_fSplineTolerance = 3;
 
 	// Connect mode (2 or more entrances selected): how far each entrance but the first may be moved to meet the tunnel

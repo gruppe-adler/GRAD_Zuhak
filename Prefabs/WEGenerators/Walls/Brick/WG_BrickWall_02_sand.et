@@ -1,0 +1,37 @@
+WallGeneratorEntity {
+ ID "6B81A4C3E93F2130"
+ Flags 0x100003 0
+ FirstObjectPostPadding 0
+ LastObject "{6B81A4C3E93F2105}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_Pole_sand.et"
+ LastObjectPrePadding -0.261
+ PrePadding -0.217
+ PostPadding 0
+ m_aWallGroups {
+  WallLengthGroup "{6B81A4C3E93F2131}" {
+   m_aWallPrefabs {
+    WallWeightPair "{6B81A4C3E93F2132}" {
+     m_sWallAsset "{6B81A4C3E93F2101}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_2m_sand.et"
+    }
+   }
+  }
+  WallLengthGroup "{6B81A4C3E93F2133}" {
+   m_aWallPrefabs {
+    WallWeightPair "{6B81A4C3E93F2134}" {
+     m_sWallAsset "{6B81A4C3E93F2102}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_sand.et"
+     m_fWeight 0.85
+    }
+    WallWeightPair "{6B81A4C3E93F2135}" {
+     m_sWallAsset "{6B81A4C3E93F2103}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_D_sand.et"
+     m_fWeight 0.15
+    }
+   }
+  }
+  WallLengthGroup "{6B81A4C3E93F2136}" {
+   m_aWallPrefabs {
+    WallWeightPair "{6B81A4C3E93F2137}" {
+     m_sWallAsset "{6B81A4C3E93F2104}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_8m_sand.et"
+    }
+   }
+  }
+ }
+}

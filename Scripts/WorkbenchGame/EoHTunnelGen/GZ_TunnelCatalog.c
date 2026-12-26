@@ -1,7 +1,7 @@
 #ifdef WORKBENCH
-//! The EoH Modular Tunnel Pack as the generator sees it: every usable piece, its bounds, and its sockets (where other
-//! pieces attach). Built once from the pack's own memory points (bones on each model), with the facing of each socket
-//! found by tracing, then saved to $profile:GZ_TunnelCatalog.txt and loaded from there, so layouts stay repeatable.
+//! Our tunnel kit (Prefabs/Tunnels) as the generator sees it: every usable piece, its bounds, and its sockets (where other
+//! pieces attach). Built once from each model's memory points (bones), with the facing of each socket
+//! found by tracing, then saved to $profile:GZ_TunnelCatalog_TT.txt and loaded from there, so layouts stay repeatable.
 
 //! Which family a piece belongs to: dug tunnel pieces, natural cave pieces, or a break-through that joins the two
 class GZ_TunnelTheme
@@ -94,8 +94,7 @@ class GZ_TunnelPieceDef
 
 class GZ_TunnelCatalog
 {
-	static const int KIT_EOH = 0;		// the EoH Modular Tunnel Pack
-	static const int KIT_TT = 1;		// our own test kit (Prefabs/Tunnels): one profile everywhere, rooms join tunnels directly
+	static const int KIT_TT = 1;		// our tunnel kit (Prefabs/Tunnels): one profile everywhere, rooms join tunnels directly
 
 	int m_iKit;
 	string m_sFile;
@@ -111,19 +110,11 @@ class GZ_TunnelCatalog
 	string m_sHash;
 
 	//------------------------------------------------------------------------------------------------
-	void GZ_TunnelCatalog(int kit = 0)
+	void GZ_TunnelCatalog(int kit = KIT_TT)
 	{
-		m_iKit = kit;
-		if (kit == KIT_TT)
-		{
-			m_sFile = "$profile:GZ_TunnelCatalog_TT.txt";
-			m_sRoot = "$GRAD_Zuhak:Prefabs/Tunnels";
-		}
-		else
-		{
-			m_sFile = "$profile:GZ_TunnelCatalog.txt";
-			m_sRoot = "$EoHModularTunnelPack:Prefabs";
-		}
+		m_iKit = KIT_TT;
+		m_sFile = "$profile:GZ_TunnelCatalog_TT.txt";
+		m_sRoot = "$GRAD_Zuhak:Prefabs/Tunnels";
 	}
 
 	protected ref array<ResourceName> m_aFound = {};
@@ -214,7 +205,7 @@ class GZ_TunnelCatalog
 			return;
 		}
 
-		file.WriteLine("# EoH Modular Tunnel Pack catalog for the EoH Tunnel Generator. PIECE;name;prefab;kind;size;min;max  SOCK;pos;dir;size;role;bone");
+		file.WriteLine("# GRAD Zuhak tunnel kit catalog for the GZ Tunnel Generator. PIECE;name;prefab;kind;size;min;max  SOCK;pos;dir;size;role;bone");
 		file.WriteLine("# Delete this file (or use Rebuild catalog) to measure the pack again. Edit with care: every layout depends on it.");
 		foreach (GZ_TunnelPieceDef piece : m_aPieces)
 		{
@@ -332,68 +323,10 @@ class GZ_TunnelCatalog
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! What a prefab is, from where it is in the pack and its name. False: not used by the generator.
+	//! What a prefab is, from its name. False: not used by the generator.
 	protected bool Classify(ResourceName prefab, out int kind, out int size)
 	{
-		if (m_iKit == KIT_TT)
-			return ClassifyTT(prefab, kind, size);
-
-		string path = prefab;
-		string name = ShortName(prefab);
-		size = GZ_TunnelSize.S;
-		kind = -1;
-
-		// No collision in the pack (players fall through), a duplicate, and something that's not a tunnel
-		if (name == "C_Up_Turn_R" || name == "Room3_Split" || name == "S_Blocked_Path_Custom" || name == "Dirt_Bunker")
-			return false;
-
-		if (path.Contains("/Crouching/") || name.IndexOf("C_") == 0)
-			size = GZ_TunnelSize.C;
-		else if (path.Contains("/Prone/") || name.IndexOf("P_") == 0)
-			size = GZ_TunnelSize.P;
-
-		if (path.Contains("/Masks/"))
-			kind = GZ_TunnelKind.MASK;
-		else if (path.Contains("/Rooms/") || name == "L_4x4m_2Room")
-			kind = GZ_TunnelKind.ROOM;
-		else if (path.Contains("/Entrances/"))
-		{
-			kind = GZ_TunnelKind.ENTRANCE;
-			size = GZ_TunnelSize.S;
-			if (name == "Entrance_Floor_Hole" || name == "Entrance_Rocky")
-				size = GZ_TunnelSize.C;
-			else if (name == "Entrance_Hill_Crawl")
-				size = GZ_TunnelSize.P;
-		}
-		else if (name == "Blocked_Doorway")
-			kind = GZ_TunnelKind.DOORCAP;
-		else if (path.Contains("/Doorways/"))
-			kind = GZ_TunnelKind.DOORWAY;
-		else if (name.Contains("Straight"))
-			kind = GZ_TunnelKind.STRAIGHT;
-		else if (name.Contains("Left90") || name.Contains("Right90"))
-			kind = GZ_TunnelKind.TURN;
-		else if (name.Contains("L_Bend") || name.Contains("R_Bend"))
-			kind = GZ_TunnelKind.BEND;
-		else if (name.Contains("Up_Bend"))
-			kind = GZ_TunnelKind.HUMP;
-		else if (name.Contains("Water_Trap"))
-			kind = GZ_TunnelKind.WATER;
-		else if (name.Contains("Down_Slope"))
-			kind = GZ_TunnelKind.SLOPE;
-		else if (name.Contains("Up_Turn"))
-			kind = GZ_TunnelKind.UPTURN;
-		else if (name.Contains("U_Turn"))
-			kind = GZ_TunnelKind.UTURN;
-		else if (name.Contains("Ladder"))
-			kind = GZ_TunnelKind.LADDER;
-		else if (name.Contains("Blocked_Path"))
-			kind = GZ_TunnelKind.CAP;
-
-		if (kind == GZ_TunnelKind.ROOM || kind == GZ_TunnelKind.DOORCAP)
-			size = GZ_TunnelSize.D;
-
-		return kind >= 0;
+		return ClassifyTT(prefab, kind, size);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -882,30 +815,22 @@ class GZ_TunnelCatalog
 		foreach (int b, string bone : names)
 		{
 			vector pos = positions[b];
-			vector forward = forwards[b];
-			forward[1] = 0;
-			bool defaultFacing = forward.Length() < 0.5 || (Math.AbsFloat(forward[0]) < 0.02 && forward[2] > 0.98);
 
 			GZ_TunnelSocketDef socket = new GZ_TunnelSocketDef();
 			socket.m_vPos = pos;
 			socket.m_sBone = bone;
 			socket.m_iSize = piece.m_iSize;
-			if (m_iKit == KIT_TT && piece.m_iKind == GZ_TunnelKind.TRANSITION)
+			if (piece.m_iKind == GZ_TunnelKind.TRANSITION)
 				socket.m_iSize = TransSize(piece.m_sName, bone);
-			else if (m_iKit == KIT_TT && piece.m_sName.IndexOf("K_Side_C") == 0 && bone == "3")
+			else if (piece.m_sName.IndexOf("K_Side_C") == 0 && bone == "3")
 				socket.m_iSize = GZ_TunnelSize.C;	// the side passage of K_Side_C_*: the crouch ring
 
 			socket.m_iRole = GZ_TunnelRole.PATH;
-
-			// Rooms whose memory points really face somewhere face into the room: out is the other way. One set at an angle
-			// (Room1, Room5, Room11) is taken as it is. One along an axis is checked against the room's shape, as some are
-			// turned wrong in the model (Room10_A's doorframe '1' sits on the -Z wall but points along X): the way that
-			// puts the doorframe against its wall wins.
 			socket.m_vDir = OutwardOf(pos, piece.m_vMin, piece.m_vMax);
 
 			// An opening set at an angle (the irregular TT rooms): OutwardOf only knows the four axes, the memory point knows
 			// the true way. Openings along an axis stay as measured
-			if (m_iKit == KIT_TT && b < outs.Count())
+			if (b < outs.Count())
 			{
 				vector way = outs[b];
 				if (Math.AbsFloat(way[1]) < 0.05)
@@ -920,7 +845,7 @@ class GZ_TunnelCatalog
 			// A gentle curve (TT_Curve_5, TT_Curve_10, ...): its far end faces turned right by the angle in its name, not along
 			// the nearest axis (OutwardOf would call it straight ahead, and the heading would be wrong by that angle per piece)
 			int curveAt = piece.m_sName.IndexOf("Curve_");
-			if (m_iKit == KIT_TT && curveAt >= 0 && pos[2] > 0.5)
+			if (curveAt >= 0 && pos[2] > 0.5)
 			{
 				// (the angle is the number after "Curve_": TT_Curve_10_A, a variant of TT_Curve_10, is 10 degrees too)
 				string angleText = piece.m_sName.Substring(curveAt + 6, piece.m_sName.Length() - curveAt - 6);
@@ -937,43 +862,7 @@ class GZ_TunnelCatalog
 				socket.m_vDir = Vector(Math.Sin(curveAngle * Math.DEG2RAD), 0, Math.Cos(curveAngle * Math.DEG2RAD));
 			}
 
-			if (m_iKit != KIT_TT && piece.m_iKind == GZ_TunnelKind.ROOM && !defaultFacing)
-			{
-				forward.Normalize();
-				vector fromBone = -forward;
-				bool alongAxis = Math.AbsFloat(fromBone[0]) > 0.98 || Math.AbsFloat(fromBone[2]) > 0.98;
-				if (!alongAxis || FaceGap(pos, fromBone, piece.m_vMin, piece.m_vMax) <= FaceGap(pos, socket.m_vDir, piece.m_vMin, piece.m_vMax) + 0.05)
-					socket.m_vDir = fromBone;
-				else
-					Print(string.Format("GZ_TunnelCatalog: %1 doorframe '%2' points %3 in the model but sits on the wall facing %4: using that", piece.m_sName, bone, fromBone, socket.m_vDir), LogLevel.WARNING);
-			}
-
-			if (m_iKit != KIT_TT && piece.m_iKind == GZ_TunnelKind.ROOM)
-			{
-				socket.m_iSize = GZ_TunnelSize.D;
-				socket.m_iRole = GZ_TunnelRole.DOOR;
-			}
-
 			piece.m_aSockets.Insert(socket);
-
-			// A doorway's pivot goes into the room's doorframe, its "Pathway" memory point takes the corridor
-			if (piece.m_iKind == GZ_TunnelKind.DOORWAY || piece.m_iKind == GZ_TunnelKind.DOORCAP)
-			{
-				GZ_TunnelSocketDef roomSide = new GZ_TunnelSocketDef();
-				roomSide.m_vPos = vector.Zero;
-				roomSide.m_vDir = -socket.m_vDir;
-				roomSide.m_iSize = GZ_TunnelSize.D;
-				roomSide.m_iRole = GZ_TunnelRole.ROOMSIDE;
-				roomSide.m_sBone = "Scene_Root";
-				if (piece.m_iKind == GZ_TunnelKind.DOORCAP)
-				{
-					// A blocked doorway only closes a doorframe
-					piece.m_aSockets.Clear();
-				}
-
-				piece.m_aSockets.Insert(roomSide);
-				break;
-			}
 		}
 	}
 }

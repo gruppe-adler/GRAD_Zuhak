@@ -59375,6 +59375,10 @@ SCR_DestructibleBuildingEntity : "{691658C517CB444E}Prefabs/Structures/Bulding/H
  coords 129.054 3.362 834.592
  angles 0 59.411 0
 }
+Building : "{691BB70E2FD1283F}Prefabs/Structures/AfghanHouses/AfghanHouse_01.et" {
+ coords 141.72 0 889.142
+ angles 0 -28.341 0
+}
 SCR_DestructibleBuildingEntity : "{77D9086CD1F98694}Prefabs/Structures/Bulding/HouseL/House_L_3_EP1_Full.et" {
  coords 127.097 0.333 810.506
  angles 0 150.507 0
@@ -59643,10 +59647,6 @@ GenericEntity : "{A268AA872607679D}Prefabs/Rocks/Debris/Rock_RuststoneMonolith_S
  coords 478.112 96.398 1349.166
  scale 1.36
 }
-SCR_DestructibleBuildingEntity : "{B56CBC1D463F9A16}Prefarbs/USE_THIS_New_buildings/Shed_01_WinDoor.et" {
- coords 141.72 0 889.142
- angles 0 -28.341 0
-}
 SCR_DestructibleBuildingEntity : "{B7952ECEF4ADF8F8}Prefabs/Structures/Bulding/HouseC/House_C_11_EP1.et" {
  coords 137.422 -0.733 819.33
  angles 0 149.589 0
@@ -59672,10 +59672,6 @@ SCR_DestructibleBuildingEntity : "{CB9DB26B05802278}Prefabs/Structures/Bulding/H
 SCR_DestructibleBuildingEntity : "{CCB26B05BF0C59FC}Prefabs/Structures/Bulding/HouseC/House_C_1_EP2.et" {
  coords 133.269 7.53 885.596
  angles 0 60.954 0
-}
-SCR_DestructibleBuildingEntity : "{D40477EDC8FFDDA8}Prefarbs/USE_THIS_New_buildings/Shop_01_big_WinDoor.et" {
- coords 102.471 0 954.395
- angles 0 -24.199 0
 }
 SCR_DestructibleBuildingEntity : "{DBC11A2E486977D6}Prefabs/Structures/Bulding/HouseC/House_C_11_EP2.et" {
  coords 162.852 0 829.698
@@ -59704,4 +59700,8 @@ SCR_DestructibleBuildingEntity : "{F402DC09138C8C85}Prefabs/Structures/Bulding/H
 SCR_DestructibleBuildingEntity : "{F636A0D25A021DFA}Prefabs/Structures/Bulding/HouseL/House_L_6_EP1.et" {
  coords 44.544 -0.949 775.021
  angles 0 64.076 0
+}
+Building : "{FB8111885AD1736E}Prefabs/Structures/ClayCompounds/ClayCompound_03.et" {
+ coords 102.471 16.301 954.395
+ angles 0 -24.199 0
 }

@@ -71,11 +71,11 @@ $grp PolylineShapeEntity {
   }
   LineColor 0 0 0 0
   {
-   WallGeneratorEntity : "{C344BB14626BB0D1}PrefabLibrary/DefaultLibrary/Generators/Walls/Brick/WG_BrickWall_02.et" {
+   WallGeneratorEntity : "{6B81A4C3E93F2108}Prefabs/WEGenerators/Walls/Brick/WG_BrickWall_02_sand.et" {
     Flags 0x100003 0
     m_iSeed 17318
     {
-     $grp SCR_DestructibleEntity : "{358B3FF55BA04C88}PrefabLibrary/DefaultLibrary/Walls/Brick/BrickWall_02_4m.et" {
+     $grp SCR_DestructibleEntity : "{6B81A4C3E93F2102}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_sand.et" {
       {
        coords -13.596 0.187 7.443
        angles 0 -43.426 0
@@ -93,7 +93,7 @@ $grp PolylineShapeEntity {
        angles 0 -224.019 0
       }
      }
-     $grp SCR_DestructibleEntity : "{4546AD2CC984193B}PrefabLibrary/DefaultLibrary/Walls/Brick/BrickWall_02_2m.et" {
+     $grp SCR_DestructibleEntity : "{6B81A4C3E93F2101}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_2m_sand.et" {
       {
        coords -22.585 -0.005 -3.895
        angles 0 -130.355 0
@@ -111,15 +111,15 @@ $grp PolylineShapeEntity {
        angles 0 49.727 0
       }
      }
-     SCR_DestructibleEntity : "{4EF4686F9F99FE80}PrefabLibrary/DefaultLibrary/Walls/Brick/BrickWall_02_Pole.et" {
+     SCR_DestructibleEntity : "{6B81A4C3E93F2105}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_Pole_sand.et" {
       coords -0.212 -0.009 -28.182
       angles 0 -224.019 0
      }
-     SCR_DestructibleEntity : "{A86BB734C60AEF9C}PrefabLibrary/DefaultLibrary/Walls/Brick/BrickWall_02_4m_D.et" {
+     SCR_DestructibleEntity : "{6B81A4C3E93F2103}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_D_sand.et" {
       coords -24.075 0.145 -2.475
       angles 0 -43.426 0
      }
-     $grp SCR_DestructibleEntity : "{D4101A467FE8E7EE}PrefabLibrary/DefaultLibrary/Walls/Brick/BrickWall_02_8m.et" {
+     $grp SCR_DestructibleEntity : "{6B81A4C3E93F2104}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_8m_sand.et" {
       {
        coords -17.518 -0.119 -9.857
        angles 0 -130.355 0

@@ -18,7 +18,7 @@
 class GZ_HoverPiece
 {
 	IEntitySource m_Src;
-	GZ_TunnelCatalog m_Cat;		// the catalog it belongs to (the TT kit's or the EoH pack's)
+	GZ_TunnelCatalog m_Cat;		// the tunnel kit catalog it belongs to
 	int m_iPiece;		// index in that catalog
 	string m_sName;
 }
@@ -496,7 +496,16 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (found < 0 && !key.IsEmpty())
 		{
 			string path = GZ_TunnelCatalog.PathOf(keyName);
-			if (path.IndexOf("prefabs/tunnels/tt/") == 0 && path.IndexOf("probe") < 0 && m_aUnknown.Find(path) < 0)
+			bool isTunnelPiece = (path.IndexOf("prefabs/tunnels/pieces/") == 0
+				|| path.IndexOf("prefabs/tunnels/rooms/") == 0
+				|| path.IndexOf("prefabs/tunnels/entries/") == 0
+				|| path.IndexOf("prefabs/tunnels/support/pieces/") == 0
+				|| path.IndexOf("prefabs/tunnels/caves/shells/") == 0
+				|| path.IndexOf("prefabs/tunnels/caves/links/") == 0
+				|| path.IndexOf("prefabs/tunnels/caves/plugs/") == 0
+				|| path.IndexOf("prefabs/tunnels/karez/k_") == 0
+				|| path.IndexOf("prefabs/tunnels/karez/trans_") == 0);
+			if (isTunnelPiece && m_aUnknown.Find(path) < 0)
 				m_aUnknown.Insert(path);
 		}
 
@@ -602,7 +611,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		GZ_TunnelSocketDef mover = moverSocket.m_Def;
 		GZ_TunnelSocketDef target = targetSocket.m_Def;
 		if (m_aWorld[moverSocket.m_iWorld].m_Cat != m_aWorld[targetSocket.m_iWorld].m_Cat)
-			return "different kit (TT and EoH pieces only join within their own kit)";
+			return "different kit";
 
 		return WhyNotDefs(mover, target);
 	}
@@ -2729,7 +2738,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Our TT kit is the only one this tool places (the EoH pack is not supported here)
+	//! Our tunnel kit (Prefabs/Tunnels) is the catalog this tool places
 	protected bool LoadCatalog()
 	{
 		if (!m_aCatalogs.IsEmpty())

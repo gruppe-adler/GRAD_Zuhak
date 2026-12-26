@@ -1,3 +1,22 @@
 TerrainMaterial {
+ Color 0.22 0.16 0.14 1
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ BCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NHOMap "{7AB66E684CDB4B1C}Terrains/Common/Surfaces/Data/GZ_TanSandstoneDirt_NHO.edds"
+ ScaleUV 2.4
+ ParallaxScale 0.02
  SatMapBlend 0
+ DetailMaxDistance 150
+ DetailBlendDistance 150
+ ClutterConfig "{2F9CB89EC892FCA7}Configs/Clutter/Sets/c_set_Dirt_01_red.conf"
+ DebugColor 0.34 0.27 0.24 1
+ MiddleColor 0.20 0.145 0.125 1
+ BCRMiddleMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NHOMiddleMap "{7AB66E684CDB4B1C}Terrains/Common/Surfaces/Data/GZ_TanSandstoneDirt_NHO.edds"
+ MiddleScaleUV 16
+ MiddleBCRBlend 1
+ WetnessScale 0.85
+ WaterAccumDetail 0.9
+ WaterAccumMiddle 1.5
+ WetnessFadeSize 250
 }

@@ -8,7 +8,6 @@ MatPBRMulti {
  MaskGreenScale 1
  MaskBlueScale 1
  MudOpacity 0
- DirtUserOpacity 1
  DirtOpacity 0.18
  DirtLayerSharpness 1
  DirtColor 0.929 0.973 1 1
@@ -20,6 +19,7 @@ MatPBRMulti {
   TilingV 2.222
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  Enabled_2 1
  Color_2 0.232 0.196 0.162 1
@@ -34,10 +34,12 @@ MatPBRMulti {
   TilingV 1.000
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  DetNormal_2 1.2
  Roughness_2 1
  Metalness_2 0
+ AO_2 1
  Color_1 0.481 0.437 0.372 1
  BCR_1 "{42D93EA9992BB127}Assets/_SharedData/Wood/ST_WoodPlanks_02_BCR.edds"
  NMO_1 "{7A01853B405CE3B9}Assets/_SharedData/Wood/ST_WoodPlanks_02_NMO.edds"
@@ -46,8 +48,27 @@ MatPBRMulti {
   TilingV 1.000
   OffsetU 0
   OffsetV 0
+  Rotation 0
  }
  DetNormal_1 1.2
  Roughness_1 1
  Metalness_1 0
+ AO_1 1
+ RoughnessScale 1
+ MetalnessScale 1
+ AOScale 1
+ SpecularMul 1
+ NormalPower 1
+ Color 1 1 1 1
+ OverlayBlackPower 0.8
+ OverlayWhitePower 0.8
+ MCROpacityBlend 0
+ GlobalAOPower 1
+ MudAO 1
+ MudUserOpacity 0
+ DirtUserOpacity 0
+ UVSrcGlobNormal "UV set 1"
+ GlobalMCRMap "{4745D7D6470B2B87}Assets/Structures/TerrainCoreHouses/Data/TCH_Flat_MCR.edds"
+ Enabled_3 0
+ Enabled_4 0
 }

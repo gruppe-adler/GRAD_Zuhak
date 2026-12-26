@@ -1,0 +1,20 @@
+MatPBRBasic {
+ Color 0.64 0.63 0.60 1
+ SurfaceProperties "{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat"
+ RoughnessScale 1.12
+ MetalnessScale 0
+ NormalPower 1.1
+ CavityFromAO 1
+ BCRMap "{3825A42E8BE1881B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_BCR.edds"
+ NMOMap "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{6B81A4C3E93F2011}" {
+  TilingU 3.0
+  TilingV 3.0
+ }
+ DetailNormalPower 0.45
+ DetailNormalMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{6B81A4C3E93F2012}" {
+  TilingU 10
+  TilingV 10
+ }
+}

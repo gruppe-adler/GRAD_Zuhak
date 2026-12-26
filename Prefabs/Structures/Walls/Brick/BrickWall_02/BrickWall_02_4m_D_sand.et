@@ -1,0 +1,21 @@
+SCR_DestructibleEntity : "{D305344A6902712D}Prefabs/Structures/Walls/Brick/BrickWall_02/BrickWall_02_4m_D.et" {
+ ID "0000000000000001"
+ components {
+  MeshObject "{56DE7C8DCD0F4E0A}" {
+   Materials {
+    MaterialAssignClass "{6B81A4C3E93F2125}" {
+     SourceMaterial "brick_wall_02"
+     AssignedMaterial "{6B81A4C3E93F2001}Assets/Structures/Walls/Brick/Data/BrickWall_02_sand.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F2126}" {
+     SourceMaterial "BrickWall_02_Bricks"
+     AssignedMaterial "{6B81A4C3E93F2003}Assets/Structures/Walls/Brick/Data/BrickWall_02_Bricks_sand.emat"
+    }
+    MaterialAssignClass "{6B81A4C3E93F2127}" {
+     SourceMaterial "brick_wall_02_MLOD"
+     AssignedMaterial "{6B81A4C3E93F2002}Assets/Structures/Walls/Brick/Data/BrickWall_02_MLOD_sand.emat"
+    }
+   }
+  }
+ }
+}

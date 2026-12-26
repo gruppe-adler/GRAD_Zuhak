@@ -8,6 +8,10 @@ SCR_IndestructibleEnvironmentalEntity : "{B94DDC61F0B7F9D7}Prefabs/Rocks/Rock_Ba
      SourceMaterial "GraniteCliff_02"
      AssignedMaterial "{1C2A598515F5A15D}Assets/Rocks/Granite/Data/GZ_GraniteCliff_02.emat"
     }
+    MaterialAssignClass "{6B81A4C3E93F2702}" {
+     SourceMaterial "GraniteCliff_02_MLOD"
+     AssignedMaterial "{6B81A4C3E93F2301}Assets/Rocks/Granite/Data/GZ_DesertRocks_MLOD.emat"
+    }
    }
    LODFactors {
     100 40 20 10 5 2 1

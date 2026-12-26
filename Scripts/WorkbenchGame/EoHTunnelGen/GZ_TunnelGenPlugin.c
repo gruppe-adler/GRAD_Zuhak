@@ -1,12 +1,12 @@
 #ifdef WORKBENCH
 /*
-	EoH Tunnel Generator
-	--------------------
-	Grows a tunnel network out of EoH Modular Tunnel Pack pieces from a piece you've placed (an entrance, usually).
-	Pieces join at the pack's own memory points, the way the pack's readme says to place them by hand.
+	GZ Tunnel Generator
+	-------------------
+	Grows a tunnel network out of GRAD Zuhak tunnel kit pieces (Prefabs/Tunnels) from a piece you've placed (an entrance, usually).
+	Pieces join at each model's memory points (bones).
 
 	1. Place an entrance (or any tunnel piece or room) where the network should start, and select it.
-	2. Plugins > EoH Tunnel Generator, set things up, Generate.
+	2. Plugins > GZ Tunnel Generator, set things up, Generate.
 	3. The network goes into the active layer, every entity named EoHT_<seed>_..., with a record entity at the start
 	   (EoHTunnelRecord_<seed>) that keeps the seed and settings. Select that record and use "Load from record" to get
 	   them back; Clear or Regenerate with it selected to remove or rebuild that network.
@@ -30,13 +30,9 @@
 	sequences that end where that entrance's socket can meet it, and the entrance is moved to meet it, by at most the
 	"Connect" settings (move, turn, height). Entrances that can't be reached are listed in the log and the result dialog.
 */
-[WorkbenchPluginAttribute(name: "EoH Tunnel Generator", description: "Grow an EoH Modular Tunnel Pack network from the selected piece", wbModules: {"WorldEditor"}, awesomeFontCode: 0xF6E3)]
+[WorkbenchPluginAttribute(name: "GZ Tunnel Generator", description: "Grow a GRAD Zuhak tunnel network (Prefabs/Tunnels) from the selected piece", wbModules: {"WorldEditor"}, awesomeFontCode: 0xF6E3)]
 class GZ_TunnelGenPlugin : WorldEditorPlugin
 {
-	// (a plain int: with a script enum as its type the plugin didn't show up in the menu)
-	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels: light-tight joints, rooms join tunnels directly; no light-blocking planes are added for it)", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Seed")]
-	protected int m_eKit;
-
 	[Attribute("6", UIWidgets.EditBox, "Longest straight run, in metres, before a turn, dogleg or room must break the line of sight. 0: no limit", category: "Shape")]
 	protected float m_fMaxStraightRun;
 
@@ -107,17 +103,8 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	[Attribute("1.5", UIWidgets.EditBox, "Weight of 90 degree turns", category: "Shape")]
 	protected float m_fTurnWeight;
 
-	[Attribute("0.2", UIWidgets.EditBox, "Weight of U-turns", category: "Shape")]
-	protected float m_fUTurnWeight;
-
-	[Attribute("1", UIWidgets.EditBox, "Weight of the sideways wiggles (L/R bends)", category: "Shape")]
+	[Attribute("1", UIWidgets.EditBox, "Weight of the sideways wiggles (doglegs)", category: "Shape")]
 	protected float m_fWiggleWeight;
-
-	[Attribute("0.4", UIWidgets.EditBox, "Weight of the roof hump (standing only)", category: "Shape")]
-	protected float m_fHumpWeight;
-
-	[Attribute("0.2", UIWidgets.EditBox, "Weight of the water trap (standing only)", category: "Shape")]
-	protected float m_fWaterTrapWeight;
 
 	[Attribute("0.6", UIWidgets.Slider, "How strongly the main way keeps heading out from the start, so the network spreads instead of tangling", "0 2 0.05", category: "Shape")]
 	protected float m_fHoldBearing;
@@ -148,13 +135,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	[Attribute("1", UIWidgets.EditBox, "Weight of slopes", category: "Depth")]
 	protected float m_fSlopeWeight;
 
-	[Attribute("0.4", UIWidgets.EditBox, "Weight of climbing turns", category: "Depth")]
-	protected float m_fUpTurnWeight;
-
-	[Attribute("0.15", UIWidgets.EditBox, "Weight of the ladder piece (standing only)", category: "Depth")]
-	protected float m_fLadderWeight;
-
-	[Attribute("8", UIWidgets.EditBox, "Most changes of level (slopes, climbing turns, ladders) in the whole network", category: "Depth")]
+	[Attribute("8", UIWidgets.EditBox, "Most changes of level (slopes) in the whole network", category: "Depth")]
 	protected int m_iMaxLevelChanges;
 
 	// Entrances
@@ -180,12 +161,6 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	protected bool m_bEntranceHillCrawl;
 
 	// Output
-	[Attribute("1", UIWidgets.CheckBox, "Masks where corridors meet doorways (the readme: these never line up)", category: "Output")]
-	protected bool m_bMasksAtDoorways;
-
-	[Attribute("1", UIWidgets.CheckBox, "Masks on every joint, to cover any gap and block light", category: "Output")]
-	protected bool m_bMasksAtAllJoints;
-
 	[Attribute("1", UIWidgets.CheckBox, "Keep clear of tunnel pieces already in the world", category: "Output")]
 	protected bool m_bAvoidExisting;
 
@@ -195,19 +170,10 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	[Attribute("1", UIWidgets.CheckBox, "Plants and trees don't count as in the way (their collision is above ground)", category: "Output")]
 	protected bool m_bIgnorePlants;
 
-	[Attribute("1", UIWidgets.CheckBox, "A light-blocking plane (GridPlane_100x100, no collision) over each piece: the terrain doesn't block light", category: "Output")]
-	protected bool m_bLightBlockers;
-
-	[Attribute("1.5", UIWidgets.EditBox, "Light blockers: how far each plane reaches past its piece on every side, in metres, so the sun at an angle can't get past the plane's edge to a joint", category: "Output")]
-	protected float m_fBlockerMargin;
-
-	[Attribute("1", UIWidgets.CheckBox, "Dark light probes (EoH Tunnel Network's, which darken the sky's light by 22 stops) along every corridor and in every room, so no part of the tunnels is lit by the sky", category: "Output")]
+	[Attribute("1", UIWidgets.CheckBox, "Dark light probes (Prefabs/Tunnels/Probes) along every corridor and in every room, so no part of the tunnels is lit by the sky", category: "Output")]
 	protected bool m_bDarkProbes;
 
-	[Attribute("0.3", UIWidgets.EditBox, "Light blockers: how far under the ground they go, in metres (lower only where the tunnel roof is closer to the surface than that)", category: "Output")]
-	protected float m_fBlockerDepth;
-
-	[Attribute("0", UIWidgets.CheckBox, "Timbered (TT test kit): corridor pieces that have timbered copies (frames, cable, wall detail) are placed as those, the cable keeping to one wall along each run", category: "Output")]
+	[Attribute("0", UIWidgets.CheckBox, "Timbered: corridor pieces that have timbered copies (frames, cable, wall detail) are placed as those, the cable keeping to one wall along each run", category: "Output")]
 	protected bool m_bTimber;
 
 	[Attribute("3", UIWidgets.EditBox, "Timbered: a lamp on every Nth piece along a run (0: no lamps). Each lamp casts shadows, so more of them cost frame rate", category: "Output")]
@@ -222,19 +188,14 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	protected ref GZ_TunnelCatalog m_Catalog;
 	protected int m_iBuiltSeed = -1;		// the build Re-roll and Clear replace: its entities are named after its seed
 	protected int m_iLastSeed = -1;		// the seed the last build put in the box
-	protected int m_iBlockersHigh;
-	protected float m_fBlockerSize;		// the light blocker plane's width at scale 1
-	protected vector m_vBlockerMid;		// and where its middle is from its pivot
 	protected float m_fYawSign = 1;
 	protected bool m_bYawChecked;
-	protected ResourceName m_sBlocker;
-	protected ref array<ResourceName> m_aFoundBlockers = {};
 	protected ref array<IEntity> m_aFoundPieces = {};
 
 	//------------------------------------------------------------------------------------------------
 	override void Run()
 	{
-		Workbench.ScriptDialog("EoH Tunnel Generator", "Select the piece to grow from (an entrance, usually), or a record entity to load its settings. Select a spline too (or only the spline, drawn from the start piece) to make the tunnel follow it.", this);
+		Workbench.ScriptDialog("GZ Tunnel Generator", "Select the piece to grow from (an entrance, usually), or a record entity to load its settings. Select a spline too (or only the spline, drawn from the start piece) to make the tunnel follow it.", this);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -267,10 +228,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		cfg.m_fStraightWeight = m_fStraightWeight;
 		cfg.m_fLongStraightShare = m_fLongStraightShare;
 		cfg.m_fTurnWeight = m_fTurnWeight;
-		cfg.m_fUTurnWeight = m_fUTurnWeight;
 		cfg.m_fWiggleWeight = m_fWiggleWeight;
-		cfg.m_fHumpWeight = m_fHumpWeight;
-		cfg.m_fWaterTrapWeight = m_fWaterTrapWeight;
 		cfg.m_fHoldBearing = m_fHoldBearing;
 		cfg.m_fStandingWeight = m_fStandingWeight;
 		cfg.m_fCrouchWeight = m_fCrouchWeight;
@@ -280,8 +238,6 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		cfg.m_fEntranceExposure = m_fEntranceExposure;
 		cfg.m_fTargetCover = m_fTargetCover;
 		cfg.m_fSlopeWeight = m_fSlopeWeight;
-		cfg.m_fUpTurnWeight = m_fUpTurnWeight;
-		cfg.m_fLadderWeight = m_fLadderWeight;
 		cfg.m_iMaxLevelChanges = m_iMaxLevelChanges;
 		cfg.m_iExtraEntrances = m_iExtraEntrances;
 		cfg.m_fEntranceSpacing = m_fEntranceSpacing;
@@ -290,14 +246,11 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		cfg.m_bEntranceHole = m_bEntranceHole;
 		cfg.m_bEntranceRocky = m_bEntranceRocky;
 		cfg.m_bEntranceHillCrawl = m_bEntranceHillCrawl;
-		cfg.m_bMasksAtDoorways = m_bMasksAtDoorways;
-		cfg.m_bMasksAtAllJoints = m_bMasksAtAllJoints;
 		cfg.m_bAvoidExisting = m_bAvoidExisting;
 		cfg.m_bAvoidWorld = m_bAvoidWorld;
 		cfg.m_bIgnorePlants = m_bIgnorePlants;
-		cfg.m_bLightBlockers = m_bLightBlockers;
 		cfg.m_fMaxStraightRun = m_fMaxStraightRun;
-		cfg.m_iKit = m_eKit;
+		cfg.m_iKit = GZ_TunnelCatalog.KIT_TT;
 		cfg.m_fSplineTolerance = m_fSplineTolerance;
 		cfg.m_fDockMove = m_fDockMove;
 		cfg.m_fDockTurn = m_fDockTurn;
@@ -325,10 +278,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		m_fStraightWeight = cfg.m_fStraightWeight;
 		m_fLongStraightShare = cfg.m_fLongStraightShare;
 		m_fTurnWeight = cfg.m_fTurnWeight;
-		m_fUTurnWeight = cfg.m_fUTurnWeight;
 		m_fWiggleWeight = cfg.m_fWiggleWeight;
-		m_fHumpWeight = cfg.m_fHumpWeight;
-		m_fWaterTrapWeight = cfg.m_fWaterTrapWeight;
 		m_fHoldBearing = cfg.m_fHoldBearing;
 		m_fStandingWeight = cfg.m_fStandingWeight;
 		m_fCrouchWeight = cfg.m_fCrouchWeight;
@@ -338,8 +288,6 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		m_fEntranceExposure = cfg.m_fEntranceExposure;
 		m_fTargetCover = cfg.m_fTargetCover;
 		m_fSlopeWeight = cfg.m_fSlopeWeight;
-		m_fUpTurnWeight = cfg.m_fUpTurnWeight;
-		m_fLadderWeight = cfg.m_fLadderWeight;
 		m_iMaxLevelChanges = cfg.m_iMaxLevelChanges;
 		m_iExtraEntrances = cfg.m_iExtraEntrances;
 		m_fEntranceSpacing = cfg.m_fEntranceSpacing;
@@ -348,14 +296,10 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		m_bEntranceHole = cfg.m_bEntranceHole;
 		m_bEntranceRocky = cfg.m_bEntranceRocky;
 		m_bEntranceHillCrawl = cfg.m_bEntranceHillCrawl;
-		m_bMasksAtDoorways = cfg.m_bMasksAtDoorways;
-		m_bMasksAtAllJoints = cfg.m_bMasksAtAllJoints;
 		m_bAvoidExisting = cfg.m_bAvoidExisting;
 		m_bAvoidWorld = cfg.m_bAvoidWorld;
 		m_bIgnorePlants = cfg.m_bIgnorePlants;
-		m_bLightBlockers = cfg.m_bLightBlockers;
 		m_fMaxStraightRun = cfg.m_fMaxStraightRun;
-		m_eKit = cfg.m_iKit;
 		m_fSplineTolerance = cfg.m_fSplineTolerance;
 		m_fDockMove = cfg.m_fDockMove;
 		m_fDockTurn = cfg.m_fDockTurn;
@@ -367,8 +311,8 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	//------------------------------------------------------------------------------------------------
 	protected bool LoadCatalog(WorldEditorAPI api, bool rebuild)
 	{
-		if (!m_Catalog || m_Catalog.m_iKit != m_eKit)
-			m_Catalog = new GZ_TunnelCatalog(m_eKit);
+		if (!m_Catalog)
+			m_Catalog = new GZ_TunnelCatalog(GZ_TunnelCatalog.KIT_TT);
 
 		if (!rebuild && !m_Catalog.m_aPieces.IsEmpty())
 			return true;
@@ -376,7 +320,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		if (m_Catalog.Get(api, rebuild))
 			return true;
 
-		Workbench.Dialog("EoH Tunnel Generator", "The piece catalog couldn't be built. Is the EoH Modular Tunnel Pack a dependency of this project? See the log.");
+		Workbench.Dialog("GZ Tunnel Generator", "The piece catalog couldn't be built from $GRAD_Zuhak:Prefabs/Tunnels. See the log.");
 		return false;
 	}
 
@@ -402,7 +346,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	{
 		if (m_iSeed == 0)
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "Put a seed in the Seed box first (or Generate to get one).");
+			Workbench.Dialog("GZ Tunnel Generator", "Put a seed in the Seed box first (or Generate to get one).");
 			return;
 		}
 
@@ -431,7 +375,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		IEntityComponentSource record = SelectedRecord(api);
 		if (!record)
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "Select a tunnel record entity (EoHTunnelRecord_...) first.");
+			Workbench.Dialog("GZ Tunnel Generator", "Select a tunnel record entity (EoHTunnelRecord_...) first.");
 			return;
 		}
 
@@ -451,7 +395,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		if (LoadCatalog(api, false) && hash != m_Catalog.m_sHash)
 			note = "\n\nThe piece catalog has changed since (" + hash + " then, " + m_Catalog.m_sHash + " now): the same seed may give a different network.";
 
-		Workbench.Dialog("EoH Tunnel Generator", string.Format("Loaded seed %1 and its settings.%2\n\nRegenerate rebuilds it in place.", seed, note));
+		Workbench.Dialog("GZ Tunnel Generator", string.Format("Loaded seed %1 and its settings.%2\n\nRegenerate rebuilds it in place.", seed, note));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -468,7 +412,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 
 		if (m_iBuiltSeed < 0)
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "Nothing to clear: generate first, or select a record entity.");
+			Workbench.Dialog("GZ Tunnel Generator", "Nothing to clear: generate first, or select a record entity.");
 			return;
 		}
 
@@ -498,7 +442,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			return;
 
 		if (LoadCatalog(api, true))
-			Workbench.Dialog("EoH Tunnel Generator", string.Format("Catalog rebuilt: %1 pieces (hash %2). Written to %3", m_Catalog.m_aPieces.Count(), m_Catalog.m_sHash, m_Catalog.m_sFile));
+			Workbench.Dialog("GZ Tunnel Generator", string.Format("Catalog rebuilt: %1 pieces (hash %2). Written to %3", m_Catalog.m_aPieces.Count(), m_Catalog.m_sHash, m_Catalog.m_sFile));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -575,7 +519,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		pieceIndex = -1;
 		if (api.GetSelectedEntitiesCount() < 1)
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "Select the piece to grow from first: an entrance, a tunnel piece or a room of the chosen kit (and a spline to follow, if wanted).");
+			Workbench.Dialog("GZ Tunnel Generator", "Select the piece to grow from first: an entrance, a tunnel piece or a room of the chosen kit (and a spline to follow, if wanted).");
 			return false;
 		}
 
@@ -589,7 +533,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			pieceIndex = m_Catalog.IndexOfPrefab(recordPrefab);
 			if (pieceIndex < 0)
 			{
-				Workbench.Dialog("EoH Tunnel Generator", "The record's start piece isn't in the catalog: " + recordPrefab);
+				Workbench.Dialog("GZ Tunnel Generator", "The record's start piece isn't in the catalog: " + recordPrefab);
 				return false;
 			}
 
@@ -612,7 +556,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			src = PieceNearShapes(api, shapes);
 			if (!src)
 			{
-				Workbench.Dialog("EoH Tunnel Generator", string.Format("Only splines are selected, and no piece of the chosen kit is within %1 m of either end of one. Place the entry where the spline starts, or select it as well.", START_SEARCH));
+				Workbench.Dialog("GZ Tunnel Generator", string.Format("Only splines are selected, and no piece of the chosen kit is within %1 m of either end of one. Place the entry where the spline starts, or select it as well.", START_SEARCH));
 				return false;
 			}
 		}
@@ -625,7 +569,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			if (shown.IsEmpty())
 				shown = "no prefab: placed from a model? Place the piece's prefab (.et) instead";
 
-			Workbench.Dialog("EoH Tunnel Generator", "The selected entity isn't a piece of the chosen kit (" + shown + "). Check the Kit setting, and that you selected the piece itself.");
+			Workbench.Dialog("GZ Tunnel Generator", "The selected entity isn't a piece of the chosen kit (" + shown + "). Check the Kit setting, and that you selected the piece itself.");
 			return false;
 		}
 
@@ -873,7 +817,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 
 		if (paths.IsEmpty())
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "The selected spline has fewer than two points.");
+			Workbench.Dialog("GZ Tunnel Generator", "The selected spline has fewer than two points.");
 			return false;
 		}
 
@@ -1018,7 +962,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			GZ_TunnelPieceDef connectDef = m_Catalog.m_aPieces[startPiece];
 			if (connectDef.m_aSockets.IsEmpty())
 			{
-				Workbench.Dialog("EoH Tunnel Generator", "The first selected entrance has no socket in the catalog.");
+				Workbench.Dialog("GZ Tunnel Generator", "The first selected entrance has no socket in the catalog.");
 				return;
 			}
 
@@ -1041,7 +985,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 
 			if (!GZ_TunnelConnect.Plan(api, cfg, sockPos, sockDir, pins, paths))
 			{
-				Workbench.Dialog("EoH Tunnel Generator", "None of the other selected entrances can be connected:\n\n" + skipped);
+				Workbench.Dialog("GZ Tunnel Generator", "None of the other selected entrances can be connected:\n\n" + skipped);
 				return;
 			}
 		}
@@ -1155,13 +1099,13 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 				why += string.Format("\n\nThe start piece is %1, and the pieces next to it would have too little earth over them. Start from an entrance placed on the ground (TT_Entry_Incline: its pivot on the ground; TT_Entry_Horizontal: its mouth at the foot of a slope), or put a corridor piece at least %2 m under the ground.", kind, m_fMinCover);
 			}
 
-			Workbench.Dialog("EoH Tunnel Generator", why);
+			Workbench.Dialog("GZ Tunnel Generator", why);
 			return;
 		}
 
 		if (m_bDryRun)
 		{
-			Workbench.Dialog("EoH Tunnel Generator", "Dry run, nothing placed.\n\n" + best.Summary() + "\n\n" + best.DockingText());
+			Workbench.Dialog("GZ Tunnel Generator", "Dry run, nothing placed.\n\n" + best.Summary() + "\n\n" + best.DockingText());
 			return;
 		}
 
@@ -1279,168 +1223,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void OnBlockerFound(ResourceName resName, string filePath = "")
-	{
-		m_aFoundBlockers.Insert(resName);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected ResourceName BlockerPrefab()
-	{
-		if (!m_sBlocker.IsEmpty())
-			return m_sBlocker;
-
-		m_aFoundBlockers.Clear();
-		Workbench.SearchResources(OnBlockerFound, {"et"}, {"GridPlane_100x100"}, "", true);
-		foreach (ResourceName found : m_aFoundBlockers)
-		{
-			string path = found;
-			if (path.Contains("GridPlane_100x100.et"))
-			{
-				m_sBlocker = found;
-				break;
-			}
-		}
-
-		if (m_sBlocker.IsEmpty())
-			Print("GZ_TunnelGen: no GridPlane_100x100 prefab found, no light blockers placed", LogLevel.WARNING);
-
-		return m_sBlocker;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! The plane's own size and where its surface is relative to its pivot, measured once at scale 1, in an undo step
-	//! of its own (placed far up, looked at, taken away)
-	protected bool MeasureBlocker(WorldEditorAPI api, int layerId, vector at)
-	{
-		if (m_fBlockerSize > 0)
-			return true;
-
-		ResourceName prefab = BlockerPrefab();
-		if (prefab.IsEmpty())
-			return false;
-
-		api.BeginEntityAction("EoH tunnels: measure light blocker");
-		IEntitySource src = api.CreateEntity(prefab, "", layerId, null, at, vector.Zero);
-		IEntity entity;
-		if (src)
-			entity = api.SourceToEntity(src);
-
-		if (entity)
-		{
-			vector low;
-			vector high;
-			entity.GetWorldBounds(low, high);
-			m_vBlockerMid = (low + high) * 0.5 - at;
-			m_fBlockerSize = Math.Min(high[0] - low[0], high[2] - low[2]);
-			Print(string.Format("GZ_TunnelGen: light blocker %1 is %2 by %3 m at scale 1, its middle %4 from its pivot", prefab, high[0] - low[0], high[2] - low[2], m_vBlockerMid));
-		}
-
-		if (src)
-			api.DeleteEntity(src);
-
-		api.EndEntityAction();
-		return m_fBlockerSize > 0.01;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Planes over a piece, collision off: square tiles as wide as the piece, laid along it (entities only scale evenly,
-	//! so one square over a long piece would reach far over its neighbours). Each tile sits just under the lowest ground
-	//! over it, and only comes down if that would cut into the top of a tunnel under it.
-	protected void PlaceBlockers(WorldEditorAPI api, int layerId, GZ_TunnelLayout layout, GZ_TunnelPlaced placed, GZ_TunnelPieceDef piece, string prefix)
-	{
-		ResourceName prefab = BlockerPrefab();
-		if (prefab.IsEmpty() || m_fBlockerSize <= 0)
-			return;
-
-		float margin = Math.Max(m_fBlockerMargin, 0);
-		vector low = piece.m_vMin - Vector(margin, 0, margin);
-		vector high = piece.m_vMax + Vector(margin, 0, margin);
-		float sizeX = high[0] - low[0];
-		float sizeZ = high[2] - low[2];
-		bool alongZ = sizeZ >= sizeX;
-		float tile = Math.Min(sizeX, sizeZ);
-		float length = Math.Max(sizeX, sizeZ);
-		int tiles = Math.Max(1, Math.Ceil(length / tile - 0.05));
-		float step = length / tiles;
-		for (int t = 0; t < tiles; t++)
-		{
-			// The tile's middle, in the piece's space, then the world's
-			vector local = (low + high) * 0.5;
-			float along = -length * 0.5 + step * (t + 0.5);
-			if (alongZ)
-				local[2] = local[2] + along;
-			else
-				local[0] = local[0] + along;
-
-			float size = Math.Max(tile, step);
-			vector centre = placed.m_vPos + GZ_TunnelGrower.Rot(local, placed.m_fYaw);
-			float reach = size * 0.71;
-
-			// The lowest ground over the tile
-			float ground = 100000;
-			for (int g = 0; g < 9; g++)
-			{
-				// (Enforce won't take % inside a float sum, so the int parts come first)
-				int column = g % 3;
-				int row = g / 3;
-				float gx = (column - 1) * size * 0.5;
-				float gz = (row - 1) * size * 0.5;
-				vector over = centre + GZ_TunnelGrower.Rot(Vector(gx, 0, gz), placed.m_fYaw);
-				ground = Math.Min(ground, api.GetTerrainSurfaceY(over[0], over[2]));
-			}
-
-			// The highest tunnel top under it
-			float top = -100000;
-			foreach (GZ_TunnelPlaced other : layout.m_aPlaced)
-			{
-				if (!other.m_bSolid)
-					continue;
-
-				GZ_TunnelPieceDef otherPiece = m_Catalog.m_aPieces[other.m_iPiece];
-				if (otherPiece.m_iKind == GZ_TunnelKind.ENTRANCE)
-					continue;
-
-				float otherReach = Math.Sqrt(other.m_vHalf[0] * other.m_vHalf[0] + other.m_vHalf[2] * other.m_vHalf[2]);
-				if (vector.DistanceXZ(other.m_vCentre, centre) > reach + otherReach)
-					continue;
-
-				top = Math.Max(top, other.m_vPos[1] + otherPiece.m_vMax[1]);
-			}
-
-			float height = ground - m_fBlockerDepth;
-			if (height < top + 0.2)
-			{
-				m_iBlockersHigh++;
-				height = top + 0.2;
-			}
-
-			float scale = size / m_fBlockerSize;
-			vector pivot = centre - GZ_TunnelGrower.Rot(m_vBlockerMid * scale, placed.m_fYaw);
-			pivot[1] = height - m_vBlockerMid[1] * scale;
-			IEntitySource src = CreatePiece(api, prefab, layerId, pivot, placed.m_fYaw, prefix + "_" + t);
-			if (!src)
-				continue;
-
-			api.SetVariableValue(src, null, "scale", scale.ToString());
-			for (int c = 0; c < src.GetComponentCount(); c++)
-			{
-				IEntityComponentSource component = src.GetComponent(c);
-				if (!component)
-					continue;
-
-				string className = component.GetClassName();
-				if (className.Contains("RigidBody"))
-				{
-					array<ref ContainerIdPathEntry> path = {new ContainerIdPathEntry("components", c)};
-					api.SetVariableValue(src, path, "Enabled", "0");
-				}
-			}
-		}
-	}
-
-	//------------------------------------------------------------------------------------------------
-	// EoH Tunnel Network's dark probes: their boxes are 4.6 x 4.4 x 8 (corridor), 9.6 x 4.2 x 9.6 (junction),
+	// Dark probes (Prefabs/Tunnels/Probes): their boxes are 4.6 x 4.4 x 8 (corridor), 9.6 x 4.2 x 9.6 (junction),
 	// 13.6 x 5.4 x 13.6 (small room), 19 x 5.4 x 19 (room)
 	protected static const ResourceName PROBE_CORRIDOR = "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et";
 	protected static const ResourceName PROBE_HUB = "{DCB788BCD0E04851}Prefabs/Tunnels/Probes/TunnelProbe_Hub.et";
@@ -1565,7 +1348,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		Print(string.Format("GZ_TunnelGen: step 2, placing %1 pieces into %2", layout.m_aPlaced.Count() - 1, layer));
 		array<ResourceName> timbered = {};
 		string timberText = "";
-		if (cfg.m_bTimber && m_eKit == GZ_TunnelCatalog.KIT_TT)
+		if (cfg.m_bTimber)
 			timberText = "\n\n" + GZ_TunnelTimber.Choose(m_Catalog, layout, cfg.m_iLampEvery, timbered);
 
 		api.BeginEntityAction("EoH tunnels: generate " + layout.m_iSeed);
@@ -1641,26 +1424,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 			}
 		}
 
-		bool packOnly = m_eKit == GZ_TunnelCatalog.KIT_EOH;
-		if (m_bLightBlockers && packOnly)
-		{
-			Print("GZ_TunnelGen: step 3, light blockers");
-			m_iBlockersHigh = 0;
-			MeasureBlocker(api, layerId, startPos + "0 60 0");
-			api.BeginEntityAction("EoH tunnels: light blockers " + layout.m_iSeed);
-			foreach (int bi, GZ_TunnelPlaced blocked : layout.m_aPlaced)
-			{
-				GZ_TunnelPieceDef blockedPiece = m_Catalog.m_aPieces[blocked.m_iPiece];
-				if (bi > 0 && blocked.m_bSolid && blockedPiece.m_iKind != GZ_TunnelKind.ENTRANCE)
-					PlaceBlockers(api, layerId, layout, blocked, blockedPiece, prefix + "LB" + bi);
-			}
-
-			api.EndEntityAction();
-			if (m_iBlockersHigh > 0)
-				Print(string.Format("GZ_TunnelGen: %1 light blocker tiles had to go lower than asked (the ground over the tunnel is thin there), just over the tunnel roof", m_iBlockersHigh), LogLevel.WARNING);
-		}
-
-		// Dark probes for both kits: characters, weapons and anything that isn't the tunnel take the sky's light, and
+		// Dark probes: characters, weapons and anything that isn't the tunnel take the sky's light, and
 		// in the dark the picture is brightened to match, so without them the player's own hands glow
 		if (m_bDarkProbes)
 		{
@@ -1695,7 +1459,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		if (layout.m_iPinned > 0)
 			dockText = "\n\n" + layout.DockingText();
 
-		Workbench.Dialog("EoH Tunnel Generator", string.Format("Built into layer %1, its entities named %4*.\n\n%2\n\n%3%5\n\nNew entrances need a hole cut in the terrain: see the log for where.", layer, layout.Summary(), layout.Refusals(), prefix, dockText + timberText));
+		Workbench.Dialog("GZ Tunnel Generator", string.Format("Built into layer %1, its entities named %4*.\n\n%2\n\n%3%5\n\nNew entrances need a hole cut in the terrain: see the log for where.", layer, layout.Summary(), layout.Refusals(), prefix, dockText + timberText));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1811,7 +1575,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		}
 
 		api.EndEntityAction();
-		Workbench.Dialog("EoH Tunnel Generator", "Every piece is laid out in layer " + layer + ", 40 m up, with a straight (or doorway) on each socket. Anything that doesn't line up is a wrong socket. Delete the layer's entities when done.");
+		Workbench.Dialog("GZ Tunnel Generator", "Every piece is laid out in layer " + layer + ", 40 m up, with a straight (or doorway) on each socket. Anything that doesn't line up is a wrong socket. Delete the layer's entities when done.");
 	}
 }
 #endif

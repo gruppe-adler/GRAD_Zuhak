@@ -36,15 +36,10 @@ class GZ_SnapPiece
 [WorkbenchPluginAttribute(name: "Entrance Snap", description: "Snap the selected pieces onto the first selected one by their openings (bones). The first stays, the others move.", shortcut: "Ctrl+Shift+J", wbModules: {"WorldEditor"}, awesomeFontCode: 0xF0C1)]
 class GZ_TunnelSnapPlugin : WorldEditorPlugin
 {
-	// (a plain int, as in the generator: with a script enum as its type the plugin didn't show up in the menu)
-	[Attribute("1", UIWidgets.ComboBox, "Which pieces: the EoH Modular Tunnel Pack, or our own test kit (Prefabs/Tunnels). The catalog is the one the generator built: rebuild it there when pieces are added", "", { ParamEnum("EoH Modular Tunnel Pack", "0"), ParamEnum("TT test kit", "1") }, category: "Snap")]
-	protected int m_eKit;
-
 	[Attribute("15", UIWidgets.EditBox, "Openings further apart than this, in metres, are not paired (a piece dropped far from the others is left alone, and says so)", category: "Snap")]
 	protected float m_fReach;
 
 	protected ref GZ_TunnelCatalog m_Catalog;
-	protected int m_iCatalogKit = -1;
 	protected float m_fYawSign = 1;		// which way the editor turns an entity for a yaw; found out on the first run
 
 	// Run it again on the same two pieces: the next pair
@@ -75,7 +70,7 @@ class GZ_TunnelSnapPlugin : WorldEditorPlugin
 		CollectSelected(api, placed, movers);
 		if (placed.IsEmpty() || movers.IsEmpty())
 		{
-			Workbench.Dialog("Entrance Snap", "Select the piece that stays first, then ctrl-click the piece (or pieces) to attach to it. Only pieces of the catalog count (the TT kit's, or the EoH pack's). See the log for what was left out.");
+			Workbench.Dialog("Entrance Snap", "Select the piece that stays first, then ctrl-click the piece (or pieces) to attach to it. Only pieces of the tunnel catalog count. See the log for what was left out.");
 			return;
 		}
 
@@ -174,15 +169,14 @@ class GZ_TunnelSnapPlugin : WorldEditorPlugin
 	//------------------------------------------------------------------------------------------------
 	protected bool LoadCatalog(WorldEditorAPI api)
 	{
-		if (m_Catalog && m_iCatalogKit == m_eKit && !m_Catalog.m_aPieces.IsEmpty())
+		if (m_Catalog && !m_Catalog.m_aPieces.IsEmpty())
 			return true;
 
-		m_Catalog = new GZ_TunnelCatalog(m_eKit);
-		m_iCatalogKit = m_eKit;
+		m_Catalog = new GZ_TunnelCatalog(GZ_TunnelCatalog.KIT_TT);
 		if (m_Catalog.Get(api, false) && !m_Catalog.m_aPieces.IsEmpty())
 			return true;
 
-		Workbench.Dialog("Entrance Snap", "The piece catalog isn't there. Open the Tunnel Generator once and press Rebuild catalog (kit: " + m_eKit.ToString() + ").");
+		Workbench.Dialog("Entrance Snap", "The piece catalog isn't there. Open the GZ Tunnel Generator once and press Rebuild catalog.");
 		return false;
 	}
 
@@ -226,7 +220,7 @@ class GZ_TunnelSnapPlugin : WorldEditorPlugin
 			int index = PieceIndexOf(src, entity);
 			if (index < 0)
 			{
-				Print(string.Format("GZ_TunnelSnap: '%1' is not a piece of the catalog (kit %2): left out", src.GetName(), m_eKit), LogLevel.WARNING);
+				Print(string.Format("GZ_TunnelSnap: '%1' is not a piece of the tunnel catalog: left out", src.GetName()), LogLevel.WARNING);
 				continue;
 			}
 

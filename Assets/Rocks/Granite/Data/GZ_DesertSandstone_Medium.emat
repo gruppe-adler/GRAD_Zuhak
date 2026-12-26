@@ -1,0 +1,20 @@
+MatPBRBasic {
+ Color 0.27 0.20 0.17 1
+ SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
+ RoughnessScale 1.08
+ MetalnessScale 0
+ NormalPower 1.20
+ CavityFromAO 1
+ BCRMap "{D2773BEE220BDDEB}Prefabs/Rocks/Debris/_Layers/RockLayer_Rock05Cream_BCR.edds"
+ NMOMap "{AC43ABAC3A456CC0}Prefabs/Rocks/Debris/_Layers/RockLayer_Rock05_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{6B81A4C3E93F2344}" {
+  TilingU 3.5
+  TilingV 3.5
+ }
+ DetailNormalPower 0.50
+ DetailNormalMap "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{6B81A4C3E93F2345}" {
+  TilingU 10
+  TilingV 10
+ }
+}
