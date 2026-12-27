@@ -1,5 +1,5 @@
 TerrainMaterial {
- Color 0.72 0.63 0.51 1
+ Color 1 0.875 0.708 1
  SpecularIBL 0.216 0.216 0.216 1
  SurfaceProperties "{E287B69A3CF64498}Common/Materials/Game/grass_crops.gamemat"
  BCRMap "{5DC5505EF8B580B8}Terrains/Common/Surfaces/Data/Crop_Field_01_BCR.edds"
@@ -12,7 +12,7 @@ TerrainMaterial {
  DetailMaxDistance 60
  DetailBlendDistance 60
  DebugColor 0.72 0.63 0.42 1
- MiddleColor 0.323 0.29 0.24 1
+ MiddleColor 0.449 0.403 0.333 1
  BCRMiddleMap "{925CCBC4C551F269}Terrains/Common/Surfaces/Data/Crop_Field_01_Middle_BCR.edds"
  NHOMiddleMap "{44DAF8EB024976B4}Terrains/Common/Surfaces/Data/Crop_Field_Middle_NHO.edds"
  MiddleScaleUV 150

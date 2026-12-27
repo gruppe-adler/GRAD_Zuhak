@@ -1,0 +1,27 @@
+TerrainMaterial {
+ Color 0.78 0.86 0.9 1
+ SurfaceProperties "{C3691F2D8FE0234F}Common/Materials/Game/dirt.gamemat"
+ BCRMap "{7CFC86DB845ED868}Terrains/Common/Surfaces/Data/GZ_DrySteppe_BCR.edds"
+ NHOMap "{FDB3D9B00030BBB6}Terrains/Common/Surfaces/Data/GZ_DrySteppe_NHO.edds"
+ ScaleUV 4
+ ParallaxScale 0.03
+ SatMapBlend 0
+ LocalShadowBias 0.3
+ CavityFromAO 0.5
+ DetailMaxDistance 150
+ DetailBlendDistance 150
+ PlantMat "{6547FFEC1A46E317}Assets/Clutter/Procedural/GZ_cp_grass_steppe.emat"
+ ClutterConfig "{2008619EF97736F2}Configs/Clutter/Sets/c_set_steppe_01.conf"
+ DebugColor 0.62 0.52 0.25 1
+ MiddleColor 0.709 0.476 0.298 1
+ BCRMiddleMap "{94CACD2D0DE2C3D5}Terrains/Common/Surfaces/Data/Dirt_03_Middle_BCR.edds"
+ NHOMiddleMap "{AC1276BFD495914B}Terrains/Common/Surfaces/Data/Dirt_03_Middle_NHO.edds"
+ MiddleScaleUV 40
+ MiddleNOBlend 0.5
+ MiddleNOPower 0.7
+ MiddleBCRBlend 1
+ WetnessScale 0.85
+ WaterAccumDetail 0.9
+ WaterAccumMiddle 1.5
+ WetnessFadeSize 250
+}

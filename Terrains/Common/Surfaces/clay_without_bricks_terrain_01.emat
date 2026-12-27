@@ -1,5 +1,5 @@
 TerrainMaterial {
- Color 0.44 0.353 0.317 1
+ Color 0.453 0.267 0.237 1
  SpecularIBL 1 0.799 0.716 1
  BCRMap "{E85546DBC6EAC3BB}Assets/Structures/Castle3/Textures/lehm3_albedo.edds"
  NHOMap "{8132EBCCDC03A17C}Assets/Structures/Castle3/Textures/lehm3_normal.edds"
@@ -9,7 +9,7 @@ TerrainMaterial {
  DetailMaxDistance 150
  DetailBlendDistance 150
  GlobalLayerHeightPower 0.635
- MiddleColor 1 0.905 0.863 1
+ MiddleColor 1 1 1 1
  BCRMiddleMap "{E85546DBC6EAC3BB}Assets/Structures/Castle3/Textures/lehm3_albedo.edds"
  NHOMiddleMap "{8132EBCCDC03A17C}Assets/Structures/Castle3/Textures/lehm3_normal.edds"
  MiddleScaleUV 9.9

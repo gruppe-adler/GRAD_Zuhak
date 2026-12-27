@@ -296,12 +296,16 @@ SCR_DestructibleBuildingEntity : "{3F91DEEC9C78E473}Prefabs/Structures/Military/
  coords 1503.483 -0.062 1302.442
  angles 0 160.152 0
 }
-SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2315}Prefabs/Rocks/Granite/GZ_GraniteBoulder_02.et" {
- coords 1471.205 -3.076 1311.197
- angles 0 38.637 0
-}
 GenericEntity : "{6401BFEA3B30EBF7}Prefabs/Structures/BuildingParts/Eletrical/ElectricityJunction_02/ElectricityJunction_02.et" {
  coords 1240.349 -24.955 1103.57
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2315}Prefabs/Rocks/Granite/GZ_GraniteBoulder_02.et" {
+ coords 1471.205 -34.462 1311.197
+ angles 0 38.637 0
+}
+SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5102}Prefabs/Rocks/Granite/GZ_DesertCliff_02.et" {
+ coords 1466.449 -41.061 1289.656
+ angles 12.292 101.465 -81.695
 }
 $grp DecalEntity : "{8D2E929A1C8D0AEE}PrefabLibrary/DefaultLibrary/Decals/Dirt/Decal_Dirt_Crossroad_01.et" {
  {
@@ -390,8 +394,4 @@ $grp DecalEntity : "{E17AA67AA04985C0}PrefabLibrary/DefaultLibrary/Decals/Dirt/D
   angles -89.98 0 -103.558
   scale 4.2
  }
-}
-SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F5102}Prefabs/Rocks/Granite/GZ_DesertCliff_02.et" {
- coords 1466.449 -41.061 1289.656
- angles 12.292 101.465 -81.695
 }

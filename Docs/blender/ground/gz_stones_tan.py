@@ -7,7 +7,12 @@ OUT = sys.argv[sys.argv.index('--') + 1]; TILE = 0.75
 # name: seed, radius of the patch, (count, smallest, largest longest side in metres) per size class
 SETS = {'01': (11, 0.90, [(7, 0.020, 0.040), (6, 0.045, 0.085)]),
         '02': (23, 1.10, [(6, 0.025, 0.050), (5, 0.060, 0.110), (1, 0.14, 0.19)]),
-        '03': (37, 1.00, [(4, 0.030, 0.060), (3, 0.070, 0.120), (1, 0.22, 0.30)])}
+        '03': (37, 1.00, [(4, 0.030, 0.060), (3, 0.070, 0.120), (1, 0.22, 0.30)]),
+        # hill soil: loose single pieces and wide thin scatter, nothing that reads as a stamped group
+        '04': (53, 1.70, [(9, 0.018, 0.040), (3, 0.050, 0.085)]),
+        '05': (71, 0.45, [(2, 0.030, 0.050), (1, 0.16, 0.26)]),
+        '06': (97, 1.90, [(4, 0.030, 0.060), (2, 0.080, 0.130)])}
+ONLY = os.environ.get('SETS', '').split()
 KINDS = ('tan', 'grey')          # the same stones; the material is set per model
 
 
@@ -57,4 +62,6 @@ def build(name, spec):
 
 
 for kind in KINDS:
-    for n, s in SETS.items(): bpy.ops.wm.read_factory_settings(use_empty=True); build('c_stones_sandstone_%s_%s' % (kind, n), s)
+    for n, s in SETS.items():
+        if ONLY and kind + n not in ONLY: continue
+        bpy.ops.wm.read_factory_settings(use_empty=True); build('c_stones_sandstone_%s_%s' % (kind, n), s)

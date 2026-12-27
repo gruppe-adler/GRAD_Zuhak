@@ -43,6 +43,10 @@ DEFAULT_OUT_DIR = r"C:\Users\nomisum\.gemini\antigravity\brain\462ece6a-2e77-482
 # Material groups by name (resolved dynamically against Terrain.terr MATS table)
 DIRT_BASE_MATS = {
     "DirtTakistan_Dark",
+    "GZ_GravelDirt_01",
+    "GZ_HillDirt_01",
+    "GZ_PackedEarth_01",
+    "GZ_LooseEarth_01",
     "Dirt_01",
     "Dirt_02",
     "Dirt_03",

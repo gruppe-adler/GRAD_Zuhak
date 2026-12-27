@@ -9,11 +9,11 @@ TerrainMaterial {
  DetailMaxDistance 150
  DetailBlendDistance 150
  DebugColor 0.35 0.28 0.25 1
- MiddleColor 0.21 0.16 0.14 1
+ MiddleColor 1 1 1 1
  BCRMiddleMap "{CD36E21BA524C7F7}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_ScreeCream_BCR.edds"
  NHOMiddleMap "{6258D1801D84A7DD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_RockPorous_NHO.edds"
- MiddleScaleUV 14
- MiddleBCRBlend 1
+ MiddleScaleUV 40
+ MiddleBCRBlend 0.22
  WetnessScale 0.75
  WaterAccumDetail 0.7
  WaterAccumMiddle 1.2

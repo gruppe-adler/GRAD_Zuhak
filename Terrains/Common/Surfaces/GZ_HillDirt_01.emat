@@ -1,0 +1,25 @@
+TerrainMaterial {
+ Color 0.593 0.647 0.671 1
+ SurfaceProperties "{92113D135268D329}Common/Materials/Game/soil.gamemat"
+ BCRMap "{46C71595E7D8DA25}Terrains/Common/Surfaces/Data/GZ_HillDirt_BCR.edds"
+ NHOMap "{560878E6A3C936EA}Terrains/Common/Surfaces/Data/GZ_HillDirt_NHO.edds"
+ ScaleUV 4
+ ParallaxScale 0.04
+ SatMapBlend 0
+ LocalShadowBias 0.3
+ CavityFromAO 0.5
+ DetailMaxDistance 150
+ DetailBlendDistance 150
+ ClutterConfig "{4AD52A7556DCA238}Configs/Clutter/Sets/c_set_hill_01.conf"
+ DebugColor 0.502 0.376 0 1
+ MiddleColor 0.646 0.645 0.645 1
+ BCRMiddleMap "{2386674D027F1543}Terrains/Common/Surfaces/Data/GZ_HillDirt_Middle_BCR.edds"
+ NHOMiddleMap "{82C653532C9E93F1}Terrains/Common/Surfaces/Data/GZ_HillDirt_Middle_NHO.edds"
+ MiddleScaleUV 57
+ MiddleNOBlend 0.7
+ MiddleNOPower 1
+ MiddleBCRBlend 0.45
+ WetnessScale 0.85
+ WaterAccumDetail 0.75
+ WaterAccumMiddle 0.5
+}

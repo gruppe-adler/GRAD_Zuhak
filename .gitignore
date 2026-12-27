@@ -43,3 +43,6 @@ Prefabs/Structures/DirtWall_01/**/*.tif
 
 # Terrace houses: texture sources stay local (over 1 GB, written by Docs/blender/clay_houses/ch_bake.py); the built .edds, .xob and the .fbx are committed
 Prefabs/Structures/TerraceHouses/Data/*.tif
+
+# Wells: texture sources stay local (written by Docs/blender/wells/we_write.py); the built .edds, .xob and .fbx are committed
+Assets/Props/Bamiyan/Wells/*.tif

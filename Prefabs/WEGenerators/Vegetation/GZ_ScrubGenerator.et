@@ -1,0 +1,793 @@
+GZ_ScrubGeneratorEntity {
+ ID "E5CF70FE62DF73BC"
+ Flags 0x100003 0
+ coords 0 0 0
+ m_fRockAmount 1
+ m_fDebrisAmount 0
+ m_fTerrainNormalFactor 0
+ m_fSinkFactor 1
+ m_fErosionFactor 0
+ m_fLayDownRatio 0
+ m_iSeed 2203
+ m_bRandomiseSeedOnUse 1
+ m_bEntitiesFollowTerrainOnShapeMove 0
+ m_bAvoidObjects 1
+ m_bAvoidRoads 1
+ m_bAvoidRivers 1
+ m_bAvoidPowerLines 1
+ m_bAvoidTracks 1
+ m_bAvoidLakes 1
+ m_fDryGroundShare 0.7
+ m_aClusters {
+  GZ_ScrubColonyCluster Reeds {
+   m_aObjects {
+    GZ_ScrubPlant Reeds_0 {
+     m_fMinScale 0.65
+     m_fMaxScale 1.1
+     m_Prefab "{938E2F2C01769971}Prefabs/Vegetation/Bush/b_phragmites_australis_1b.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Reeds_1 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{F10E2D0423AC5D19}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 170
+   m_fMaxCDENSHA 210
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 1
+   m_fOpenWater 0.72
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 4.5
+   m_fSpacing 0.95
+   m_fCompanionShare 0.06
+  }
+  GZ_ScrubColonyCluster Willows {
+   m_aObjects {
+    GZ_ScrubPlant Willows_0 {
+     m_fMinScale 0.6
+     m_fMaxScale 1.1
+     m_Prefab "{124518D13290A687}Prefabs/Vegetation/Bush/b_salix_cinerea_0.et"
+     m_fBotDistance 0.7
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 4
+    }
+    GZ_ScrubPlant Willows_1 {
+     m_fMinScale 0.6
+     m_fMaxScale 0.85
+     m_Prefab "{BA785041AC632123}Prefabs/Vegetation/Bush/b_salix_cinerea_1.et"
+     m_fBotDistance 1.1
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Willows_2 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.9
+     m_Prefab "{F10E2D0423AC5D19}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant Willows_3 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.1
+     m_Prefab "{3042375F6C45AF68}Prefabs/Vegetation/Plant/p_urtica_dioica_0s.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 70
+   m_fMaxCDENSHA 90
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.6
+   m_fMoistureTo 1
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 5
+   m_fSpacing 1.8
+   m_fCompanionShare 0.25
+  }
+  GZ_ScrubColonyCluster GreenGrass {
+   m_aObjects {
+    GZ_ScrubPlant GreenGrass_0 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.95
+     m_Prefab "{F10E2D0423AC5D19}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1.et"
+     m_fBotDistance 0.4
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 4
+    }
+    GZ_ScrubPlant GreenGrass_1 {
+     m_fMinScale 0.4
+     m_fMaxScale 0.6
+     m_Prefab "{9D5A19E49F68D237}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_2.et"
+     m_fBotDistance 0.55
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 1
+    }
+    GZ_ScrubPlant GreenGrass_2 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.1
+     m_Prefab "{407999C8692EA923}Prefabs/Vegetation/Scrub/GZ_Scrub_Dock_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant GreenGrass_3 {
+     m_fMinScale 0.7
+     m_fMaxScale 1
+     m_Prefab "{80C2B17EB509D6CF}Prefabs/Vegetation/Plant/p_echium_vulgare_0s.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 100
+   m_fMaxCDENSHA 125
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.5
+   m_fMoistureTo 1
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 6
+   m_fSpacing 1.1
+   m_fCompanionShare 0.15
+  }
+  GZ_ScrubColonyCluster MeadowHerbs {
+   m_aObjects {
+    GZ_ScrubPlant MeadowHerbs_0 {
+     m_fMinScale 0.75
+     m_fMaxScale 1.2
+     m_Prefab "{8A2FC1E69D867DD2}Prefabs/Vegetation/Scrub/GZ_Scrub_Clover_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 3
+    }
+    GZ_ScrubPlant MeadowHerbs_1 {
+     m_fMinScale 0.6
+     m_fMaxScale 1
+     m_Prefab "{4FF419BB8794F0AE}Prefabs/Vegetation/Plant/c_achillea_millefolium_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 2
+    }
+    GZ_ScrubPlant MeadowHerbs_2 {
+     m_fMinScale 0.6
+     m_fMaxScale 1
+     m_Prefab "{407999C8692EA923}Prefabs/Vegetation/Scrub/GZ_Scrub_Dock_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant MeadowHerbs_3 {
+     m_fMinScale 0.35
+     m_fMaxScale 0.6
+     m_Prefab "{F10E2D0423AC5D19}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 95
+   m_fMaxCDENSHA 120
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.55
+   m_fMoistureTo 1
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 5
+   m_fSpacing 0.95
+   m_fCompanionShare 0.2
+  }
+  GZ_ScrubColonyCluster Docks {
+   m_aObjects {
+    GZ_ScrubPlant Docks_0 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.15
+     m_Prefab "{407999C8692EA923}Prefabs/Vegetation/Scrub/GZ_Scrub_Dock_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 3.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Docks_1 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.1
+     m_Prefab "{8A2FC1E69D867DD2}Prefabs/Vegetation/Scrub/GZ_Scrub_Clover_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 3.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 45
+   m_fMaxCDENSHA 60
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.45
+   m_fMoistureTo 1
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1
+   m_fColonyRadiusMax 3.5
+   m_fSpacing 0.9
+   m_fCompanionShare 0.15
+  }
+  GZ_ScrubColonyCluster Nettles {
+   m_aObjects {
+    GZ_ScrubPlant Nettles_0 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.15
+     m_Prefab "{3042375F6C45AF68}Prefabs/Vegetation/Plant/p_urtica_dioica_0s.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 3.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Nettles_1 {
+     m_fMinScale 0.7
+     m_fMaxScale 1
+     m_Prefab "{407999C8692EA923}Prefabs/Vegetation/Scrub/GZ_Scrub_Dock_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 3.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 35
+   m_fMaxCDENSHA 50
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.65
+   m_fMoistureTo 1
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1
+   m_fColonyRadiusMax 3.5
+   m_fSpacing 0.8
+   m_fCompanionShare 0.1
+  }
+  GZ_ScrubColonyCluster WildRoses {
+   m_aObjects {
+    GZ_ScrubPlant WildRoses_0 {
+     m_fMinScale 0.65
+     m_fMaxScale 1.15
+     m_Prefab "{D9DF1D13919F19A0}Prefabs/Vegetation/Bush/b_rosa_canina_0s.et"
+     m_fBotDistance 0.55
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 4
+    }
+    GZ_ScrubPlant WildRoses_1 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.75
+     m_Prefab "{AED5759B653DF6D0}Prefabs/Vegetation/Bush/b_rosa_canina_1s.et"
+     m_fBotDistance 0.9
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant WildRoses_2 {
+     m_fMinScale 0.4
+     m_fMaxScale 0.75
+     m_Prefab "{3146C9F63A4FB19A}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1_aut.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant WildRoses_3 {
+     m_fMinScale 0.55
+     m_fMaxScale 0.85
+     m_Prefab "{E320908AB48A556F}Prefabs/Vegetation/Scrub/GZ_Scrub_Wormwood_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 34
+   m_fMaxCDENSHA 44
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.28
+   m_fMoistureTo 0.85
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 5
+   m_fSpacing 1.7
+   m_fCompanionShare 0.25
+  }
+  GZ_ScrubColonyCluster TallWormwood {
+   m_aObjects {
+    GZ_ScrubPlant TallWormwood_0 {
+     m_fMinScale 0.55
+     m_fMaxScale 0.9
+     m_Prefab "{CA75EC62F90F5614}Prefabs/Vegetation/Plant/p_artemisia_vulgaris_0s.et"
+     m_fBotDistance 0.4
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 3
+    }
+    GZ_ScrubPlant TallWormwood_1 {
+     m_fMinScale 0.4
+     m_fMaxScale 0.65
+     m_Prefab "{072D3BEC39CCBB3C}Prefabs/Vegetation/Plant/Artemisia_Vulgaris/p_artemisia_vulgaris_1s_aut.et"
+     m_fBotDistance 0.5
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant TallWormwood_2 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.8
+     m_Prefab "{BDDE8955EB4A271E}Prefabs/Vegetation/Plant/c_arrhenatherum_elatius_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant TallWormwood_3 {
+     m_fMinScale 0.7
+     m_fMaxScale 1
+     m_Prefab "{80C2B17EB509D6CF}Prefabs/Vegetation/Plant/p_echium_vulgare_0s.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 38
+   m_fMaxCDENSHA 50
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.22
+   m_fMoistureTo 0.7
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2
+   m_fColonyRadiusMax 6.5
+   m_fSpacing 1.1
+   m_fCompanionShare 0.12
+  }
+  GZ_ScrubColonyCluster GoldenGrass {
+   m_aObjects {
+    GZ_ScrubPlant GoldenGrass_0 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.8
+     m_Prefab "{3146C9F63A4FB19A}Prefabs/Vegetation/Bush/Calamagrostis_epigejos/B_Calamagrostis_epigejos_1_aut.et"
+     m_fBotDistance 0.4
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 2
+    }
+    GZ_ScrubPlant GoldenGrass_1 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{BDDE8955EB4A271E}Prefabs/Vegetation/Plant/c_arrhenatherum_elatius_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 2
+    }
+    GZ_ScrubPlant GoldenGrass_2 {
+     m_fMinScale 0.7
+     m_fMaxScale 1
+     m_Prefab "{CC2B70ACF9B2D6FB}Prefabs/Vegetation/Scrub/GZ_Scrub_Thistle_dry_02.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 1
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant GoldenGrass_3 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{A9DDD5CB86DF8982}Prefabs/Vegetation/Plant/c_Vaccinium_myrtillus_01_aut.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 38
+   m_fMaxCDENSHA 50
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.2
+   m_fMoistureTo 0.65
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2
+   m_fColonyRadiusMax 7
+   m_fSpacing 1.1
+   m_fCompanionShare 0.1
+  }
+  GZ_ScrubColonyCluster Ephedra {
+   m_aObjects {
+    GZ_ScrubPlant Ephedra_0 {
+     m_fMinScale 0.28
+     m_fMaxScale 0.52
+     m_Prefab "{81EE8FAE7539DAA1}Prefabs/Vegetation/Bush/b_juniperus_communis_0.et"
+     m_fBotDistance 0.45
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Ephedra_1 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{8525F20E52D86818}Prefabs/Vegetation/Scrub/GZ_Scrub_Cushion_dry_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 20
+   m_fMaxCDENSHA 28
+   m_iPlacementArea 0
+   m_fMoistureFrom 0.12
+   m_fMoistureTo 0.6
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 4.5
+   m_fSpacing 1.3
+   m_fCompanionShare 0.15
+  }
+  GZ_ScrubColonyCluster ThornCushions {
+   m_aObjects {
+    GZ_ScrubPlant ThornCushions_0 {
+     m_fMinScale 0.65
+     m_fMaxScale 1.3
+     m_Prefab "{8525F20E52D86818}Prefabs/Vegetation/Scrub/GZ_Scrub_Cushion_dry_01.et"
+     m_fBotDistance 0.45
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 9
+     m_fWeight 3
+    }
+    GZ_ScrubPlant ThornCushions_1 {
+     m_fMinScale 0.6
+     m_fMaxScale 1.05
+     m_Prefab "{A9DDD5CB86DF8982}Prefabs/Vegetation/Plant/c_Vaccinium_myrtillus_01_aut.et"
+     m_fBotDistance 0.42
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 9
+     m_fWeight 1
+    }
+    GZ_ScrubPlant ThornCushions_2 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.75
+     m_Prefab "{E320908AB48A556F}Prefabs/Vegetation/Scrub/GZ_Scrub_Wormwood_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 9
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant ThornCushions_3 {
+     m_fMinScale 0.6
+     m_fMaxScale 0.95
+     m_Prefab "{0E2849622335250D}Prefabs/Vegetation/Scrub/GZ_Scrub_Thistle_dry_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 9
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 62
+   m_fMaxCDENSHA 76
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.4
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2.5
+   m_fColonyRadiusMax 9
+   m_fSpacing 1.25
+   m_fCompanionShare 0.1
+  }
+  GZ_ScrubColonyCluster WormwoodSteppe {
+   m_aObjects {
+    GZ_ScrubPlant WormwoodSteppe_0 {
+     m_fMinScale 0.62
+     m_fMaxScale 1
+     m_Prefab "{E320908AB48A556F}Prefabs/Vegetation/Scrub/GZ_Scrub_Wormwood_01.et"
+     m_fBotDistance 0.38
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 8.5
+     m_fWeight 3
+    }
+    GZ_ScrubPlant WormwoodSteppe_1 {
+     m_fMinScale 0.42
+     m_fMaxScale 0.72
+     m_Prefab "{CA75EC62F90F5614}Prefabs/Vegetation/Plant/p_artemisia_vulgaris_0s.et"
+     m_fBotDistance 0.36
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 8.5
+     m_fWeight 2
+    }
+    GZ_ScrubPlant WormwoodSteppe_2 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.9
+     m_Prefab "{8525F20E52D86818}Prefabs/Vegetation/Scrub/GZ_Scrub_Cushion_dry_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 8.5
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant WormwoodSteppe_3 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.7
+     m_Prefab "{BDDE8955EB4A271E}Prefabs/Vegetation/Plant/c_arrhenatherum_elatius_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 8.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 52
+   m_fMaxCDENSHA 64
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.45
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2.5
+   m_fColonyRadiusMax 8.5
+   m_fSpacing 1.1
+   m_fCompanionShare 0.12
+  }
+  GZ_ScrubColonyCluster Thistles {
+   m_aObjects {
+    GZ_ScrubPlant Thistles_0 {
+     m_fMinScale 0.65
+     m_fMaxScale 1.1
+     m_Prefab "{0E2849622335250D}Prefabs/Vegetation/Scrub/GZ_Scrub_Thistle_dry_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 3
+    }
+    GZ_ScrubPlant Thistles_1 {
+     m_fMinScale 0.65
+     m_fMaxScale 1.1
+     m_Prefab "{CC2B70ACF9B2D6FB}Prefabs/Vegetation/Scrub/GZ_Scrub_Thistle_dry_02.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 2
+    }
+    GZ_ScrubPlant Thistles_2 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{942F2D04C3A1B287}Prefabs/Vegetation/Plant/p_carduus_acanthoides_0s_aut.et"
+     m_fBotDistance 0.38
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Thistles_3 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.85
+     m_Prefab "{8525F20E52D86818}Prefabs/Vegetation/Scrub/GZ_Scrub_Cushion_dry_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 4.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 24
+   m_fMaxCDENSHA 32
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.5
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 4.5
+   m_fSpacing 0.95
+   m_fCompanionShare 0.1
+  }
+  GZ_ScrubColonyCluster WildRhubarb {
+   m_aObjects {
+    GZ_ScrubPlant WildRhubarb_0 {
+     m_fMinScale 0.3
+     m_fMaxScale 0.58
+     m_Prefab "{E917C0F068623E43}Prefabs/Vegetation/Plant/Arctium_Lappa/p_arctium_lappa_0s.et"
+     m_fBotDistance 0.55
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 1
+    }
+    GZ_ScrubPlant WildRhubarb_1 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.9
+     m_Prefab "{8525F20E52D86818}Prefabs/Vegetation/Scrub/GZ_Scrub_Cushion_dry_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 2
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant WildRhubarb_2 {
+     m_fMinScale 0.6
+     m_fMaxScale 0.95
+     m_Prefab "{0E2849622335250D}Prefabs/Vegetation/Scrub/GZ_Scrub_Thistle_dry_01.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 16
+   m_fMaxCDENSHA 22
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.5
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2
+   m_fColonyRadiusMax 6
+   m_fSpacing 1.5
+   m_fCompanionShare 0.15
+  }
+  GZ_ScrubColonyCluster DryGrass {
+   m_aObjects {
+    GZ_ScrubPlant DryGrass_0 {
+     m_fMinScale 0.5
+     m_fMaxScale 0.88
+     m_Prefab "{BDDE8955EB4A271E}Prefabs/Vegetation/Plant/c_arrhenatherum_elatius_01.et"
+     m_fBotDistance 0.35
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 1
+    }
+    GZ_ScrubPlant DryGrass_1 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.7
+     m_Prefab "{E320908AB48A556F}Prefabs/Vegetation/Scrub/GZ_Scrub_Wormwood_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+    GZ_ScrubPlant DryGrass_2 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.8
+     m_Prefab "{A9DDD5CB86DF8982}Prefabs/Vegetation/Plant/c_Vaccinium_myrtillus_01_aut.et"
+     m_fBotDistance 0.33
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 6.5
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 36
+   m_fMaxCDENSHA 46
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.45
+   m_fOpenWater 0
+   m_fColonyRadiusMin 1.5
+   m_fColonyRadiusMax 6.5
+   m_fSpacing 0.95
+   m_fCompanionShare 0.1
+  }
+  GZ_ScrubColonyCluster Saltbush {
+   m_aObjects {
+    GZ_ScrubPlant Saltbush_0 {
+     m_fMinScale 0.7
+     m_fMaxScale 1.3
+     m_Prefab "{D85893881E9B09D1}Prefabs/Vegetation/Scrub/GZ_Scrub_Saltbush_01.et"
+     m_fBotDistance 0.5
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 1
+    }
+    GZ_ScrubPlant Saltbush_1 {
+     m_fMinScale 0.45
+     m_fMaxScale 0.7
+     m_Prefab "{BDDE8955EB4A271E}Prefabs/Vegetation/Plant/c_arrhenatherum_elatius_01.et"
+     m_fBotDistance 0.3
+     m_fRandomPitchAngle 4
+     m_fRandomRollAngle 4
+     m_fMaxRadius 7
+     m_fWeight 1
+     m_bCompanion 1
+    }
+   }
+   m_fMinCDENSHA 20
+   m_fMaxCDENSHA 27
+   m_iPlacementArea 0
+   m_fMoistureFrom 0
+   m_fMoistureTo 0.35
+   m_fOpenWater 0
+   m_fColonyRadiusMin 2.5
+   m_fColonyRadiusMax 7
+   m_fSpacing 1.5
+   m_fCompanionShare 0.1
+  }
+ }
+}

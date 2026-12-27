@@ -1,0 +1,19 @@
+Grass : "{88FEC87334161DE1}Assets/Clutter/Procedural/cp_grass_01.emat" {
+ Color 1 0.92 0.72 1
+ SatMapLerp 0
+ Plants 7
+ BladesCount 2
+ Height 0.24
+ HeightRandomOffset 0.12
+ Zenith 14
+ Distribution "5 4 2 1 1"
+ ScaleDistribution "0.8 0.7 1 1.2 0.6"
+ ZenithDistribution "8 0 0 0 0"
+ DistributionAtlasUVs {
+  0 0.65 0.33 0.65
+  0 0.37 0.37 0.65
+  0.38 0.65 0.37 0.65
+  0.68 0.99 0.02 0.47
+  0 0.3 0.37 0.65
+ }
+}
