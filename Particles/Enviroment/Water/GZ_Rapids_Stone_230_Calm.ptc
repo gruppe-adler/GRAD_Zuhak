@@ -1,0 +1,50 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef wake {
+   ShapeType Box
+   ShapeSize 0 0 0
+   ConeAngle 360 0 0
+   MaxNum 5
+   BirthRate 0.18605
+   BirthRateRND 0
+   Offset 0 0.03 3.91
+   Angles 90 180 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 2
+   Material "{6A4BD54CBA194F66}Particles/_Materials/Fluid/GZ_Water_Wake.emat"
+   SizeMultiplier 7.806
+   SizeRND 0
+   ScaleX 0.707
+   ScaleY 1.414
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   RandomAngle 0
+   Velocity 0.005
+   VelocityRND 0
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 0
+   AnimFPS 12.0000
+   LifetimeByAnim 0
+   Lifetime 10.7500
+   LifetimeRND 0
+   Alpha {
+    0 0 0.25 0.6 0.5 1 0.75 0.6 1 0
+   }
+   EmittingTime 537.5
+   AlphaMast {
+    0 0.35
+   }
+  }
+ }
+}

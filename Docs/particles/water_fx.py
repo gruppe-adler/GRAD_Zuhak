@@ -74,7 +74,7 @@ EMATS = {
     RIFFLE2: FLAT % '0.95 1 0.98',
     RIFFLE4: FLAT % '0.95 1 0.98',
     # softness is a share of the card: more than this and the big card fades over shallow water and at the stone
-    WAKE: (FLAT % '0.62 0.65 0.64').replace('{6DA2678FF7B55B0E}Particles/_Textures/Water/Water_Foam_BCA.edds"', WAKE_TEX + '" clampu clampv').replace('Softness 0.15', 'Softness 0.02'),
+    WAKE: (FLAT % '0.52 0.54 0.53').replace('{6DA2678FF7B55B0E}Particles/_Textures/Water/Water_Foam_BCA.edds"', WAKE_TEX + '" clampu clampv').replace('Softness 0.15', 'Softness 0.02'),
     SHEET: ''' Color 0.72 0.77 0.78 1
  AlbedoMap "%s" clampu clampv
 %s TileU 8
@@ -121,12 +121,12 @@ def foam(at, box, size, rate, drift, alpha, lod=(0, 2), yaw=0, long=1.0, life=3.
                 grav=0, yaw=yaw, flow=flow, long=long, alpha='0 0 0.2 0.75 0.4 1 0.65 0.65 1 0', grow='0 0.55 0.5 0.95 1 1.3', amul=alpha, lod=lod)
 
 
-def wake(d, alpha):
+def wake(d, alpha, speed=1):
     """one card with the whole foam wake of a stone d metres wide (wake_sheet.py: 2.4 x 4.8 stone widths, stone 1.7 widths upstream of its middle). size = the FULL edge
     here (seen in the engine 2026-12-27). It hardly moves: the foam moves in the picture.
     The engine does not blend between the frames of a picture. So two cards always lie on each other, the second born 64.5 frames after the first: it shows the same loop
     half a frame later, and one fades into the other. That doubles the steps one sees. Both must look the same, hence no random mirroring"""
-    fps = max(14, min(40, round(24 / d ** 0.8)))     # whole numbers, or the half frame may get lost
+    fps = max(12, round(speed * max(14, min(40, 24 / d ** 0.8))))     # whole numbers, or the half frame may get lost
     e = foam((0, 0.03, 1.7 * d), (0, 0, 0), 2.4 * 2 ** 0.5 * d, 0.2, 0.005, alpha, (0, 2), long=2.0, mat=WAKE)
     e.update(rnd=0, vrnd=0, anim=fps, rate=fps / 64.5, life=2 * 64.5 / fps, alpha='0 0 0.25 0.6 0.5 1 0.75 0.6 1 0', grow=None, loop=1, emit=100 * 64.5 / fps)
     return e
@@ -170,13 +170,16 @@ def sheet(at, box, size, rate, alpha, lod):
                 alpha='0 0 0.15 1 0.7 0.85 1 0', amul=alpha, lod=lod)
 
 
-def stone(d):
+def stone(d, calm=False):
     """water round a stone that is d metres wide at the water line. Upstream face (-Z): a low lip of white water that hardly leaves the surface (user, 2026-12-27:
-    high splashes with a gap look wrong). Foam: one baked wake that hugs the stone and trails off downstream (+Z), instead of loose puffs"""
+    high splashes with a gap look wrong). Foam: one baked wake that hugs the stone and trails off downstream (+Z), instead of loose puffs.
+    calm: for the weak current between midstream and the bank: fainter, slower foam and no white water in front"""
+    if calm:
+        return {'wake': wake(d, 0.35, 0.6)}
     s = d ** 0.6
     e = {
         'bow_kick': dict(strands((0, 0, -0.5 * d), (0.55 * d, 0, 0.04 * d), 0.035 * s, 9, 0.1, -6, 12, 0.3, 0.5, grav=0.1, lod=(0, 0)), sx=1.8, life=0.3),
-        'wake': wake(d, 0.7),
+        'wake': wake(d, 0.6),
     }
     if d > 0.5:
         e['bow'] = dict(splash((0, 0, -0.5 * d), (0.5 * d, 0, 0.05 * d), 0.06 * s, 7, 0.08, -6, 15, 0.45, 0.32, grav=0.05, lod=(0, 1)), sx=2.2, up=-0.3, life=0.45, anim=85)
@@ -236,6 +239,7 @@ FX = {
     'GZ_Rapids_Stone_L': stone(1.0),
     'GZ_Rapids_Stone_XL': stone(1.5),
     **{'GZ_Rapids_Stone_%03d' % round(100 * d): stone(d) for d in STONES},      # sizes between those four
+    **{'GZ_Rapids_Stone_%s_Calm' % n: stone(d, True) for n, d in [('S', 0.35), ('M', 0.65), ('L', 1.0), ('XL', 1.5)] + [('%03d' % round(100 * d), d) for d in STONES]},
     # --- placed with local -Z downstream
     'GZ_RiverCurrent_Foam': {
         'RiverCurrent_LOD0': foam((0, 0.03, 0.6), (1.6, 1.0, 0), 0.4, 2.4, 0.5, 0.42, (0, 1), flow=-1, long=1.4, life=5.0),
@@ -262,7 +266,7 @@ PREFABS = {'GZ_Weir_2m': ('GZ_Weir_2m_Fall', [('Foot', 'GZ_Weir_2m_Foot', (0, -0
            'GZ_Rapids_Gentle': ('GZ_Rapids_Gentle', []), 'GZ_Rapids_Rough': ('GZ_Rapids_Rough', []), 'GZ_Rapids_Rock': ('GZ_Rapids_Rock', []),
            'GZ_Rapids_Stone_S': ('GZ_Rapids_Stone_S', []), 'GZ_Rapids_Stone_M': ('GZ_Rapids_Stone_M', []),
            'GZ_Rapids_Stone_L': ('GZ_Rapids_Stone_L', []), 'GZ_Rapids_Stone_XL': ('GZ_Rapids_Stone_XL', []),
-           **{n: (n, []) for n in FX if n.startswith('GZ_Rapids_Stone_') and n[-1].isdigit()}}
+           **{n: (n, []) for n in FX if n.startswith('GZ_Rapids_Stone_') and (n[-1].isdigit() or n.endswith('_Calm'))}}
 
 
 def num(v):

@@ -96,6 +96,9 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Share of the stones breaking the surface that get foam, the biggest first", params: "0 1 0.05", category: "Amounts")]
 	protected float m_fEffectAmount;
 
+	[Attribute(defvalue: "0.4", uiwidget: UIWidgets.Slider, desc: "Foam only where the current is at least this strong: 1 = middle of the river, 0 = bank. A little above this it is fainter and slower, without splash. 0 = the same foam at every stone", params: "0 1 0.05", category: "Amounts")]
+	protected float m_fFoamCurrent;
+
 	[Attribute(defvalue: "1", desc: "One waterfall sound in the middle of every rapid of 12 m or more", category: "Amounts")]
 	protected bool m_bRapidSound;
 
@@ -122,6 +125,7 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	protected static const float BAR_MAX = 8;				//!< [m] widest bar
 	protected static const float BAR_PATCHES = 0.68;		//!< higher = fewer bars on straights
 	protected static const float FOAM_MIN = 0.15;			//!< [m] stones narrower than this at the water line get no foam
+	protected static const float FOAM_CALM = 0.3;			//!< current this much above Foam Current gets the weak foam
 	protected static const float DEFAULT_OFFSET_UP = 0.139;	//!< [m] water above the river's line in the game's river prefab
 
 	protected static const string SOUND = "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et";
@@ -139,6 +143,21 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		"{6A4BEBF4236D6C87}Prefabs/Particles/Water/GZ_Rapids_Stone_XL.et",
 		"{6A4B3D253A5C8FDD}Prefabs/Particles/Water/GZ_Rapids_Stone_185.et",
 		"{6A4BFBBF89D1ACED}Prefabs/Particles/Water/GZ_Rapids_Stone_230.et"
+	};
+
+	//! The same sizes for weak current: fainter, slower, no splash
+	protected static const ref array<string> FX_STONES_CALM = {
+		"{6A4B4BDEE8C50F9E}Prefabs/Particles/Water/GZ_Rapids_Stone_018_Calm.et",
+		"{6A4B51A6B49112A0}Prefabs/Particles/Water/GZ_Rapids_Stone_025_Calm.et",
+		"{6A4B707762A40141}Prefabs/Particles/Water/GZ_Rapids_Stone_S_Calm.et",
+		"{6A4BADF72381920B}Prefabs/Particles/Water/GZ_Rapids_Stone_048_Calm.et",
+		"{6A4B1475FB47CC50}Prefabs/Particles/Water/GZ_Rapids_Stone_M_Calm.et",
+		"{6A4B22E54991EF2A}Prefabs/Particles/Water/GZ_Rapids_Stone_082_Calm.et",
+		"{6A4B030EEF045CF1}Prefabs/Particles/Water/GZ_Rapids_Stone_L_Calm.et",
+		"{6A4BF449069844A1}Prefabs/Particles/Water/GZ_Rapids_Stone_122_Calm.et",
+		"{6A4B6D734F25E6DC}Prefabs/Particles/Water/GZ_Rapids_Stone_XL_Calm.et",
+		"{6A4B870AFB98B92B}Prefabs/Particles/Water/GZ_Rapids_Stone_185_Calm.et",
+		"{6A4BAC9F23219A1B}Prefabs/Particles/Water/GZ_Rapids_Stone_230_Calm.et"
 	};
 
 	protected static const ref array<float> FX_STONE_WIDTHS = {0.18, 0.25, 0.35, 0.48, 0.65, 0.82, 1, 1.22, 1.5, 1.85, 2.3};
@@ -187,6 +206,8 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	protected ref array<ref GZ_RiverFoam> m_aFoam;
 	protected int m_iEffects;
 	protected int m_iEffectsAllowed;
+	protected int m_iCalmStones;		//!< stones with weak foam
+	protected int m_iSlackStones;		//!< stones without foam because the water hardly moves there
 
 	//------------------------------------------------------------------------------------------------
 	protected override string Label()
@@ -804,6 +825,8 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		m_iStones = 0;
 		m_iPlants = 0;
 		m_iEffects = 0;
+		m_iCalmStones = 0;
+		m_iSlackStones = 0;
 		m_aFoam = {};
 		float hundreds = m_aStations[m_aStations.Count() - 1].m_fAlong * 0.01;
 		m_iStonesAllowed = Math.Ceil(m_iMaxStones * hundreds);
@@ -860,7 +883,8 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 
 		api.EndEditSequence(source);
 		m_Obstacles = null;
-		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) at %7 stones that break the surface", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, level: LogLevel.NORMAL);
+		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) for %7 stones that break the surface in moving water", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, level: LogLevel.NORMAL);
+		PrintFormat("GZ river reaches: weak foam at %1 of these stones; %2 more got none, the current there is below %3 (Foam Current)", m_iCalmStones, m_iSlackStones, m_fFoamCurrent, level: LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -924,6 +948,20 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		float builtFor = FX_STONE_WIDTHS[best];
 		foam.m_sPrefab = FX_STONES[best];
 
+		// where the foam trails off counts too: it must not end up on the bank
+		float current = Math.Min(CurrentAt(m_vStonePosition, station), CurrentAt(m_vStonePosition + station.m_vFlow * (2 * builtFor), station));
+		if (current < m_fFoamCurrent)
+		{
+			m_iSlackStones++;
+			return;
+		}
+
+		if (m_fFoamCurrent > 0 && current < m_fFoamCurrent + FOAM_CALM)
+		{
+			foam.m_sPrefab = FX_STONES_CALM[best];
+			m_iCalmStones++;
+		}
+
 		// the splash of the effect lies half its size upstream: moved so that it touches the stone's face
 		float sine = Math.Sin(m_fStoneYaw * Math.DEG2RAD);
 		float cosine = Math.Cos(m_fStoneYaw * Math.DEG2RAD);
@@ -934,9 +972,9 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		float reach = 4 * builtFor;
 		foam.m_fPitch = Math.Atan2(place[1] - WaterHeight(place + station.m_vFlow * reach, station), reach) * Math.RAD2DEG; // the wake lies on the sloping water
 		foam.m_fYaw = flowYaw + FOAM_TURN * (2 * Hash(m_aFoam.Count(), 91) - 1); // not from the random generator: the stones keep their places
-		foam.m_fRank = width;
+		foam.m_fRank = width * (0.5 + 0.5 * current);
 		if (station.m_iKind == GZ_RiverReachKind.RAPID)
-			foam.m_fRank = 1.5 * width;
+			foam.m_fRank = 1.5 * foam.m_fRank;
 
 		m_aFoam.Insert(foam);
 	}
@@ -1025,6 +1063,25 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		float at = Math.Clamp((station.m_fAlong + vector.Dot(away, station.m_vFlow)) / STEP, 0, m_aStations.Count() - 1);
 		int above = Math.Min(Math.Floor(at), m_aStations.Count() - 2);
 		return Math.Lerp(m_aStations[above].m_vCentre[1], m_aStations[above + 1].m_vCentre[1], at - above);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Rough strength of the current: water is fastest in the middle and where it is deep, and nearly stands at the banks
+	//! \return 1 in the middle at full depth, 0 at the edge of the water
+	protected float CurrentAt(vector position, notnull GZ_RiverStation station)
+	{
+		vector away = position - station.m_vCentre;
+		away[1] = 0;
+		int at = Math.Round((station.m_fAlong + vector.Dot(away, station.m_vFlow)) / STEP);
+		GZ_RiverStation there = m_aStations[Math.ClampInt(at, 0, m_aStations.Count() - 1)];
+		if (there.m_fHalfWidth <= 0 || there.m_fDepth <= 0)
+			return 0;
+
+		away = position - there.m_vCentre;
+		away[1] = 0;
+		float aside = Math.Clamp(vector.Dot(away, there.m_vRight) / there.m_fHalfWidth, -1, 1);
+		float depth = Math.Clamp((WaterHeight(position, there) - GetWorld().GetSurfaceY(position[0], position[2])) / there.m_fDepth, 0, 1);
+		return (1 - aside * aside) * Math.Pow(depth, 0.67);
 	}
 
 	//------------------------------------------------------------------------------------------------
