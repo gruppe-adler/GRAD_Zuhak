@@ -51,7 +51,7 @@ So:
 
 ## Gravel ground
 
-- `GZ_GravelDirt_01` takes the place of `DirtTakistan_Dark` (23 % of the map): a pale, greyer gravel, so it differs from the warmer hill soil. Until the surface is swapped in the terrain ("Change Layer's Material..."), `DirtTakistan_Dark.emat` holds the same content; delete it afterwards.
+- `GZ_GravelDirt_01` takes the place of `DirtTakistan_Dark` (23 % of the map): a pale, greyer gravel, so it differs from the warmer hill soil. It is the renamed file of `DirtTakistan_Dark` with the same id (A32410815EBEA300), so the painting stayed as it was.
 - Order: `gz_ground_gravel.py detail`, `middle`, `view`, then `gz_ground_gravel_write.py`. The mean colours stand in `<staging>/graveldirt_means.txt`. The methods come from `gz_ground_hilldirt.py`.
 - Stones: `c_set_gravel_01`, a very thin scatter with a few stonier patches.
 - `Color` was calculated from the hill soil's, a little darker and greyer.
