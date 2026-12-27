@@ -123,7 +123,6 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected static const float STRIP_Y = 88;
 	protected static const float STRIP_ROW_H = 26;	// chip boxes render up to ~21 px tall; 19 made the rows grow into each other
 	protected static const float STRIP_TEXT = 12;
-	protected static const float STRIP_CHAR_W = 12.0;	// measured in the engine: the debug font advances ~12.3 px/char at size 13 (letter-spaced), not 7.4; 7.4 made every chip overlap the next
 	protected static const float OVERLAP_SHRINK = 0.4;
 	protected static const int GROUP_COUNT = 7;
 
@@ -3230,7 +3229,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected float AddBold(BaseWorld world, float x, float y, string text, int colour, int background)
 	{
 		m_aRows.Insert(DebugTextScreenSpace.Create(world, text, DebugTextFlags.FACE_CAMERA, x, y, STRIP_TEXT, colour, background));
-		return text.Length() * STRIP_CHAR_W + 4;
+		return text.Length() * STRIP_CHAR_W + STRIP_PAD;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3245,7 +3244,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected void AddRowLabel(BaseWorld world, string text)
 	{
 		string padded = " " + text + " ";
-		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, 0xFFFFC857, 0xE61B1F27) + 3;
+		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, 0xFFFFC857, 0xE61B1F27) + STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3253,7 +3252,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	protected void AddPill(BaseWorld world, string text, int state)
 	{
 		string padded = " " + text + " ";
-		float width = padded.Length() * STRIP_CHAR_W + 4;
+		float width = padded.Length() * STRIP_CHAR_W + STRIP_PAD;
 		if (m_fChipX + width > m_fChipLimit && m_fChipX > STRIP_X)
 			NewRow();
 
@@ -3270,7 +3269,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			background = 0xFF2F6FDE;
 		}
 
-		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, colour, background) + 3;
+		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, colour, background) + STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3282,8 +3281,8 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (!label.IsEmpty())
 			labelText = " " + label + " ";
 
-		float widthKey = keyText.Length() * STRIP_CHAR_W + 4;
-		float widthLabel = labelText.Length() * STRIP_CHAR_W + 4;
+		float widthKey = keyText.Length() * STRIP_CHAR_W + STRIP_PAD;
+		float widthLabel = labelText.Length() * STRIP_CHAR_W + STRIP_PAD;
 		if (m_fChipX + widthKey + widthLabel > m_fChipLimit && m_fChipX > STRIP_X)
 			NewRow();
 
@@ -3309,7 +3308,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (!labelText.IsEmpty())
 			m_fChipX += AddBold(world, m_fChipX, m_fChipY, labelText, labelColour, labelBackground);
 
-		m_fChipX += 4;
+		m_fChipX += STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -3335,7 +3334,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (!world)
 			return;
 
-		m_fChipLimit = m_API.GetScreenWidth() - STRIP_X * 2;
+		m_fChipLimit = StripLimit();
 		if (m_fChipLimit < 500)
 			m_fChipLimit = 500;
 

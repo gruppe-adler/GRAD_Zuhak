@@ -867,7 +867,7 @@ class GZ_DirtWallTool : GZ_KitBase
 
 		if (doomed.IsEmpty())
 		{
-			ShowHud("Backspace: no piece in the chain, and no wall piece is selected");
+			ShowHud("Backspace: no piece in the chain, and no loose wall piece is selected (one under a generator or in a compound stays)");
 			return;
 		}
 
@@ -914,7 +914,7 @@ class GZ_DirtWallTool : GZ_KitBase
 			return;
 
 		m_WatchedSelection = now;
-		if (!now || now.GetParent())
+		if (!now)
 			return;
 
 		foreach (GZ_DirtWallLink link : m_aChain)
@@ -938,7 +938,7 @@ class GZ_DirtWallTool : GZ_KitBase
 		for (int i = 0; i < selected; i++)
 		{
 			IEntitySource src = m_API.GetSelectedEntity(i);
-			if (!src || src.GetParent())
+			if (!src)
 				continue;
 
 			if (only && src != only)
@@ -1102,8 +1102,8 @@ class GZ_DirtWallTool : GZ_KitBase
 		for (int e = 0; e < count; e++)
 		{
 			IEntitySource src = m_API.GetEditorEntity(e);
-			if (!src || src.GetParent())
-				continue;
+			if (!src)
+				continue;		// pieces under a wall generator or in a compound count too
 
 			int index = PieceIndexCached(src);
 			if (index < 0)

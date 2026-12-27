@@ -95,7 +95,6 @@ class GZ_CanalTool : GZ_KitBase
 	protected static const float STRIP_Y = 88;
 	protected static const float STRIP_ROW_H = 26;	// chip boxes render up to ~21 px tall; 19 made the rows grow into each other
 	protected static const float STRIP_TEXT = 12;
-	protected static const float STRIP_CHAR_W = 12.0;	// measured in the engine: the debug font advances ~12.3 px/char at size 13 (letter-spaced), not 7.4; 7.4 made every chip overlap the next
 
 	protected ref array<ResourceName> m_aPrefabs = {};
 	protected ref array<ref GZ_CanalPiece> m_aWorld = {};
@@ -1576,7 +1575,7 @@ class GZ_CanalTool : GZ_KitBase
 	protected float AddText(float x, float y, string text, int colour, int background)
 	{
 		m_aRows.Insert(DebugTextScreenSpace.Create(m_API.GetWorld(), text, DebugTextFlags.FACE_CAMERA, x, y, STRIP_TEXT, colour, background));
-		return text.Length() * STRIP_CHAR_W + 4;
+		return text.Length() * STRIP_CHAR_W + STRIP_PAD;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1584,7 +1583,7 @@ class GZ_CanalTool : GZ_KitBase
 	{
 		m_fChipX = STRIP_X;
 		m_fChipY += STRIP_ROW_H;
-		m_fChipX += AddText(m_fChipX, m_fChipY, " " + label + " ", 0xFFFFC857, 0xE61B1F27) + 3;
+		m_fChipX += AddText(m_fChipX, m_fChipY, " " + label + " ", 0xFFFFC857, 0xE61B1F27) + STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1596,7 +1595,7 @@ class GZ_CanalTool : GZ_KitBase
 			keyText = " " + key + " ";
 
 		string padded = " " + text + " ";
-		float width = (keyText.Length() + padded.Length()) * STRIP_CHAR_W + 8;
+		float width = (keyText.Length() + padded.Length()) * STRIP_CHAR_W + STRIP_PAD * 2;
 		if (m_fChipX + width > m_fChipLimit && m_fChipX > STRIP_X)
 		{
 			m_fChipX = STRIP_X;
@@ -1610,7 +1609,7 @@ class GZ_CanalTool : GZ_KitBase
 		if (chosen)
 			background = 0xFF2F6FDE;
 
-		m_fChipX += AddText(m_fChipX, m_fChipY, padded, 0xFFFFFFFF, background) + 3;
+		m_fChipX += AddText(m_fChipX, m_fChipY, padded, 0xFFFFFFFF, background) + STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1621,7 +1620,7 @@ class GZ_CanalTool : GZ_KitBase
 		if (!m_API.GetWorld())
 			return;
 
-		m_fChipLimit = Math.Max(m_API.GetScreenWidth() - STRIP_X * 2, 500);
+		m_fChipLimit = StripLimit();
 		m_fChipY = STRIP_Y - STRIP_ROW_H;
 		GZ_CanalEntry current = Selected();
 		if (!current)

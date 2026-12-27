@@ -225,12 +225,45 @@ class GZ_Tool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The kit a placed entity belongs to by the prefab it was made from, -1 for anything else
-	protected int KitOfSource(IEntitySource src)
+	//! The kit a placed entity belongs to by the prefab it was made from, -1 for anything else. `piece` is the entity it was
+	//! told by: the topmost one that is made from one of our pieces (the gate, not its door leaf; the wall, not the generator
+	//! or the compound it stands under). A wall generator without a piece counts as wall as well
+	protected int KitOfSource(IEntitySource src, out IEntitySource piece)
 	{
-		while (src && src.GetParent())
-			src = src.GetParent();
+		int kit = -1;
+		IEntitySource generator;
+		piece = src;
+		for (IEntitySource at = src; at; at = at.GetParent())
+		{
+			int found = KitOfPrefab(at);
+			if (found >= 0)
+			{
+				kit = found;
+				piece = at;
+			}
 
+			BaseContainer prefab = at.GetAncestor();
+			if (!generator && prefab)
+			{
+				string path = prefab.GetResourceName();
+				path.ToLower();
+				if (path.Contains("/gz_wg_dirtwall"))
+					generator = at;
+			}
+		}
+
+		if (kit < 0 && generator)
+		{
+			kit = KIT_WALL;
+			piece = generator;
+		}
+
+		return kit;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected int KitOfPrefab(IEntitySource src)
+	{
 		if (!src)
 			return -1;
 
@@ -290,7 +323,8 @@ class GZ_Tool : WorldEditorTool
 			return;
 
 		m_LastSelected = current;
-		int kit = KitOfSource(current);
+		IEntitySource piece;
+		int kit = KitOfSource(current, piece);
 		Print("GZ tool: selection changed, kit of it " + kit.ToString() + ", kit now " + KitName(m_iKit));
 		if (kit >= 0 && m_iKit != KIT_CABLE)
 			SwitchKit(kit);
@@ -388,11 +422,8 @@ class GZ_Tool : WorldEditorTool
 		if (!m_API.TraceWorldPos(x, y, TraceFlags.ENTS, traceStart, traceEnd, traceDir, entity) || !entity)
 			return false;
 
-		IEntitySource src = m_API.EntityToSource(entity);
-		while (src && src.GetParent())
-			src = src.GetParent();
-
-		int kit = KitOfSource(src);
+		IEntitySource src;
+		int kit = KitOfSource(m_API.EntityToSource(entity), src);
 		if (kit < 0 || kit == m_iKit)
 			return false;
 
