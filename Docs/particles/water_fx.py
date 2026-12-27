@@ -121,14 +121,26 @@ def foam(at, box, size, rate, drift, alpha, lod=(0, 2), yaw=0, long=1.0, life=3.
                 grav=0, yaw=yaw, flow=flow, long=long, alpha='0 0 0.2 0.75 0.4 1 0.65 0.65 1 0', grow='0 0.55 0.5 0.95 1 1.3', amul=alpha, lod=lod)
 
 
+def share(n, alpha):
+    """opacity of each of n copies of the wake, so that together they cover as much as two of them (measured on half clear foam)"""
+    w = lambda s: 0.6 * s / 0.25 if s < 0.25 else 0.6 + 0.4 * (s - 0.25) / 0.25
+    cover = lambda n, a: sum(1 - math.prod(1 - 0.5 * a * w(min(q, 1 - q)) for q in ((p / 64 + k) / n for k in range(n))) for p in range(64))
+    lo, hi, want = 0, alpha, cover(2, alpha)
+    for _ in range(30):
+        lo, hi = ((lo + hi) / 2, hi) if cover(n, (lo + hi) / 2) < want else (lo, (lo + hi) / 2)
+    return hi
+
+
 def wake(d, alpha, speed=1):
     """one card with the whole foam wake of a stone d metres wide (wake_sheet.py: 2.4 x 4.8 stone widths, stone 1.7 widths upstream of its middle). size = the FULL edge
     here (seen in the engine 2026-12-27). It hardly moves: the foam moves in the picture.
-    The engine does not blend between the frames of a picture. So two cards always lie on each other, the second born 64.5 frames after the first: it shows the same loop
-    half a frame later, and one fades into the other. That doubles the steps one sees. Both must look the same, hence no random mirroring"""
-    fps = max(12, round(speed * max(14, min(40, 24 / d ** 0.8))))     # whole numbers, or the half frame may get lost
+    The engine does not blend between the frames of a picture. So n cards always lie on each other, each born 64 + 1/n frames after the one before: they show the same loop
+    1/n frame apart and fade into each other. That softens the steps, but it makes no movement: 12 frames a second stayed choppy even with five cards, 20 with three are
+    smooth, but still sluggish (user, 2026-12-28). So never below 30. All must look the same, hence no random mirroring"""
+    fps = max(30, round(speed * max(14, min(40, 24 / d ** 0.8))))     # whole numbers, or the half frame may get lost
     e = foam((0, 0.03, 1.7 * d), (0, 0, 0), 2.4 * 2 ** 0.5 * d, 0.2, 0.005, alpha, (0, 2), long=2.0, mat=WAKE)
-    e.update(rnd=0, vrnd=0, anim=fps, rate=fps / 64.5, life=2 * 64.5 / fps, alpha='0 0 0.25 0.6 0.5 1 0.75 0.6 1 0', grow=None, loop=1, emit=100 * 64.5 / fps)
+    n = max(2, min(5, int(60 / fps))); beat = (64 + 1 / n) / fps
+    e.update(rnd=0, vrnd=0, anim=fps, rate=1 / beat, life=n * beat, alpha='0 0 0.25 0.6 0.5 1 0.75 0.6 1 0', grow=None, loop=1, emit=100 * beat, amul=alpha if n == 2 else share(n, alpha))
     return e
 
 
@@ -173,9 +185,10 @@ def sheet(at, box, size, rate, alpha, lod):
 def stone(d, calm=False):
     """water round a stone that is d metres wide at the water line. Upstream face (-Z): a low lip of white water that hardly leaves the surface (user, 2026-12-27:
     high splashes with a gap look wrong). Foam: one baked wake that hugs the stone and trails off downstream (+Z), instead of loose puffs.
-    calm: for the weak current between midstream and the bank: fainter, slower foam and no white water in front"""
+    calm: for the weak current between midstream and the bank: fainter foam and no white water in front. As fast as the other: the water of the river
+    entity has one speed from bank to bank, and slowed to 60 % the foam looked choppy (user, 2026-12-28)"""
     if calm:
-        return {'wake': wake(d, 0.35, 0.6)}
+        return {'wake': wake(d, 0.35)}
     s = d ** 0.6
     e = {
         'bow_kick': dict(strands((0, 0, -0.5 * d), (0.55 * d, 0, 0.04 * d), 0.035 * s, 9, 0.1, -6, 12, 0.3, 0.5, grav=0.1, lod=(0, 0)), sx=1.8, life=0.3),
@@ -251,6 +264,19 @@ FX = {
         'RiffleWide_tail': foam((0, 0.025, -0.4), (w * 1.05, 0.3, 0), 0.32 * k, 2.6, 0.45, 0.32, (0, 1), flow=-1, long=1.6, life=4.5, mat=m),
         'RiffleWide_LOD1': foam((0, 0.03, 0), (w, 0.4, 0), 0.5 * k, 2, 0.35, 0.45, (2, 2), flow=-1, life=4.0, mat=m),
     } for n, m, w, k in (('2K', RIFFLE2, 2.6, 1.0), ('4K', RIFFLE4, 1.6, 0.8))},
+    # water mill (GZ_WaterMill_01), its water is a river
+    # where the jet meets the paddles; the outlet: foam that runs out through the arch
+    'GZ_Mill_Wheel': {
+        'jet': strands((0, 0, 0), (0.24, 0.02, 0.10), 0.15, 16, 1.1, 25, 30, 0.5, 0.55, lod=(0, 1)),
+        'spray': splash((0, 0, 0.1), (0.5, 0.04, 0.4), 0.18, 8, 0.8, 20, 35, 0.7, 0.3, lod=(0, 1)),
+        'drops': drops((0, 0.05, 0), (0.4, 0, 0.3), 26, 1.5, 20, 50),
+        'mist': mist((0, 0.05, 0.3), (0.5, 0, 0.5), 0.22, 2.5, 0.16),
+    },
+    'GZ_Mill_Outlet': {
+        'pool': foam((0, 0.012, 0.1), (0.7, 0, 0.5), 0.16, 7, 0.45, 0.6, (0, 1), life=2.2),
+        'run': foam((0, 0.016, 0.6), (0.7, 0, 0.3), 0.13, 8, 0.75, 0.55, (0, 1), long=1.8, life=2.8),
+        'far': foam((0, 0.02, 0.6), (0.7, 0, 0.5), 0.26, 3, 0.7, 0.55, (2, 2), life=3.0),
+    },
     # these are placed tilted by 28 degrees, so no flat foam in them
     'GZ_CurrentSplash': {
         'spray': dict(strands((0, 0.01, 0), (1.0, 0.05, 0), 0.24, 11, 0.8, 0, 12, 0.5, 0.5, 0.15), tilt=-90, life=0.36),
@@ -262,7 +288,7 @@ FX = {
 }
 HAND = ('GZ_CurrentSplash',)          # tuned by hand in the Particle Editor since: the .ptc in the addon is the master, files() leaves it out
 # prefab: effect at the root, children (name, effect, offset)
-PREFABS = {'GZ_Weir_2m': ('GZ_Weir_2m_Fall', [('Foot', 'GZ_Weir_2m_Foot', (0, -0.7, 0.36))]),
+PREFABS = {**{n: (n, []) for n in FX if n.startswith('GZ_Mill_')}, 'GZ_Weir_2m': ('GZ_Weir_2m_Fall', [('Foot', 'GZ_Weir_2m_Foot', (0, -0.7, 0.36))]),
            'GZ_Rapids_Gentle': ('GZ_Rapids_Gentle', []), 'GZ_Rapids_Rough': ('GZ_Rapids_Rough', []), 'GZ_Rapids_Rock': ('GZ_Rapids_Rock', []),
            'GZ_Rapids_Stone_S': ('GZ_Rapids_Stone_S', []), 'GZ_Rapids_Stone_M': ('GZ_Rapids_Stone_M', []),
            'GZ_Rapids_Stone_L': ('GZ_Rapids_Stone_L', []), 'GZ_Rapids_Stone_XL': ('GZ_Rapids_Stone_XL', []),

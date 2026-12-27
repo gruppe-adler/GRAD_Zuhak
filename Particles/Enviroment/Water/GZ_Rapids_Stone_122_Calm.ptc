@@ -6,7 +6,7 @@ EffectDef {
    ShapeSize 0 0 0
    ConeAngle 360 0 0
    MaxNum 5
-   BirthRate 0.18605
+   BirthRate 0.46512
    BirthRateRND 0
    Offset 0 0.03 2.074
    Angles 90 180 0
@@ -34,14 +34,14 @@ EffectDef {
    GravityMultiply 0
    GravityMultiplyRND 0
    AnimOnce 0
-   AnimFPS 12.0000
+   AnimFPS 30.0000
    LifetimeByAnim 0
-   Lifetime 10.7500
+   Lifetime 4.3000
    LifetimeRND 0
    Alpha {
     0 0 0.25 0.6 0.5 1 0.75 0.6 1 0
    }
-   EmittingTime 537.5
+   EmittingTime 215
    AlphaMast {
     0 0.35
    }
