@@ -120,3 +120,8 @@ stable, straight into the hill; own `_Tunnel` prefabs, the others have no openin
   A to D with tunnel report about 2 m2 OUTSIDE: that is the buried neck to the tunnel.
 - Ceilings and poles are tiling layers (reed and rush mats, bare stems, mud; four kinds of wood) mixed by a mask on UV set 1, with their detail
   in a relief map (`ch_ceiling.py`). Flat matting has few triangles.
+
+## Colours (2026-12-27)
+
+- Clay follows the new ground soils: the even clay of the ArmaTerrainCore houses (`ClayEven`), crack relief only on B, E and G, stone foot less yellow (`soil()` in `ch_layers.py`, both sets). The flat clay compounds use the same clay; on their walls the net of dark cracks became patches of even clay.
+- `DirtWall_01` got the same tone (table `LOOK` in `Docs/blender/dirt_walls/write_wb.py`): the net of dark cracks became even clay patches, the coarse earth stayed.

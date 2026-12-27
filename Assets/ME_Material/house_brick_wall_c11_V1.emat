@@ -12,7 +12,7 @@ MatPBRMulti {
  GlobalNMOMap "{4F8800FF831F775B}Assets/Structures/TerrainCoreHouses/Data/TCH_C11_NMO.edds"
  GlobalLayerGlobalAO 0.7
  MudOpacity 0.9
- MudColor 0.756 0.757 0.718 1
+ MudColor 0.746 0.758 0.756 1
  MudRoughness 1
  MudMetalness 0
  MudDetNormal 1.2
@@ -28,9 +28,9 @@ MatPBRMulti {
  }
  DirtOpacity 0.7
  DirtLayerSharpness 1
- DirtColor 0.929 0.973 1 1
+ DirtColor 0.311 0.242 0.181 1
  DirtRoughness 1
- DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtBCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  DirtUVTransform MatUVTransform "{6717471E53F79BA7}" {
   TilingU 1.815
@@ -78,8 +78,8 @@ MatPBRMulti {
  Metalness_3 0
  AO_3 1
  Enabled_2 1
- Color_2 0.881 0.87 0.801 1
- BCR_2 "{621641DB463C97B8}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_BCR.edds"
+ Color_2 0.665 0.614 0.549 1
+ BCR_2 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
  NMO_2 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  MaskSharpness_2 2
  MaskOffset_2 0
@@ -96,7 +96,7 @@ MatPBRMulti {
  Roughness_2 1
  Metalness_2 0
  AO_2 1
- Color_1 0.778 0.717 0.595 1
+ Color_1 0.784 0.712 0.642 1
  BCR_1 "{616C60878377F4C5}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint_BCR.edds"
  NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
  UVTransform_1 MatUVTransform "{7EB8559C357E45B9}" {

@@ -1111,7 +1111,8 @@ for sx, key in ((-1.0, "poem_left"), (1.0, "poem_right")):
 # 3. Welcome (+Y) Left & Right Panels WITH Real 3D Bas-Relief Monk-Robed Winged Eagle inside Recessed Niche!
 # Viewer at +Y looking -Y: viewer's LEFT is +X (+10.17), viewer's RIGHT is -X (-10.17)!
 yp_w = Y_WALL + 0.022
-_, h_adler_mesh, _, _ = build_adler_height_and_masks(81, 121)
+NX, NZ, RELIEF_TRIS = 138, 224, 19000          # 1 cm cells, then thinned out where the stone is flat
+_, h_adler_mesh, _, _ = build_adler_height_and_masks(NX + 1, NZ + 1)
 # Lower tablet spans Z in [2.45, 3.48], upper relief niche spans Z in [3.56, 5.80]
 # (3.48..3.56 is covered by FG_TRIM horizontal divider bar)
 V_TAB_TOP_FRAC = (3.48 - OUTER_PLAQUE_Z0) / (OUTER_PLAQUE_Z1 - OUTER_PLAQUE_Z0)   # 0.3075
@@ -1131,8 +1132,9 @@ for sx, key in ((1.0, "buddha_left"), (-1.0, "buddha_right")):
         (u0, v0, u1, v0 + dv * V_TAB_TOP_FRAC)
     )
 
-    # 3B. Upper 80 x 120 3D displaced Monk-Eagle relief grid (Z = 3.56..5.80)
-    NX, NZ = 80, 120
+    # 3B. Upper displaced Monk-Eagle relief (Z = 3.56..5.80)
+    bm_rel = bmesh.new()
+    uv_rel = bm_rel.loops.layers.uv.new("UVMap")
     v_sub0 = v0 + dv * V_NICHE_BOT_FRAC
     grid_v = []
     for iz in range(NZ + 1):
@@ -1143,7 +1145,7 @@ for sx, key in ((1.0, "buddha_left"), (-1.0, "buddha_right")):
             ux = ix / NX
             x = (xc + hw) - (2.0 * hw) * ux
             disp_y = yp_w + float(h_adler_mesh[NZ - iz, ix])
-            row.append(bm_plaque.verts.new((x, disp_y, z)))
+            row.append(bm_rel.verts.new((x, disp_y, z)))
         grid_v.append(row)
 
     for iz in range(NZ):
@@ -1152,14 +1154,27 @@ for sx, key in ((1.0, "buddha_left"), (-1.0, "buddha_right")):
             v_br = grid_v[iz][ix + 1]
             v_tr = grid_v[iz + 1][ix + 1]
             v_tl = grid_v[iz + 1][ix]
-            f = bm_plaque.faces.new((v_bl, v_br, v_tr, v_tl))
+            f = bm_rel.faces.new((v_bl, v_br, v_tr, v_tl))
             f.smooth = True
             ua = u0 + (u1 - u0) * (ix / NX)
             ub = u0 + (u1 - u0) * ((ix + 1) / NX)
             va = v_sub0 + (v1 - v_sub0) * (iz / NZ)
             vb = v_sub0 + (v1 - v_sub0) * ((iz + 1) / NZ)
             for loop, uv_co in zip(f.loops, ((ua, va), (ub, va), (ub, vb), (ua, vb))):
-                loop[uv_plaque].uv = uv_co
+                loop[uv_rel].uv = uv_co
+    me_rel = bpy.data.meshes.new("relief")
+    bm_rel.to_mesh(me_rel)
+    bm_rel.free()
+    ob_rel = bpy.data.objects.new("relief", me_rel)
+    bpy.context.scene.collection.objects.link(ob_rel)
+    thin = ob_rel.modifiers.new("thin", "DECIMATE")
+    thin.ratio = RELIEF_TRIS / (2.0 * NX * NZ)
+    thin.use_collapse_triangulate = True
+    bpy.context.view_layer.update()
+    me_thin = bpy.data.meshes.new_from_object(ob_rel.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bm_plaque.from_mesh(me_thin)
+    print("relief %s: %d triangles" % (key, len(me_thin.polygons)))
+    bpy.data.objects.remove(ob_rel, do_unlink=True)
 
 # 4. 4 Turret Emblem Plaques
 for sx, sy, key in (

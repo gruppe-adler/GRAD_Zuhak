@@ -25,7 +25,7 @@ TEMPLATES = {
 }
 
 EXTERNAL_LAYERS = {
-    "PlasterOld":   "Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_PlasterOld",
+    "PlasterOld":   "Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn",
     "Sand":         "Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand",
     "Joint":        "Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint",
     "Trim":         "Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Trim",

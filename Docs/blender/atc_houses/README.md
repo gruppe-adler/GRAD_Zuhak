@@ -14,15 +14,30 @@ The village houses, courtyard walls and small mosques come from the addon ArmaTe
 
 | Part | Source |
 |---|---|
-| Layers | Our photo scans (clay, mud, cracked plates, lime plaster, concrete, `MUDBRICK`, `FIRED`, worn plaster `OLD`, worn concrete `CONW`; the last four from `ah_bricks.py`), the game's field stones and wood |
+| Layers | Our photo scans (clay, mud, cracked plates, lime plaster, concrete, `MUDBRICK`, `FIRED`, worn plaster `OLD`, worn concrete `CONW`; the last four from `ah_bricks.py`; clay and plaster that cover whole walls from `ah_even.py`), the game's field stones and wood |
 | Where which layer goes | The mask the dependency painted for that house |
 | Weathering in colour | `TCH_<house>_MCR`: run-off below parapets, sills and beam ends, damp foot, soot over some doors and windows, darker below eaves, bleached tops, repairs, paint washed down |
 | Dust and missing plaster | `TCH_<house>_VFX`: red = dust on ledges, tops and at the foot, green = plaster gone; the material shows what is below: sun-dried mud brick in the wall's own colour on village houses (`ADOBE`), rough rammed earth on a few (`EARTH`), pale fired brick in earth mortar in the bazaar and on the mosques (`FB`) |
-| Cracks | Relief on smooth clay (`nmo='MUD'`), weakened by `ao`; the scan of cracked plates only in patches. Covering whole walls with it looked wrong in the game |
+| Cracks | Layer `CRACK` = the clay of the wall with the relief `HouseLayer_ClayCracked`: drying cracks in a few patches, no dark lines. Covering whole walls with cracks looked wrong in the game |
 | Relief of the house | `TCH_<house>_NMO`: thickness of the broken plaster edges, eroded foot, uneven hand-laid surface |
 | Far models | The dependency's picture says only where wall and opening are; the colour is that of the new walls |
 
 `ah_spec.py` holds all colours and sizes: wanted mean colour in sRGB 0..255, metres for one repeat. `ah_write.py` works out the factors and warns when a scan is too dark for the wanted colour (the factor stays at 1 or below).
+
+## Even clay and plaster (2026-12-27)
+
+`ah_even.py [clay] [cracks] [plaster]` pieces 4 m tiles together from turned and mirrored cuts of our own scans, so no blotch, band or crack comes back every 1.3 to 1.6 m:
+
+- `HouseLayer_ClayEven`: hand-laid clay with sandy grain. The upper fifth of the scan is left out, it shows a lattice of canes that turns into drawn rectangles.
+- `HouseLayer_ClayCracked`: relief only, the same clay with cracks in patches.
+- `HouseLayer_PlasterWorn`: calmer version, the mean colour is unchanged. The mosque, the gate and the barracks use it too.
+- `HouseLayer_PlasterPale`: the same picture paler, for light walls.
+
+Read our `.tif` files with PIL, not with `cv2.imread`: OpenCV multiplies colour and normal by the alpha channel (roughness, occlusion). The relief then leans and every crack becomes a flat slope.
+
+## Colour rule
+
+`soil()` in `ah_spec.py` runs over every clay, plaster and dust colour at the end: lightness stays, hue and strength go to those of the new soils (`Docs/blender/ground`). Clay is a touch yellower and paler than the soil. A colour typed into a recipe is therefore not the final one. Paint, tiles, wood, metal, concrete and field stones are left alone.
 
 ## Where the weathering comes from
 
@@ -45,7 +60,7 @@ The relief is drawn for the second UV set. The engine keeps separate tangents fo
 1. Decoded models (`mesh/`), pictures and prefabs of the dependency (`atc/`) are expected in the work folder `Documents/Shashpul_atc_houses`. They are not kept in the repository.
    Models whose first UV set is the one without overlaps (`cncblock_T`, `dum_istan2`, `dum_istan3_hromada`, `Door_01`) need a copy `<name>_uv_lod0.npz` with `U1 = U0`.
 2. `blender --factory-startup -b --python-exit-code 1 --python ah_open.py`: how much sky each spot sees.
-3. `python ah_write.py maps`, then `python ah_write.py`: everything goes to `engine/` in the work folder.
+3. `python ah_even.py` (even clay and plaster, about a minute), `python ah_write.py maps`, then `python ah_write.py`: everything goes to `engine/` in the work folder.
 4. `python ah_write.py install textures`, wait for the `.edds`, then `install materials`.
 
 `python ah_write.py` also carries over how the original is drawn (`Cull none` on thin sheet metal, `DisableInteriorProbes`, `DisableUserAphaInShadow`) from the originals in `base/`.

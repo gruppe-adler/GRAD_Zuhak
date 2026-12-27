@@ -62,7 +62,7 @@ def build(m, f):
         if cur is None: cur = v; continue
         S = g('MaskSharpness_%d' % i); d = tex('Mask_%d' % i, 'Non-Color', s, extra=g('MaskUVScale_%d' % i)); a = M('MULTIPLY', mk[i - 2], g('Mask%sScale' % ('Red', 'Green', 'Blue')[i - 2]), True); w = M('ADD', M('SUBTRACT', M('MULTIPLY', M('ADD', a, g('MaskOffset_%d' % i, 0)), S + 1), S), M('MULTIPLY', sep(d.outputs[0])[0], S) if d else S, True)
         cur = [mix(w, cur[0], v[0]), M('ADD', M('MULTIPLY', cur[1], M('SUBTRACT', 1.0, w)), M('MULTIPLY', v[1], w)), M('ADD', M('MULTIPLY', cur[2], M('SUBTRACT', 1.0, w)), M('MULTIPLY', v[2], w)) if not isinstance(cur[2], float) else v[2], mix(w, cur[3], v[3])]
-    c, ro, ao, n = cur; q = tex('GlobalMCRMap', 'sRGB' if os.environ.get('BK_MCR') == 'srgb' else 'Non-Color', ch=c1)
+    c, ro, ao, n = cur; c = mix(1.0, c, col('Color'), 'MULTIPLY') if 'Color' in r else c; q = tex('GlobalMCRMap', 'sRGB' if os.environ.get('BK_MCR') == 'srgb' else 'Non-Color', ch=c1)
     if q:                                                      # overlay with the picture's distance from 0.5
         pw = N('ShaderNodeVectorMath'); pw.operation = 'MULTIPLY_ADD'; L(q.outputs[0], pw.inputs[0]); p = g('OverlayBlackPower'); pw.inputs[1].default_value = (p,) * 3; pw.inputs[2].default_value = (0.5 - 0.5 * p,) * 3; c = mix(1.0, pw.outputs[0], c, 'HARD_LIGHT' if False else 'OVERLAY', True) if True else c; ov = q.outputs[1]; ro = M('MULTIPLY', M('MULTIPLY', ro, ov), 2.0, True)
     if TINT: v = N('ShaderNodeVertexColor'); v.layer_name = TINT; c = mix(1.0, c, v.outputs[0], 'MULTIPLY')

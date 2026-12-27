@@ -12,7 +12,7 @@ MatPBRMulti {
  GlobalNMOMap "{766694F65A18A148}Assets/Structures/TerrainCoreHouses/Data/TCH_C9b_NMO.edds"
  GlobalLayerGlobalAO 0.7
  MudOpacity 0.9
- MudColor 0.756 0.757 0.718 1
+ MudColor 0.746 0.758 0.756 1
  MudRoughness 1
  MudMetalness 0
  MudDetNormal 1.2
@@ -28,9 +28,9 @@ MatPBRMulti {
  }
  DirtOpacity 0.7
  DirtLayerSharpness 1
- DirtColor 0.929 0.973 1 1
+ DirtColor 0.311 0.242 0.181 1
  DirtRoughness 1
- DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtBCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  DirtUVTransform MatUVTransform "{56E13E8494CA73B3}" {
   TilingU 2.924
@@ -59,8 +59,8 @@ MatPBRMulti {
  Metalness_4 0
  AO_4 1
  Enabled_3 1
- Color_3 0.906 0.843 0.729 1
- BCR_3 "{621641DB463C97B8}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_BCR.edds"
+ Color_3 0.675 0.598 0.508 1
+ BCR_3 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
  NMO_3 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  MaskSharpness_3 3
  MaskOffset_3 0.05
@@ -78,7 +78,7 @@ MatPBRMulti {
  Metalness_3 0
  AO_3 1
  Enabled_2 1
- Color_2 0.723 0.611 0.385 1
+ Color_2 0.735 0.602 0.446 1
  BCR_2 "{616C60878377F4C5}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint_BCR.edds"
  NMO_2 "{C27B2DE5EDB1E58A}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Trim_NMO.edds"
  MaskSharpness_2 2
@@ -96,12 +96,12 @@ MatPBRMulti {
  Roughness_2 1
  Metalness_2 0
  AO_2 1
- Color_1 0.949 0.918 0.838 1
- BCR_1 "{ED5C8E20B7BDFBE6}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Plaster_BCR.edds"
- NMO_1 "{04CAD0A9B3C253D2}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Plaster_NMO.edds"
+ Color_1 0.874 0.794 0.679 1
+ BCR_1 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
+ NMO_1 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  UVTransform_1 MatUVTransform "{B8F0882DB0DC4EE7}" {
-  TilingU 2.924
-  TilingV 2.924
+  TilingU 1.329
+  TilingV 1.329
   OffsetU 0
   OffsetV 0
   Rotation 0

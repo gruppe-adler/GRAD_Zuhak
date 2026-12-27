@@ -12,7 +12,7 @@ MatPBRMulti {
  GlobalNMOMap "{160F6EADCD7447A9}Assets/Structures/TerrainCoreHouses/Data/TCH_C1_NMO.edds"
  GlobalLayerGlobalAO 0.7
  MudOpacity 0.9
- MudColor 0.756 0.757 0.718 1
+ MudColor 0.746 0.758 0.756 1
  MudRoughness 1
  MudMetalness 0
  MudDetNormal 1.2
@@ -28,9 +28,9 @@ MatPBRMulti {
  }
  DirtOpacity 0.7
  DirtLayerSharpness 1
- DirtColor 0.929 0.973 1 1
+ DirtColor 0.311 0.242 0.181 1
  DirtRoughness 1
- DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtBCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  DirtUVTransform MatUVTransform "{381D80EB3031EB62}" {
   TilingU 2.105
@@ -59,8 +59,8 @@ MatPBRMulti {
  Metalness_4 0
  AO_4 1
  Enabled_3 1
- Color_3 0.778 0.671 0.561 1
- BCR_3 "{621641DB463C97B8}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_BCR.edds"
+ Color_3 0.566 0.481 0.394 1
+ BCR_3 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
  NMO_3 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  MaskSharpness_3 3
  MaskOffset_3 0.05
@@ -78,7 +78,7 @@ MatPBRMulti {
  Metalness_3 0
  AO_3 1
  Enabled_2 1
- Color_2 0.723 0.663 0.536 1
+ Color_2 0.73 0.657 0.581 1
  BCR_2 "{616C60878377F4C5}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint_BCR.edds"
  NMO_2 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
  MaskSharpness_2 1
@@ -96,8 +96,8 @@ MatPBRMulti {
  Roughness_2 1
  Metalness_2 0
  AO_2 1
- Color_1 0.814 0.685 0.602 1
- BCR_1 "{ED5C8E20B7BDFBE6}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Plaster_BCR.edds"
+ Color_1 0.713 0.605 0.493 1
+ BCR_1 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
  NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
  UVTransform_1 MatUVTransform "{BD1742A9C7B26270}" {
   TilingU 3.478

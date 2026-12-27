@@ -97,7 +97,7 @@ def near(P, S, sigma):
     return np.clip(r / 0.038, 0, 1.6)                          # a straight edge comes out at about 1
 
 
-def make(name, parts, extra, out, pat, size=2048, off=0.10, streak=1.0, soot=0.5, damp=1.0, repair=1.0, foot=1.0, top=1.0, thick=0.027, rise=1.0, brown=False, stain=0.55, paint=(), seed=1):
+def make(name, parts, extra, out, pat, size=2048, off=0.10, streak=1.0, soot=0.5, damp=1.0, repair=1.0, foot=1.0, top=1.0, thick=0.018, rise=1.0, brown=False, stain=0.55, paint=(), seed=1):
     R = size; A = np.zeros((R, R, 7), np.float32); H = np.zeros((R, R), bool); src, bm, Eg, Li = [], [], [], []; du = np.zeros((R, R), np.float32)
     for m, (npz, slot, op) in enumerate(parts):
         a, h = raster(npz, slot, R); o = np.asarray(Image.fromarray(np.load(op).astype(np.float32)).resize((R, R), Image.BILINEAR)); n = h & ~H; A[n] = np.concatenate([a, o[..., None]], 2)[n]; A[n, 0] += 60.0 * m; H |= h
@@ -116,18 +116,18 @@ def make(name, parts, extra, out, pat, size=2048, off=0.10, streak=1.0, soot=0.5
     # plaster off: a field of patches, likelier on corners, round openings, at the foot and under the parapet; 'off' = share of the outer walls
     E = near(P, Eg, 0.16); f = 0.80 * noise(P, (1.5, 1.1, 1.5), 10 + seed, 3) + 0.20 * noise(P, 0.34, 14 + seed, 2) + 0.012 * (fine - 0.5) + 0.02 * (mid - 0.5); g = f + 0.42 * (noise(P, (5.5, 4.0, 5.5), 12 + seed) - 0.5) + 0.11 * np.minimum(E, 1.2) + 0.13 * np.minimum(wet, 1) + 0.16 * foot * ss(1.0, 0.0, h / (0.30 + 0.5 * noise(P, (1.7, 30, 1.7), 9 + seed, 2))) * (y > -1) + 0.05 * run(d1, 0.5) - 0.12 * (1 - outer); w = (wall > 0.5) & (outer > 0.5) & (y > 0.03)
     T = np.quantile(g[w], 1 - off) if w.any() and off > 0 else 9.0; gone = g - T; bare = ss(-0.003, 0.009, gone) * wall; lip = np.exp(-(gone / 0.011) ** 2) * ss(-0.007, 0.001, gone) * wall                                           # 0.01 of the field is about a centimetre
-    fix = noise(P, (1.5, 1.1, 1.5), 20 + seed, 3) + 0.03 * (fine - 0.5); tf = np.quantile(fix[w], 1 - 0.07 * repair) if w.any() and repair > 0 else 9.0; fixed = ss(tf, tf + 0.006, fix) * wall * (1 - bare); kind = noise(P, 4.0, 24 + seed)
+    fix = noise(P, (1.5, 1.1, 1.5), 20 + seed, 3) + 0.03 * (fine - 0.5); tf = np.quantile(fix[w], 1 - 0.05 * repair) if w.any() and repair > 0 else 9.0; fixed = ss(tf - 0.012, tf + 0.030, fix) * wall * (1 - bare); kind = noise(P, 4.0, 24 + seed)
     so = np.zeros(len(P), np.float32)
     if soot and len(Li): u = below(P, Li, 0.16, 8.0, -1); so = np.exp(-(u / 0.75) ** 1.4) * (u < 7.9) * outer * ss(0.62 - 0.2 * soot, 0.70 - 0.2 * soot, noise(P, (1.9, 40, 1.9), 30 + seed)) * wall * (0.45 + 0.8 * noise(P, (0.22, 0.5, 0.22), 31)) * ss(0.9, 1.4, h)
     dust = np.clip(up * outer * top * (0.62 + 0.55 * mid) + 0.55 * np.exp(-h / 0.16) * outer * wall * foot * (y > -1) + 0.10 * bare + 0.45 * up * (1 - outer), 0, 1)
     hi = max(2.5, float(np.percentile(y[w], 97)) if w.any() else 2.5); eave = ss(0.75, 0.35, o) * outer * wall; sun = ss(0.35 * hi, hi, y) * (1 - eave) * wall
     c = np.ones((len(P), 3), np.float32); mul = lambda a, col: np.multiply(c, 1 + a[:, None] * (np.asarray(col, np.float32) - 1), out=c)
-    mul(sun * (0.7 + 0.6 * mid), (1.10, 1.11, 1.13)); mul(eave, (0.88, 0.86, 0.84)); mul(np.clip(noise(P, (3.2, 1.6, 3.2), 40 + seed, 2) * 2.4 - 0.7, 0, 1) * wall, (0.94, 0.92, 0.89)); mul(fixed * (kind > 0.5), (1.09, 1.07, 1.04)); mul(fixed * (kind <= 0.5), (0.87, 0.86, 0.85))
-    mul(zone * (0.65 + 0.7 * mid), (0.70, 0.60, 0.50) if brown else (0.76, 0.735, 0.71)); mul(zone * ss(0.72, 1.0, h / hs), (0.88, 0.87, 0.86)); mul(np.clip(wet, 0, 1) * stain, (0.52, 0.41, 0.31) if brown else (0.52, 0.46, 0.40)); mul(np.clip(so, 0, 1), (0.22, 0.20, 0.19)); mul(lip * 0.8, (0.70, 0.66, 0.62)); mul((1 - outer) * (1 - up) * soot, (0.86, 0.83, 0.79))
+    mul(sun * (0.7 + 0.6 * mid), (1.10, 1.11, 1.13)); mul(eave, (0.88, 0.86, 0.84)); mul(np.clip(noise(P, (3.2, 1.6, 3.2), 40 + seed, 2) * 2.4 - 0.7, 0, 1) * wall, (0.94, 0.92, 0.89)); mul(fixed * (kind > 0.5), (1.05, 1.04, 1.03)); mul(fixed * (kind <= 0.5), (0.94, 0.935, 0.93))
+    mul(zone * (0.65 + 0.7 * mid), (0.70, 0.60, 0.50) if brown else (0.76, 0.735, 0.71)); mul(zone * ss(0.72, 1.0, h / hs), (0.88, 0.87, 0.86)); mul(np.clip(wet, 0, 1) * stain, (0.52, 0.41, 0.31) if brown else (0.52, 0.46, 0.40)); mul(np.clip(so, 0, 1), (0.22, 0.20, 0.19)); mul(lip * 0.5, (0.72, 0.68, 0.64)); mul((1 - outer) * (1 - up) * soot, (0.86, 0.83, 0.79))
     for img, ch, col in paint:                                 # colour washed out of painted bands, running down below them
         k = np.asarray(Image.open(img).convert('RGB').resize((R, R), Image.BILINEAR), np.float32)[..., ch][H] / 255; d = below(P, P[(k > 0.6) & (wall > 0.5)][::7], 0.06); mul(np.clip(ss(0.40, 0.66, lane) * run(d, 0.9 * L + 0.2) * (k < 0.4) * wall * 1.1, 0, 1), col)
     # height in metres: the plaster stands proud of what lies bare, repairs a little higher, hand-laid unevenness
-    hgt = -thick * ss(-0.005, 0.017, gone) * wall + 0.005 * fixed + (0.018 * (noise(P, (0.75, 0.6, 0.75), 50 + seed, 3) - 0.5) * wall - 0.012 * zone * (noise(P, 0.16, 52, 2)) + 0.003 * (fine - 0.5)) * (1 - 0.8 * bare)
+    hgt = -thick * ss(-0.005, 0.017, gone) * wall + 0.003 * fixed + (0.018 * (noise(P, (0.75, 0.6, 0.75), 50 + seed, 3) - 0.5) * wall - 0.012 * zone * (noise(P, 0.16, 52, 2)) + 0.003 * (fine - 0.5)) * (1 - 0.8 * bare)
     ful = lambda v: (lambda b: (b.__setitem__(H, v), b)[1])(np.zeros((R, R) + np.shape(v)[1:], np.float32)); B = spread(ful(np.column_stack([hgt, dust, bare, c * 0.5, lip, o, P])), H); q = B[..., 8:11]; X = lambda a, ax: np.roll(a, -1, ax) - np.roll(a, 1, ax)
     n = []
     for ax in (1, 0): m = np.linalg.norm(X(q, ax), axis=2); n.append(np.where((m > 1e-4) & (m < 0.4), X(B[..., 0], ax) / np.maximum(m, 1e-4), 0))                                                                        # slope per metre along u and down v; a jump to another island gives none

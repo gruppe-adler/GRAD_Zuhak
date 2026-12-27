@@ -2,7 +2,9 @@
   blender --factory-startup -b --python-exit-code 1 --python reduce_model.py -- <out folder OUTSIDE the addon> <fbx inside the addon> <tris LOD0> <LOD1> ...
 Fewer triangles, but every corner takes its shading normal from the original surface, so the shape keeps its look. UVs, slots and
 colliders stay. An aim of -1, -2 ... takes out that many whole subdivision steps instead: for evenly subdivided cloth, whose weave would
-warp under a free reduction. Straw cards (materials with 'Alpha', regular grids) lose whole grid lines instead, so they keep their outline."""
+warp under a free reduction. REDUCE_PIN="0.12,0.36" (walls) leaves every point that far (m) from the model's two ends along X where it is, so that the
+joints with the neighbouring pieces stay closed; the report then says how far any of them moved. REDUCE_KEEP_REST=1 keeps the installed detail levels after the ones that
+are given here (held ends stop far levels from getting light). Straw cards (materials with 'Alpha', regular grids) lose whole grid lines instead, so they keep their outline."""
 import bpy, bmesh, json, math, os, re, sys, time
 from mathutils import Vector, geometry
 from mathutils.bvhtree import BVHTree
@@ -14,6 +16,7 @@ OUT, FBX, AIMS = os.path.abspath(args[0]), args[1], [int(a) for a in args[2:]]
 assert not OUT.lower().startswith(ADDON.lower()), 'stage outside the addon'
 os.makedirs(OUT, exist_ok=True)
 NAME = os.path.basename(FBX)[:-4]
+PIN = [float(x) for x in os.environ['REDUCE_PIN'].split(',')] if os.environ.get('REDUCE_PIN') else None
 t0 = time.time()
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
@@ -27,8 +30,12 @@ first = [o for o in visual if o.name.endswith('_LOD0')] or (visual if len(visual
 assert len(first) == 1, [o.name for o in visual]
 src = first[0]
 others = [o for o in objs if o.type != 'MESH']
+REST = []
 for o in visual:
-    if o is not src:
+    k = int(o.name.rsplit('_LOD', 1)[-1]) if '_LOD' in o.name else 0
+    if os.environ.get('REDUCE_KEEP_REST') and k >= len(AIMS):
+        REST.append((k, o))
+    elif o is not src:
         bpy.data.objects.remove(o)
 tris = lambda me: sum(len(p.vertices) - 2 for p in me.polygons)
 
@@ -138,6 +145,20 @@ def uv_from_original(me):
                 b.data[li].uv = a.data[best[1]].uv
 
 
+if PIN:
+    wx = [(src.matrix_world @ c).x for c in co]
+    x0, x1 = min(wx), max(wx)
+    pinned = {k for k, x in enumerate(wx) if PIN[0] <= x - x0 <= PIN[1] or PIN[0] <= x1 - x <= PIN[1]}
+
+
+def pin_drift(me):
+    at = KDTree(len(me.vertices))
+    for k, v in enumerate(me.vertices):
+        at.insert(v.co, k)
+    at.balance()
+    return round(max(at.find(co[k])[2] for k in pinned), 6)
+
+
 def level_mesh(i, aim):
     me = sm.copy()
     ob = bpy.data.objects.new('%s_LOD%d' % (NAME, i), me)
@@ -185,6 +206,11 @@ def level_mesh(i, aim):
             g = ob.vertex_groups.new(name='solid')
             g.add(sorted({v for p in me.polygons if not is_card(p.material_index) for v in p.vertices}), 1.0, 'REPLACE')
             dec.vertex_group = 'solid'
+        if PIN:                     # a point with weight 0 is never moved or merged
+            assert not straw
+            g = ob.vertex_groups.new(name='free')
+            g.add([v.index for v in me.vertices if v.index not in pinned], 1.0, 'REPLACE')
+            dec.vertex_group = 'free'
         dec.ratio = aim / tris(me)
         bpy.ops.object.modifier_apply(modifier='d')
     t = ob.modifiers.new('t', 'TRIANGULATE')
@@ -203,7 +229,27 @@ def level_mesh(i, aim):
             if n is not None:
                 out[li] = n
                 kept += 1
+    # one normal per point wherever the corners nearly agree: the engine stores a point once for every different normal, and
+    # corners that differ by a degree made a model with fewer triangles bigger than before
+    at = {}
+    for l in me.loops:
+        at.setdefault(l.vertex_index, []).append(l.index)
+    for ring in at.values():
+        groups = []
+        for li in ring:
+            for g in groups:
+                if g[0].normalized().dot(out[li]) > 0.87:           # 30 degrees; real creases stay
+                    g[0] += out[li]
+                    g[1].append(li)
+                    break
+            else:
+                groups.append([out[li].copy(), [li]])
+        for n, ls in groups:
+            for li in ls:
+                out[li] = n.normalized()
     me.normals_split_custom_set(out)
+    seen = {(l.vertex_index, tuple(round(x, 3) for x in out[l.index]), tuple(round(x, 5) for x in me.uv_layers[0].data[l.index].uv)) for l in me.loops}
+    print('POINTS', i, len(me.vertices), 'in the engine', len(seen), flush=True)
     count = [0] * len(me.materials)
     for p in me.polygons:
         count[p.material_index] += 1
@@ -232,9 +278,13 @@ for ob, count in levels[:1]:
 box = lambda o: [round(x, 3) for x in o.dimensions]
 bpy.context.view_layer.update()
 report = {'model': NAME, 'fbx': FBX, 'before': tris(sm), 'lods': [sum(c) for _, c in levels], 'slots': [m.name for m in sm.materials],
-          'counts': [c for _, c in levels], 'uv_drift': [uv_drift(o.data) for o, _ in levels], 'colliders': [o.name for o in collider], 'size_before': box(src), 'size': [box(o) for o, _ in levels],
-          'seconds': round(time.time() - t0)}
+          'counts': [c for _, c in levels], 'kept_lods': {k: tris(o.data) for k, o in sorted(REST, key=lambda r: r[0])}, 'uv_drift': [uv_drift(o.data) for o, _ in levels], 'colliders': [o.name for o in collider], 'size_before': box(src), 'size': [box(o) for o, _ in levels],
+          'pin_drift_m': [pin_drift(o.data) for o, _ in levels] if PIN else None, 'pinned_points': len(pinned) if PIN else 0, 'seconds': round(time.time() - t0)}
 bpy.data.objects.remove(src)
+bpy.data.meshes.remove(sm)
+for i, (o, _) in enumerate(levels):             # the source carried the same names, so Blender had added '.001'
+    o.name = o.data.name = '%s_LOD%d' % (NAME, i)
+    assert o.name.endswith('_LOD%d' % i), o.name
 bpy.ops.object.select_all(action='SELECT')
 bpy.context.view_layer.objects.active = levels[0][0]
 bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, NAME + '.fbx'), use_selection=True, object_types={'MESH', 'EMPTY'}, use_mesh_modifiers=True,

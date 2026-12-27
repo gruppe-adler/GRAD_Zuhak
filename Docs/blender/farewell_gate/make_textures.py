@@ -316,14 +316,14 @@ ADLER_SPECS = [
     (*PL.UV_RECTS["buddha_left"], "نگهبان دره بامیان - یادگار کهن", [
         "بامیان مهد تمدن و فرهنگ کهن",
         "گذرگاه تاریخی جاده ابریشم",
-        "نگهبان صخره ها و دره بامیان",
-        "نگین درخشان کوه پایه های بابا",
+        "نگهبان صخره‌ها و دره بامیان",
+        "نگین درخشان کوهپایه‌های بابا",
         "میراث جاودان تاریخ بشریت",
     ], "ADLER GUARDIAN NICHE - BAMIYAN"),
     (*PL.UV_RECTS["buddha_right"], "دروازه باستانی بامیان", [
         "خوش آمدید به شهر باستانی بامیان",
         "دیار بند امیر و شهر غلغله",
-        "سرزمین مهمان نوازی و همدلی",
+        "سرزمین مهمان‌نوازی و همدلی",
         "یادگار هزاران سال هنر و معرفت",
         "سفر خوش در دره سبز بامیان",
     ], "ADLER GUARDIAN NICHE - BAMIYAN"),
@@ -349,27 +349,27 @@ POEMS = [
         "سفر بخیر مسافر دیار بامیان",
         "به یاد دار شکوه بلند کوه بابا",
         "زلال آبی بند امیر و دره سبز",
-        "سکوت پر ز حکایت به سینه صخره ها",
+        "سکوت پر ز حکایت به سینه صخره‌ها",
         "دیار مهر و وفا مسکن دلیرمردان",
-        "گذرگه کاروان های دانش و فرهنگ",
+        "گذرگه کاروان‌های دانش و فرهنگ",
         "سلام ما برسان هر کجا که ره سپری",
         "ز شهر باستانی و مردمان صبور",
         "بهار بامیان همیشه در دل تو باد",
-        "شکوفه های بادام و عطر کوهستان",
-        "امید باز شدن سوی این دیار عزیز",
+        "شکوفه‌های بادام و عطر کوهستان",
+        "امید بازگشتن سوی این دیار عزیز",
         "پناه حق به رهت باد در همه دوران",
-        "خدا نگهدار و یار و یاور تان باد",
+        "خدا نگهدار و یار و یاورتان باد",
     ]),
     (*PL.UV_RECTS["poem_right"], "به امید دیدار دوباره در بامیان", [
         "وداع نیک به مهمان شهر باستانی",
         "قدم به خیر نهادی به وادی تاریخ",
-        "نشان صلصل و شمامه در دل کهسار",
+        "نشان صلصل و شهمامه در دل کهسار",
         "گواه عظمت فرهنگ و هنر نیاکان",
         "ز شهر غلغله تا شهر سرخ ضحاک",
         "هزار قصه ز تاریخ جاودان دارد",
-        "هوای پاک کهستان و چشمه سارانش",
+        "هوای پاک کوهستان و چشمه‌سارانش",
         "صفای جان و دل هر مسافر خسته",
-        "سفرتان بی خطر و راهتان روشن",
+        "سفرتان بی‌خطر و راهتان روشن",
         "دعای مردم بامیان بدرقه راهت",
         "به تندرستی و شادی رسی به منزل خویش",
         "همیشه سبز بماند به یادها بامیان",
@@ -484,16 +484,28 @@ h_smooth = (
 
 # Stamp 32-bit float Winged Facepalming Monk-Eagle relief heightfield directly onto both Welcome niches!
 adler_cove = np.zeros((RES_P, RES_P), dtype=np.float32)
+h_nor = h_smooth.copy()          # what the normals are made of
+adler_stamps = []
 for (u0, v0, u1, v1, _, _, _) in ADLER_SPECS:
     v_sub0 = v0 + (v1 - v0) * V_NICHE_BOT_FRAC
     px0, px1 = int(round(u0 * RES_P)), int(round(u1 * RES_P))
     py0, py1 = int(round((1.0 - v1) * RES_P)), int(round((1.0 - v_sub0) * RES_P))
-    h_adler, _, _, cove_m = build_adler_height_and_masks(px1 - px0, py1 - py0)
+    h_adler, h_adler_mesh, stele_m, cove_m = build_adler_height_and_masks(px1 - px0, py1 - py0)
+    adler_stamps.append((py0, py1, px0, px1, h_adler - h_adler_mesh, stele_m))
     h_smooth[py0:py1, px0:px1] = np.clip(0.50 + h_adler * 2.4, 0.05, 0.95)
     adler_cove[py0:py1, px0:px1] = cove_m
 
+# relief normals: only what the mesh does not show, at its true slope (a step of 1 px is 1/DENSITY m; the factor 24 below counts two px),
+# plus broken stone from the scanned rock, or the picture's 4 mm pixels look soft at arm's length
+_rk = load_image_rgba(os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Layers", "CliffLayer_RockPorous_BCR.tif"))[..., :3].mean(-1)
+_rk = _rk - blur2d(_rk, 24)
+for (py0, py1, px0, px1, rest, stele_m) in adler_stamps:
+    ys, xs = np.arange(py1 - py0) % _rk.shape[0], (np.arange(px1 - px0) + px0) % _rk.shape[1]
+    chip = blur2d(_rk[ys[:, None], xs[None, :]], 1) * 0.0045 * (0.35 + 0.65 * stele_m)
+    h_nor[py0:py1, px0:px1] = 0.5 + (rest + chip) * PL.DENSITY / 48.0
+
 # Compute tangent-space DirectX normal from heightmap (top-to-bottom row 0 = top -> dy_down = row+1 - row-1)
-hp = np.pad(h_smooth, 1, mode="edge")
+hp = np.pad(h_nor, 1, mode="edge")
 dh_dx = (hp[1:-1, 2:] - hp[1:-1, :-2]) * 24.0
 dh_dy_down = (hp[2:, 1:-1] - hp[:-2, 1:-1]) * 24.0
 inv_l = 1.0 / np.sqrt(dh_dx * dh_dx + dh_dy_down * dh_dy_down + 1.0)
@@ -515,7 +527,7 @@ ao_rel = np.clip(ao_rel, 0.22, 1.0)
 MOS_L = os.path.join(ADDON, "Prefabs", "Structures", "Mosque_01", "_Layers")
 CLF_L = os.path.join(ADDON, "Prefabs", "Rocks", "Cliffs", "_Layers")
 marb_bcr = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif")), (RES_P // 2048, RES_P // 2048, 1))
-marb_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueLayer_Marble_NMO.tif")), (RES_P // 2048, RES_P // 2048, 1))
+marb_nmo = np.tile(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Joint_NMO.tif")), (RES_P // 2048, RES_P // 2048, 1))
 
 TILE_PX = int(round(1366 * S_RES))            # same physical tile size as before (1366 px at 4096), more pixels per tile
 pl_bcr = _bilinear_resample(load_image_rgba(os.path.join(MOS_L, "MosqueV5Layer_Plaster_BCR.tif")), TILE_PX, TILE_PX)

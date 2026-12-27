@@ -59,6 +59,9 @@ def meta(rel, template):
     return True
 
 
+SHARED = {"PlasterOld": "Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn"}          # since 2026-12-26: covers 4 m, the old one repeated every 2 m
+
+
 def textures():
     for tag, rgba in (("Flat_VFX", (128, 0, 0, 255)), ("Dirt_BCR", (255, 255, 255, 255))):
         Image.new("RGBA", (16, 16), rgba).save(path("%s/Mosque_01_v5_%s.tif" % (REL, tag)), compression="tiff_lzw")
@@ -68,7 +71,7 @@ def textures():
                    ("%s/Mosque_01_v5_%s_NMO" % (REL, section), "normal")]
         if section not in NO_DIRT:
             wanted.append(("%s/Mosque_01_v5_%s_DirtMASK" % (REL, section), "mask"))
-    for layer in sorted({l for s in report["sections"].values() for l, _ in s["layers"]}):
+    for layer in sorted({l for s in report["sections"].values() for l, _ in s["layers"]} - set(SHARED)):
         wanted += [("%s/_Layers/MosqueV5Layer_%s_BCR" % (REL, layer), "colour"),
                    ("%s/_Layers/MosqueV5Layer_%s_NMO" % (REL, layer), "layer_normal")]
     for stem, kind in wanted:
@@ -102,7 +105,7 @@ def emat(section):
                   ' DirtMaskMap "%s"' % built(own + "_DirtMASK.edds"),
                   " DirtUVTransform MatUVTransform {", "  TilingU 1", "  TilingV 1", " }"]
     for i, (layer, tint) in enumerate(data["layers"], 1):
-        stem = "%s/_Layers/MosqueV5Layer_%s" % (REL, layer)
+        stem = SHARED.get(layer) or "%s/_Layers/MosqueV5Layer_%s" % (REL, layer)
         tiling = number(data["metres_per_uv"] / report["repeat_m"][layer])
         if i > 1:
             lines.append(" Enabled_%d 1" % i)

@@ -7,7 +7,7 @@ import hashlib, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ADDON = os.path.abspath(os.path.join(HERE, '..', '..', '..')); EN = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_barracks', 'engine')
 D = 'Assets/Structures/Military/Houses/Barracks_E_02/Data/'; gid = lambda s: hashlib.sha1(('barracks:' + s).encode()).hexdigest()[:16].upper(); S = 'Prefabs/Structures/'; SH = 'Assets/_SharedData/'
 STONE = '{D745FD8FC67DB26A}Common/Materials/Game/stone.gamemat'
-OLD, FLAT, CLAY, CONC, CONCD, BRICK = S + 'Mosque_01/_Layers/MosqueV5Layer_PlasterOld', S + 'Mosque_01/_Layers/MosqueV5Layer_Plaster', S + 'AfghanHouses/_Layers/HouseLayer_ClayPlaster', S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete', S + 'Mosque_01/_Layers/MosqueV5Layer_ConcreteDark', S + 'FarewellGate_01/_Layers/GateLayer_BrickTan'
+OLD, FLAT, CLAY, CONC, CONCD, BRICK = S + 'AfghanHouses/_Layers/HouseLayer_PlasterWorn', S + 'Mosque_01/_Layers/MosqueV5Layer_Plaster', S + 'AfghanHouses/_Layers/HouseLayer_ClayPlaster', S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete', S + 'Mosque_01/_Layers/MosqueV5Layer_ConcreteDark', S + 'FarewellGate_01/_Layers/GateLayer_BrickTan'
 SAND = 'Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand'
 GAME = {k: '{%s}%s' % v for k, v in dict(MCR=('D29487853F44B79C', D + 'Barracks_02_EXT_v2_MCR.edds'), MASK=('B679E9ED8AC05010', D + 'Barracks_02_EXT_v2_GLOBAL_MASK.edds'), VFX=('6655B32EC8A9C4B0', D + 'Barracks_02_EXT_v2_VFX.edds'),
     MLOD=('A159668C0A5AC860', D + 'Barracks_E_02_EXT_MLOD_v2_BCR.edds'), BRIZ=('0353BAA5380E9B7B', SH + 'Plaster/ST_Plaster_Brizolit_01_NMO.edds'), ROUGH=('1C5B574FA1CE7490', SH + 'Concrete/ST_Concrete_Rough_01_NMO.edds'),
@@ -37,13 +37,13 @@ def multi(n, head, layers, mud, dirt):
 L = lambda tif, tile, color, mask=None, sharp=1, off=0, ms=1, **k: dict(tif=tif, uv=(tile + (0, 0))[:3] if isinstance(tile, tuple) else (tile, 0, 0), color=color, mask=mask, sharp=sharp, off=off, ms=ms, **k)
 MAT = {                                                        # UV unit = 2 m. Masks: R = layer 2 (faded, from the eaves down), G = layer 3 and B = layer 4 (worn edges, feet, spots); mud = where the plaster has come off
     'Walls': (dict(MaskRedScale=1, MaskGreenScale=1.3, MaskBlueScale=0.75, NormalPower=0.08, nmo=('ROUGH', (0.3, 0, 0))),
-              [L(CLAY, 1.37, (0.84, 0.93, 1.03), nmo='BRIZ', nrm=0.8), L(CLAY, (1.13, 0.37, 0.21), (1.06, 1.19, 1.34), 'BRIZM', 4, 0.0, 0.65, nmo='BRIZ', nrm=0.9), L(OLD, (0.61, 0.13, 0.44), (0.70, 0.72, 0.74), 'PEEL', 3, 0.05, 0.71), L(CONC, (0.83, 0.52, 0.09), (0.56, 0.52, 0.46), 'DET9', 6, 0.05, 0.5)],
+              [L(CLAY, 1.37, (0.84, 0.93, 1.03), nmo='BRIZ', nrm=0.8), L(CLAY, (1.13, 0.37, 0.21), (1.06, 1.19, 1.34), 'BRIZM', 4, 0.0, 0.65, nmo='BRIZ', nrm=0.9), L(OLD, (0.275, 0.13, 0.44), (0.70, 0.72, 0.74), 'PEEL', 3, 0.05, 0.71), L(CONC, (0.83, 0.52, 0.09), (0.56, 0.52, 0.46), 'DET9', 6, 0.05, 0.5)],
               dict(op=0.67, color=(0.56, 0.60, 0.59), tif=BRICK, mask='DET9', uv=(1.0, 0.025, 0.0), nrm=1.4), dict(op=0.50, sharp=1.3, color=(0.60, 0.82, 1.12), tif=SAND, mask='RUST', uv=(1.5, 0, 0))),
     'Base': (dict(MaskBlueScale=0.5, NormalPower=0.35, nmo=('ROUGH', (0.9, 0, 0))),
              [L(CONC, 0.77, (0.74, 0.69, 0.60)), L(CLAY, (0.91, 0.3, 0.6), (0.60, 0.57, 0.52), 'PEEL', 2.5, 0.0, 1.59, nmo='BRIZ'), L(CONCD, (1.13, 0.41, 0.17), (0.80, 0.74, 0.64), 'PEEL', 1.3, 0.02, 0.41, nmo=CONC), L(CONCD, (0.67, 0.2, 0.7), (0.62, 0.56, 0.47), 'DET2', 2.7, 0.13, 1.37, nmo=CONC)],
              dict(op=0.70, color=(0.47, 0.50, 0.49), tif=BRICK, mask='DET9', uv=(1.0, 0, 0), nrm=1.2), dict(op=0.38, sharp=2.4, color=(0.50, 0.69, 0.94), tif=SAND, mask='RUST', uv=(1.5, 0, 0))),
     'Chimneys': (dict(MaskRedScale=0.6, MaskGreenScale=0.5, MaskBlueScale=0.41, OverlayBlackPower=0.8, NormalPower=0.10, nmo=('ROUGH', (0.6, 0, 0))),
-                 [L(CLAY, 1.37, (0.74, 0.81, 0.88), nmo='BRIZ', nrm=0.6), L(CLAY, (0.79, 0.4, 0.1), (0.95, 1.06, 1.18), 'BRIZM', 6, 0.1, 0.48, nmo='BRIZ', nrm=0.7), L(OLD, (0.67, 0.2, 0.3), (0.66, 0.67, 0.68), 'PEEL', 5, 0.0, 1.3), L(BRICK, 1.0, (0.55, 0.58, 0.56), 'PEEL', 8, 0.0, 1.0)],
+                 [L(CLAY, 1.37, (0.74, 0.81, 0.88), nmo='BRIZ', nrm=0.6), L(CLAY, (0.79, 0.4, 0.1), (0.95, 1.06, 1.18), 'BRIZM', 6, 0.1, 0.48, nmo='BRIZ', nrm=0.7), L(OLD, (0.302, 0.2, 0.3), (0.66, 0.67, 0.68), 'PEEL', 5, 0.0, 1.3), L(BRICK, 1.0, (0.55, 0.58, 0.56), 'PEEL', 8, 0.0, 1.0)],
                  None, dict(op=0.10, sharp=8, color=(0.60, 0.82, 1.12), tif=SAND, mask='DET9', uv=(1.5, 0, 0)))}
 
 

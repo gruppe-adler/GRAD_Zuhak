@@ -32,7 +32,7 @@ LAYERS = {
     "Interior": [("Dome", 1.08), ("Band", 1.05), ("Plaster", 1.0), ("Joint", 0.95)],
     "Floor": [("Trim", 1.0), ("Plaster", 1.0), ("Trim", 0.9), ("Band", 0.75)],
 }
-REPEAT = {"Plaster": 2.0, "Band": 1.6, "Joint": 1.2, "PlasterOld": 2.0, "Trim": 1.0, "Concrete": 2.0,
+REPEAT = {"Plaster": 2.0, "Band": 1.6, "Joint": 1.2, "PlasterOld": 4.0, "Trim": 1.0, "Concrete": 2.0,
           "ConcreteDark": 1.7, "Dome": 2.0, "Rib": 1.2}
 DIRT_COLOR = (0.085, 0.066, 0.047)          # linear
 DIRT_OPACITY = 0.80

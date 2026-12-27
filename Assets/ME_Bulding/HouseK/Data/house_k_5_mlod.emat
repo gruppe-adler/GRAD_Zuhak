@@ -8,9 +8,9 @@ MatPBRMulti {
  MudOpacity 0
  DirtOpacity 0.25
  DirtLayerSharpness 1
- DirtColor 0.929 0.973 1 1
+ DirtColor 0.311 0.242 0.181 1
  DirtRoughness 1
- DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtBCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  DirtUVTransform MatUVTransform "{584EC8A09FEBFE56}" {
   TilingU 17.544
@@ -20,14 +20,14 @@ MatPBRMulti {
   Rotation 0
  }
  Enabled_2 1
- Color_2 0.593 0.486 0.407 1
- BCR_2 "{ED5C8E20B7BDFBE6}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Plaster_BCR.edds"
- NMO_2 "{04CAD0A9B3C253D2}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Plaster_NMO.edds"
+ Color_2 0.518 0.43 0.338 1
+ BCR_2 "{448DC1A98B23B0F6}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterPale_BCR.edds"
+ NMO_2 "{2CB404DD05AC0768}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_PlasterWorn_NMO.edds"
  MaskSharpness_2 0
  MaskOffset_2 0
  UVTransform_2 MatUVTransform "{0DED2340465450B3}" {
-  TilingU 13.889
-  TilingV 13.889
+  TilingU 6.313
+  TilingV 6.313
   OffsetU 0.37
   OffsetV 0.21
   Rotation 0

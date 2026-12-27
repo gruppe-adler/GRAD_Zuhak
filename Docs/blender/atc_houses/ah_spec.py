@@ -1,13 +1,14 @@
 """What each terrain-core house is made of. Colours are the wanted mean colour of a layer in sRGB 0..255 (ah_write.py works out the factor), sizes are metres for one repeat of the scan."""
+import numpy as np
 S, SH = 'Prefabs/Structures/', 'Assets/_SharedData/'
 # layer: files without ending (a third entry = the files its normal map comes from), or '{guid}path' for one of the game's scans, and its measured linear mean
 LAYER = dict(
-    CLAY=(S + 'AfghanHouses/_Layers/HouseLayer_ClayPlaster', (0.394, 0.272, 0.165)), PLATES=(S + 'DirtWall_01/_Layers/DirtWallLayer_Plates', (0.410, 0.292, 0.184)), MUD=(S + 'DirtWall_01/_Layers/DirtWallLayer_Mud', (0.389, 0.276, 0.170)),
+    CLAY=(S + 'AfghanHouses/_Layers/HouseLayer_ClayEven', (0.450, 0.345, 0.245)), CRACK=(S + 'AfghanHouses/_Layers/HouseLayer_ClayEven', (0.450, 0.345, 0.245), S + 'AfghanHouses/_Layers/HouseLayer_ClayCracked'),          # ah_even.py: 4 m without a repeat one can see; CRACK = the same clay with drying cracks in patches, as relief
     MUDBRICK=(S + 'AfghanHouses/_Layers/HouseLayer_MudCourses', (0.400, 0.285, 0.180)), FIRED=(S + 'AfghanHouses/_Layers/HouseLayer_FiredBrickPale', (0.440, 0.300, 0.185)),          # sun-dried brick with worn mud joints, courses 11 cm; pale fired brick, 23 cm long, in earthy mortar
     BROKEN=(S + 'DirtWall_01/_Layers/DirtWallLayer_Broken', (0.352, 0.247, 0.151)), RUBBLE=(S + 'AfghanHouses/_Layers/HouseLayer_RubbleStone', (0.235, 0.192, 0.148)), DSTONE=(S + 'DirtWall_01/_Layers/DirtWallLayer_Stone', (0.280, 0.237, 0.186)),
-    OLD=(S + 'AfghanHouses/_Layers/HouseLayer_PlasterWorn', (0.399, 0.311, 0.214)), CONW=(S + 'AfghanHouses/_Layers/HouseLayer_ConcreteWorn', (0.390, 0.385, 0.376)), LIME=(S + 'Mosque_01/_Layers/MosqueV5Layer_Plaster', (0.481, 0.383, 0.249)), TRIM=(S + 'Mosque_01/_Layers/MosqueV5Layer_Trim', (0.423, 0.360, 0.284)), LTRIM=(S + 'Mosque_01/_Layers/MosqueV5Layer_Joint', (0.616, 0.575, 0.505), S + 'Mosque_01/_Layers/MosqueV5Layer_Trim'), PALE=(S + 'Mosque_01/_Layers/MosqueV5Layer_Joint', (0.616, 0.575, 0.505)),
-    CONC=(S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete', (0.339, 0.298, 0.243)), CONCD=(S + 'Mosque_01/_Layers/MosqueV5Layer_ConcreteDark', (0.199, 0.170, 0.131), S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete'), SAND=('Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand', (0.338, 0.200, 0.099)))
-GROW = dict(OLD=2.2, CONW=2.2)          # layers whose file covers more than the usual 1.8 m (this one 4 m): sizes below stay as if it were an ordinary one
+    OLD=(S + 'AfghanHouses/_Layers/HouseLayer_PlasterPale', (0.520, 0.440, 0.350), S + 'AfghanHouses/_Layers/HouseLayer_PlasterWorn'), CONW=(S + 'AfghanHouses/_Layers/HouseLayer_ConcreteWorn', (0.390, 0.385, 0.376)), LIME=(S + 'AfghanHouses/_Layers/HouseLayer_PlasterPale', (0.520, 0.440, 0.350), S + 'AfghanHouses/_Layers/HouseLayer_PlasterWorn'), LIMER=(S + 'Mosque_01/_Layers/MosqueV5Layer_Plaster', (0.481, 0.383, 0.249)), TRIM=(S + 'Mosque_01/_Layers/MosqueV5Layer_Trim', (0.423, 0.360, 0.284)), LTRIM=(S + 'Mosque_01/_Layers/MosqueV5Layer_Joint', (0.616, 0.575, 0.505), S + 'Mosque_01/_Layers/MosqueV5Layer_Trim'), PALE=(S + 'Mosque_01/_Layers/MosqueV5Layer_Joint', (0.616, 0.575, 0.505)),
+    CONC=(S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete', (0.339, 0.298, 0.243)), CONCD=(S + 'Mosque_01/_Layers/MosqueV5Layer_ConcreteDark', (0.199, 0.170, 0.131), S + 'Mosque_01/_Layers/MosqueV5Layer_Concrete'), SAND=('Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream', (0.932, 0.826, 0.691), 'Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand'))
+GROW = dict(LIME=2.2, OLD=2.2, CONW=2.2, CLAY=2.2, CRACK=2.2)          # layers whose file covers more than the usual 1.8 m (this one 4 m): sizes below stay as if it were an ordinary one
 GPIC = dict(                                                   # the game's photo scans: BCR, NMO, linear mean
     BRICK=('7F64F91EB998BF3B', '47BC428C60EFEDA5', 'Brick/ST_Bricks_03', (0.410, 0.322, 0.243)), BLOCKS=('79974F1B5ED11436', '414FF48987A646A8', 'Brick/ST_Bricks_Large_01', (0.413, 0.279, 0.213)), WALLST=('D73CA0CEAFFD646B', 'EFE41B5C768A36F5', 'Stone/ST_Stonewall_04', (0.361, 0.326, 0.275)),
     WROUGH=('12F7DB7333E60620', '6E8CE1807D694599', 'Wood/ST_WoodPlain_Rough_01', (0.528, 0.528, 0.528)), WMID=('1AA12E733F4CD6D9', '227995E1E63B8447', 'Wood/ST_WoodPlain_Mid_01', (0.685, 0.685, 0.685)), WPLANK=('42D93EA9992BB127', '7A01853B405CE3B9', 'Wood/ST_WoodPlanks_02', (0.363, 0.304, 0.244)), WFLOOR=('1DADF5196CDE6B12', '25754E8BB5A9398C', 'Wood/ST_WoodPlanks_Floor_01', (0.404, 0.404, 0.404)),
@@ -27,7 +28,7 @@ k = lambda c, f: tuple(min(255, x * f) for x in c)
 
 # the houses' own masks say where: on most mud houses red = the main plaster, green = the seam where it cracks, blue = the stone foot, nothing = older mud
 GREY = lambda c, g=(146, 141, 131): tuple((x + y) / 2 for x, y in zip(c, g))      # field stones: earth on them, but stone
-STONES = lambda c, f=0.86: ('WALLST', tuple(0.7 * a + 0.3 * b for a, b in zip(k(c, f), (134, 128, 117))), 1.5, 'CON3', 2.2, -0.08, 0.9, dict(ao=1.2))
+STONES = lambda c, f=0.86: ('WALLST', tuple(0.85 * a + 0.15 * b for a, b in zip(k(c, f), (134, 128, 117))), 1.5, 'CON3', 2.2, -0.08, 0.9, dict(ao=1.2))
 ROUGH_FOOT = lambda c: ('BROKEN', k(c, 0.90), 1.5, 'CON3', 1.8, -0.05, 0.9)          # instead of the stones where the first UV set is pulled out of shape: earth has no direction
 EARTH, ADOBE, FIELD = lambda c: ('BROKEN', k(c, 0.98), 1.5, 'CON3', 0.9, 1.0), lambda c: ('MUDBRICK', (c[0] * 0.93, c[1] * 0.92, c[2] * 0.90), 1.8, 'CON3', 0.9, 1.25), lambda c: ('WALLST', GREY(k(c, 0.90)), 1.9, 'CON3', 0.9, 1.4)          # what shows where the plaster is gone
 
@@ -35,7 +36,7 @@ EARTH, ADOBE, FIELD = lambda c: ('BROKEN', k(c, 0.98), 1.5, 'CON3', 0.9, 1.0), l
 def clay(maps, d, c, mask, main='', under=ADOBE, foot=STONES, **x):
     """mud house: hand-laid clay plaster with sand and straw in it, finely cracked mud, field stones at the foot. main = the mask's channel with the main plaster"""
     # cracks are relief on smooth clay, no dark lines (user, 2026-12-26); the photo of the cracked plates shows only in patches
-    q = dict(ao=1.5, nrm=0.6); fine, plates, mud = ('CLAY', c, 1.6), ('PLATES', k(c, 0.99), 1.3), ('CLAY', k(c, 0.93), 1.5); n, h = dict(nmo='SAND', nrm=1.2), dict(nmo='MUD', nrm=0.45, ao=1.6)
+    q = dict(ao=1.2, nrm=0.8); fine, plates, mud = ('CLAY', c, 1.6), ('CRACK', k(c, 0.98), 1.5), ('CLAY', k(c, 0.93), 1.5); n, h = dict(nrm=1.1), dict(nmo='CRACK', nrm=0.7, ao=1.2)
     if main == 'r': L = [mud + (h,), fine + ('CON3', 1.2, 0.35, 0.7, n), plates + ('SPECK', 1.8, -0.22, 0.45, q), foot(c)]
     elif main == 'g': L = [mud + (h,), ('CLAY', k(c, 0.97), 1.5, 'PEEL', 1.2, 0.05, 0.6, dict(h, at=(0.5, 0.1))), fine + ('CON3', 1.2, 0.05, 0.7, n), plates + ('SPECK', 1.8, -0.22, 0.45, q)]
     else: L = [fine + (n,), plates + ('SPECK', 1.8, -0.22, 0.45, q), mud + ('PEEL', 1.2, 0.0, 0.6, h), foot(c)]
@@ -112,7 +113,7 @@ MAT = {
 for n, c in (('House_K7_B', (184, 170, 144)), ('House_K7_A_Red', (166, 121, 97)), ('House_K7_A_Green', (142, 150, 124)), ('House_K7_A_Blue', (134, 150, 152))): m = clay('K7', 0.34, (150, 126, 97), H + 'house_k_7_01_mask.edds', 'r', foot=ROUGH_FOOT); m['layers'][1] = P('PALE', c, 1.9, 'PEEL2', 1.6, 0.18, 0.31, **B_); MAT[M + n + '.emat'] = m
 
 # courtyard walls and the terraces: our own wall kit's mud and cracked plates
-WALL = lambda maps, d, c=(152, 127, 96), **x: clay(maps, d, c, None, **{**dict(layers=[('CLAY', c, 1.6, dict(nmo='SAND', nrm=1.2)), ('CLAY', k(c, 0.94), 1.6, 'CON3', 1.8, 0.05, 0.45, dict(nmo='MUD', nrm=0.55, ao=1.6)), ('PLATES', k(c, 0.98), 1.4, 'PEEL', 1.6, -0.25, 0.4, dict(ao=1.5, nrm=0.7))], mud=EARTH(c)), **x})
+WALL = lambda maps, d, c=(152, 127, 96), **x: clay(maps, d, c, None, **{**dict(layers=[('CLAY', c, 1.6, dict(nrm=1.1)), ('CLAY', k(c, 0.94), 1.6, 'CON3', 1.8, 0.05, 0.45, dict(nmo='CRACK', nrm=0.7, ao=1.2)), ('CRACK', k(c, 0.98), 1.4, 'PEEL', 1.6, -0.25, 0.4, dict(ao=1.2, nrm=0.8))], mud=EARTH(c)), **x})
 MAT.update({
     W_ + 'DirtWall.emat': WALL('DirtWall', 0.34), W_ + 'walls_l3.emat': clay('Pillar', 0.29, (156, 130, 99), W_ + 'walls_l3_mask.edds', 'r'),
     M + 'Terrace_K1_A.emat': WALL('Terrace', 0.21, (147, 121, 91)),
@@ -120,33 +121,33 @@ MAT.update({
 })
 # houses in the bazaar: lime plaster in the owner's colour, faded by the sun
 LIMEW = lambda c: P('PALE', c, 1.15, nmo='BRIZ', nrm=0.55) if c[2] > 140 else P('LIME', c)
-C1 = lambda c, i: town('C1', 0.25, H + 'house_c_1_mask.edds', [P('LIME', c, 1.15, nmo='BRIZ', nrm=0.55), P('PALE', i, 2.1, *soft, **B_), P('OLD', k(c, 0.90), 1.7, *spots), P('WROUGH', (128, 106, 82), 1.6, *soft)])
-CON = (146, 145, 140)                                          # concrete is grey
+C1 = lambda c, i: town('C1', 0.25, H + 'house_c_1_mask.edds', [P('LIME', c, 1.15 / 2.2, nmo='BRIZ', nrm=0.55), P('PALE', i, 2.1, *soft, **B_), P('OLD', k(c, 0.90), 1.7, *spots), P('WROUGH', (128, 106, 82), 1.6, *soft)])
+CON = (149, 144, 135)                                          # concrete is grey, with the dust of the place in it
 GLAZE = dict(rough=0.38)                                       # the tile pictures say 1.0 = quite matt
 PLASTER = (170, 154, 128)                                      # what a painted wall shows where the paint has gone
 C4 = lambda c, band, room: town('C4', 0.30, H + 'house_c_4_01_mask.edds', [P('PALE', c, 1.15, nmo='BRIZ', nrm=0.55), P('PALE', band, 2.0, 'PEEL2', 2.0, 0.0, 0.5, nmo='LTRIM'), P('OLD', PLASTER, 1.7, *spots), P('PALE', room, 2.2, *worn, **B_)])
-C11 = lambda c, base, paint: town('C11', 0.29, 'Assets/ME_Data/house_c11_mask.edds', [LIMEW(c), P('OLD', base, 1.7, *worn), P('PALE', paint, 1.9, 'PEEL2', 2.0, -0.10, 0.5, nmo='LIME'), P('PALE', k(paint, 0.96), 2.1, 'PEEL', 2.0, -0.08, 0.5, nmo='LTRIM')])
+C11 = lambda c, base, paint: town('C11', 0.29, 'Assets/ME_Data/house_c11_mask.edds', [LIMEW(c), P('OLD', base, 1.7, *worn), P('PALE', paint, 1.9, 'PEEL2', 2.0, -0.10, 0.5, nmo='LIMER'), P('PALE', k(paint, 0.96), 2.1, 'PEEL', 2.0, -0.08, 0.5, nmo='LTRIM')])
 C12 = lambda c, base: town('C12', 0.25, H + 'house_c_12ext_mask.edds', [P('PALE', c, 1.15, nmo='BRIZ', nrm=0.55), P('OLD', base, 1.8, *worn), P('OLD', PLASTER, 1.7, *spots), P('CONW', CON, 2.1, *soft)])
-ROOM = lambda d, mask, a, b, c, e, maps=None, **x: town(maps, d, mask, [P('PALE', a, 2.0, **B_), P('LTRIM', b, 2.0, *soft), P('PALE', c, 2.2, *worn, **B_), P('PALE', e, 1.7, *soft, nmo='LIME')], None, **{**dict(dirt=dust(0.35)), **x})
+ROOM = lambda d, mask, a, b, c, e, maps=None, **x: town(maps, d, mask, [P('PALE', a, 2.0, **B_), P('LTRIM', b, 2.0, *soft), P('PALE', c, 2.2, *worn, **B_), P('PALE', e, 1.7, *soft, nmo='LIMER')], None, **{**dict(dirt=dust(0.35)), **x})
 MAT.update({
     M + 'House_C1_A.emat': C1((180, 156, 122), (184, 173, 150)), M + 'House_C1_B.emat': C1((168, 140, 108), (178, 166, 142)),
     M + 'House_C4_A.emat': C4((158, 163, 154), (98, 146, 143), (120, 151, 147)), M + 'House_C4_P.emat': C4((150, 157, 157), (100, 126, 142), (176, 171, 157)),
-    M + 'House_C_5_EP1.emat': town('C5', 0.22, HC + 'house_c5_01_mask.edds', [P('LIME', (180, 163, 134), nmo='SAND', nrm=0.9), P('LTRIM', (186, 173, 150), 2.0, *soft), P('CLAY', (163, 133, 103), 1.7, *spots, nmo='SAND', nrm=1.1), P('OLD', (170, 146, 113), 1.8, *worn)]),
+    M + 'House_C_5_EP1.emat': town('C5', 0.22, HC + 'house_c5_01_mask.edds', [P('OLD', (180, 163, 134)), P('LTRIM', (186, 173, 150), 2.0, *soft), P('CLAY', (173, 150, 121), 1.7, *spots), P('OLD', (170, 146, 113), 1.8, *worn)]),
     M + 'house_C_3_EP1.emat': town('C3', 0.24, H + 'house_c_3_mask.edds', [P('OLD', (158, 134, 104)), P('LTRIM', (186, 172, 146), 2.0, *worn), P('LIME', (181, 162, 132), 1.9, *worn), P('CONW', CON, 2.1, *soft)]),
     M + 'house_C_3_INT_EP1.emat': ROOM(0.37, H + 'house_c_3_i_mask.edds', (166, 172, 150), (150, 134, 112), (178, 168, 146), (168, 152, 126)),
-    M + 'house_C_2_EP2.emat': town('C2', 0.25, H + 'house_c_2_ext_mask.edds', [P('LIME', (178, 162, 134), 1.15, nmo='BRIZ', nrm=0.5), P('PALE', (166, 144, 114), 1.8, *worn, nmo='LIME'), P('CLAY', (163, 134, 104), 1.7, *spots, nmo='SAND', nrm=1.1), P('PALE', (166, 154, 132), 2.0, *soft, **B_)]),
+    M + 'house_C_2_EP2.emat': town('C2', 0.25, H + 'house_c_2_ext_mask.edds', [P('LIME', (178, 162, 134), 1.15 / 2.2, nmo='BRIZ', nrm=0.5), P('PALE', (166, 144, 114), 1.8, *worn, nmo='LIMER'), P('CLAY', (172, 150, 122), 1.7, *spots), P('PALE', (166, 154, 132), 2.0, *soft, **B_)]),
     M + 'House_C2_Int.emat': ROOM(0.25, H + 'house_c_2_int_mask.edds', (178, 170, 150), (160, 148, 128), (122, 140, 152), (164, 168, 142)),
-    M + 'house_c_9_01.emat': town('C9', 0.18, H + 'house_c_9_01_mask.edds', [P('PALE', (166, 148, 121), 1.15, nmo='BRIZ', nrm=0.6), P('LIME', (182, 168, 142), 1.9, *soft), P('CLAY', (162, 133, 104), 1.7, *spots, nmo='SAND', nrm=1.1), P('CONW', CON, 2.1, *soft)]),
+    M + 'house_c_9_01.emat': town('C9', 0.18, H + 'house_c_9_01_mask.edds', [P('PALE', (166, 148, 121), 1.15, nmo='BRIZ', nrm=0.6), P('LIME', (182, 168, 142), 1.9, *soft), P('CLAY', (168, 145, 117), 1.7, *spots), P('CONW', CON, 2.1, *soft)]),
     M + 'house_c_9_02.emat': town('C9b', 0.18, H + 'house_c_9_02_mask.edds', [P('LIME', (180, 160, 126)), P('LTRIM', (178, 160, 122), 2.0, *worn), P('OLD', (162, 140, 110), 1.8, *spots), P('CONW', (110, 109, 104), 2.1, *soft)]),
     M + 'house_brick_wall_c11.emat': C11((165, 146, 118), (148, 126, 98), (136, 146, 143)), M + 'house_brick_wall_c11_V1.emat': C11((184, 172, 149), (160, 142, 115), (136, 151, 150)), M + 'house_brick_wall_c11_V2.emat': C11((160, 137, 112), (142, 121, 97), (138, 146, 136)),
-    M + 'house_dam_wall_c11_V2.emat': town('C11Yard', 0.23, H + 'house_c11_dam_mask.edds', [P('CLAY', (167, 143, 113), 1.7), P('OLD', (174, 152, 122), 1.8, *soft), P('CLAY', (161, 133, 104), 1.7, *spots, nmo='SAND', nrm=1.1), P('CONW', CON, 2.1, *soft)]),
+    M + 'house_dam_wall_c11_V2.emat': town('C11Yard', 0.23, H + 'house_c11_dam_mask.edds', [P('CLAY', (167, 143, 113), 1.7), P('OLD', (174, 152, 122), 1.8, *soft), P('CLAY', (165, 142, 114), 1.7, *spots), P('CONW', CON, 2.1, *soft)]),
     M + 'house_brick_wall_c12.emat': C12((194, 184, 163), (150, 126, 98)), M + 'house_brick_wall_c12_1.emat': C12((186, 180, 166), (146, 124, 98)),
     M + 'house_brick_wall_c12_int.emat': ROOM(0.20, H + 'house_c_12in_mask.edds', (182, 173, 155), (184, 174, 154), (152, 166, 152), (170, 154, 130)), M + 'house_brick_wall_c12_int_1.emat': ROOM(0.20, H + 'house_c_12in_mask.edds', (180, 170, 150), (176, 164, 142), (140, 158, 142), (170, 154, 130)),
     'Assets/ME_Data/dum/dum_istan2_b.emat': town('Istan2', 0.02, 'Assets/ME_Data/dum/dum_istan2_mask.edds', [P('CONC', (152, 137, 114)), P('LIME', (182, 165, 134), 1.9, *soft), P('PALE', (134, 150, 141), 2.2, *worn, **B_)], FB(), uv0=True, scale=(5, 0.66, 0.66)),
     'Assets/ME_Data/dum/dum_istan3_hromada.emat': town('Istan3', 0.02, 'Assets/ME_Data/dum/dum_istan3_hromada_bulding_Base_color.edds', [P('OLD', (164, 144, 116)), P('PALE', (132, 152, 146), 2.2, *soft, **B_), P('CONW', CON, 2.1, *soft), P('LIME', (184, 169, 140), 1.9, *soft)], FB(), uv0=True, scale=(1, 1.267, 3.7)),
     # mosques and minarets: pale lime over clay, the tiles stay
-    M + 'Mosque1.emat': town('M1', 0.35, Q + 'a_mosque_small_1_mask.edds', [P('LIME', (176, 153, 121), nmo='SAND', nrm=1.3), P('OLD', (168, 144, 113), 1.8, *soft), P('CLAY', (166, 141, 111), 1.7, *worn), P('WALLST', (152, 144, 130), 2.0, *soft)], FB((154, 126, 96)), gm='dirt'),
-    M + 'Mosque2.emat': town('M2', 0.24, Q + 'a_mosque_small_2_mask.edds', [P('LIME', (172, 147, 116), nmo='SAND', nrm=1.3), P('PALE', (198, 187, 162), 2.0, *worn, **B_), P('LTRIM', (190, 174, 146), 2.0, *soft), P('OLD', (164, 138, 106), 1.8, *worn)], FB((154, 126, 96)), gm='dirt'),
+    M + 'Mosque1.emat': town('M1', 0.35, Q + 'a_mosque_small_1_mask.edds', [P('OLD', (176, 153, 121)), P('OLD', (168, 144, 113), 1.8, *soft), P('CLAY', (166, 141, 111), 1.7, *worn), P('WALLST', (152, 144, 130), 2.0, *soft)], FB((154, 126, 96)), gm='dirt'),
+    M + 'Mosque2.emat': town('M2', 0.24, Q + 'a_mosque_small_2_mask.edds', [P('OLD', (172, 147, 116)), P('PALE', (187, 172, 146), 2.0, *worn, **B_), P('LTRIM', (184, 167, 139), 2.0, *soft), P('OLD', (164, 138, 106), 1.8, *worn)], FB((154, 126, 96)), gm='dirt'),
     Q + 'Minaret_blue.emat': town('Minaret', 0.30, 'Assets/ME_Data/a_minaret_mask.edds', [('T2', (127, 133, 135), (1, 1), GLAZE), P('OLD', (158, 142, 118), 1.9, 'PEEL', 3.0, -0.35, 0.6), P('OLD', (150, 134, 112), 1.8, 'PEEL', 3.0, -0.30, 0.6), ('T4', (143, 143, 153), (1, 1), None, 1.0, 0.0, 1, GLAZE)], FB((150, 127, 100)), gm='stone', dirt=dust(0.25)),
 })
 for n, a, b in (('A', 'T1', 'T4'), ('B', 'B2', 'B2')): MAT[Q + 'Big_Minaret02_%s.emat' % n] = town('BigMinaret', 0.53 if n == 'A' else 0.27, Q + 'mosque_big_minaret_2_mask.edds', [P('PALE', (186, 175, 152), 2.0, **B_), (a, (255, 255, 255), (1, 1), 'SPECK', 1.0, 0.2, 1.0, GLAZE), (b, (255, 255, 255), (1, 1), 'SPECK', 1.0, 0.2, 1.0, GLAZE), ('B1', (255, 255, 255), (1, 1), None, 1.0, 0.0, 1, GLAZE)], FB((150, 127, 100)), gm='stone', dirt=dust(0.22))
@@ -156,7 +157,7 @@ MAT.update({
     M + 'Wooden_A.emat': wood(0.60, (134, 120, 103), (90, 75, 60)), M + 'me_wooden.emat': wood(0.45, (124, 108, 90), (84, 69, 54)), M + 'Wooden2.emat': wood(0.55, (129, 114, 95), (87, 73, 58), 1.4), M + 'wood_1.emat': wood(0.34, (127, 113, 96), (88, 74, 60), 1.5),
     M + 'wooden_panel_dark.emat': wood(0.37, (112, 91, 70), (76, 60, 45), 1.5), M + 'Wooden_Green.emat': wood(0.60, (108, 134, 112), (112, 96, 78), 1.6),
     'Assets/ME_Bulding/Shed/Data/shed_ind02_multi2.emat': ROOM(0.27, 'Assets/ME_Bulding/Shed/Data/shed_ind02_mask.edds', (160, 160, 155), (148, 147, 142), (138, 137, 132), (142, 142, 138), maps='Shed2W', gm='concrete', dirt=dust(0.25), mud=('CBARE', (124, 123, 118), 1.6, 'CON3', 0.9, 0.6, 'ROUGH')),
-    M + 'Concrete_house.emat': plain(0.30, [('CWOOD', (146, 146, 142), 2.1), P('CBARE', (114, 114, 110), 1.9, *spots, nmo='ROUGH')], 'concrete', 0.2), M + 'Bridge_stone_01.emat': town(None, 0.02, 'Assets/ME_Data/bridge_stone_asf2_mask.edds', [('WALLST', (148, 143, 133), 2.0), P('CBARE', CON, 2.1, *soft, nmo='ROUGH'), P('LTRIM', (154, 152, 145), 2.0, *soft), P('SAND', (152, 122, 90), 1.9, *soft)], None, relief=None, gm='stone'),
+    M + 'Concrete_house.emat': plain(0.30, [('CWOOD', (149, 145, 137), 2.1), P('CBARE', (117, 113, 106), 1.9, *spots, nmo='ROUGH')], 'concrete', 0.2), M + 'Bridge_stone_01.emat': town(None, 0.02, 'Assets/ME_Data/bridge_stone_asf2_mask.edds', [('WALLST', (148, 143, 133), 2.0), P('CBARE', CON, 2.1, *soft, nmo='ROUGH'), P('LTRIM', (154, 152, 145), 2.0, *soft), P('SAND', (152, 122, 90), 1.9, *soft)], None, relief=None, gm='stone'),
 })
 # four of the "metal" materials are planks: the originals are covered with their fourth layer, ST_WoodPlanks_02. What it looks like counts, not what it is called
 planks = lambda c, t, old=(82, 69, 56): plain(0.3, [('WPLANK', c, t, dict(nrm=1.2)), ('WPLANK', old, t, 'GRAIN', 2.5, 0.0, 1.0, dict(at=(0, 0), nrm=1.2))], 'wood', 0.18)
@@ -178,6 +179,21 @@ def far(p, m, d, c, a=''): MAT[p + '.emat'] = dict(maps=None, d=d, mask=(HL + a 
 
 for a in ((HL + 'housel_01_mlod', 0.199, 0.07, (129, 101, 66), 'housel_1_mlod'), (HL + 'housel_03_mlod', 0.318, 0.05, (120, 104, 81), 'housel_3_mlod'), (HL + 'housel_04_mlod', 0.160, 0.04, (122, 93, 66), 'house_l_4_mlod'), (HL + 'housel_07_mlod', 0.250, 0.04, (126, 95, 63), 'house_l_7_mlod'), (HL + 'housel_08_mlod', 0.194, 0.03, (138, 115, 88), 'house_l_8_mlod'),
                    (M + 'house_k_1_mlod', 0.171, 0.03, (134, 111, 76)), (HK + 'house_k_3_mlod', 0.090, 0.02, (109, 86, 57)), (HK + 'house_k_5_mlod', 0.132, 0.03, (144, 116, 83)), (HK + 'house_k_6_mlod', 0.046, 0.03, (117, 102, 78)), (HK + 'house_k_8_mlod', 0.215, 0.03, (115, 91, 63))): far(*a)
+# ---- the colours of the place (2026-12-27): the soils outside were redone, L 44..53, chroma 12..17, hue 60..75. A mud house is made of that soil, dried paler; so all clay and plaster is
+# brought to their hue, whatever stands above. Lightness stays, houses keep a part of their differences. Paint (blue, green, red), tiles, wood, metal, concrete and field stones are left alone
+_M = np.array(((0.4124, 0.3576, 0.1805), (0.2126, 0.7152, 0.0722), (0.0193, 0.1192, 0.9505))); _W = np.array((0.9505, 1.0, 1.089))
+def lch(c): a = np.asarray(c, float) / 255; f = np.cbrt(_M @ np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4) / _W); a, b = 500 * (f[0] - f[1]), 200 * (f[1] - f[2]); return 116 * f[1] - 16, np.hypot(a, b), np.degrees(np.arctan2(b, a))
+def unlch(L, C, h): y = (L + 16) / 116; a = np.linalg.solve(_M, np.array((y + C * np.cos(np.radians(h)) / 500, y, y - C * np.sin(np.radians(h)) / 200)) ** 3 * _W); return tuple(float(x) for x in np.where(a <= .0031308, a * 12.92, 1.055 * np.clip(a, 1e-6, None) ** (1 / 2.4) - .055) * 255)
+def soil(key, c):
+    L, C, h = lch(c)
+    if not 60 < h < 100 or C < 7: return c
+    if key in ('CLAY', 'CRACK', 'BROKEN', 'MUDBRICK', 'SAND', 'FIRED', 'WALLST'): return unlch(L, 16.5 + 0.45 * (C - 21) + (2.5 if key == 'FIRED' else 0), 75 + 0.4 * (h - 77))
+    return unlch(L, 0.80 * C, 78 + 0.4 * (h - 83)) if key in ('LIME', 'PALE', 'OLD', 'LTRIM', 'TRIM', 'CONC') else c
+for _s in MAT.values():
+    if 'layers' not in _s: continue
+    _s['layers'] = [l and (l[0], soil(l[0], l[1])) + tuple(l[2:]) for l in _s['layers']]
+    for _k in ('mud', 'dirt'):
+        if _s.get(_k): _s[_k] = (_s[_k][0], soil(_s[_k][0], _s[_k][1])) + tuple(_s[_k][2:])
 # models with a picture of their own: only the brightness is put right
 PIC = lambda a, n, c, **x: dict(atlas=a, nmo=n, color=c, **x); E = 'Assets/ME_Data/'
 MAT.update({

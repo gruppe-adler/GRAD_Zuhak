@@ -1,12 +1,38 @@
 """Material layers of the compounds (preview and .emat writer) and the preview cameras. Tiling is on UV set 1 (1/32 per metre): tile T
 repeats T/32 times a metre. Colours are linear multipliers. Mask order: layer 2 = R, 3 = G, 4 = B, each over what is below."""
-import os as _os
+import math as _math, os as _os
 from ch_layout import HOUSES, EXTRA, ZO
 _H, _D, _C, _T = 'Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_', 'Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_', 'Prefabs/Rocks/Cliffs/_Layers/CliffLayer_', 'Assets/Tunnels/TT/Support/Textures/TT_Sup_'
 
 
+# Terrace houses and clay compounds: earth walls in the colour of the ground they stand on (rule of ../atc_houses/ah_spec.py soil()). MEAN = mean colour of the layer files, linear
+MEAN = {'ClayPlaster': (.396, .276, .166), 'ClayEven': (.450, .345, .245), 'StoneTan': (.522, .405, .271), 'Broken': (.364, .258, .159), 'Mud': (.392, .280, .173), 'Plates': (0.408, 0.291, 0.183), 'Sand': (.344, .204, .102), 'Wall': (.198, .124, .059)}
+_M = ((.4124, .3576, .1805), (.2126, .7152, .0722), (.0193, .1192, .9505)); _MI = ((3.2406, -1.5372, -.4986), (-.9689, 1.8758, .0415), (.0557, -.2040, 1.0570)); _W = (.9505, 1.0, 1.089)
+
+
+def lch(c):
+    f = [(v ** (1 / 3) if v > .008856 else 7.787 * v + 16 / 116) for v in (sum(m * x for m, x in zip(r, c)) / w for r, w in zip(_M, _W))]; a, b = 500 * (f[0] - f[1]), 200 * (f[1] - f[2]); return 116 * f[1] - 16, _math.hypot(a, b), _math.degrees(_math.atan2(b, a)) % 360
+
+
+def unlch(L, C, h):
+    y = (L + 16) / 116; f = (y + C * _math.cos(_math.radians(h)) / 500, y, y - C * _math.sin(_math.radians(h)) / 200); x = [w * (v ** 3 if v ** 3 > .008856 else (v - 16 / 116) / 7.787) for v, w in zip(f, _W)]; return [max(0.0, sum(m * v for m, v in zip(r, x))) for r in _MI]
+
+
+def soil(l, chroma=16.5, new=None, lift=1.5, **more):          # same brightness as the old layer (a touch lighter), chroma and hue of the soil; new = another layer file for it, 4 m wide
+    old = l['tif'].split('_')[-1]; L, C, h = lch([x * y for x, y in zip(l['color'], MEAN[old])]); w = unlch(L + lift, chroma + .45 * (C - 25), 74 + .4 * (h - 73)); m = MEAN[new or old]
+    return {**l, 'color': tuple(round(min(x / y, 1.0), 3) for x, y in zip(w, m)), **(dict(tif=_H + new, nmo=_H + new, tile=8) if new else {}), **more}
+
 # HouseLayer_ClayPlaster_NMO carries the relief of a thatched wall (fur up close): its colour is used with the relief of CliffLayer_Sand
 def layers(i, slot):
+    q = _layers(i, slot)
+    if slot == 'Outside' and not ZO:                           # clay compounds: the net of cracks (Plates) becomes patches of even clay
+        return [soil(q[0], new='ClayEven', nmo=_H + 'ClayEven'), soil(q[1]), soil(q[2], 15.5, new='ClayEven', tile=9.4), soil(q[3], lift=1)]
+    if slot == 'Outside': return [soil(q[0], new='ClayEven', nmo=_H + ('ClayCracked' if i[0] in 'BEG' or i[-1] in 'BEG' else 'ClayEven')), soil(q[1], 12.5), soil(q[2]), soil(q[3], lift=1)]
+    if slot == 'Inside': return [soil(q[0], new='ClayEven'), soil(q[1]), soil(q[2], 17.5, lift=0), {**q[3], 'tif': _H + 'ClayEven', 'nmo': _H + 'ClayEven', 'tile': 8.6}]
+    return [soil(q[0], 20, lift=0), soil(q[1], 17, lift=0), soil(q[2], 17.5, lift=0), q[3]]          # half way to the tunnels the cellars lead into
+
+
+def _layers(i, slot):
     t = (HOUSES.get(i) or EXTRA[i])['tint']; c = lambda *a: tuple(round(x * y, 3) for x, y in zip(a, t))
     if slot == 'Outside':
         return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_D + 'Broken', tile=26, color=c(0.86, 0.78, 0.66)), dict(tif=_D + 'Plates', tile=20, color=c(0.92, 0.88, 0.82)), dict(tif=_D + 'Mud', tile=26, color=c(0.62, 0.53, 0.44))] if not ZO else [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_C + 'StoneTan', tile=20, color=c(0.62, 0.58, 0.53)), dict(tif=_D + 'Broken', tile=26, color=c(0.80, 0.71, 0.59)), dict(tif=_D + 'Mud', tile=26, color=c(0.60, 0.52, 0.43))]

@@ -7,7 +7,7 @@ B="${BLENDER:-/c/Program Files/Blender Foundation/Blender 5.2/blender.exe}"
 LOG=_scratch/finish_gate.log
 : > "$LOG"
 run() {
-    "$B" --background --factory-startup "$@" > _scratch/step.log 2>&1
+    "$B" --background --factory-startup -t 5 --python-exit-code 1 "$@" > _scratch/step.log 2>&1
     cat _scratch/step.log >> "$LOG"
     if grep -q Traceback _scratch/step.log; then echo "FAILED: $*"; grep -A10 Traceback _scratch/step.log | head -n 30; exit 1; fi
     echo "ok: $* $(date +%H:%M:%S)"

@@ -274,16 +274,24 @@ def z_rampart_vec(ax):
 def compute_rain_drips(pts, nvec, is_plinth=False):
     """Physical vertical rain-drip streaks beneath window sills, plaque frames, niche sills, merlon valleys, and plinth caps."""
     vert_face = np.clip((0.45 - np.abs(nvec[:, 2])) / 0.25, 0.0, 1.0)
-    s1 = np.clip((fbm3(pts, 2.6, seed=21, stretch=(6.5, 6.5, 0.18)) - 0.34) * 2.5, 0.0, 1.0)
-    s2 = np.clip((fbm3(pts, 4.4, seed=37, stretch=(8.5, 8.5, 0.15)) - 0.36) * 2.6, 0.0, 1.0)
-    stripes = np.clip(0.55 * s1 + 0.60 * s2, 0.0, 1.0)
+    # the mask has one pixel per 2 cm: streaks finer than about 6 cm turn into a barcode of hard vertical steps
+    wob = pts + np.stack([0.035 * (fbm3(pts, 1.7, seed=51, octaves=2) - 0.5), np.zeros(len(pts), np.float32), np.zeros(len(pts), np.float32)], 1).astype(np.float32)
+    s1 = np.clip((fbm3(wob, 1.0, seed=21, octaves=2, stretch=(5.0, 5.0, 0.30)) - 0.30) * 1.9, 0.0, 1.0)
+    s2 = np.clip((fbm3(wob, 1.0, seed=37, octaves=1, stretch=(13.0, 13.0, 0.45)) - 0.25) * 1.5, 0.0, 1.0)
+    stripes = np.clip(0.62 * s1 + 0.45 * s2, 0.0, 1.0)
+    run = 0.45 + 0.75 * np.clip((fbm3(pts * np.array([1.0, 1.0, 0.0], np.float32), 1.0, seed=63, octaves=2, stretch=(7.0, 7.0, 1.0)) - 0.2) * 1.7, 0.0, 1.0)   # every streak has its own length
+    side = 0.10 * (fbm3(pts, 2.2, seed=71, octaves=2) - 0.5)          # m, the sides of a stain are not plumb lines
+
+    def tail(dz, length):
+        t = np.clip(1.0 - dz / (length * run), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
     x, y, z = pts[:, 0], pts[:, 1], pts[:, 2]
     ax, ay = np.abs(x), np.abs(y)
 
     if is_plinth:
         dz = 1.14 - z
         in_z = (dz > 0.0) & (dz < 0.75)
-        d = np.where(in_z, np.exp(-np.maximum(dz, 0.0) / 0.58), 0.0) * (0.55 + 0.85 * stripes)
+        d = np.where(in_z, np.exp(-np.maximum(dz, 0.0) / 0.58) * tail(np.maximum(dz, 0.0), 0.75), 0.0) * (0.55 + 0.85 * stripes)
         return np.clip(d * vert_face, 0.0, 1.0)
 
     ext = (ay > 1.35)
@@ -291,14 +299,15 @@ def compute_rain_drips(pts, nvec, is_plinth=False):
 
     def soft(dist, half_width, feather=0.45):
         """1 inside, falling smoothly to 0 over the outer `feather` share of the half width (no hard rectangular edges)."""
-        t = np.clip((half_width - dist) / max(half_width * feather, 1e-4), 0.0, 1.0)
+        half_width = half_width + side * min(half_width / 0.4, 1.0)
+        t = np.clip((half_width - dist) / np.maximum(np.maximum(half_width, 0.02) * feather, 1e-4), 0.0, 1.0)
         return t * t * (3.0 - 2.0 * t)
 
     def add_ledge(mask_x, z_lip, len_m, corner_boost=0.0):
         wx = np.asarray(mask_x, dtype=np.float32)          # float weight (soft) or a boolean mask
         dz = z_lip - z
-        m = ext & (wx > 0.0) & (dz > 0.0) & (dz < len_m)
-        acc[m] += np.exp(-dz[m] / len_m) * wx[m] * (0.62 + 0.95 * corner_boost[m] if np.ndim(corner_boost) else 0.62 + corner_boost) * stripes[m]
+        m = ext & (wx > 0.0) & (dz > 0.0) & (dz < len_m * 1.2)
+        acc[m] += np.exp(-dz[m] / len_m) * tail(dz, len_m)[m] * 1.25 * wx[m] * (0.62 + 0.95 * corner_boost[m] if np.ndim(corner_boost) else 0.62 + corner_boost) * stripes[m]
 
     # 1. 4 Arched Window Sills (|x| in [7.70, 8.72], z_lip = 4.16, corner-boosted at sill ends)
     win_dx = np.abs(ax - 8.21)
@@ -337,12 +346,12 @@ def compute_rain_drips(pts, nvec, is_plinth=False):
 
     z_rc = z_rampart_vec(ax)
     dz_r = z_rc - z
-    m_ramp = ext & (ax >= 3.92) & (ax <= 5.32) & (dz_r > 0.0) & (dz_r < 0.85)
-    acc[m_ramp] += np.exp(-dz_r[m_ramp] / 0.85) * 0.55 * stripes[m_ramp]
+    m_ramp = ext & (ax >= 3.92) & (ax <= 5.32) & (dz_r > 0.0) & (dz_r < 0.95)
+    acc[m_ramp] += np.exp(-dz_r[m_ramp] / 0.85) * tail(dz_r, 0.85)[m_ramp] * 0.70 * stripes[m_ramp]
 
     # 7. Galvanized Downpipe & Architrave Springing Streaks
-    m_pipe = ext & (ax >= 5.04) & (ax <= 5.30) & (z < 5.35)
-    acc[m_pipe] += 0.42 * stripes[m_pipe]
+    m_pipe = ext & (z < 5.35)
+    acc[m_pipe] += 0.42 * stripes[m_pipe] * soft(np.abs(ax - 5.17), 0.17)[m_pipe] * np.clip((5.35 - z[m_pipe]) / 0.15, 0.0, 1.0)
 
     return np.clip(acc * vert_face, 0.0, 1.0)
 
@@ -447,13 +456,13 @@ OWN_L = os.path.join(DEST, "_Layers")
 LAYER_FILES = {
     "BrickTan":     (os.path.join(OWN_L, "GateLayer_BrickTan_BCR.tif"),     os.path.join(OWN_L, "GateLayer_BrickTan_NMO.tif"),     1.30),
     "BrickWarm":    (os.path.join(OWN_L, "GateLayer_BrickWarm_BCR.tif"),    os.path.join(OWN_L, "GateLayer_BrickWarm_NMO.tif"),    1.30),
-    "PlasterOld":   (os.path.join(MOS_L, "MosqueV5Layer_PlasterOld_BCR.tif"), os.path.join(MOS_L, "MosqueV5Layer_PlasterOld_NMO.tif"), 1.80),
+    "PlasterOld":   (os.path.join(MOS_L, "..", "..", "AfghanHouses", "_Layers", "HouseLayer_PlasterWorn_BCR.tif"), os.path.join(MOS_L, "..", "..", "AfghanHouses", "_Layers", "HouseLayer_PlasterWorn_NMO.tif"), 4.0),
     "Sand":         (os.path.join(CLF_L, "CliffLayer_Sand_BCR.tif"),        os.path.join(CLF_L, "CliffLayer_Sand_NMO.tif"),        1.50),
     "Joint":        (os.path.join(MOS_L, "MosqueV5Layer_Joint_BCR.tif"),    os.path.join(MOS_L, "MosqueV5Layer_Joint_NMO.tif"),    1.10),
     "Trim":         (os.path.join(MOS_L, "MosqueV5Layer_Trim_BCR.tif"),     os.path.join(MOS_L, "MosqueV5Layer_Trim_NMO.tif"),     1.00),
-    "Marble":       (os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif"),     os.path.join(MOS_L, "MosqueLayer_Marble_NMO.tif"),     1.20),
+    "Marble":       (os.path.join(MOS_L, "MosqueLayer_Marble_BCR.tif"),     os.path.join(MOS_L, "MosqueV5Layer_Joint_NMO.tif"),     1.20),
     "Concrete":     (os.path.join(MOS_L, "MosqueV5Layer_Concrete_BCR.tif"), os.path.join(MOS_L, "MosqueV5Layer_Concrete_NMO.tif"), 1.60),
-    "ConcreteDark": (os.path.join(MOS_L, "MosqueV5Layer_ConcreteDark_BCR.tif"), os.path.join(MOS_L, "MosqueV5Layer_ConcreteDark_NMO.tif"), 1.50),
+    "ConcreteDark": (os.path.join(MOS_L, "MosqueV5Layer_ConcreteDark_BCR.tif"), os.path.join(MOS_L, "MosqueV5Layer_Concrete_NMO.tif"), 1.50),
 }
 
 MULTI_RECIPES = {

@@ -209,6 +209,16 @@ BROKEN_LAYERS = ("Broken", None, "Stone", "Straw")
 PLASTER_LAYERS = ("Plaster", "Mud", "Stone", None)     # new render; the earth only shows where it is worn through
 
 
+# 2026-12-27: colours of the new ground. The coarse earth stays (it hides the facets of the model). The net of dark crack lines
+# (Plates, every 1 m) gave way to the even clay of the houses, with cracks as relief in patches (4 m, no repeat one can see).
+# layer: (colour file, relief file, metres or None = as exported, colour factor, strength of the relief)
+HOUSE = "Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_"
+LOOK = {"Mud": (None, None, None, (0.869, 0.902, 1.0), 0.6),
+        "Plates": (HOUSE + "ClayEven", HOUSE + "ClayCracked", 4.0, (0.879, 0.855, 0.834), 1.6),
+        "Broken": (None, None, None, (0.884, 0.914, 1.0), 0.6),
+        "Stone": (None, None, None, (1.0, 0.958, 0.969), 1.0),
+        "Straw": (None, None, None, (0.845, 0.811, 1.0), 1.0)}
+
 CRACK_STRENGTH = 0.6   # DetNormal_1/2: strength of the cracked-clay relief of the Mud and Plates layers (2026-12-15: toned down)
 
 
@@ -233,12 +243,16 @@ def emat(key, layers):
                else ref(f"{REL}/_Layers/DirtWallLayer_{layer}_NMO.edds"))
         if i > 1:
             lines.append(" Enabled_%d 1" % i)
-        tiling = number(model["atlas_m"] / export["tile_m"][layer])
-        lines += [" Color_%d 1 1 1 1" % i]
-        if i <= 2:
-            lines.append(" DetNormal_%d %s" % (i, number(CRACK_STRENGTH)))
+        bcr = ref(f"{REL}/_Layers/DirtWallLayer_{layer}_BCR.edds")
+        look = LOOK.get(layer, (None, None, None, (1, 1, 1), CRACK_STRENGTH if i <= 2 else 1.0))
+        if look[0]:
+            bcr, nmo = existing(look[0] + "_BCR.edds"), existing(look[1] + "_NMO.edds")
+        tiling = number(model["atlas_m"] / (look[2] or export["tile_m"][layer]))
+        lines += [" Color_%d %s 1" % (i, " ".join(number(c) for c in look[3]))]
+        if look[4] != 1:
+            lines.append(" DetNormal_%d %s" % (i, number(look[4])))
         lines += [
-                  ' BCR_%d "%s"' % (i, ref(f"{REL}/_Layers/DirtWallLayer_{layer}_BCR.edds")),
+                  ' BCR_%d "%s"' % (i, bcr),
                   ' NMO_%d "%s"' % (i, nmo),
                   " UVTransform_%d MatUVTransform {" % i, "  TilingU " + tiling, "  TilingV " + tiling, " }"]
     return "\n".join(lines + ["}"])

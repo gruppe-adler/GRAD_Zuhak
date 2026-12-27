@@ -13,7 +13,7 @@ MatPBRMulti {
  GlobalNMOMap "{690B6BB2F865AF0A}Assets/Structures/TerrainCoreHouses/Data/TCH_BigMinaret_NMO.edds"
  GlobalLayerGlobalAO 0.7
  MudOpacity 0.9
- MudColor 0.693 0.707 0.689 1
+ MudColor 0.692 0.707 0.707 1
  MudRoughness 1
  MudMetalness 0
  MudDetNormal 1.2
@@ -29,9 +29,9 @@ MatPBRMulti {
  }
  DirtOpacity 0.22
  DirtLayerSharpness 1
- DirtColor 0.929 0.973 1 1
+ DirtColor 0.311 0.242 0.181 1
  DirtRoughness 1
- DirtBCRMap "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
+ DirtBCRMap "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  DirtUVTransform MatUVTransform "{4A2BE8DFD8099954}" {
   TilingU 0.993
@@ -95,7 +95,7 @@ MatPBRMulti {
  Roughness_2 0.38
  Metalness_2 0
  AO_2 1
- Color_1 0.797 0.746 0.622 1
+ Color_1 0.807 0.738 0.669 1
  BCR_1 "{616C60878377F4C5}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Joint_BCR.edds"
  NMO_1 "{0353BAA5380E9B7B}Assets/_SharedData/Plaster/ST_Plaster_Brizolit_01_NMO.edds"
  UVTransform_1 MatUVTransform "{0D2E1C04B3AAF228}" {
