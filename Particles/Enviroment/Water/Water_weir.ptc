@@ -191,7 +191,9 @@ EffectDef {
    MaxNum 20
    BirthRate 1.5
    BirthRateRND 0.5
+   Offset 0 0.02 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 0
    Material "{BD3CDEF641B331A6}Particles/_Materials/Fluid/Water_Foam_Anim.emat"
@@ -235,7 +237,9 @@ EffectDef {
    ConeAngle 360 0 0
    MaxNum 20
    BirthRate 1
+   Offset 0 0.02 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 1
    LodMax 1
    Material "{BD3CDEF641B331A6}Particles/_Materials/Fluid/Water_Foam_Anim.emat"
@@ -275,12 +279,14 @@ EffectDef {
   }
   EmitterDef Foam_Anim_02 {
    ShapeType Ellipse
-   ShapeSize 2 2 0.2
+   ShapeSize 2 2 0
    ConeAngle 360 0 0
    MaxNum 20
    BirthRate 1.75
    BirthRateRND 0.5
+   Offset 0 0.02 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 0
    Material "{BD3CDEF641B331A6}Particles/_Materials/Fluid/Water_Foam_Anim.emat"
@@ -346,8 +352,9 @@ EffectDef {
    MaxNum 150
    BirthRate 20
    BirthRateRND 10
-   Offset 0 0.1 0
+   Offset 0 0.02 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"

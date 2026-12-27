@@ -410,4 +410,5 @@ def main():
         prep.log(f"  {info}")
 
 
-main()
+if __name__ == "__main__":
+    main()

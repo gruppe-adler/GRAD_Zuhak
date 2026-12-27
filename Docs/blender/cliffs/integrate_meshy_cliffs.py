@@ -184,7 +184,7 @@ for _v, _tris in (("Walk", 180000), ("Crouch", 140000), ("Prone", 110000)):
     if ENTRY_ROOT and os.path.exists(_info):
         SPECS.append(dict(folder=_v, root=ENTRY_ROOT, asset=f"Cliff_Tunnel{_v}", prefab_base=f"Cliff_Tunnel{_v}",
                           kind="wide", target_m=json.load(open(_info))["target_m"], lod0_tris=_tris, utm_tris=16000,
-                          trim_bottom=0.0, pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6,
+                          trim_bottom=0.0, pebble_cfg=None, lod_factors="3 2.5 2 1.8 1.5 1.2 1", amp_scale=0.6, protect=json.load(open(_info)).get("protect"),
                           uv_cfg=dict(min_chart=200, margin=0.0006, normal_smooth=30, max_aniso=2.0, min_split=600)))
 
 # The cliff round the dwelling (2026-12-22): prep_dwelling_cliff.py carves it and writes it to $DWELL_CLIFF_SRC

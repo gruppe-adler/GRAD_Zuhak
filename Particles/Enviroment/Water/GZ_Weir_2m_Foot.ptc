@@ -186,25 +186,26 @@ EffectDef {
   EmitterDef foam_L {
    ShapeType Box
    ShapeSize 0.55 0.25 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 19
    BirthRate 3.6
    BirthRateRND 1.08
    Offset -0.5 0.03 0.3
    Angles 90 172 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.34
-   SizeRND 0.204
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   SizeMultiplier 0.24
+   SizeRND 0.144
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.4
@@ -233,25 +234,26 @@ EffectDef {
   EmitterDef foam_R {
    ShapeType Box
    ShapeSize 0.55 0.25 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 19
    BirthRate 3.6
    BirthRateRND 1.08
    Offset 0.5 0.03 0.3
    Angles 90 188 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.34
-   SizeRND 0.204
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   SizeMultiplier 0.24
+   SizeRND 0.144
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.4
@@ -280,17 +282,18 @@ EffectDef {
   EmitterDef foam_tail {
    ShapeType Box
    ShapeSize 0.9 0.5 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 17
    BirthRate 2.4
    BirthRateRND 0.72
    Offset 0 0.025 1.1
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.5
-   SizeRND 0.3
+   SizeMultiplier 0.35
+   SizeRND 0.21
    ScaleX 0.816
    ScaleY 1.225
    RotMultiplier 0

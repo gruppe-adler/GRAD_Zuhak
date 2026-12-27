@@ -3,6 +3,7 @@ MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
  MaskMap "{04FDC350AD6EFD55}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C/Rock_Debris_DesertMonolith_C_MASK.edds"
  GlobalNMOMap "{ECAFE5BAAC1D62DA}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_C/Rock_Debris_DesertMonolith_C_NMO.edds"
+ Color_1 0.80 0.61 0.61 1
  BCR_1 "{CCC786391D0CC456}Prefabs/Rocks/Debris/_Layers/RockLayer_Rock05_BCR.edds"
  NMO_1 "{AC43ABAC3A456CC0}Prefabs/Rocks/Debris/_Layers/RockLayer_Rock05_NMO.edds"
  UVTransform_1 MatUVTransform {
@@ -10,6 +11,7 @@ MatPBRMulti {
   TilingV 0.153
  }
  Enabled_2 1
+ Color_2 0.96 0.64 0.64 1
  BCR_2 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
  NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
  UVTransform_2 MatUVTransform {

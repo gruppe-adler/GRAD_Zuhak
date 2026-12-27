@@ -185,25 +185,26 @@ EffectDef {
   EmitterDef bow_foam {
    ShapeType Box
    ShapeSize 0.6 0.08 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 12
    BirthRate 4
    BirthRateRND 1.2
    Offset 0 0.03 -0.55
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
    SizeMultiplier 0.2
    SizeRND 0.12
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.08
@@ -232,25 +233,26 @@ EffectDef {
   EmitterDef wake_L {
    ShapeType Box
    ShapeSize 0.12 0.25 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 22
    BirthRate 4.2
    BirthRateRND 1.26
    Offset -0.5 0.03 0.2
    Angles 90 167 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
    SizeMultiplier 0.24
    SizeRND 0.144
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.55
@@ -279,25 +281,26 @@ EffectDef {
   EmitterDef wake_R {
    ShapeType Box
    ShapeSize 0.12 0.25 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 22
    BirthRate 4.2
    BirthRateRND 1.26
    Offset 0.5 0.03 0.2
    Angles 90 193 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
    SizeMultiplier 0.24
    SizeRND 0.144
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.55
@@ -326,25 +329,26 @@ EffectDef {
   EmitterDef wake_mid {
    ShapeType Box
    ShapeSize 0.4 0.2 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 11
    BirthRate 2.2
    BirthRateRND 0.66
    Offset 0 0.025 0.7
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
    SizeMultiplier 0.26
    SizeRND 0.156
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.4
@@ -373,17 +377,18 @@ EffectDef {
   EmitterDef wake_tail {
    ShapeType Box
    ShapeSize 0.8 0.4 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 13
    BirthRate 1.6
    BirthRateRND 0.48
    Offset 0 0.025 1.7
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.5
-   SizeRND 0.3
+   SizeMultiplier 0.35
+   SizeRND 0.21
    ScaleX 0.791
    ScaleY 1.265
    RotMultiplier 0

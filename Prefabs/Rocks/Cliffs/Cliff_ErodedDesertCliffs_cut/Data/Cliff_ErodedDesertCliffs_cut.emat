@@ -1,18 +1,18 @@
 MatPBRMulti {
  SurfaceProperties "{78A2340C9A594A54}Prefabs/Rocks/_Shared/Rock_Hard.gamemat"
- MaskMap "{A95AE3602F9A0D07}Prefabs/Rocks/Cliffs/Cliff_ErodedDesertCliffs_cut/Cliff_ErodedDesertCliffs_cut_MASK.edds"
+ MaskMap "{AC8B5D8197ED202F}Prefabs/Rocks/Cliffs/Cliff_ErodedDesertCliffs_cut/Cliff_ErodedDesertCliffs_cut_MASK_Red.edds"
  GlobalNMOMap "{0E5C3E41A6D750C1}Prefabs/Rocks/Cliffs/Cliff_ErodedDesertCliffs_cut/Cliff_ErodedDesertCliffs_cut_NMO.edds"
  GlobalLayerGlobalAO 0.6
- Color_1 0.72 0.58 0.60 1
+ Color_1 0.80 0.61 0.61 1
  BCR_1 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
  NMO_1 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
- DetNormal_1 0.5
+ DetNormal_1 0.8
  UVTransform_1 MatUVTransform {
-  TilingU 14.0
-  TilingV 14.0
+  TilingU 17.6
+  TilingV 17.6
  }
  Enabled_2 1
- Color_2 0.90 0.80 0.70 1
+ Color_2 0.96 0.64 0.64 1
  BCR_2 "{400909965D675648}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_BCR.edds"
  NMO_2 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
  DetNormal_2 1.15
@@ -23,18 +23,18 @@ MatPBRMulti {
   TilingV 15.7
  }
  Enabled_3 1
- Color_3 0.38 0.30 0.31 1
- BCR_3 "{6278EAA54D460434}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_BCR.edds"
- NMO_3 "{5AA05137943156AA}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_NMO.edds"
- DetNormal_3 1.25
+ Color_3 0.66 0.45 0.58 1
+ BCR_3 "{49532B080CE6C6FD}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_BCR.edds"
+ NMO_3 "{EBE739B7BC72B910}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_CliffBlocks_NMO.edds"
+ DetNormal_3 0.9
  MaskSharpness_3 0.75
  Mask_3 "{47E8C0172511A55C}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Scree_DETAIL_MASK.edds"
  UVTransform_3 MatUVTransform {
-  TilingU 26.7
-  TilingV 26.7
+  TilingU 21.5
+  TilingV 21.5
  }
  Enabled_4 1
- Color_4 0.86 0.82 0.76 1
+ Color_4 0.80 0.58 0.52 1
  BCR_4 "{0A95F13AD8712A95}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_BCR.edds"
  NMO_4 "{324D4AA80106780B}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandstonePale_NMO.edds"
  DetNormal_4 1.15

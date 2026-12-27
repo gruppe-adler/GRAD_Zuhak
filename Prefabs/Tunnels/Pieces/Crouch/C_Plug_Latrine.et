@@ -1,0 +1,50 @@
+Building {
+ ID "351A18A8737843A6"
+ UndergroundStructure 1
+ components {
+  MeshObject "{94E06569D9AEAD03}" {
+   Object "{0FA2CD8A22575820}Assets/Tunnels/TT/TT_C_Plug_Latrine.xob"
+  }
+  RigidBody "{AAD674B8F0DF53E1}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{08105040EBD91519}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "0A75C0D220FF5ADF"
+   coords 0.111 0.604 1.451
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "59806F8B0DB219DC"
+     Box BoundingVolume "{51673E186F02600B}" {
+      Size 3.354 3.306 3.903
+     }
+    }
+   }
+  }
+  GenericEntity : "{FDAAEDF831FEC596}Prefabs/Tunnels/Rooms/Props/Room_LatrinePit.et" {
+   ID "2C1D148D80750EE8"
+   components {
+    Hierarchy "{B1156AD4804BE48A}" {
+    }
+   }
+   coords 0 0 1.58
+   angles 0 0 0
+  }
+  GenericEntity : "{43130F8A5334E1B2}Prefabs/Tunnels/Rooms/Props/Room_PitCover.et" {
+   ID "959AE360A34B2922"
+   components {
+    Hierarchy "{36FAE6D2B42FC0D4}" {
+    }
+   }
+   coords 0 0 1.58
+   angles 0 6 0
+  }
+ }
+}

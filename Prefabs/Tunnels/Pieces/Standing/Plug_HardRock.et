@@ -1,0 +1,112 @@
+Building {
+ ID "3B6F4B44FC8158B0"
+ UndergroundStructure 1
+ components {
+  MeshObject "{29EC71022E601B99}" {
+   Object "{FB6086BC8B07C78F}Assets/Tunnels/TT/TT_Plug_HardRock.xob"
+  }
+  RigidBody "{C1F7BE8711862F13}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{EDE5519EDEA7EE05}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "0EC9087CAF74FF1A"
+   coords 0 1.084 1.249
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "59806F8B0DB219DC"
+     Box BoundingVolume "{51673E186F02600B}" {
+      Size 2.8 3.369 3.499
+     }
+    }
+   }
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "29E31375912AC69C"
+   components {
+    Hierarchy "{70AFD6894CB02C02}" {
+    }
+   }
+   coords 0.06 -0.021 1.552
+   angles -8.8 252.3 -10.6
+   scale 0.59
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "07370F3F6511B36D"
+   components {
+    Hierarchy "{C4FB15C955E17D28}" {
+    }
+   }
+   coords 0.546 0.105 2.027
+   angles -6.8 294.4 -4.8
+   scale 0.64
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "6844A2F591E5B9BA"
+   components {
+    Hierarchy "{4B653437063E3644}" {
+    }
+   }
+   coords 0.521 0.124 1.71
+   angles 0.4 138.2 -9
+   scale 0.75
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "C89E06E323E3DE5B"
+   components {
+    Hierarchy "{0D1ABB9C650C3361}" {
+    }
+   }
+   coords -0.118 -0.02 1.572
+   angles -6.1 48.6 9.7
+   scale 0.64
+  }
+  GenericEntity : "{F37C32578236F7E4}Prefabs/Rocks/Debris/Rock_Debris_WeatheredStoneChunk_Sandstone.et" {
+   ID "A8165735974AE397"
+   components {
+    Hierarchy "{9D82ACBDAE26B176}" {
+    }
+   }
+   coords -0.016 -0.045 1.405
+   angles 6.4 225.5 -1.1
+   scale 1.83
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "E03BD24D25B5D92D"
+   components {
+    Hierarchy "{80639E19778950F8}" {
+    }
+   }
+   coords -0.111 -0.015 1.782
+   angles 10.4 166.6 -11.1
+   scale 0.58
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "EFF87318A674F958"
+   components {
+    Hierarchy "{5D54AE83CF44B049}" {
+    }
+   }
+   coords -0.075 -0.031 1.916
+   angles -8.9 354.4 5.5
+   scale 0.58
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "D6D7489E7BF5C2DC"
+   components {
+    Hierarchy "{AE2CACE85EC5A39C}" {
+    }
+   }
+   coords 0.63 0.153 1.492
+   angles -4.9 272.7 -5.6
+   scale 0.59
+  }
+ }
+}

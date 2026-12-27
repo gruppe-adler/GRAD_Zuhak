@@ -55,14 +55,20 @@ each variant from the candidate list `SIZES`, and requires the view straight out
 If a cliff loses a material slot between two builds, delete its old `.fbx` and `.xob` before the assets step (keep the
 `.meta`), or Workbench opens a modal dialog.
 
-## To do (user, 2026-12-22): improve the entry tunnels
+## Dug passage (2026-12-26/27, all three sizes)
 
-Seen in game (crawl entry, screenshot 2026-12-22): the mouth reads as nested frames, not as one dug passage: a big flat
-trapezoid funnel cut into the cliff, a step, a rounded-rect ring, then the kit's tunnel ring with a pale lip. The funnel's
-side walls are large flat planes with stretched, blurry texture and straight creases at the corners; the floor is a smooth
-ramp with stretched streaks; the cut is symmetric.
+The first 2 m are the cliff's own rock: one carve that narrows and bends, with uneven walls. The tunnel mesh starts 2.05 m in (`START`), wider than the
+opening (`RIM_OUT`), behind a rock rim that runs in and out by up to 0.38 m (`LIP`), so no straight edge or flat dark ceiling shows. This replaces the
+clean carve that `prep_entry_cliffs.py` makes; that script still chooses ridge, size and mouth (`<Size>.json`).
 
-Direction (as for the dwelling cliff, `Docs/blender/cliffs/prep_dwelling_cliff.py`): one continuous carve whose cross
-section narrows gradually into the kit ring; rounded and irregular (relief after the remesh, then smoothing); the kit ring
-hidden behind a rock rim (cliff opening slightly smaller than the ring); a protected zone round the mouth in the importer;
-the cliff's own UV and bake. Check with rays from outside that no shell or lining shows. Not started.
+    blender -b --factory-startup --python-exit-code 1 -P Docs/blender/cliffs/prep_entry_cliff_dug.py -- ... --size Walk|Crouch|Prone
+    integrate_meshy_cliffs.py, tunnelkit_build_cliff_entry.py and tt_lods.py as above
+
+Checks before installing:
+
+- `check_entry_cliff.py`: free height and width, back faces, gaps. "gap" counts rays that leave through the tunnel's far end; about 1 % is normal.
+- `check_cliff_faults.py`: holes must be 1 (the passage), and few black faces.
+- `check_see_through.py`: small channels through the rock. `plug_see_through.py` closes them without a new bake.
+- `preview_entry_cliff.py` (Blender 5.2, `CLIFF_STAGE_DIR` set, or the mask does not match): views near, mouth, crawl, wall.
+
+Free size in the rock part: walk 1.45 x 2.26 m, crouch 1.37 x 1.69 m, crawl 1.31 x 1.03 m at the narrowest place.

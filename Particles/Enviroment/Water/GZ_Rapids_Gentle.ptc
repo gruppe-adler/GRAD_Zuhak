@@ -4,25 +4,26 @@ EffectDef {
   EmitterDef foam_a {
    ShapeType Box
    ShapeSize 0.5 0.4 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 11
    BirthRate 1.9
    BirthRateRND 0.57
    Offset -0.4 0.03 -0.9
    Angles 90 175 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.38
-   SizeRND 0.228
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   SizeMultiplier 0.27
+   SizeRND 0.162
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.4
@@ -51,25 +52,26 @@ EffectDef {
   EmitterDef foam_b {
    ShapeType Box
    ShapeSize 0.5 0.4 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 11
    BirthRate 1.9
    BirthRateRND 0.57
    Offset 0.4 0.03 -0.1
    Angles 90 186 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.38
-   SizeRND 0.228
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   SizeMultiplier 0.27
+   SizeRND 0.162
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.45
@@ -98,17 +100,18 @@ EffectDef {
   EmitterDef foam_c {
    ShapeType Box
    ShapeSize 0.6 0.5 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 11
    BirthRate 1.5
    BirthRateRND 0.45
    Offset -0.15 0.025 0.8
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.45
-   SizeRND 0.27
+   SizeMultiplier 0.32
+   SizeRND 0.192
    ScaleX 0.816
    ScaleY 1.225
    RotMultiplier 0
@@ -168,7 +171,7 @@ EffectDef {
    VelAngle 0
    RandomAngle 0
    FlipU Random
-   Velocity 0.45
+   Velocity 0
    VelocityRND 0.18
    AirResistance 0
    AirResistanceRND 0
@@ -213,7 +216,7 @@ EffectDef {
    VelAngle 0
    RandomAngle 0
    FlipU Random
-   Velocity 0.45
+   Velocity 0.1
    VelocityRND 0.18
    AirResistance 0
    AirResistanceRND 0

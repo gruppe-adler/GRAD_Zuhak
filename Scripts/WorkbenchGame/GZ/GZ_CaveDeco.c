@@ -301,6 +301,58 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! How often the line from -> to passes a surface of the piece. Both ways, because a trace may or may not report the back of a surface
+	protected int Crossings(vector from, vector to)
+	{
+		array<float> at = {};
+		vector dir = to - from;
+		float length = dir.Length();
+		dir = dir * (1 / length);
+		vector hit, n;
+		for (int way = 0; way < 2; way++)
+		{
+			float gone = 0;
+			for (int i = 0; i < 24 && gone < length; i++)
+			{
+				bool found;
+				if (way == 0)
+					found = Trace(from + dir * gone, to, hit, n);
+				else
+					found = Trace(to - dir * gone, from, hit, n);
+
+				if (!found)
+					break;
+
+				float d = vector.Distance(from, hit);
+				bool known = false;
+				foreach (float o : at)
+					known = known || Math.AbsFloat(o - d) < 0.02;
+
+				if (!known)
+					at.Insert(d);
+
+				if (way == 0)
+					gone = d + 0.01;
+				else
+					gone = length - d + 0.01;
+			}
+		}
+
+		return at.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Is this point in the rock and not in the air of the cave? The rooms are thick shells: in the rock too there is a surface below and
+	//! one above, but the way out of the rock passes an odd number of surfaces. Three directions vote, so that a small gap does not decide
+	protected bool InRock(vector p)
+	{
+		int votes = Crossings(p, p + Vector(0, 80, 0)) % 2;
+		votes += Crossings(p, p + Vector(26, 75, 8)) % 2;
+		votes += Crossings(p, p + Vector(-15, 75, 25)) % 2;
+		return votes >= 2;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A point inside the piece has floor below, ceiling above and walls around it
 	protected GZ_CaveDecoHit Probe(vector p)
 	{
@@ -327,7 +379,7 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 			nearest = Math.Min(nearest, vector.Distance(mid, hit));
 		}
 
-		if (walls < 5)
+		if (walls < 5 || InRock(mid))
 			return null;
 
 		GZ_CaveDecoHit result = new GZ_CaveDecoHit();
@@ -697,7 +749,7 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 			float d = radius * 0.6 + m_Rand.RandFloatXY(0.1, 1.3);
 			vector from = centre + Vector(Math.Cos(a0) * d, 0.7, Math.Sin(a0) * d);
 			vector hit, n;
-			if (!Trace(from, from - Vector(0, 1.5, 0), hit, n) || n[1] < 0.7)
+			if (!Trace(from, from - Vector(0, 1.5, 0), hit, n) || n[1] < 0.7 || InRock(from))
 				continue;
 
 			float scale = m_Rand.RandFloatXY(0.2, 0.65);

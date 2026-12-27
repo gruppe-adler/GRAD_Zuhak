@@ -25,6 +25,10 @@ DEEP = 4.0          # from here on the passage uses a second earth slot, assigne
 # of the shell) shows at the mouth
 MOUTH_DROP = 0.09
 DROP_RUN = 0.45
+# since 2026-12-26 (cliffs/prep_entry_cliff_dug.py) the first 2 m are the cliff's own rock, the mesh starts behind its rim
+START = {'S': 2.05, 'C': 2.05, 'P': 2.05}
+CURRENT = {'start': 0.0}
+RIM_OUT = 0.20      # the mesh's front is this much wider than the ring: its rock rim is uneven (up to 0.17 m over the ring)
 _finish = kit['finish']
 
 
@@ -40,7 +44,7 @@ def finish_deep(piece, *args, **kwargs):
         if f.material_index == earth and f.center.y > DEEP:
             f.material_index = len(me.materials) - 1
         # the cut end of the shell at the mouth: terrain material glows pale inside the cliff, use the mouth's rock
-        elif f.material_index == ground and f.center.y < 0.02 and f.normal.y < -0.9:
+        elif f.material_index == ground and f.center.y < CURRENT['start'] + 0.02 and f.normal.y < -0.9:
             f.material_index = earth
             for k in f.loop_indices:
                 colour.data[k].color = (*kit['EARTH_COL'][:3], kit['EARTH_COL'][3])
@@ -81,23 +85,29 @@ def build(fam):
     """The mouth has exactly the joint ring (small: easy to hide), the passage behind it is a little wider"""
     mk, smooth, c = kit['mk_profile'], kit['smooth'], kit['CLASSES'][fam]
     p = kit['Piece'](NAME[fam], fam)
+    start = CURRENT['start'] = START[fam]
     samples = path(fam)
     total = samples[-1][0].y
+    if start:
+        first = Vector((0, start, floor_z(start, *RAMP[fam])))
+        samples = [(first, Vector((0, 1, 0)))] + [q for q in samples if q[0].y > start + 0.1]
     inners = []
     for pos, _ in samples:
-        e = min(pos.y, total - pos.y)
+        y = pos.y - start
+        e = min(y, total - pos.y)
         k = smooth(min(max((e - 0.5) / 1.0, 0.0), 1.0))
         H = c['H']
         if fam == 'S':                                  # the walk height rule: 2.32 within 0.5 m of the joint
-            H += smooth(min(max((total - pos.y) / 0.5, 0.0), 1.0)) * smooth(min(max(pos.y / 0.5, 0.0), 1.0)) * 0.12
-        wide = MOUTH_OUT * smooth(min(max((1.5 - pos.y) / 0.6, 0.0), 1.0))         # full up to 0.9 m, gone at 1.5 m
-        drop = MOUTH_DROP * (1.0 - smooth(min(max(pos.y / DROP_RUN, 0.0), 1.0)))
+            H += smooth(min(max((total - pos.y) / 0.5, 0.0), 1.0)) * smooth(min(max(y / 0.5, 0.0), 1.0)) * 0.12
+        # behind a rock rim it narrows gradually over 2.4 m (a short step looks like a door frame); without one: full up to 0.9 m, gone at 1.5 m
+        wide = RIM_OUT * smooth(min(max((2.6 - y) / 2.4, 0.0), 1.0)) if start else MOUTH_OUT * smooth(min(max((1.5 - y) / 0.6, 0.0), 1.0))
+        drop = MOUTH_DROP * (1.0 - smooth(min(max(y / DROP_RUN, 0.0), 1.0)))
         pos.z -= drop                                                              # the floor only: the crown stays
         inners.append(mk(c['hw'] + max(0.10 * k, wide), H + wide + drop, c['r']))
     outers = [kit['offset'](q, kit['SHELL']) for q in inners]
     # tunnel UVs, the joint at texture 0
     kit['sweep'](p.bm, samples, inners, outers, mat=kit['MAT_EARTH'], us=[pos.y - total for pos, _ in samples])
-    p.fades.append((Vector((0, 0, 0)), Vector((0, -1, 0))))
+    p.fades.append((samples[0][0].copy() if start else Vector((0, 0, 0)), Vector((0, -1, 0))))
     p.socket(samples[-1][0], samples[-1][1])
     return p
 
@@ -114,7 +124,7 @@ def check(fam):
     tree = BVHTree.FromBMesh(bm)
     c = kit['CLASSES'][fam]
     low_h, low_w = 99.0, 99.0
-    for pos, _ in path(fam, step=0.1)[2:-2]:
+    for pos, _ in [q for q in path(fam, step=0.1)[2:-2] if q[0].y > START[fam] + 0.15]:
         for dx in (-0.25, 0.0, 0.25):
             start = pos + Vector((dx, 0, c['H'] * 0.45))
             up, down = tree.ray_cast(start, Vector((0, 0, 1)))[3], tree.ray_cast(start, Vector((0, 0, -1)))[3]

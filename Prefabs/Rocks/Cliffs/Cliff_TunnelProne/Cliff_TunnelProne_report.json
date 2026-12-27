@@ -1,36 +1,36 @@
 {
   "asset": "Cliff_TunnelProne",
-  "size_m": 20.01397705078125,
+  "size_m": 20.01376724243164,
   "uv": {
-    "surface_m2": 668.0,
-    "coverage": 0.615,
-    "m_per_uv_unit": 32.96,
-    "mask4096_px_per_m": 124.3,
+    "surface_m2": 663.1,
+    "coverage": 0.458,
+    "m_per_uv_unit": 38.07,
+    "mask4096_px_per_m": 107.6,
     "anisotropy_area_pct": {
       "1": 1.0,
       "5": 1.0,
       "50": 1.02,
-      "95": 1.16,
-      "99": 1.37
+      "95": 1.15,
+      "99": 1.36
     },
     "texel_scale_vs_median_area_pct": {
-      "1": 0.5,
-      "5": 0.74,
-      "50": 1.01,
-      "95": 1.23,
-      "99": 1.45
+      "1": 0.39,
+      "5": 0.62,
+      "50": 0.88,
+      "95": 1.07,
+      "99": 1.26
     },
-    "charts": 34,
-    "islands": 489,
+    "charts": 32,
+    "islands": 260,
     "split_rounds": [
-      35,
-      48,
-      64,
-      63,
-      45,
-      34
+      20,
+      31,
+      34,
+      33,
+      32,
+      17
     ],
-    "seam_edge_share": 0.0572
+    "seam_edge_share": 0.0503
   },
   "textures": {
     "MASK": {
@@ -44,17 +44,17 @@
   },
   "mask_mean_rgb": [
     0.071,
-    0.027,
-    0.078
+    0.028,
+    0.079
   ],
   "dimensions_m": [
-    20.02,
+    20.03,
     12.31,
     7.98
   ],
-  "surface_m2": 668.0,
-  "m_per_uv_unit": 32.96,
-  "mask_px_per_m": 124.3,
+  "surface_m2": 663.1,
+  "m_per_uv_unit": 38.07,
+  "mask_px_per_m": 107.6,
   "global_nmo": true,
   "has_terrain_slot": true,
   "emat": [
@@ -62,8 +62,8 @@
       "slot": 1,
       "layer": "CliffLayer_CliffBlocks",
       "repeat_m": 1.5,
-      "TilingU": 5.2,
-      "TilingV": 5.2,
+      "TilingU": 6.0,
+      "TilingV": 6.0,
       "Rotation": 0,
       "texel_px_per_m_4k": 2730.7
     },
@@ -71,8 +71,8 @@
       "slot": 2,
       "layer": "CliffLayer_Sand",
       "repeat_m": 2.5,
-      "TilingU": 6.3,
-      "TilingV": 6.3,
+      "TilingU": 7.3,
+      "TilingV": 7.3,
       "Rotation": 0,
       "texel_px_per_m_4k": 1638.4
     },
@@ -80,8 +80,8 @@
       "slot": 3,
       "layer": "CliffLayer_Scree",
       "repeat_m": 2.8,
-      "TilingU": 11.8,
-      "TilingV": 11.8,
+      "TilingU": 13.6,
+      "TilingV": 13.6,
       "Rotation": 0,
       "texel_px_per_m_4k": 1462.9
     },
@@ -89,17 +89,17 @@
       "slot": 4,
       "layer": "CliffLayer_SandstonePale",
       "repeat_m": 3.5,
-      "TilingU": 8.6,
-      "TilingV": 8.6,
+      "TilingU": 9.9,
+      "TilingV": 9.9,
       "Rotation": 90,
       "texel_px_per_m_4k": 1170.3
     }
   ],
   "emat_default_tilings": [
-    22.0,
-    13.2,
-    11.8,
-    9.4
+    25.4,
+    15.2,
+    13.6,
+    10.9
   ],
   "emat_tone_factors": [
     0.238,
@@ -114,59 +114,59 @@
   },
   "slot_tris_per_lod": {
     "Cliff_TunnelProne_LOD0": {
-      "Cliff_TunnelProne": 51389,
-      "Cliff_TunnelProne_terrain": 7221,
-      "Cliff_TunnelProne_p2": 51388
+      "Cliff_TunnelProne": 51478,
+      "Cliff_TunnelProne_terrain": 7045,
+      "Cliff_TunnelProne_p2": 51477
     },
     "Cliff_TunnelProne_LOD1": {
-      "Cliff_TunnelProne": 51455,
-      "Cliff_TunnelProne_terrain": 3543
+      "Cliff_TunnelProne": 51559,
+      "Cliff_TunnelProne_terrain": 3441
     },
     "Cliff_TunnelProne_LOD2": {
-      "Cliff_TunnelProne": 25741,
-      "Cliff_TunnelProne_terrain": 1757
+      "Cliff_TunnelProne": 25835,
+      "Cliff_TunnelProne_terrain": 1665
     },
     "Cliff_TunnelProne_LOD3": {
-      "Cliff_TunnelProne": 12895,
-      "Cliff_TunnelProne_terrain": 853
+      "Cliff_TunnelProne": 12969,
+      "Cliff_TunnelProne_terrain": 781
     },
     "Cliff_TunnelProne_LOD4": {
-      "Cliff_TunnelProne": 6484,
-      "Cliff_TunnelProne_terrain": 390
+      "Cliff_TunnelProne": 6524,
+      "Cliff_TunnelProne_terrain": 350
     },
     "Cliff_TunnelProne_LOD5": {
-      "Cliff_TunnelProne": 3272,
-      "Cliff_TunnelProne_terrain": 164
+      "Cliff_TunnelProne": 3283,
+      "Cliff_TunnelProne_terrain": 153
     },
     "Cliff_TunnelProne_LOD6": {
-      "Cliff_TunnelProne": 1640,
-      "Cliff_TunnelProne_terrain": 78
+      "Cliff_TunnelProne": 1641,
+      "Cliff_TunnelProne_terrain": 77
     }
   },
   "lods": {
     "Cliff_TunnelProne_LOD0": {
-      "tris": 109998,
+      "tris": 110000,
       "material": "Cliff_TunnelProne",
       "uv_sets": [
         "UVMap"
       ]
     },
     "Cliff_TunnelProne_LOD1": {
-      "tris": 54998,
+      "tris": 55000,
       "material": "Cliff_TunnelProne",
       "uv_sets": [
         "UVMap"
       ]
     },
     "Cliff_TunnelProne_LOD2": {
-      "tris": 27498,
+      "tris": 27500,
       "material": "Cliff_TunnelProne",
       "uv_sets": [
         "UVMap"
       ]
     },
     "Cliff_TunnelProne_LOD3": {
-      "tris": 13748,
+      "tris": 13750,
       "material": "Cliff_TunnelProne",
       "uv_sets": [
         "UVMap"
@@ -197,7 +197,7 @@
   "collider": {
     "name": "UTM_Cliff_TunnelProne",
     "path": "decimate",
-    "tris": 16000,
+    "tris": 15998,
     "boundary_edges": 0,
     "duplicate_faces": 0,
     "pieces": 1,
@@ -206,7 +206,7 @@
     "deviation_from_LOD0_m": {
       "mean": 0.006,
       "p95": 0.016,
-      "max": 0.034
+      "max": 0.035
     }
   },
   "occluder_grid": {
@@ -216,8 +216,21 @@
       25,
       16
     ],
-    "inside_voxels": 3953
+    "inside_voxels": 3939
   },
-  "occluders": [],
+  "occluders": [
+    {
+      "name": "OCC_Cliff_TunnelProne_01",
+      "faces": 6,
+      "verts_per_face": [
+        4
+      ],
+      "size_m": [
+        6.0,
+        4.5,
+        1.5
+      ]
+    }
+  ],
   "fbx": "Cliff_TunnelProne.fbx"
 }

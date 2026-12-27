@@ -9,7 +9,9 @@ EffectDef {
    MaxNum 20
    BirthRate 5
    BirthRateRND 0.5
+   Offset 0 0.02 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 2
    Material "{B187125F2BB4CD43}Particles/_Materials/Fluid/Water_Ring_Anim.emat"

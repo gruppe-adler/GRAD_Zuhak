@@ -389,7 +389,7 @@ class GZ_TunnelCatalog
 			kind = GZ_TunnelKind.BEND;
 		else if (name.Contains("Slope"))
 			kind = GZ_TunnelKind.SLOPE;
-		else if (name.Contains("End"))
+		else if (name.Contains("End") || name.Contains("Plug_"))
 			kind = GZ_TunnelKind.CAP;
 		else if (name.Contains("Junction") || name.Contains("Room"))
 			kind = GZ_TunnelKind.ROOM;

@@ -16,6 +16,7 @@ class GZ_TunnelGenSettings
 	bool m_bLargeRooms = true;
 	bool m_bRoomsOnce = true;		// each room at most once per network (junctions may repeat)
 	bool m_bRoomAtDeadEnds = true;	// a corridor that ends gets a room there if one fits, before a plain dead end
+	bool m_bVariedEnds = true;		// a plain dead end shows why the digging stopped (Plug_HardRock, _Collapse, _DigFace) where one fits
 	float m_fThemeSwitch = 0.15;	// weight of a piece of the other theme (dug <-> cave); Brk_ pieces bridge both
 
 	float m_fBranchChance = 0.5;
@@ -77,7 +78,7 @@ class GZ_TunnelGenSettings
 		string s = "";
 		s += "candidates=" + m_iCandidates + ";length=" + m_fTargetLength + ";reach=" + m_fMaxReach + ";";
 		s += "rooms=" + m_iMaxRooms + ";roomSpacing=" + m_fRoomSpacing + ";largeRooms=" + Bs(m_bLargeRooms) + ";";
-		s += "roomsOnce=" + Bs(m_bRoomsOnce) + ";roomEnds=" + Bs(m_bRoomAtDeadEnds) + ";theme=" + m_fThemeSwitch + ";";
+		s += "roomsOnce=" + Bs(m_bRoomsOnce) + ";roomEnds=" + Bs(m_bRoomAtDeadEnds) + ";variedEnds=" + Bs(m_bVariedEnds) + ";theme=" + m_fThemeSwitch + ";";
 		s += "branch=" + m_fBranchChance + ";sideMin=" + m_fSideBranchMin + ";sideMax=" + m_fSideBranchMax + ";";
 		s += "straight=" + m_fStraightWeight + ";longShare=" + m_fLongStraightShare + ";turn=" + m_fTurnWeight + ";uturn=" + m_fUTurnWeight + ";";
 		s += "wiggle=" + m_fWiggleWeight + ";hump=" + m_fHumpWeight + ";water=" + m_fWaterTrapWeight + ";hold=" + m_fHoldBearing + ";";
@@ -139,6 +140,7 @@ class GZ_TunnelGenSettings
 				case "largeRooms": m_bLargeRooms = B(v); break;
 				case "roomsOnce": m_bRoomsOnce = B(v); break;
 				case "roomEnds": m_bRoomAtDeadEnds = B(v); break;
+				case "variedEnds": m_bVariedEnds = B(v); break;
 				case "theme": m_fThemeSwitch = f; break;
 				case "branch": m_fBranchChance = f; break;
 				case "sideMin": m_fSideBranchMin = f; break;
@@ -353,6 +355,7 @@ class GZ_TunnelGrower
 	protected bool m_bDeadEndRoom;		// while a room is being put at a dead end: its other openings are closed off
 	protected ref array<int> m_aEntrancePieces = {};
 	protected int m_aCap[5];		// per opening size (GZ_TunnelSize S, C, P, -, K); the doorframe size D has none
+	protected ref array<int> m_aVariedEnds = {};	// Plug_HardRock, Plug_Collapse, Plug_DigFace of every size
 	protected int m_aDoorway[5];
 	protected int m_aMask[5];
 	protected int m_iDoorCap = -1;
@@ -412,8 +415,11 @@ class GZ_TunnelGrower
 				}
 				case GZ_TunnelKind.CAP:
 				{
-					if (PerSize(piece.m_iSize))
+					// Plug_* (also C_ and P_) and Cave_Plug_* never become the plain cap of their size: that is End / C_End / P_End / K_Well
+					if (PerSize(piece.m_iSize) && !piece.m_sName.Contains("Plug_"))
 						m_aCap[piece.m_iSize] = index;
+					else if (piece.m_sName.Contains("Plug_HardRock") || piece.m_sName.Contains("Plug_Collapse") || piece.m_sName.Contains("Plug_DigFace"))
+						m_aVariedEnds.Insert(index);
 
 					break;
 				}
@@ -2586,6 +2592,51 @@ class GZ_TunnelGrower
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! A dead end that shows why the digging stopped. Which one comes from the place, not from the random numbers, so a
+	//! seed keeps growing the same network. False: none of this size fits, the plain cap goes there
+	protected bool VariedEnd(GZ_TunnelOpen open)
+	{
+		array<int> fitting = {};
+		foreach (int index : m_aVariedEnds)
+		{
+			if (m_Catalog.m_aPieces[index].m_iSize == open.m_iSize && !m_Catalog.m_aPieces[index].m_aSockets.IsEmpty())
+				fitting.Insert(index);
+		}
+
+		if (fitting.IsEmpty())
+			return false;
+
+		int first = Math.AbsInt(Math.Round(open.m_vPos[0] * 7 + open.m_vPos[2] * 13)) % fitting.Count();
+		for (int i = 0; i < fitting.Count(); i++)
+		{
+			int pieceIndex = fitting[(first + i) % fitting.Count()];
+			vector pos;
+			float yaw;
+			GZ_TunnelGrower.Attach(open.m_vPos, open.m_vDir, m_Catalog.m_aPieces[pieceIndex].m_aSockets[0], pos, yaw);
+			GZ_TunnelPlaced placed = MakePlaced(pieceIndex, pos, yaw);
+
+			bool free = !HitsObstacle(placed) && !WorldHit(placed);
+			foreach (int other, GZ_TunnelPlaced there : m_Layout.m_aPlaced)
+			{
+				if (!free)
+					break;
+
+				if (there.m_bSolid && other != open.m_iOwner && other != m_iSkipPlaced && Overlaps(placed, there))
+					free = false;
+			}
+
+			if (!free)
+				continue;
+
+			Add(placed);
+			JointMask(open);
+			return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The end of a corridor: a way out to the surface if one's wanted and the ground fits, otherwise a dead end
 	protected void EndHere(GZ_TunnelOpen open, bool forced)
 	{
@@ -2608,6 +2659,9 @@ class GZ_TunnelGrower
 		m_Layout.m_iCaps++;
 		if (forced)
 			m_Layout.m_iForcedCaps++;
+
+		if (m_Set.m_bVariedEnds && VariedEnd(open))
+			return;
 
 		// Standing: the blocked path. Crouching and prone: their doorway, closed off
 		int capIndex = -1;

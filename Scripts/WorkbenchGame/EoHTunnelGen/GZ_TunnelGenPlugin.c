@@ -81,6 +81,9 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 	[Attribute("1", UIWidgets.CheckBox, "End dead ends in a room where one fits (an unused one), before a plain dead end", category: "Size")]
 	protected bool m_bRoomAtDeadEnds;
 
+	[Attribute("1", UIWidgets.CheckBox, "Plain dead ends show why the digging stopped where one fits: hard rock, a collapse or an abandoned digging face (off: always the flat wall)", category: "Size")]
+	protected bool m_bVariedEnds;
+
 	[Attribute("0.15", UIWidgets.Slider, "How readily a dug tunnel leads straight into a cave piece and the other way round (1 = no preference; low = caves join caves, dug joins dug, and only Brk_ pieces bridge)", "0 1 0.05", category: "Size")]
 	protected float m_fThemeSwitch;
 
@@ -221,6 +224,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		cfg.m_bLargeRooms = m_bLargeRooms;
 		cfg.m_bRoomsOnce = m_bRoomsOnce;
 		cfg.m_bRoomAtDeadEnds = m_bRoomAtDeadEnds;
+		cfg.m_bVariedEnds = m_bVariedEnds;
 		cfg.m_fThemeSwitch = m_fThemeSwitch;
 		cfg.m_fBranchChance = m_fBranchChance;
 		cfg.m_fSideBranchMin = m_fSideBranchMin;
@@ -271,6 +275,7 @@ class GZ_TunnelGenPlugin : WorldEditorPlugin
 		m_bLargeRooms = cfg.m_bLargeRooms;
 		m_bRoomsOnce = cfg.m_bRoomsOnce;
 		m_bRoomAtDeadEnds = cfg.m_bRoomAtDeadEnds;
+		m_bVariedEnds = cfg.m_bVariedEnds;
 		m_fThemeSwitch = cfg.m_fThemeSwitch;
 		m_fBranchChance = cfg.m_fBranchChance;
 		m_fSideBranchMin = cfg.m_fSideBranchMin;

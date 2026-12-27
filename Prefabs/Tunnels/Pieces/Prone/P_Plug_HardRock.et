@@ -1,0 +1,82 @@
+Building {
+ ID "7AC567CB80C5F1EC"
+ UndergroundStructure 1
+ components {
+  MeshObject "{95A73406BFE1F8CF}" {
+   Object "{C547D7527C474485}Assets/Tunnels/TT/TT_P_Plug_HardRock.xob"
+  }
+  RigidBody "{34B0EC21508F853C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  GZ_TunnelExposureComponent "{FE800CB58025BBDD}" {
+   m_bKeepRendered 1
+   m_bExposureControl 0
+  }
+ }
+ {
+  GameEnvironmentProbeEntity : "{352949EEDBDE3131}Prefabs/Tunnels/Probes/TunnelProbe.et" {
+   ID "854DB9FFB47029F4"
+   coords 0 0.432 0.999
+   {
+    ProbeVolume : "{CD5BB05FBEEBAE01}Prefabs/Structures/Core/ProbeVolume_Base.et" {
+     ID "59806F8B0DB219DC"
+     Box BoundingVolume "{51673E186F02600B}" {
+      Size 2.4 2.065 2.999
+     }
+    }
+   }
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "936A2BE8CCD82132"
+   components {
+    Hierarchy "{9B1DDBFAB7A7AEC1}" {
+    }
+   }
+   coords -0.338 -0.018 1.561
+   angles 12.8 283.5 4.1
+   scale 0.58
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "7BABBA62337AB23F"
+   components {
+    Hierarchy "{92D277453DBB3D58}" {
+    }
+   }
+   coords 0.297 -0.01 1.206
+   angles 7.2 154.8 9.5
+   scale 0.59
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "D4618F03928D9E45"
+   components {
+    Hierarchy "{A3D2C092AF7F7B89}" {
+    }
+   }
+   coords 0.225 0.05 1.354
+   angles 8.4 39.4 -3.3
+   scale 0.72
+  }
+  GenericEntity : "{81BE8E6446F2B80E}Prefabs/Rocks/Debris/Rock_Debris_WeatheredSandstoneBoulder_Sandstone.et" {
+   ID "DEAD475C5C7920AC"
+   components {
+    Hierarchy "{C985ACBA4820AB5A}" {
+    }
+   }
+   coords 0.077 -0.026 1.065
+   angles 12.9 324.1 12.4
+   scale 0.94
+  }
+  GenericEntity : "{E4E09FF6D45D0C28}Prefabs/Rocks/Debris/Rock_Debris_DesertSlab_Sandstone.et" {
+   ID "569BE5E6E0D00636"
+   components {
+    Hierarchy "{45F8E8C864C5C571}" {
+    }
+   }
+   coords 0.069 0.092 1.428
+   angles 14 142.1 6.3
+   scale 1.28
+  }
+ }
+}

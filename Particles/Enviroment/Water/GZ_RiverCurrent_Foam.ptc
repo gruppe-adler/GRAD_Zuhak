@@ -4,17 +4,18 @@ EffectDef {
   EmitterDef RiverCurrent_LOD0 {
    ShapeType Box
    ShapeSize 1.6 1 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 18
    BirthRate 2.4
    BirthRateRND 0.72
    Offset 0 0.03 0.6
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.7
-   SizeRND 0.42
+   SizeMultiplier 0.4
+   SizeRND 0.24
    ScaleX 0.845
    ScaleY 1.183
    RotMultiplier 0
@@ -53,25 +54,26 @@ EffectDef {
   EmitterDef RiverCurrent_flecks {
    ShapeType Box
    ShapeSize 2.4 2 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 23
    BirthRate 4
    BirthRateRND 1.2
-   Offset 0 0.035 0
+   Offset 0 0.03 0
    Angles 90 0 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 0.3
-   SizeRND 0.18
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   SizeMultiplier 0.25
+   SizeRND 0.15
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.55
@@ -100,17 +102,18 @@ EffectDef {
   EmitterDef RiverCurrent_LOD1 {
    ShapeType Box
    ShapeSize 1.8 1.4 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 12
    BirthRate 1.4
    BirthRateRND 0.42
    Offset 0 0.03 0.4
    Angles 90 0 0
+   LocalTransform 1
    LodMin 2
    LodMax 2
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
-   SizeMultiplier 1
-   SizeRND 0.6
+   SizeMultiplier 0.7
+   SizeRND 0.42
    ScaleX 0.845
    ScaleY 1.183
    RotMultiplier 0

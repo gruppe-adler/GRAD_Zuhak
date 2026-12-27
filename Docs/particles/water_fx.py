@@ -4,7 +4,11 @@
 Local +Z of the weir and rapids prefabs points DOWNSTREAM, +X across. Origin: weir = the crest edge, foot 0.7 m below (child 'Foot', move it
 to the real water level); rapids = on the water surface; rapids rock = centre of the rock at the water line.
 The older river effects (GZ_RiverCurrent_Foam, GZ_RiverRiffle_*, GZ_CurrentSplash*) are placed in the map with local -Z downstream: flow=-1.
-Emission is 'up' by default; Angles -90 0 0 turns it to +Z (read from the muzzle effects of the game). Flat foam: Angles 90 180 0.
+Emission is 'up' by default; Angles -90 0 0 turns it to +Z (read from the muzzle effects of the game).
+Flat foam: BillboardingType None + Angles 90 <180 + yaw> 0. NEVER give it RandomAngle, RotMultiplier or RotRND: with None the particle angle
+turns the card around its emission direction (vs_particle: X = side*cos + normal*sin, Y = emission direction), so a rotated patch stands up
+out of the water. All 19 emitters of the game that lie on water have no rotation. The turn around the vertical is the yaw in Angles, one per
+emitter and tied to the drift; patches differ by FlipU/FlipV. LocalTransform 1 = moves in the space of the effect, so it can be tilted.
 A box ShapeSize may be a full or a half extent (not documented): the boxes are chosen so that both readings look right.
 
 Read from the engine 2026-12-25 (property texts in the Workbench exe, disassembled ps/vs_particle, vanilla materials):
@@ -108,7 +112,7 @@ EMATS = {
 
 # --- emitters. at = offset, box = ShapeSize, size = half the card, tilt = degrees of the emission from straight up towards +Z
 def foam(at, box, size, rate, drift, alpha, lod=(0, 2), yaw=0, long=1.0, life=3.6, flow=1, mat=None):
-    """flat, on the surface: born small, spreads, breaks up, gone before it dies. yaw = drift turned towards +X. long > 1 = stretched along the flow"""
+    """flat, on the surface: born small, spreads, breaks up, gone before it dies. Small patches: big ones cut into the waves. yaw = drift turned towards +X. long > 1 = stretched along the flow"""
     return dict(mat=mat or FOAM, at=at, box=box, size=size, rnd=size * 0.6, rate=rate, vel=drift, vrnd=drift * 0.5, flat=1, life=life, anim=round(64 / life, 1),
                 grav=0, yaw=yaw, flow=flow, long=long, alpha='0 0 0.2 0.75 0.4 1 0.65 0.65 1 0', grow='0 0.55 0.5 0.95 1 1.3', amul=alpha, lod=lod)
 
@@ -161,23 +165,23 @@ FX = {
     'GZ_Weir_2m_Foot': {
         **{'churn_' + n: splash((x, 0.02, 0.02), (0.62, 0, 0.12), 0.24, 9, 0.7, 15, 20, 0.7, 0.4) for n, x in (('L', L), ('R', R))},
         **{'kick_' + n: strands((x, 0.01, 0.06), (0.62, 0, 0.1), 0.16, 11, 0.7, 12, 15, 0.5, 0.55, lod=(0, 0)) for n, x in (('L', L), ('R', R))},
-        **{'foam_' + n: foam((x, 0.03, 0.3), (0.55, 0.25, 0), 0.34, 3.6, 0.4, 0.5, yaw=y) for n, x, y in (('L', L, -8), ('R', R, 8))},
-        'foam_tail': foam((0, 0.025, 1.1), (0.9, 0.5, 0), 0.5, 2.4, 0.45, 0.35, (0, 1), long=1.5, life=4.5),
+        **{'foam_' + n: foam((x, 0.03, 0.3), (0.55, 0.25, 0), 0.24, 3.6, 0.4, 0.5, yaw=y) for n, x, y in (('L', L, -8), ('R', R, 8))},
+        'foam_tail': foam((0, 0.025, 1.1), (0.9, 0.5, 0), 0.35, 2.4, 0.45, 0.35, (0, 1), long=1.5, life=4.5),
         'drops': drops((0, 0.03, 0.1), (1.5, 0, 0.15), 22, 1.5, 15, 30, 0.45),
         'mist': mist((0, 0.25, 0.2), (1.3, 0, 0.2), 0.5, 1.2, 0.05),
     },
     'GZ_Rapids_Gentle': {
-        'foam_a': foam((-0.4, 0.03, -0.9), (0.5, 0.4, 0), 0.38, 1.9, 0.4, 0.45, yaw=-5),
-        'foam_b': foam((0.4, 0.03, -0.1), (0.5, 0.4, 0), 0.38, 1.9, 0.45, 0.42, yaw=6),
-        'foam_c': foam((-0.15, 0.025, 0.8), (0.6, 0.5, 0), 0.45, 1.5, 0.4, 0.3, (0, 1), long=1.5, life=4.5),
+        'foam_a': foam((-0.4, 0.03, -0.9), (0.5, 0.4, 0), 0.27, 1.9, 0.4, 0.45, yaw=-5),
+        'foam_b': foam((0.4, 0.03, -0.1), (0.5, 0.4, 0), 0.27, 1.9, 0.45, 0.42, yaw=6),
+        'foam_c': foam((-0.15, 0.025, 0.8), (0.6, 0.5, 0), 0.32, 1.5, 0.4, 0.3, (0, 1), long=1.5, life=4.5),
         'lap_a': strands((-0.4, 0.01, -0.7), (0.5, 0, 0.3), 0.07, 5, 0.45, 20, 12, 0.4, 0.45),
         'lap_b': strands((0.45, 0.01, 0.1), (0.5, 0, 0.3), 0.06, 4, 0.45, 20, 12, 0.4, 0.4, lod=(0, 0)),
         'drops': drops((0, 0.02, -0.2), (0.9, 0, 1.0), 4, 0.9, 20, 20, 0.35, 0.008),
     },
     'GZ_Rapids_Rough': {
-        'foam_a': foam((-0.5, 0.035, -1.0), (0.7, 0.5, 0), 0.42, 3.2, 0.7, 0.55, yaw=-6),
-        'foam_b': foam((0.55, 0.035, -0.1), (0.7, 0.5, 0), 0.42, 3.2, 0.7, 0.55, yaw=7),
-        'foam_c': foam((-0.2, 0.03, 1.0), (0.9, 0.6, 0), 0.6, 2.0, 0.65, 0.42, long=1.5, life=4.5),
+        'foam_a': foam((-0.5, 0.03, -1.0), (0.7, 0.5, 0), 0.3, 3.2, 0.7, 0.55, yaw=-6),
+        'foam_b': foam((0.55, 0.03, -0.1), (0.7, 0.5, 0), 0.3, 3.2, 0.7, 0.55, yaw=7),
+        'foam_c': foam((-0.2, 0.03, 1.0), (0.9, 0.6, 0), 0.4, 2.0, 0.65, 0.42, long=1.5, life=4.5),
         'crest_a': splash((-0.5, 0.02, -0.8), (0.55, 0, 0.2), 0.26, 7, 0.8, 20, 20, 0.65, 0.36),
         'crest_b': splash((0.55, 0.02, 0.1), (0.55, 0, 0.2), 0.24, 6, 0.8, 20, 20, 0.65, 0.36),
         'crest_c': splash((-0.2, 0.02, 1.0), (0.6, 0, 0.2), 0.18, 4, 0.7, 20, 20, 0.6, 0.3, lod=(0, 0)),
@@ -195,19 +199,19 @@ FX = {
         'wake_L': foam((-0.5, 0.03, 0.2), (0.12, 0.25, 0), 0.24, 4.2, 0.55, 0.58, yaw=-13),
         'wake_R': foam((0.5, 0.03, 0.2), (0.12, 0.25, 0), 0.24, 4.2, 0.55, 0.58, yaw=13),
         'wake_mid': foam((0, 0.025, 0.7), (0.4, 0.2, 0), 0.26, 2.2, 0.4, 0.38, (0, 1), life=3.0),
-        'wake_tail': foam((0, 0.025, 1.7), (0.8, 0.4, 0), 0.5, 1.6, 0.5, 0.28, (0, 1), long=1.6, life=5.0),
+        'wake_tail': foam((0, 0.025, 1.7), (0.8, 0.4, 0), 0.35, 1.6, 0.5, 0.28, (0, 1), long=1.6, life=5.0),
         'drops': drops((0, 0.04, -0.45), (0.5, 0, 0.1), 14, 1.7, 0, 30, 0.5),
     },
     # --- placed with local -Z downstream
     'GZ_RiverCurrent_Foam': {
-        'RiverCurrent_LOD0': foam((0, 0.03, 0.6), (1.6, 1.0, 0), 0.7, 2.4, 0.5, 0.42, (0, 1), flow=-1, long=1.4, life=5.0),
-        'RiverCurrent_flecks': foam((0, 0.035, 0), (2.4, 2.0, 0), 0.3, 4, 0.55, 0.45, (0, 1), flow=-1, life=4.0),
-        'RiverCurrent_LOD1': foam((0, 0.03, 0.4), (1.8, 1.4, 0), 1.0, 1.4, 0.5, 0.42, (2, 2), flow=-1, long=1.4, life=5.0),
+        'RiverCurrent_LOD0': foam((0, 0.03, 0.6), (1.6, 1.0, 0), 0.4, 2.4, 0.5, 0.42, (0, 1), flow=-1, long=1.4, life=5.0),
+        'RiverCurrent_flecks': foam((0, 0.03, 0), (2.4, 2.0, 0), 0.25, 4, 0.55, 0.45, (0, 1), flow=-1, life=4.0),
+        'RiverCurrent_LOD1': foam((0, 0.03, 0.4), (1.8, 1.4, 0), 0.7, 1.4, 0.5, 0.42, (2, 2), flow=-1, long=1.4, life=5.0),
     },
     **{'GZ_RiverRiffle_Wide_' + n: {   # a broken line of foam across the current that is carried off
-        'RiffleWide_LOD0': foam((0, 0.03, 0.2), (w, 0.15, 0), 0.32 * k, 4.5, 0.3, 0.55, (0, 1), flow=-1, life=2.8, mat=m),
-        'RiffleWide_tail': foam((0, 0.025, -0.4), (w * 1.05, 0.3, 0), 0.45 * k, 2.6, 0.45, 0.32, (0, 1), flow=-1, long=1.6, life=4.5, mat=m),
-        'RiffleWide_LOD1': foam((0, 0.03, 0), (w, 0.4, 0), 0.65 * k, 2, 0.35, 0.45, (2, 2), flow=-1, life=4.0, mat=m),
+        'RiffleWide_LOD0': foam((0, 0.03, 0.2), (w, 0.15, 0), 0.25 * k, 4.5, 0.3, 0.55, (0, 1), flow=-1, life=2.8, mat=m),
+        'RiffleWide_tail': foam((0, 0.025, -0.4), (w * 1.05, 0.3, 0), 0.32 * k, 2.6, 0.45, 0.32, (0, 1), flow=-1, long=1.6, life=4.5, mat=m),
+        'RiffleWide_LOD1': foam((0, 0.03, 0), (w, 0.4, 0), 0.5 * k, 2, 0.35, 0.45, (2, 2), flow=-1, life=4.0, mat=m),
     } for n, m, w, k in (('2K', RIFFLE2, 2.6, 1.0), ('4K', RIFFLE4, 1.6, 0.8))},
     # these are placed tilted by 28 degrees, so no flat foam in them
     'GZ_CurrentSplash': {
@@ -218,6 +222,7 @@ FX = {
         'spray': dict(strands((0, 0.01, 0), (0.8, 0.05, 0), 0.1, 6, 0.6, 0, 12, 0.45, 0.45, 0.15), tilt=-90, life=0.32),
     },
 }
+HAND = ('GZ_CurrentSplash',)          # tuned by hand in the Particle Editor since: the .ptc in the addon is the master, files() leaves it out
 # prefab: effect at the root, children (name, effect, offset)
 PREFABS = {'GZ_Weir_2m': ('GZ_Weir_2m_Fall', [('Foot', 'GZ_Weir_2m_Foot', (0, -0.7, 0.36))]),
            'GZ_Rapids_Gentle': ('GZ_Rapids_Gentle', []), 'GZ_Rapids_Rough': ('GZ_Rapids_Rough', []), 'GZ_Rapids_Rock': ('GZ_Rapids_Rock', [])}
@@ -233,19 +238,20 @@ def vec(v):
 
 def emitter(name, e):
     flat, life = e.get('flat'), e['life'] * (1 if e.get('flat') else 1.25)
-    p = [('ShapeType', 'Box'), ('ShapeSize', vec(e['box'])), ('ConeAngle', '0 0 0' if flat else '360 0 %s' % num(e['cone']))]
+    p = [('ShapeType', 'Box'), ('ShapeSize', vec(e['box'])), ('ConeAngle', '360 0 %s' % num(0 if flat else e['cone']))]
     p += [('MaxNum', max(3, math.ceil(e['rate'] * 1.3 * life) + 2)), ('BirthRate', num(e['rate'])), ('BirthRateRND', num(e['rate'] * 0.3)), ('Offset', vec(e['at']))]
     p += [('Angles', vec((90, (180 if e['flow'] > 0 else 0) + e['yaw'], 0)) if flat else vec((-e['tilt'], e.get('yaw', 0), 0)))]
+    if flat:
+        p += [('LocalTransform', 1)]
     p += [('LodMin', e['lod'][0]), ('LodMax', e['lod'][1]), ('Material', '"%s"' % e['mat'])]
     if e.get('stretch'):
         p += [('StretchMultiplier', e['stretch'])]
     p += [('SizeMultiplier', num(e['size'])), ('SizeRND', num(e['rnd']))]
-    if flat:                          # stretched foam keeps its direction and varies by mirroring; round foam lies at any angle
+    if flat:                          # lies on the water: no rotation at all, see the note at the top
         if e['long'] != 1:
-            p += [('ScaleX', num(e['long'] ** -0.5)), ('ScaleY', num(e['long'] ** 0.5)), ('RotMultiplier', 0), ('RotRND', 0), ('RandomRotDir', 0)]
-        else:
-            p += [('RotMultiplier', 3), ('RotRND', 5), ('RandomRotDir', 1)]
-        p += [('BillboardingType', 'None'), ('AngularFadeOutStart', 0), ('AngularFadeOutEnd', 0), ('VelAngle', 0), ('RandomAngle', int(e['long'] == 1))]
+            p += [('ScaleX', num(e['long'] ** -0.5)), ('ScaleY', num(e['long'] ** 0.5))]
+        p += [('RotMultiplier', 0), ('RotRND', 0), ('RandomRotDir', 0), ('BillboardingType', 'None'), ('AngularFadeOutStart', 0), ('AngularFadeOutEnd', 0),
+              ('VelAngle', 0), ('RandomAngle', 0)]
     elif e.get('along'):
         p += [('RotMultiplier', 0), ('RotRND', 0), ('VelAngle', 1)]
     elif e.get('up'):                 # stands on its lower edge: never turned
@@ -286,6 +292,8 @@ def files(out):
         put(r[18:], 'Particle {\n%s}' % body, 'EMATResourceClass')
     ptc = 'Particles/Enviroment/Water/%s.ptc'
     for n, ems in FX.items():
+        if n in HAND:
+            continue
         put(ptc % n, 'EffectDef {\n Version 2\n Emitters {\n%s\n }\n}' % '\n'.join(emitter(k, e) for k, e in ems.items()), 'PTCResourceClass')
     for n, (root, kids) in PREFABS.items():
         t = 'ParticleEffectEntity : "%s" {\n ID "%s"\n EffectPath "%s"\n' % (BASE, guid(n + 'id'), ref(ptc % root))
@@ -361,7 +369,7 @@ def preview(out):
             s = tx.crop((n % nu * cw, n // nu * ch, n % nu * cw + cw, n // nu * ch + ch))
             if q * 7 % 1 > .5:
                 s = s.transpose(Image.FLIP_LEFT_RIGHT)
-            h = size; sy = e.get('long', 1) ** .5; ang = q * 6.28 if e.get('long', 1) == 1 else 0
+            h = size; sy = e.get('long', 1) ** .5; ang = -math.radians(e.get('yaw', 0))
             if e.get('flat'):
                 cs = [pos + ((x * math.cos(ang) - z * math.sin(ang)) * h / sy, 0, (x * math.sin(ang) + z * math.cos(ang)) * h * sy) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             else:

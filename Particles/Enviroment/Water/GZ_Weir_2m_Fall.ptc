@@ -112,25 +112,26 @@ EffectDef {
   EmitterDef lip_foam {
    ShapeType Box
    ShapeSize 1.2 0.05 0
-   ConeAngle 0 0 0
+   ConeAngle 360 0 0
    MaxNum 11
    BirthRate 4
    BirthRateRND 1.2
    Offset 0 0.02 -0.12
    Angles 90 180 0
+   LocalTransform 1
    LodMin 0
    LodMax 1
    Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
    SizeMultiplier 0.2
    SizeRND 0.12
-   RotMultiplier 3
-   RotRND 5
-   RandomRotDir 1
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
    BillboardingType None
    AngularFadeOutStart 0
    AngularFadeOutEnd 0
    VelAngle 0
-   RandomAngle 1
+   RandomAngle 0
    FlipU Random
    FlipV Random
    Velocity 0.12

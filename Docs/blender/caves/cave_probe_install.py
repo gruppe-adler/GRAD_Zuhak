@@ -3,8 +3,9 @@ a ProbeHouse_Base child with a ProbeVolume box that covers the model, and Buildi
 
   python -I cave_probe_install.py <probe_scan.json> <backup folder outside the addon> [--dry]
 
-probe_scan.json: written by a Blender scan of the installed FBX (empties and the LOD0 bounding box, Blender frame). The box is the bounding box minus 0.6 m
-on each horizontal side and 0.2 m in height (Hall_Lake's hand-made box is 0.55 / 0.2 smaller than its mesh). Settings are Hall_Lake's: LVReflectionBrightness -16,
+probe_scan.json: written by a Blender scan of the installed FBX (empties and the LOD0 bounding box, Blender frame). The box is the bounding box plus 0.3 m
+on every side; run cave_probe_resize.py afterwards, it gives the plugs their larger margin. (Until 2026-12-26 it was 0.6 / 0.2 m SMALLER than the mesh: rock outside
+the box was lit by the sky, worst on the plugs.) Settings are Hall_Lake's: LVReflectionBrightness -16,
 LVDiffuseBrightness -16, VisiblePercentBlack 90, VisiblePercentWhite 55. Prefabs that already have a ProbeVolume are left alone. Originals are copied to the backup folder first.
 Not done on purpose: islands (they stand inside a room's volume), the water plane, the wire hook."""
 import glob, hashlib, json, os, re, shutil, sys
@@ -14,7 +15,7 @@ ADDON = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 scan = json.load(open(sys.argv[1]))
 backup = sys.argv[2]
 dry = '--dry' in sys.argv
-INSET_XZ, INSET_Y = 0.6, 0.2
+INSET_XZ, INSET_Y = -0.3, -0.3
 
 
 def guid(key):
