@@ -1,0 +1,17 @@
+Particle {
+ Color 0.62 0.65 0.64 1
+ AlbedoMap "{6A4BAFD05475F190}Particles/_Materials/Fluid/T_GZ_Water_Wake_8x8_BCA.edds" clampu clampv
+ NormalMap "{5A67EEB7E9758F16}Particles/_Textures/1x1_blank_N.edds"
+ Ambient 1 1 1 1
+ EmissiveAbsoluteLV 0
+ ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ TileU 8
+ TileV 8
+ SphereSizeMultiplier 0
+ OverdrawWater 1
+ Softness 0.02
+ CameraBlendNear 0.15
+ CameraBlendFar 0.4
+}

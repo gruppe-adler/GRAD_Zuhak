@@ -197,6 +197,7 @@ The following pre-existing sets were imported into the repository before source 
 | `Prefabs/Structures/Infrastructure/Power/Powerlines/GZ_Connector` | `metal_bc`, `metal_n`, `porcelain_bc`, `porcelain_n` | Imported alongside `old_electrical_connector2.fbx` (`WroughtIron.emat` uses `metal_bc`/`metal_n`; `porcelain_*` is unused by `Porcelain.emat`). |
 | `Prefabs/Rocks/Cliffs/_Layers` | `CliffLayer_CliffBlocks_{BCR,NMO}`, `CliffLayer_CliffBlocksCream_BCR` | Poly Haven `rock_face_03` (CC0), added 2026-12-09/10 with the Meshy cliffs. |
 | `Prefabs/Structures/AfghanHouses/_Layers` | `HouseLayer_RubbleStone_{BCR,NMO}` | Same scan as `CliffLayer_StoneDark` above, source unknown for both. |
+| `Particles/_Materials/Fluid` | `T_GZ_Water_Wake_8x8_BCA` | Not a scan: own water simulation baked by `Docs/particles/wake_sheet.py` (2026-12-27), foam lace taken from the game's own `Foam_01_MASK` and `foam_ca` textures (Bohemia Interactive). |
 | `Particles/_Materials/Fluid` | `T_RiverCurrent_FoamRipples_8x8_{2048,4096}_BCR` | Foam flipbook added 2026-12-06, origin not recorded. |
 | `Assets/Props/Bamiyan/Textures/Baked` | `Bamiyan_Tandoor_Oven_BCR` | Colour bake of the first oven, no longer used by any material. |
 | `Assets/Tunnels/Cave/Textures` | `TT_NuttyPutty_Diagram` | Crop of a published illustration of the 2009 Nutty Putty accident, author and licence unknown. **Not cleared**: replace with an own drawing or get permission. |

@@ -48,6 +48,8 @@ def ref(path):
 
 # --- materials: textures of the game
 SHEET, STRANDS, SPLASH = (ref('Particles/_Materials/Fluid/GZ_Water_%s.emat' % n) for n in ('Sheet', 'Strands', 'SplashSoft'))
+WAKE = ref('Particles/_Materials/Fluid/GZ_Water_Wake.emat')
+WAKE_TEX = ref('Particles/_Materials/Fluid/T_GZ_Water_Wake_8x8_BCA.edds')      # baked by wake_sheet.py
 RIFFLE2, RIFFLE4 = (ref('Particles/_Materials/Fluid/GZ_RiverRiffle_Wide_%s.emat' % n) for n in ('2K', '4K'))
 LIT = ''' EmissiveAbsoluteLV 0
  ReceiveShadow 1
@@ -71,6 +73,8 @@ EMATS = {
     FOAM: FLAT % '1 1 1',
     RIFFLE2: FLAT % '0.95 1 0.98',
     RIFFLE4: FLAT % '0.95 1 0.98',
+    # softness is a share of the card: more than this and the big card fades over shallow water and at the stone
+    WAKE: (FLAT % '0.62 0.65 0.64').replace('{6DA2678FF7B55B0E}Particles/_Textures/Water/Water_Foam_BCA.edds"', WAKE_TEX + '" clampu clampv').replace('Softness 0.15', 'Softness 0.02'),
     SHEET: ''' Color 0.72 0.77 0.78 1
  AlbedoMap "%s" clampu clampv
 %s TileU 8
@@ -117,6 +121,17 @@ def foam(at, box, size, rate, drift, alpha, lod=(0, 2), yaw=0, long=1.0, life=3.
                 grav=0, yaw=yaw, flow=flow, long=long, alpha='0 0 0.2 0.75 0.4 1 0.65 0.65 1 0', grow='0 0.55 0.5 0.95 1 1.3', amul=alpha, lod=lod)
 
 
+def wake(d, alpha):
+    """one card with the whole foam wake of a stone d metres wide (wake_sheet.py: 2.4 x 4.8 stone widths, stone 1.7 widths upstream of its middle). size = the FULL edge
+    here (seen in the engine 2026-12-27). It hardly moves: the foam moves in the picture.
+    The engine does not blend between the frames of a picture. So two cards always lie on each other, the second born 64.5 frames after the first: it shows the same loop
+    half a frame later, and one fades into the other. That doubles the steps one sees. Both must look the same, hence no random mirroring"""
+    fps = max(14, min(40, round(24 / d ** 0.8)))     # whole numbers, or the half frame may get lost
+    e = foam((0, 0.03, 1.7 * d), (0, 0, 0), 2.4 * 2 ** 0.5 * d, 0.2, 0.005, alpha, (0, 2), long=2.0, mat=WAKE)
+    e.update(rnd=0, vrnd=0, anim=fps, rate=fps / 64.5, life=2 * 64.5 / fps, alpha='0 0 0.25 0.6 0.5 1 0.75 0.6 1 0', grow=None, loop=1, emit=100 * 64.5 / fps)
+    return e
+
+
 def land(at, vel, tilt, life, grav):
     """thrown particles: the longest total life after which the slowest one is back at its start height (or at the water, if it starts above)"""
     g, vy = 9.81 * grav * 1.15, vel * math.cos(math.radians(tilt))
@@ -155,6 +170,20 @@ def sheet(at, box, size, rate, alpha, lod):
                 alpha='0 0 0.15 1 0.7 0.85 1 0', amul=alpha, lod=lod)
 
 
+def stone(d):
+    """water round a stone that is d metres wide at the water line. Upstream face (-Z): a low lip of white water that hardly leaves the surface (user, 2026-12-27:
+    high splashes with a gap look wrong). Foam: one baked wake that hugs the stone and trails off downstream (+Z), instead of loose puffs"""
+    s = d ** 0.6
+    e = {
+        'bow_kick': dict(strands((0, 0, -0.5 * d), (0.55 * d, 0, 0.04 * d), 0.035 * s, 9, 0.1, -6, 12, 0.3, 0.5, grav=0.1, lod=(0, 0)), sx=1.8, life=0.3),
+        'wake': wake(d, 0.7),
+    }
+    if d > 0.5:
+        e['bow'] = dict(splash((0, 0, -0.5 * d), (0.5 * d, 0, 0.05 * d), 0.06 * s, 7, 0.08, -6, 15, 0.45, 0.32, grav=0.05, lod=(0, 1)), sx=2.2, up=-0.3, life=0.45, anim=85)
+    return e
+
+
+STONES = (0.18, 0.25, 0.48, 0.82, 1.22, 1.85, 2.3)
 L, R = -0.5, 0.5                      # the 2 m weir is two 1 m halves, so its density stays even across the width
 FX = {
     'GZ_Weir_2m_Fall': {
@@ -202,6 +231,11 @@ FX = {
         'wake_tail': foam((0, 0.025, 1.7), (0.8, 0.4, 0), 0.35, 1.6, 0.5, 0.28, (0, 1), long=1.6, life=5.0),
         'drops': drops((0, 0.04, -0.45), (0.5, 0, 0.1), 14, 1.7, 0, 30, 0.5),
     },
+    'GZ_Rapids_Stone_S': stone(0.35),  # all four are placed by the river reach generator, by the width of the stone at the water line
+    'GZ_Rapids_Stone_M': stone(0.65),
+    'GZ_Rapids_Stone_L': stone(1.0),
+    'GZ_Rapids_Stone_XL': stone(1.5),
+    **{'GZ_Rapids_Stone_%03d' % round(100 * d): stone(d) for d in STONES},      # sizes between those four
     # --- placed with local -Z downstream
     'GZ_RiverCurrent_Foam': {
         'RiverCurrent_LOD0': foam((0, 0.03, 0.6), (1.6, 1.0, 0), 0.4, 2.4, 0.5, 0.42, (0, 1), flow=-1, long=1.4, life=5.0),
@@ -225,7 +259,10 @@ FX = {
 HAND = ('GZ_CurrentSplash',)          # tuned by hand in the Particle Editor since: the .ptc in the addon is the master, files() leaves it out
 # prefab: effect at the root, children (name, effect, offset)
 PREFABS = {'GZ_Weir_2m': ('GZ_Weir_2m_Fall', [('Foot', 'GZ_Weir_2m_Foot', (0, -0.7, 0.36))]),
-           'GZ_Rapids_Gentle': ('GZ_Rapids_Gentle', []), 'GZ_Rapids_Rough': ('GZ_Rapids_Rough', []), 'GZ_Rapids_Rock': ('GZ_Rapids_Rock', [])}
+           'GZ_Rapids_Gentle': ('GZ_Rapids_Gentle', []), 'GZ_Rapids_Rough': ('GZ_Rapids_Rough', []), 'GZ_Rapids_Rock': ('GZ_Rapids_Rock', []),
+           'GZ_Rapids_Stone_S': ('GZ_Rapids_Stone_S', []), 'GZ_Rapids_Stone_M': ('GZ_Rapids_Stone_M', []),
+           'GZ_Rapids_Stone_L': ('GZ_Rapids_Stone_L', []), 'GZ_Rapids_Stone_XL': ('GZ_Rapids_Stone_XL', []),
+           **{n: (n, []) for n in FX if n.startswith('GZ_Rapids_Stone_') and n[-1].isdigit()}}
 
 
 def num(v):
@@ -239,7 +276,7 @@ def vec(v):
 def emitter(name, e):
     flat, life = e.get('flat'), e['life'] * (1 if e.get('flat') else 1.25)
     p = [('ShapeType', 'Box'), ('ShapeSize', vec(e['box'])), ('ConeAngle', '360 0 %s' % num(0 if flat else e['cone']))]
-    p += [('MaxNum', max(3, math.ceil(e['rate'] * 1.3 * life) + 2)), ('BirthRate', num(e['rate'])), ('BirthRateRND', num(e['rate'] * 0.3)), ('Offset', vec(e['at']))]
+    p += [('MaxNum', max(3, math.ceil(e['rate'] * 1.3 * life) + 2)), ('BirthRate', '%.5f' % e['rate'] if e.get('loop') else num(e['rate'])), ('BirthRateRND', num(0 if e.get('loop') else e['rate'] * 0.3)), ('Offset', vec(e['at']))]
     p += [('Angles', vec((90, (180 if e['flow'] > 0 else 0) + e['yaw'], 0)) if flat else vec((-e['tilt'], e.get('yaw', 0), 0)))]
     if flat:
         p += [('LocalTransform', 1)]
@@ -259,17 +296,17 @@ def emitter(name, e):
               ('BillboardingType', 'Full'), ('VelAngle', 0), ('RandomAngle', 0)]
     elif not e.get('stretch'):
         p += [('RotMultiplier', 15), ('RotRND', 20), ('RandomRotDir', 1), ('RandomAngle', 1)]
-    p += [('FlipU', 'Random')] + ([('FlipV', 'Random')] if flat else []) + [('Velocity', num(e['vel'])), ('VelocityRND', num(e['vrnd']))]
+    p += ([] if e.get('loop') else [('FlipU', 'Random')]) + ([('FlipV', 'Random')] if flat and not e.get('loop') else []) + [('Velocity', num(e['vel'])), ('VelocityRND', num(e['vrnd']))]
     p += [('AirResistance', num(e.get('air', 0))), ('AirResistanceRND', 0), ('WindInfluence', num(e.get('wind', 0))), ('GravityMultiply', num(e['grav'])), ('GravityMultiplyRND', num(e['grav'] * 0.15))]
     if e.get('frame'):
         p += [('RandomFrame', 1)]
     elif e.get('anim'):
-        p += [('AnimOnce', 1), ('AnimFPS', num(e['anim']))] + ([('LifetimeByAnim', 0)] if flat else [])
-    p += [('Lifetime', num(e['life'])), ('LifetimeRND', num(0 if flat else e['life'] * 0.25))]
+        p += [('AnimOnce', 0 if e.get('loop') else 1), ('AnimFPS', '%.4f' % e['anim'] if e.get('loop') else num(e['anim']))] + ([('LifetimeByAnim', 0)] if flat else [])
+    p += [('Lifetime', '%.4f' % e['life'] if e.get('loop') else num(e['life'])), ('LifetimeRND', num(0 if flat else e['life'] * 0.25))]
     out = ['  EmitterDef %s {' % name] + ['   %s %s' % q for q in p] + ['   Alpha {', '    ' + e['alpha'], '   }']
     if e.get('grow'):
         out += ['   Size {', '    ' + e['grow'], '   }']
-    return '\n'.join(out + ['   EmittingTime 1', '   AlphaMast {', '    0 ' + num(e['amul']), '   }', '  }'])
+    return '\n'.join(out + ['   EmittingTime %s' % num(e.get('emit', 1)), '   AlphaMast {', '    0 ' + num(e['amul']), '   }', '  }'])
 
 
 def meta(path, kind):
@@ -288,6 +325,11 @@ def files(out):
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f + '.meta', 'w', encoding='utf-8', newline='\n').write(meta(path, kind))
         open(f, 'w', encoding='utf-8', newline='\n').write(text)
+    t = os.path.join(out, WAKE_TEX[18:] + '.meta')                     # the picture itself comes from wake_sheet.py
+    os.makedirs(os.path.dirname(t), exist_ok=True)
+    ids = dict(PC='EAB5DE3219F9CBA8', XBOX_ONE='91D862F89991BFBE', XBOX_SERIES='5FEAED1642ECE679', PS4='12273E1A0928F0C4', PS5='531A0D167B1ABD97', HEADLESS='BEAF5CD0C438676E')
+    rows = ['  PNGResourceClass %s : "{%s}Configs/System/ResourceTypes/%s/TextureColorMap.conf" {\n  }' % (q, i, q) for q, i in ids.items()] + ['  PNGResourceClass Xbox : PC {\n  }']
+    open(t, 'w', encoding='utf-8', newline='\n').write('MetaFileClass {\n Name "%s"\n Configurations {\n%s\n }\n}' % (WAKE_TEX, '\n'.join(rows)))
     for r, body in EMATS.items():
         put(r[18:], 'Particle {\n%s}' % body, 'EMATResourceClass')
     ptc = 'Particles/Enviroment/Water/%s.ptc'

@@ -24,8 +24,18 @@ class GZ_RiverReachPointData : ShapePointDataScriptBase
 }
 
 [EntityEditorProps(category: "GameScripted/Generators", description: "River reach generator: splits a stretch of an existing river into pools, riffles and rapids and dresses each its own way", dynamicBox: true, visible: false)]
-class GZ_RiverReachGeneratorEntityClass : SCR_LineGeneratorBaseEntityClass
+class GZ_RiverReachGeneratorEntityClass : GZ_StreamGeneratorBaseEntityClass
 {
+}
+
+//! A stone that breaks the water surface
+class GZ_RiverFoam
+{
+	vector m_vPosition;		// middle of the stone at the water line (world)
+	float m_fYaw;
+	float m_fPitch;			// downstream
+	string m_sPrefab;		// the effect in the stone's size
+	float m_fRank;			// the highest get foam first
 }
 
 //! One cross-section of the river
@@ -50,17 +60,12 @@ class GZ_RiverStation
 //! changes neither the river nor the ground.
 //! - rapids where the water falls steeply, broken by small pools; pools in bends; riffles and pools in turns elsewhere,
 //!   in uneven lengths (see Pool Spacing)
-//! - stones, driftwood, willows, reeds, foam and sound by reach; plants in colonies with gaps, so the water stays visible
+//! - foam only at stones that break the surface, in a size that fits the stone
+//! - stones, driftwood, willows, reeds and sound by reach; plants in colonies with gaps, so the water stays visible
 //! - gravel bars where the ground beside the water is already low and flat: inside of bends, and patches on straights
 //! With Preview Only ticked it only draws the reaches: blue pool, cyan riffle, white rapid, yellow gravel bar.
-class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
+class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 {
-	[Attribute(defvalue: "1", desc: "Only draw the reaches, place nothing and delete nothing", category: "River")]
-	protected bool m_bPreviewOnly;
-
-	[Attribute(defvalue: "0", desc: "Tick to run again (the box clears itself)", category: "River")]
-	protected bool m_bRegenerate; //!< used as a button, never saved to the layer
-
 	[Attribute(defvalue: "30", uiwidget: UIWidgets.Slider, desc: "The river has to be this close to both ends of the line [m]", params: "2 100 1", category: "River")]
 	protected float m_fSearchDistance;
 
@@ -88,7 +93,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Amount of driftwood on gravel bars", params: "0 3 0.05", category: "Amounts")]
 	protected float m_fDriftwoodAmount;
 
-	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Amount of foam and splash effects", params: "0 3 0.05", category: "Amounts")]
+	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Share of the stones breaking the surface that get foam, the biggest first", params: "0 1 0.05", category: "Amounts")]
 	protected float m_fEffectAmount;
 
 	[Attribute(defvalue: "1", desc: "One waterfall sound in the middle of every rapid of 12 m or more", category: "Amounts")]
@@ -100,7 +105,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	[Attribute(defvalue: "45", uiwidget: UIWidgets.SpinBox, desc: "Most plants per 100 m of river", params: "0 500 5", category: "Limits")]
 	protected int m_iMaxPlants;
 
-	[Attribute(defvalue: "8", uiwidget: UIWidgets.SpinBox, desc: "Most effects per 100 m of river", params: "0 60 1", category: "Limits")]
+	[Attribute(defvalue: "25", uiwidget: UIWidgets.SpinBox, desc: "Most foam effects per 100 m of river", params: "0 60 1", category: "Limits")]
 	protected int m_iMaxEffects;
 
 #ifdef WORKBENCH
@@ -116,14 +121,27 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	protected static const float BAR_MIN = 1.5;			//!< [m] narrowest bar
 	protected static const float BAR_MAX = 8;				//!< [m] widest bar
 	protected static const float BAR_PATCHES = 0.68;		//!< higher = fewer bars on straights
-	protected static const float COLONY_SIZE = 14;			//!< [m] length of willow colonies and gaps along the bank
+	protected static const float FOAM_MIN = 0.15;			//!< [m] stones narrower than this at the water line get no foam
 	protected static const float DEFAULT_OFFSET_UP = 0.139;	//!< [m] water above the river's line in the game's river prefab
 
 	protected static const string SOUND = "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et";
-	protected static const string FX_GENTLE = "{6A4B3789F1C2B831}Prefabs/Particles/Water/GZ_Rapids_Gentle.et";
-	protected static const string FX_ROUGH = "{6A4B0A4A7EF8957C}Prefabs/Particles/Water/GZ_Rapids_Rough.et";
-	protected static const string FX_ROCK = "{6A4BEDE6350806A7}Prefabs/Particles/Water/GZ_Rapids_Rock.et";
-	protected static const string FX_RIFFLE = "{6A4B81C2E9063002}Prefabs/Particles/Water/GZ_RiverRiffle_Wide_2K.et";
+	protected static const float FOAM_TURN = 6;				//!< [degrees] the wakes point this much to either side, so that no two look the same
+	//! Foam and splash for stones of different width at the water line, FX_STONE_WIDTHS [m]
+	protected static const ref array<string> FX_STONES = {
+		"{6A4B090353553968}Prefabs/Particles/Water/GZ_Rapids_Stone_018.et",
+		"{6A4BBCC9F1582456}Prefabs/Particles/Water/GZ_Rapids_Stone_025.et",
+		"{6A4B10100CE4FDFD}Prefabs/Particles/Water/GZ_Rapids_Stone_S.et",
+		"{6A4BC1E3DC25A4FD}Prefabs/Particles/Water/GZ_Rapids_Stone_048.et",
+		"{6A4BA0D62C4830EC}Prefabs/Particles/Water/GZ_Rapids_Stone_M.et",
+		"{6A4B6BAED140D9DC}Prefabs/Particles/Water/GZ_Rapids_Stone_082.et",
+		"{6A4B186A4B2DA04D}Prefabs/Particles/Water/GZ_Rapids_Stone_L.et",
+		"{6A4BEA421A447257}Prefabs/Particles/Water/GZ_Rapids_Stone_122.et",
+		"{6A4BEBF4236D6C87}Prefabs/Particles/Water/GZ_Rapids_Stone_XL.et",
+		"{6A4B3D253A5C8FDD}Prefabs/Particles/Water/GZ_Rapids_Stone_185.et",
+		"{6A4BFBBF89D1ACED}Prefabs/Particles/Water/GZ_Rapids_Stone_230.et"
+	};
+
+	protected static const ref array<float> FX_STONE_WIDTHS = {0.18, 0.25, 0.35, 0.48, 0.65, 0.82, 1, 1.22, 1.5, 1.85, 2.3};
 
 	protected static const ref array<string> COBBLES = {
 		"{482C9CBC43435CC5}Prefabs/Rocks/Debris/Rock_Debris_DesertMonolith_A_SandstoneGrey.et",
@@ -166,69 +184,25 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 
 	protected ref array<ref GZ_RiverStation> m_aStations;
 	protected ref array<ShapeEntity> m_aNearShapes;
-	protected ref SCR_DebugShapeManager m_PreviewShapes;
-	protected ref map<string, vector> m_mBoundsMin;
-	protected ref map<string, vector> m_mBoundsMax;
-	protected ref SCR_ObstacleDetector m_Obstacles;
-	protected int m_iStones;
-	protected int m_iPlants;
+	protected ref array<ref GZ_RiverFoam> m_aFoam;
 	protected int m_iEffects;
-	protected int m_iStonesAllowed;
-	protected int m_iPlantsAllowed;
 	protected int m_iEffectsAllowed;
 
 	//------------------------------------------------------------------------------------------------
-	protected override void OnShapeChangedInternal(IEntitySource shapeEntitySrc, ShapeEntity shapeEntity, array<vector> mins, array<vector> maxes)
+	protected override string Label()
 	{
-		super.OnShapeChangedInternal(shapeEntitySrc, shapeEntity, mins, maxes);
-		Run();
+		return "GZ river reaches";
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected override bool _WB_OnKeyChanged(BaseContainer src, string key, BaseContainerList ownerContainers, IEntity parent)
+	protected override bool Measure(WorldEditorAPI api)
 	{
-		if (!super._WB_OnKeyChanged(src, key, ownerContainers, parent))
-			return false;
-
-		WorldEditorAPI api = _WB_GetEditorAPI();
-		if (!api || api.UndoOrRedoIsRestoring())
-			return true;
-
-		if (key == "coords" || key == "angles" || key == "scale")
-			return true;
-
-		IEntitySource source = api.EntityToSource(this);
-		if (key == "m_bRegenerate")
-			source.ClearVariable("m_bRegenerate");
-
-		BaseContainerTools.WriteToInstance(this, source);
-
-		if (m_ParentShapeSource)
-			Run();
-		else
-			Print("GZ river reaches: put me inside a spline or polyline along the river first", LogLevel.WARNING);
-
-		return true;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void Run()
-	{
-		WorldEditorAPI api = _WB_GetEditorAPI();
-		if (!api || api.UndoOrRedoIsRestoring() || !api.AreGeneratorEventsEnabled() || !m_ParentShapeSource)
-			return;
-
-		m_PreviewShapes = new SCR_DebugShapeManager(); // the old drawing goes with the old manager
 		if (!ReadRiver(api))
-			return;
+			return false;
 
 		Classify();
 		FindBars(api.GetWorld());
-		DrawPreview();
-		Report();
-
-		if (!m_bPreviewOnly && m_bEnableGeneration)
-			Dress(api);
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -387,19 +361,6 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected array<vector> WorldCurve(notnull ShapeEntity shape)
-	{
-		array<vector> result = {};
-		shape.GenerateTesselatedShape(result);
-		for (int i = 0, count = result.Count(); i < count; i++)
-		{
-			result[i] = shape.CoordToParent(result[i]);
-		}
-
-		return result;
-	}
-
-	//------------------------------------------------------------------------------------------------
 	//! Full width of the river's strip at every point of the curve: its own width, or what its line's points set, in between evenly
 	protected array<float> ReadWidths(notnull ShapeEntity shape, notnull IEntitySource shapeSource, notnull IEntitySource riverSource, notnull array<vector> path)
 	{
@@ -414,7 +375,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		foreach (int i, vector anchor : anchors)
 		{
 			float width = ownWidth;
-			BaseContainerList dataSources;
+			BaseContainerList dataSources = null;
 			if (pointSources && i < pointSources.Count())
 				dataSources = pointSources.Get(i).GetObjectArray("Data");
 
@@ -487,40 +448,6 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		}
 
 		PrintFormat("GZ river reaches: engine river list: %1 rivers, %2 in this world, %3 of them with a parent, %4 with a curve, closest %5 m", rivers.Count(), inWorld, withParent, withCurve, closest, level: LogLevel.NORMAL);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! \param[out] distance on the ground plane from the position to the path
-	//! \return metres along the path of the closest place
-	protected float Nearest(notnull array<vector> path, vector position, out float distance)
-	{
-		distance = 1000000;
-		float result;
-		float along;
-		for (int i = 1, count = path.Count(); i < count; i++)
-		{
-			vector from = path[i - 1];
-			vector part = path[i] - from;
-			vector to = position - from;
-			part[1] = 0;
-			to[1] = 0;
-			float length = part.Length();
-			if (length < 0.001)
-				continue;
-
-			float share = Math.Clamp(vector.Dot(part, to) / (length * length), 0, 1);
-			vector miss = to - part * share;
-			float missLength = miss.Length();
-			if (missLength < distance)
-			{
-				distance = missLength;
-				result = along + share * length;
-			}
-
-			along += length;
-		}
-
-		return result;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -810,7 +737,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void DrawPreview()
+	protected override void DrawPreview()
 	{
 		vector up = vector.Up * 0.15;
 		for (int i = 1, count = m_aStations.Count(); i < count; i++)
@@ -835,7 +762,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void Report()
+	protected override void Report()
 	{
 		array<int> metres = {0, 0, 0, 0};
 		float uphill;
@@ -866,7 +793,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void Dress(WorldEditorAPI api)
+	protected override void Dress(WorldEditorAPI api)
 	{
 		IEntitySource source = api.EntityToSource(this);
 		RandomGenerator random = new RandomGenerator();
@@ -877,14 +804,26 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		m_iStones = 0;
 		m_iPlants = 0;
 		m_iEffects = 0;
+		m_aFoam = {};
 		float hundreds = m_aStations[m_aStations.Count() - 1].m_fAlong * 0.01;
 		m_iStonesAllowed = Math.Ceil(m_iMaxStones * hundreds);
 		m_iPlantsAllowed = Math.Ceil(m_iMaxPlants * hundreds);
 		m_iEffectsAllowed = Math.Ceil(m_iMaxEffects * hundreds);
 
+		vector from = m_aStations[0].m_vCentre;
+		vector to = from;
+		foreach (GZ_RiverStation corner : m_aStations)
+		{
+			for (int axis = 0; axis < 3; axis++)
+			{
+				from[axis] = Math.Min(from[axis], corner.m_vCentre[axis]);
+				to[axis] = Math.Max(to[axis], corner.m_vCentre[axis]);
+			}
+		}
+
 		api.BeginEditSequence(source);
 		DeleteAllChildren();
-		SetupObstacles();
+		SetupObstacles(from, to, false);
 
 		// in a random order, so a limit thins out the whole stretch and does not leave its end bare
 		array<int> order = {};
@@ -907,7 +846,6 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 			if (station.m_fHalfWidth <= 0)
 				continue;
 
-			PlaceEffects(api, source, random, station);
 			PlaceStones(api, source, random, station);
 			PlaceBar(api, source, random, station, 1, station.m_fBarRight);
 			PlaceBar(api, source, random, station, -1, station.m_fBarLeft);
@@ -915,47 +853,14 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 			PlacePlants(api, source, random, station, -1, station.m_fBarLeft);
 		}
 
+		int breaking = m_aFoam.Count();
+		PlaceFoam(api, source);
 		if (m_bRapidSound)
 			PlaceSounds(api, source);
 
 		api.EndEditSequence(source);
 		m_Obstacles = null;
-		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 effects (limit %6)", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, level: LogLevel.NORMAL);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void SetupObstacles()
-	{
-		vector from = m_aStations[0].m_vCentre;
-		vector to = from;
-		foreach (GZ_RiverStation station : m_aStations)
-		{
-			for (int axis = 0; axis < 3; axis++)
-			{
-				from[axis] = Math.Min(from[axis], station.m_vCentre[axis]);
-				to[axis] = Math.Max(to[axis], station.m_vCentre[axis]);
-			}
-		}
-
-		m_Obstacles = new SCR_ObstacleDetector();
-		m_Obstacles.SetAvoidRoads(true);
-		m_Obstacles.SetAvoidTracks(true);
-		m_Obstacles.SetAvoidPowerLines(true);
-		m_Obstacles.SetAvoidObjects(true);
-		m_Obstacles.SetAvoidObjectsDetectionRadius(0.5);
-		m_Obstacles.SetAvoidObjectsDetectionHeight(4);
-		m_Obstacles.RefreshObstaclesByAABB(from - Vector(30, 30, 30), to + Vector(30, 30, 30));
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Whole number that is this value on average
-	protected int Chance(RandomGenerator random, float wanted)
-	{
-		int result = Math.Floor(wanted);
-		if (random.RandFloat01() < wanted - result)
-			result++;
-
-		return result;
+		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) at %7 stones that break the surface", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, level: LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -966,142 +871,186 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected IEntitySource Spawn(WorldEditorAPI api, IEntitySource source, string prefab, vector position, float yaw, float scale, float pitch = 0, float roll = 0)
+	//! A stone in the water; if it breaks the surface it is noted for foam
+	protected bool SpawnWaterStone(WorldEditorAPI api, IEntitySource source, RandomGenerator random, string prefab, vector position, float size, float sink, notnull GZ_RiverStation station, float rise = 0)
 	{
-		IEntitySource entity = api.CreateEntity(prefab, string.Empty, m_iSourceLayerID, source, CoordToLocal(position), vector.Zero);
-		if (!entity)
-			return null;
-
-		float ownYaw = GetYawPitchRoll()[0];
-		api.SetVariableValue(entity, null, "angles", string.Format("%1 %2 %3", pitch, yaw - ownYaw, roll));
-		if (scale != 1)
-			api.SetVariableValue(entity, null, "scale", scale.ToString());
-
-		return entity;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! A stone of a given size, part of it buried
-	//! \param[in] size longest horizontal side [m]
-	//! \param[in] sink buried share of its height
-	protected bool SpawnStone(WorldEditorAPI api, IEntitySource source, RandomGenerator random, string prefab, vector position, float size, float sink)
-	{
-		if (m_iStones >= m_iStonesAllowed)
+		float depth = Math.Max(station.m_vCentre[1] - api.GetWorld().GetSurfaceY(position[0], position[2]), 0);
+		if (!SpawnStone(api, source, random, prefab, position, size, sink, depth, rise))
 			return false;
 
-		position[1] = api.GetWorld().GetSurfaceY(position[0], position[2]);
-		IEntitySource entity = Spawn(api, source, prefab, position, random.RandFloatXY(0, 360), 1, random.RandFloatXY(-8, 8), random.RandFloatXY(-8, 8));
-		if (!entity)
-			return false;
+		if (depth > 0.03)
+			NoteFoam(station);
 
-		// the models differ in size, so each is measured once
-		vector boundsMin;
-		vector boundsMax;
-		if (!m_mBoundsMin.Find(prefab, boundsMin) || !m_mBoundsMax.Find(prefab, boundsMax))
-		{
-			IEntity instance = api.SourceToEntity(entity);
-			if (instance)
-				instance.GetBounds(boundsMin, boundsMax);
-
-			m_mBoundsMin.Set(prefab, boundsMin);
-			m_mBoundsMax.Set(prefab, boundsMax);
-		}
-
-		vector extent = boundsMax - boundsMin;
-		float longest = Math.Max(extent[0], extent[2]);
-		if (longest < 0.02)
-		{
-			api.DeleteEntity(entity);
-			return false;
-		}
-
-		float scale = size / longest;
-		position[1] = position[1] - (boundsMin[1] + extent[1] * sink) * scale;
-		api.SetVariableValue(entity, null, "coords", CoordToLocal(position).ToString(false));
-		api.SetVariableValue(entity, null, "scale", scale.ToString());
-		m_iStones++;
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected string Pick(RandomGenerator random, notnull array<string> prefabs)
+	//! Remembers the last stone if it stands out of the water, with its outline there
+	protected void NoteFoam(notnull GZ_RiverStation station)
 	{
-		return prefabs[random.RandInt(0, prefabs.Count())];
+		float foot = m_vStonePosition[1] + m_vStoneMiddle[1] - 0.5 * m_vStoneExtent[1];
+		float height = (WaterHeight(m_vStonePosition, station) - foot) / m_vStoneExtent[1];
+		if (height <= 0 || (1 - height) * m_vStoneExtent[1] < 0.03)
+			return;
+
+		float flowYaw = station.m_vFlow.ToYaw();
+		float longest = Math.Max(m_vStoneExtent[0], m_vStoneExtent[2]);
+		vector middle;
+		float across;
+		float halfAlong;
+		if (!GZ_StoneOutline.Cut(m_sStonePrefab, height, flowYaw - m_fStoneYaw, middle, across, halfAlong))
+		{
+			float share = Math.Max(2 * height - 1, 0);
+			across = 0.5 * Math.Sqrt(1 - share * share);
+			halfAlong = across;
+		}
+
+		middle = middle * longest;
+		middle[0] = middle[0] + m_vStoneMiddle[0];
+		middle[2] = middle[2] + m_vStoneMiddle[2];
+		halfAlong = halfAlong * longest;
+		float width = 2 * across * longest;
+		if (width < FOAM_MIN || station.m_iKind == GZ_RiverReachKind.POOL)
+			return; // calm water leaves no foam
+
+		GZ_RiverFoam foam = new GZ_RiverFoam();
+		int best = 0;
+		foreach (int i, float effectWidth : FX_STONE_WIDTHS)
+		{
+			if (Math.AbsFloat(effectWidth - width) < Math.AbsFloat(FX_STONE_WIDTHS[best] - width))
+				best = i;
+		}
+
+		float builtFor = FX_STONE_WIDTHS[best];
+		foam.m_sPrefab = FX_STONES[best];
+
+		// the splash of the effect lies half its size upstream: moved so that it touches the stone's face
+		float sine = Math.Sin(m_fStoneYaw * Math.DEG2RAD);
+		float cosine = Math.Cos(m_fStoneYaw * Math.DEG2RAD);
+		vector place = m_vStonePosition + Vector(middle[0] * cosine + middle[2] * sine, 0, middle[2] * cosine - middle[0] * sine);
+		place = place - station.m_vFlow * (0.95 * halfAlong - 0.5 * builtFor);
+		place[1] = WaterHeight(place, station);
+		foam.m_vPosition = place;
+		float reach = 4 * builtFor;
+		foam.m_fPitch = Math.Atan2(place[1] - WaterHeight(place + station.m_vFlow * reach, station), reach) * Math.RAD2DEG; // the wake lies on the sloping water
+		foam.m_fYaw = flowYaw + FOAM_TURN * (2 * Hash(m_aFoam.Count(), 91) - 1); // not from the random generator: the stones keep their places
+		foam.m_fRank = width;
+		if (station.m_iKind == GZ_RiverReachKind.RAPID)
+			foam.m_fRank = 1.5 * width;
+
+		m_aFoam.Insert(foam);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Stones in the water. Sizes lean towards the small ones
+	//! Stones in the water: a few loose ones on the bed, groups that break the surface, and a broken row of stones where
+	//! a riffle or rapid begins
 	protected void PlaceStones(WorldEditorAPI api, IEntitySource source, RandomGenerator random, notnull GZ_RiverStation station)
 	{
-		float perSquare = 0.02;
-		float smallest = 0.15;
-		float largest = 0.4;
+		float perSquare = 0.015;
+		float largest = 0.35;
+		float groups = 0;
+		float highest = 0.12;
 		if (station.m_iKind == GZ_RiverReachKind.RIFFLE)
 		{
-			perSquare = 0.16;
-			largest = 0.55;
+			perSquare = 0.05;
+			groups = 0.3;
 		}
 		else if (station.m_iKind == GZ_RiverReachKind.RAPID)
 		{
-			perSquare = 0.12;
-			smallest = 0.25;
-			largest = 0.8;
+			perSquare = 0.05;
+			largest = 0.5;
+			groups = 0.45;
+			highest = 0.28;
 		}
 
-		int cobbles = Chance(random, perSquare * 2 * station.m_fHalfWidth * STEP * m_fStoneAmount);
-		for (int i = 0; i < cobbles; i++)
+		int loose = Chance(random, perSquare * 2 * station.m_fHalfWidth * STEP * m_fStoneAmount);
+		for (int i = 0; i < loose; i++)
 		{
 			float dice = random.RandFloat01();
 			vector position = Beside(random, station, random.RandFloatXY(-1, 1) * station.m_fHalfWidth);
-			SpawnStone(api, source, random, Pick(random, COBBLES), position, Math.Lerp(smallest, largest, dice * dice), random.RandFloatXY(0.1, 0.35));
+			SpawnWaterStone(api, source, random, Pick(random, COBBLES), position, Math.Lerp(0.15, largest, dice * dice), random.RandFloatXY(0.1, 0.35), station);
 		}
 
-		if (station.m_iKind != GZ_RiverReachKind.RAPID || random.RandFloat01() > 0.18 * m_fStoneAmount)
-			return;
-
-		vector place = Beside(random, station, random.RandFloatXY(-0.7, 0.7) * station.m_fHalfWidth);
-		if (!SpawnStone(api, source, random, Pick(random, BOULDERS), place, random.RandFloatXY(0.9, 1.5), 0.25))
-			return;
-
-		// foam round the boulder; +Z of the effect is downstream
-		if (m_iEffects < m_iEffectsAllowed && random.RandFloat01() < m_fEffectAmount)
+		int groupCount = Chance(random, groups * m_fStoneAmount);
+		for (int j = 0; j < groupCount; j++)
 		{
-			place[1] = station.m_vCentre[1];
-			if (Spawn(api, source, FX_ROCK, place, station.m_vFlow.ToYaw(), 1))
-				m_iEffects++;
+			PlaceGroup(api, source, random, station, random.RandFloatXY(-0.8, 0.8) * station.m_fHalfWidth, highest);
+		}
+
+		if (station.m_bRiffleHead && m_fStoneAmount > 0)
+		{
+			float at = -random.RandFloatXY(0.4, 0.9) * station.m_fHalfWidth;
+			float end = random.RandFloatXY(0.4, 0.9) * station.m_fHalfWidth;
+			while (at < end)
+			{
+				vector place = Beside(random, station, at);
+				SpawnWaterStone(api, source, random, PickStanding(random, COBBLES), place, random.RandFloatXY(0.25, 0.5), 0.2, station, random.RandFloatXY(0.04, highest));
+				at += random.RandFloatXY(0.6, 2.4) / Math.Max(m_fStoneAmount, 0.2);
+			}
+		}
+
+		if (station.m_iKind == GZ_RiverReachKind.RAPID && random.RandFloat01() < 0.18 * m_fStoneAmount)
+		{
+			vector boulder = Beside(random, station, random.RandFloatXY(-0.7, 0.7) * station.m_fHalfWidth);
+			SpawnWaterStone(api, source, random, Pick(random, BOULDERS), boulder, random.RandFloatXY(0.9, 1.5), 0.25, station, 0.15);
 		}
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void PlaceEffects(WorldEditorAPI api, IEntitySource source, RandomGenerator random, notnull GZ_RiverStation station)
+	//! One stone that stands out of the water with smaller ones caught around and behind it
+	protected void PlaceGroup(WorldEditorAPI api, IEntitySource source, RandomGenerator random, notnull GZ_RiverStation station, float aside, float highest)
 	{
-		if (m_iEffects >= m_iEffectsAllowed || station.m_iKind == GZ_RiverReachKind.POOL)
+		vector middle = Beside(random, station, aside);
+		if (!SpawnWaterStone(api, source, random, PickStanding(random, COBBLES), middle, random.RandFloatXY(0.3, 0.6), 0.2, station, random.RandFloatXY(0.06, highest)))
 			return;
 
-		float yaw = station.m_vFlow.ToYaw();
-		if (station.m_bRiffleHead && m_fEffectAmount > 0)
+		int count = random.RandInt(1, 5);
+		for (int i = 0; i < count; i++)
 		{
-			// a broken line of foam where the water leaves the pool; this effect points upstream
-			if (Spawn(api, source, FX_RIFFLE, station.m_vCentre, yaw + 180, 1))
-				m_iEffects++;
+			vector position = middle + station.m_vRight * random.RandFloatXY(-0.8, 0.8) + station.m_vFlow * random.RandFloatXY(-0.3, 1.3);
+			float rise = 0;
+			if (random.RandFloat01() < 0.3)
+				rise = random.RandFloatXY(0.03, 0.5 * highest);
 
-			return;
+			SpawnWaterStone(api, source, random, PickStanding(random, COBBLES), position, random.RandFloatXY(0.15, 0.32), 0.2, station, rise);
 		}
+	}
 
-		string prefab = FX_GENTLE;
-		float chance = 0.14;
-		if (station.m_iKind == GZ_RiverReachKind.RAPID)
+	//------------------------------------------------------------------------------------------------
+	//! Water surface at a place near a station; in rapids it differs noticeably between two stations
+	protected float WaterHeight(vector position, notnull GZ_RiverStation station)
+	{
+		vector away = position - station.m_vCentre;
+		away[1] = 0;
+		float at = Math.Clamp((station.m_fAlong + vector.Dot(away, station.m_vFlow)) / STEP, 0, m_aStations.Count() - 1);
+		int above = Math.Min(Math.Floor(at), m_aStations.Count() - 2);
+		return Math.Lerp(m_aStations[above].m_vCentre[1], m_aStations[above + 1].m_vCentre[1], at - above);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Foam at the stones that break the surface, nowhere else. +Z of these effects is downstream: the splash is on
+	//! the upstream face, the foam behind the stone
+	protected void PlaceFoam(WorldEditorAPI api, IEntitySource source)
+	{
+		int wanted = Math.Min(m_iEffectsAllowed, Math.Ceil(m_aFoam.Count() * m_fEffectAmount));
+		while (m_iEffects < wanted && !m_aFoam.IsEmpty())
 		{
-			prefab = FX_ROUGH;
-			chance = 0.3;
-		}
+			int first = 0;
+			foreach (int i, GZ_RiverFoam candidate : m_aFoam)
+			{
+				if (candidate.m_fRank > m_aFoam[first].m_fRank)
+					first = i;
+			}
 
-		if (random.RandFloat01() >= chance * m_fEffectAmount)
-			return;
+			GZ_RiverFoam foam = m_aFoam[first];
+			if (!Spawn(api, source, foam.m_sPrefab, foam.m_vPosition, foam.m_fYaw, 1, foam.m_fPitch))
+				break;
 
-		vector position = Beside(random, station, random.RandFloatXY(-0.55, 0.55) * station.m_fHalfWidth);
-		if (Spawn(api, source, prefab, position, yaw + random.RandFloatXY(-8, 8), 1))
 			m_iEffects++;
+			m_aFoam.Remove(first);
+		}
+
+		m_aFoam = null;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1110,11 +1059,11 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		if (width <= 0)
 			return;
 
-		int cobbles = Chance(random, 0.12 * width * STEP * m_fStoneAmount);
+		int cobbles = Chance(random, 0.2 * width * STEP * m_fStoneAmount);
 		for (int i = 0; i < cobbles; i++)
 		{
 			// coarse at the water, finer towards the bank
-			float out01 = random.RandFloat01();
+			float out01 = random.RandFloat01() * random.RandFloat01();
 			vector position = Beside(random, station, side * (station.m_fHalfWidth + out01 * width));
 			SpawnStone(api, source, random, Pick(random, COBBLES), position, random.RandFloatXY(0.12, Math.Lerp(0.45, 0.2, out01)), random.RandFloatXY(0.2, 0.45));
 		}
@@ -1188,25 +1137,6 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 
 		if (Spawn(api, source, Pick(random, prefabs), position, random.RandFloatXY(0, 360), random.RandFloatXY(smallest, largest)))
 			m_iPlants++;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Slow noise along one bank, 0..1
-	protected float Colony(float along, int side, int species)
-	{
-		float at = along / COLONY_SIZE + 100;
-		int cell = Math.Floor(at);
-		float share = at - cell;
-		share = share * share * (3 - 2 * share);
-		int row = 7 * species + side;
-		return Math.Lerp(Hash(cell, row), Hash(cell + 1, row), share);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected float Hash(int cell, int row)
-	{
-		float value = Math.Sin(cell * 12.9898 + row * 78.233 + m_iSeed * 0.317) * 4375.85;
-		return value - Math.Floor(value);
 	}
 
 	//------------------------------------------------------------------------------------------------
