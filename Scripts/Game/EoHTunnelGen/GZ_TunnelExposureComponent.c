@@ -182,7 +182,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			game.GetCallqueue().CallLater(Expose, 0, true);
 		}
 
-		s_aPieces.Insert(this);
+		if (!s_aPieces.Contains(this))
+			s_aPieces.Insert(this);
 		m_vOrigin = owner.GetOrigin();
 		owner.GetBounds(m_vMins, m_vMaxs);
 		float reach = 0;
@@ -232,7 +233,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		if (!s_aKeep)
 			s_aKeep = {};
 
-		s_aKeep.Insert(this);
+		if (!s_aKeep.Contains(this))
+			s_aKeep.Insert(this);
 		s_bLinksDirty = true;
 		IEntity me = GetOwner();
 		if (me)
@@ -1422,6 +1424,21 @@ class GZ_TunnelExposureComponent : ScriptComponent
 
 
 	//------------------------------------------------------------------------------------------------
+	//! Resets all exposure/grade/torch/probe statics so nothing carries into a later session in the same process
+	protected static void ResetState()
+	{
+		s_iHeldCamera = -1;
+		s_fSentGain = -1;
+		s_iOutSince = 0;
+		s_iGradeStep = 0;
+		s_iGradeCamera = -1;
+		s_bTorchOn = false;
+		s_fDark = 0;
+		s_LastPiece = null;
+		s_ManProbeRes = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The world is about to be torn down (GZ_TunnelPlayHook: the game's OnBeforeWorldCleanup and OnGameEnd), while its
 	//! entities still exist. Empties every static list. Found 2026-12-22: when Play stops, the play world's pieces are freed
 	//! without OnDelete, so s_aKeep kept 187 dead pieces; the next delete of any tunnel piece (Rebuild TT deletes every
@@ -1459,6 +1476,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		}
 		else
 		{
+			if (game)
+				Let(game.GetWorld());
 			DropManProbes();
 			DropTorchLights();
 		}
@@ -1466,11 +1485,10 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		s_aKeep = null;
 		s_aPieces = null;
 		s_aProbesFound = null;
-		s_LastPiece = null;
 		s_KeepGame = null;
 		s_iTestMode = 0;
 		s_bLinksDirty = true;
-		s_bTorchOn = false;
+		ResetState();
 		if (keep > 0 || pieces > 0)
 			Print(string.Format("GZ_TunnelKeep: world cleanup: forgot %1 flagged and %2 exposure pieces", keep, pieces));
 	}
@@ -1544,10 +1562,11 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			{
 				game.GetCallqueue().Remove(Expose);
 				Let(game.GetWorld());
-				DropManProbes();
-				DropTorchLights();
-				s_bTorchOn = false;
 			}
+
+			DropManProbes();
+			DropTorchLights();
+			ResetState();
 		}
 	}
 
@@ -1585,8 +1604,9 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	{
 		vector spillAt = camera[3] + camera[2] * 0.6 + "0 0.2 0";
 		vector beamAt = camera[3] + camera[2] * 0.3 - "0 0.15 0";
-		if (s_bTorchOn && !s_Spill)
+		if (s_bTorchOn && (!s_Spill || !s_Beam))
 		{
+			DropTorchLights();
 			s_Spill = LightEntity.CreateLight(LightType.POINT, 0, 5, Color.FromRGBA(255, 235, 200, 255), SPILL_LV, spillAt);
 			s_Beam = LightEntity.CreateLight(LightType.SPOT, 0, 25, Color.FromRGBA(255, 240, 215, 255), BEAM_LV, beamAt, camera[2]);
 			if (s_Spill)
@@ -1599,7 +1619,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 				s_Beam.SetConeAngleAttenuation(0.4);
 			}
 		}
-		else if (!s_bTorchOn && s_Spill)
+		else if (!s_bTorchOn && (s_Spill || s_Beam))
 		{
 			DropTorchLights();
 		}
@@ -1738,7 +1758,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 		}
 
 		s_aManProbes.Clear();
-		s_aProbeMen.Clear();
+		if (s_aProbeMen)
+			s_aProbeMen.Clear();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1918,7 +1939,14 @@ class GZ_TunnelExposureComponent : ScriptComponent
 	protected static void Grade(BaseWorld world, int camera, int step)
 	{
 		if (!world)
+		{
+			if (step <= 0)
+			{
+				s_iGradeStep = 0;
+				s_iGradeCamera = -1;
+			}
 			return;
+		}
 
 		if (step == s_iGradeStep && (step == 0 || camera == s_iGradeCamera))
 			return;
