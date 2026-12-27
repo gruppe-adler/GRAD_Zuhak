@@ -165,6 +165,7 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 	};
 
 	protected ref array<ref GZ_RiverStation> m_aStations;
+	protected ref array<ShapeEntity> m_aNearShapes;
 	protected ref SCR_DebugShapeManager m_PreviewShapes;
 	protected ref map<string, vector> m_mBoundsMin;
 	protected ref map<string, vector> m_mBoundsMax;
@@ -247,45 +248,66 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		vector lineStart = shape.CoordToParent(line[0]);
 		vector lineEnd = shape.CoordToParent(line[line.Count() - 1]);
 
-		// the river closest to both ends
-		array<RiverEntity> rivers = {};
-		RiverEntity.GetExistingInstances(rivers);
-		RiverEntity found;
+		// the river closest to both ends. The rivers are read from their lines, the way the game's obstacle detector does
+		float reach = m_fSearchDistance + 50;
+		vector boxMin = Vector(Math.Min(lineStart[0], lineEnd[0]) - reach, Math.Min(lineStart[1], lineEnd[1]) - reach, Math.Min(lineStart[2], lineEnd[2]) - reach);
+		vector boxMax = Vector(Math.Max(lineStart[0], lineEnd[0]) + reach, Math.Max(lineStart[1], lineEnd[1]) + reach, Math.Max(lineStart[2], lineEnd[2]) + reach);
+		m_aNearShapes = {};
+		api.GetWorld().QueryEntitiesByAABB(boxMin, boxMax, CollectShape);
+
+		ShapeEntity foundShape;
+		IEntitySource foundSource;
 		array<vector> path = {};
-		array<float> widths = {};
 		float best = 1000000;
+		float bestStart;
+		float bestEnd;
 		float startAt;
 		float endAt;
-		foreach (RiverEntity river : rivers)
+		int riverCount;
+		foreach (ShapeEntity riverShape : m_aNearShapes)
 		{
-			if (!river || river.GetWorld() != api.GetWorld() || !river.GetParent())
+			IEntitySource riverSource = RiverOf(api.EntityToSource(riverShape));
+			if (!riverSource)
 				continue;
 
-			array<vector> points = {};
-			array<float> pointWidths = {};
-			if (!river.GetCentralPolyline(points, pointWidths, 0.5) || points.Count() < 2)
+			array<vector> points = WorldCurve(riverShape);
+			if (points.Count() < 2)
 				continue;
 
+			riverCount++;
 			float distanceStart;
 			float distanceEnd;
 			float alongStart = Nearest(points, lineStart, distanceStart);
 			float alongEnd = Nearest(points, lineEnd, distanceEnd);
-			if (distanceStart > m_fSearchDistance || distanceEnd > m_fSearchDistance || distanceStart + distanceEnd >= best)
+			if (distanceStart + distanceEnd >= best)
 				continue;
 
 			best = distanceStart + distanceEnd;
-			found = river;
+			bestStart = distanceStart;
+			bestEnd = distanceEnd;
+			foundShape = riverShape;
+			foundSource = riverSource;
 			path = points;
-			widths = pointWidths;
 			startAt = alongStart;
 			endAt = alongEnd;
 		}
 
-		if (!found)
+		int shapeCount = m_aNearShapes.Count();
+		m_aNearShapes = null;
+		if (!foundShape)
 		{
-			PrintFormat("GZ river reaches: no river within %1 m of both ends of the line", m_fSearchDistance, level: LogLevel.WARNING);
+			PrintFormat("GZ river reaches: no river near the line (%1 lines looked at, from %2 to %3)", shapeCount, lineStart, lineEnd, level: LogLevel.WARNING);
 			return false;
 		}
+
+		if (bestStart > m_fSearchDistance || bestEnd > m_fSearchDistance)
+		{
+			PrintFormat("GZ river reaches: the closest of %1 rivers is %2 m from the line's start and %3 m from its end, allowed are %4 m", riverCount, bestStart, bestEnd, m_fSearchDistance, level: LogLevel.WARNING);
+			return false;
+		}
+
+		array<float> widths = ReadWidths(foundShape, api.EntityToSource(foundShape), foundSource, path);
+		LogEngineRivers(api.GetWorld(), lineStart);
 
 		if (startAt > endAt)
 		{
@@ -303,12 +325,8 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 		// the points lie on the river's line, the water is drawn a little above it
 		float offsetUp = DEFAULT_OFFSET_UP;
 		bool reverseFlow;
-		IEntitySource riverSource = api.EntityToSource(found);
-		if (riverSource)
-		{
-			riverSource.Get("SplineOffsetUp", offsetUp);
-			riverSource.Get("ReverseFlow", reverseFlow);
-		}
+		foundSource.Get("SplineOffsetUp", offsetUp);
+		foundSource.Get("ReverseFlow", reverseFlow);
 
 		// the water moves from the last point to the first, unless ReverseFlow is set
 		BaseWorld world = api.GetWorld();
@@ -337,6 +355,138 @@ class GZ_RiverReachGeneratorEntity : SCR_LineGeneratorBaseEntity
 
 		Smooth();
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! World query callback
+	protected bool CollectShape(IEntity entity)
+	{
+		ShapeEntity shape = ShapeEntity.Cast(entity);
+		if (shape)
+			m_aNearShapes.Insert(shape);
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return the river that sits on this line, null if there is none
+	protected IEntitySource RiverOf(IEntitySource shapeSource)
+	{
+		if (!shapeSource)
+			return null;
+
+		for (int i = 0, count = shapeSource.GetNumChildren(); i < count; i++)
+		{
+			IEntitySource child = shapeSource.GetChild(i);
+			typename type = child.GetClassName().ToType();
+			if (type && type.IsInherited(RiverEntity))
+				return child;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected array<vector> WorldCurve(notnull ShapeEntity shape)
+	{
+		array<vector> result = {};
+		shape.GenerateTesselatedShape(result);
+		for (int i = 0, count = result.Count(); i < count; i++)
+		{
+			result[i] = shape.CoordToParent(result[i]);
+		}
+
+		return result;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Full width of the river's strip at every point of the curve: its own width, or what its line's points set, in between evenly
+	protected array<float> ReadWidths(notnull ShapeEntity shape, notnull IEntitySource shapeSource, notnull IEntitySource riverSource, notnull array<vector> path)
+	{
+		float ownWidth;
+		riverSource.Get("Width", ownWidth);
+
+		array<vector> anchors = {};
+		shape.GetPointsPositions(anchors);
+		BaseContainerList pointSources = shapeSource.GetObjectArray("Points");
+		array<float> anchorAlong = {};
+		array<float> anchorWidths = {};
+		foreach (int i, vector anchor : anchors)
+		{
+			float width = ownWidth;
+			BaseContainerList dataSources;
+			if (pointSources && i < pointSources.Count())
+				dataSources = pointSources.Get(i).GetObjectArray("Data");
+
+			for (int d = 0; dataSources && d < dataSources.Count(); d++)
+			{
+				BaseContainer data = dataSources.Get(d);
+				if (data.GetClassName() == "RiverPointData" && data.IsVariableSet("WidthOverride"))
+					data.Get("FixedWidth", width);
+			}
+
+			float distance;
+			anchorAlong.Insert(Nearest(path, shape.CoordToParent(anchor), distance));
+			anchorWidths.Insert(width);
+		}
+
+		array<float> result = {};
+		float along;
+		int next;
+		foreach (int p, vector point : path)
+		{
+			if (p > 0)
+				along += vector.DistanceXZ(path[p - 1], point);
+
+			while (next < anchorAlong.Count() - 1 && anchorAlong[next] < along)
+			{
+				next++;
+			}
+
+			float at = anchorWidths[next];
+			if (next > 0 && anchorAlong[next] > anchorAlong[next - 1])
+			{
+				float share = Math.Clamp((along - anchorAlong[next - 1]) / (anchorAlong[next] - anchorAlong[next - 1]), 0, 1);
+				at = Math.Lerp(anchorWidths[next - 1], anchorWidths[next], share);
+			}
+
+			result.Insert(at);
+		}
+
+		return result;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Tells what the engine's own list of rivers gives. The scrub generator relies on it, this generator does not
+	protected void LogEngineRivers(BaseWorld world, vector position)
+	{
+		array<RiverEntity> rivers = {};
+		RiverEntity.GetExistingInstances(rivers);
+		int inWorld;
+		int withParent;
+		int withCurve;
+		float closest = 1000000;
+		foreach (RiverEntity river : rivers)
+		{
+			if (!river || river.GetWorld() != world)
+				continue;
+
+			inWorld++;
+			if (river.GetParent())
+				withParent++;
+
+			array<vector> points = {};
+			array<float> widths = {};
+			if (!river.GetCentralPolyline(points, widths, 0.5) || points.Count() < 2)
+				continue;
+
+			withCurve++;
+			float distance;
+			Nearest(points, position, distance);
+			closest = Math.Min(closest, distance);
+		}
+
+		PrintFormat("GZ river reaches: engine river list: %1 rivers, %2 in this world, %3 of them with a parent, %4 with a curve, closest %5 m", rivers.Count(), inWorld, withParent, withCurve, closest, level: LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
