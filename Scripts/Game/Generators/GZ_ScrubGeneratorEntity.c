@@ -306,7 +306,7 @@ class GZ_ScrubGeneratorEntity : GZ_RockDebrisGeneratorEntity
 		BaseWorld world = GetWorld();
 		foreach (RiverEntity river : rivers)
 		{
-			if (!river || river.GetWorld() != world || !river.GetParent())
+			if (!river || river.GetWorld() != world) // GetParent() is null for every river in the editor
 				continue;
 
 			if (!river.GetCentralPolyline(points, widths, 0.5))
