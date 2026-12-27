@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "CCD2379A11D70A93"
+ components {
+  MeshObject "{6744AD00804861E7}" {
+   Object "{6CA6AACCDB5319F0}Prefabs/Structures/Irrigation/River/GZ_PoleBridge_02.xob"
+  }
+  RigidBody "{B10DE3025514E156}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{0126D7B766A9BDFC}" {
+  }
+ }
+}
