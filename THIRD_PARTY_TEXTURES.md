@@ -44,7 +44,7 @@ Status as of **2026-12-26**.
 | **`CitadelTower_01`** (`Prefabs/Structures/CitadelTower_01`, `_Layers`) | `CitadelTower_01_Bark_{BCR,NMO}` (beam sides), `CitadelTowerLayer_MudBrick_{BCR,NMO}` (mud brick) | `bark_willow_02`, `clay_block_wall` |
 | **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_BrickTan_{BCR,NMO}`, `GateLayer_BrickWarm_{BCR,NMO}` | `red_brick` |
 | **`FarewellGate_01`** (`Prefabs/Structures/FarewellGate_01/_Layers`) | `GateLayer_WoodYellow_{BCR,NMO}`, micro-surface detail in `GateLayer_MetalGalv_{BCR,NMO}` | `fine_grained_wood` |
-| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Mud_{BCR,NMO}` (recoloured) | `clay_block_wall` |
+| **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Mud_{BCR,NMO}` (recoloured), `DirtWallLayer_MudSoft_{BCR,NMO}` (same scan, strong cracks, pebbles and large light and dark areas toned down) | `clay_block_wall` |
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Broken_{BCR,NMO}` (recoloured, lower contrast) | `brown_mud_dry` |
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Plates_{BCR,NMO}` (recoloured) | `mud_cracked_dry_riverbed_002` |
 | **`DirtWall_01`** (`Prefabs/Structures/DirtWall_01/_Layers`) | `DirtWallLayer_Straw_{BCR,NMO}` (recoloured) | `reed_roof_03` |

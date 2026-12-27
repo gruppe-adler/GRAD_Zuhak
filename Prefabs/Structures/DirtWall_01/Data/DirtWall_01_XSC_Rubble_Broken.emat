@@ -3,7 +3,7 @@ MatPBRMulti {
  MaskMap "{E6145AD94087E322}Prefabs/Structures/DirtWall_01/DirtWall_01_XSC_Rubble_MASK.edds"
  GlobalNMOMap "{E15571AE8134F8D3}Prefabs/Structures/DirtWall_01/DirtWall_01_XSC_Rubble_NMO.edds"
  VFXMap "{34DDC0EF8DE04664}Prefabs/Structures/DirtWall_01/DirtWall_01_Flat_VFX.edds"
- DirtOpacity 0.8
+ DirtOpacity 0.5
  DirtLayerSharpness 1
  DirtColor 0.105 0.068 0.038 1
  DirtRoughness 0.95
@@ -20,6 +20,8 @@ MatPBRMulti {
  UVTransform_1 MatUVTransform {
   TilingU 4.6154
   TilingV 4.6154
+  OffsetU 0.0436
+  OffsetV 0.3333
  }
  Enabled_3 1
  Color_3 1 0.958 0.969 1
@@ -28,6 +30,8 @@ MatPBRMulti {
  UVTransform_3 MatUVTransform {
   TilingU 3
   TilingV 3
+  OffsetU 0.6236
+  OffsetV 0.3333
  }
  Enabled_4 1
  Color_4 0.845 0.811 1 1
@@ -36,5 +40,7 @@ MatPBRMulti {
  UVTransform_4 MatUVTransform {
   TilingU 6
   TilingV 6
+  OffsetU 0.9136
+  OffsetV 0.3333
  }
 }

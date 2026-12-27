@@ -38,6 +38,9 @@ HALF_FAMILIES = ("Long", "LongB", "Round", "Short", "ShortB")   # each is built 
 HALVES = tuple(f + side for f in HALF_FAMILIES for side in "LR")  # ... and used as separate wall pieces, no parent prefab
 WALLS = (*HALVES, "XS", "XSB", "XSC", "XXS")      # Plaster / PlasterS: discarded 2026-12-15, files in staging/dirt_walls/discarded_plaster
 
+STANDING = (*HALVES, "XS", "XSB", "XSC", "XXS")   # pieces with more surface versions (wall_variants.py, GZ_WallVariantComponent)
+VERSIONS = (1, 2, 3)                              # version 0 is the piece's own material
+
 WORK, TEX, STAGE = sys.argv[1], sys.argv[2], sys.argv[3]
 export = json.load(open(f"{WORK}/engine/export.json"))
 guid_file = os.path.join(HERE, "guids.json")
@@ -98,12 +101,16 @@ TEMPLATE = {"BCR": CLIFF + "/_Layers/CliffLayer_RockPorous_BCR.edds.meta",
 def textures():
     """(resource path, source file or None for a flat colour, meta template, flat colour)"""
     out = []
-    for layer, kinds in (("Mud", ("BCR", "NMO")), ("Plates", ("BCR", "NMO")), ("Broken", ("BCR", "NMO")),
+    for layer, kinds in (("Mud", ("BCR", "NMO")), ("MudSoft", ("BCR", "NMO")), ("Plates", ("BCR", "NMO")), ("Broken", ("BCR", "NMO")),
                          ("Straw", ("BCR", "NMO")), ("Stone", ("BCR",)), ("Wood", ("BCR", "NMO")),
                          ("WoodEnd", ("BCR", "NMO"))):      # the Plaster layer went with the plaster walls
         for kind in kinds:
             stem = f"DirtWallLayer_{layer}_{kind}"
             out.append((f"{REL}/_Layers/{stem}.edds", f"{TEX}/{stem}.tif", TEMPLATE[kind], None))
+    for key in STANDING:
+        for v in VERSIONS:
+            for tag in ("MASK", "DIRT"):
+                out.append((f"{REL}/{NAME}_{key}_V{v}_{tag}.edds", f"{WORK}/DirtWall_{key}_V{v}_{tag}.tif", TEMPLATE["MASK"], None))
     for key in export["models"]:
         for tag, template in (("MASK", "MASK"), ("DIRT", "MASK"), ("NMO", "GLOBAL")):
             out.append((f"{REL}/{NAME}_{key}_{tag}.edds", f"{WORK}/DirtWall_{key}_{tag}.tif", TEMPLATE[template], None))
@@ -210,11 +217,13 @@ PLASTER_LAYERS = ("Plaster", "Mud", "Stone", None)     # new render; the earth o
 
 
 # 2026-12-27: colours of the new ground. The coarse earth stays (it hides the facets of the model). The net of dark crack lines
-# (Plates, every 1 m) gave way to the even clay of the houses, with cracks as relief in patches (4 m, no repeat one can see).
+# (Plates, every 1 m) gave way to the even clay of the houses. The earth itself is the calmer MudSoft (make_mud_soft.py): in the
+# engine the same crack and pebble showed at every joint, and the even patches stood out so much that every copy of a piece was seen.
 # layer: (colour file, relief file, metres or None = as exported, colour factor, strength of the relief)
 HOUSE = "Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_"
-LOOK = {"Mud": (None, None, None, (0.869, 0.902, 1.0), 0.6),
-        "Plates": (HOUSE + "ClayEven", HOUSE + "ClayCracked", 4.0, (0.879, 0.855, 0.834), 1.6),
+SOFT = REL + "/_Layers/DirtWallLayer_MudSoft"
+LOOK = {"Mud": (SOFT, SOFT, 2.0, (0.869, 0.902, 1.0), 0.6),
+        "Plates": (HOUSE + "ClayEven", HOUSE + "ClayEven", 4.0, (0.835, 0.812, 0.792), 1.6),
         "Broken": (None, None, None, (0.884, 0.914, 1.0), 0.6),
         "Stone": (None, None, None, (1.0, 0.958, 0.969), 1.0),
         "Straw": (None, None, None, (0.845, 0.811, 1.0), 1.0)}
@@ -222,19 +231,34 @@ LOOK = {"Mud": (None, None, None, (0.869, 0.902, 1.0), 0.6),
 CRACK_STRENGTH = 0.6   # DetNormal_1/2: strength of the cracked-clay relief of the Mud and Plates layers (2026-12-15: toned down)
 
 
-def emat(key, layers):
-    """Wall face and broken earth share the mask and the global maps, only the layers differ."""
+DIRT_OPACITY = 0.5     # was 0.8 (export.json): the dark runs sit at the same place on every copy of a piece
+PIECES = ("LongL", "LongR", "LongBL", "LongBR", "ShortL", "ShortR", "ShortBL", "ShortBR", "RoundL", "RoundR", "XS", "XSB", "XSC", "XXS",
+          "XXSF", "Gate", "GateWide")
+
+
+def shift(key, version=0):
+    """Every kind of piece starts its tiling layers at another spot, otherwise all joints show the same cut-out of the texture. The states
+    of a piece (cracked, breached, rubble) share the spot, so nothing jumps when it is hit. V keeps to the courses of the earth (9 a tile)."""
+    base = key.split("_")[0]
+    n = PIECES.index(base) if base in PIECES else len(PIECES) + zlib.crc32(base.encode()) % 97
+    return (0.17 + n * 0.381966 + version * 0.27) % 1, ((n * 4 + version * 2) % 9) / 9
+
+
+def emat(key, layers, version=0):
+    """Wall face and broken earth share the mask and the global maps, only the layers differ. `version`: another surface for the
+    same model, with its own mask, dirt and offsets; the relief map stays."""
+    own = f"{key}_V{version}" if version else key
     model = export["models"][key]
     lines = ["MatPBRMulti {", ' SurfaceProperties "%s"' % DIRT_MAT,
-             ' MaskMap "%s"' % ref(f"{REL}/{NAME}_{key}_MASK.edds"),
+             ' MaskMap "%s"' % ref(f"{REL}/{NAME}_{own}_MASK.edds"),
              ' GlobalNMOMap "%s"' % ref(f"{REL}/{NAME}_{key}_NMO.edds"),
              ' VFXMap "%s"' % ref(f"{REL}/{NAME}_Flat_VFX.edds"),
-             " DirtOpacity %s" % number(export["dirt_opacity"]),
+             " DirtOpacity %s" % number(min(DIRT_OPACITY, export["dirt_opacity"])),
              " DirtLayerSharpness 1",
              " DirtColor %s 1" % " ".join(number(c) for c in export["dirt_color"]),
              " DirtRoughness 0.95",
              ' DirtBCRMap "%s"' % ref(f"{REL}/{NAME}_Dirt_BCR.edds"),
-             ' DirtMaskMap "%s"' % ref(f"{REL}/{NAME}_{key}_DIRT.edds"),
+             ' DirtMaskMap "%s"' % ref(f"{REL}/{NAME}_{own}_DIRT.edds"),
              " DirtUVTransform MatUVTransform {", "  TilingU 1", "  TilingV 1", " }"]
     for i, layer in enumerate(layers, 1):
         if layer is None:
@@ -254,7 +278,8 @@ def emat(key, layers):
         lines += [
                   ' BCR_%d "%s"' % (i, bcr),
                   ' NMO_%d "%s"' % (i, nmo),
-                  " UVTransform_%d MatUVTransform {" % i, "  TilingU " + tiling, "  TilingV " + tiling, " }"]
+                  " UVTransform_%d MatUVTransform {" % i, "  TilingU " + tiling, "  TilingV " + tiling,
+                  "  OffsetU " + number((shift(key, version)[0] + 0.29 * i) % 1), "  OffsetV " + number(shift(key, version)[1]), " }"]
     return "\n".join(lines + ["}"])
 
 
@@ -317,6 +342,10 @@ def stage_materials():
         for suffix, layers in wanted:
             rel = f"{REL}/Data/{NAME}_{key}{suffix}.emat"
             write(rel, emat(key, layers))
+            write(rel + ".meta", renamed(meta_template, rel), keep=True)
+        for v in VERSIONS if key in STANDING else ():
+            rel = f"{REL}/Data/{NAME}_{key}_V{v}.emat"
+            write(rel, emat(key, FACE_LAYERS, v))
             write(rel + ".meta", renamed(meta_template, rel), keep=True)
         write_model_meta(key)
     # the gate's lintel used the stairs' brown wood before it had its own
@@ -663,6 +692,21 @@ def destruction(name, models, alternative=False):
 """ % (guid(rel + ":destruction"), first, branch, guid(rel + ":particle"), PARTICLE, phases)
 
 
+def versions(name, key):
+    """Copies of the piece in one wall get different surfaces (GZ_WallVariantComponent; compile it before this prefab is loaded,
+    Workbench drops components it does not know)."""
+    if key not in STANDING:
+        return ""
+    data = f"{REL}/Data/{NAME}_{key}"
+    listed = "".join('    "%s"\n' % ref(f"{data}_V{v}.emat") for v in VERSIONS)
+    return """  GZ_WallVariantComponent "{%s}" {
+   m_sMaterial "%s"
+   m_aVersions {
+%s   }
+  }
+""" % (guid(f"{REL}/{NAME}_{name}.et:versions"), ref(data + ".emat"), listed)
+
+
 SPLIT = ("XS", "XSB", "XSC", "XXS")                     # one piece, cracked + two crumbled states
 
 
@@ -678,11 +722,12 @@ def stage_prefabs():
             states = None
         extra = (destruction(name, [f"{name}_{s}" for s in states], True) if states
                  else destruction(name, [f"{name}_{s}" for s in PLAIN_STATES]))
-        prefab(name, name, extra=extra, keep=False)
+        prefab(name, name, extra=extra + versions(name, name), keep=False)
     for name, model in export["variants"].items():       # turned walls blow open like the wall they came from
         base = model["base"]
         states = SPLIT_STATES if base in SPLIT else PLAIN_STATES
-        prefab(name, name, extra=destruction(name, [f"{base}_{s}" for s in states], base in SPLIT), keep=False)
+        prefab(name, name, extra=destruction(name, [f"{base}_{s}" for s in states], base in SPLIT) + versions(name, base),
+               keep=False)
     for key in export["frames"]:
         if key.startswith("Door_"):
             door_prefab(key)

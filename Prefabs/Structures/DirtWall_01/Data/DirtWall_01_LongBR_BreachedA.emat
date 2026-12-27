@@ -3,7 +3,7 @@ MatPBRMulti {
  MaskMap "{BFE666F1A92A887F}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBR_BreachedA_MASK.edds"
  GlobalNMOMap "{50163384821A372D}Prefabs/Structures/DirtWall_01/DirtWall_01_LongBR_BreachedA_NMO.edds"
  VFXMap "{34DDC0EF8DE04664}Prefabs/Structures/DirtWall_01/DirtWall_01_Flat_VFX.edds"
- DirtOpacity 0.8
+ DirtOpacity 0.5
  DirtLayerSharpness 1
  DirtColor 0.105 0.068 0.038 1
  DirtRoughness 0.95
@@ -15,20 +15,24 @@ MatPBRMulti {
  }
  Color_1 0.869 0.902 1 1
  DetNormal_1 0.6
- BCR_1 "{8696E4B22CABBB49}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_BCR.edds"
- NMO_1 "{D7520BF984631329}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_Mud_NMO.edds"
+ BCR_1 "{2B0959A5A02E31A9}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_MudSoft_BCR.edds"
+ NMO_1 "{835757908F3437E3}Prefabs/Structures/DirtWall_01/_Layers/DirtWallLayer_MudSoft_NMO.edds"
  UVTransform_1 MatUVTransform {
   TilingU 3.5875
   TilingV 3.5875
+  OffsetU 0.6059
+  OffsetV 0.3333
  }
  Enabled_2 1
- Color_2 0.879 0.855 0.834 1
+ Color_2 0.835 0.812 0.792 1
  DetNormal_2 1.6
  BCR_2 "{93AB8761A94C95B0}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayEven_BCR.edds"
- NMO_2 "{072012E44B2148BB}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayCracked_NMO.edds"
+ NMO_2 "{5747D1905A900756}Prefabs/Structures/AfghanHouses/_Layers/HouseLayer_ClayEven_NMO.edds"
  UVTransform_2 MatUVTransform {
   TilingU 1.7937
   TilingV 1.7937
+  OffsetU 0.8959
+  OffsetV 0.3333
  }
  Enabled_3 1
  Color_3 1 0.958 0.969 1
@@ -37,6 +41,8 @@ MatPBRMulti {
  UVTransform_3 MatUVTransform {
   TilingU 3.5875
   TilingV 3.5875
+  OffsetU 0.1859
+  OffsetV 0.3333
  }
  Enabled_4 1
  Color_4 0.845 0.811 1 1
@@ -45,5 +51,7 @@ MatPBRMulti {
  UVTransform_4 MatUVTransform {
   TilingU 7.175
   TilingV 7.175
+  OffsetU 0.4759
+  OffsetV 0.3333
  }
 }
