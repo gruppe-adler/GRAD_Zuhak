@@ -85,11 +85,22 @@ class GZ_StreamGeneratorBaseEntity : SCR_LineGeneratorBaseEntity
 		BaseContainerTools.WriteToInstance(this, source);
 
 		if (m_ParentShapeSource)
-			Run();
+		{
+			if (!OnButton(api, source, key))
+				Run();
+		}
 		else
 			PrintFormat("%1: put me inside a spline or polyline first", Label(), level: LogLevel.WARNING);
 
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! For tick boxes that work as buttons
+	//! \return true if the key was one and nothing else has to run
+	protected bool OnButton(WorldEditorAPI api, IEntitySource source, string key)
+	{
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------

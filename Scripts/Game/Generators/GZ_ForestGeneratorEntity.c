@@ -3,14 +3,18 @@ class GZ_ForestGeneratorEntityClass : ForestGeneratorEntityClass
 {
 }
 
-//! The vanilla ForestGeneratorEntity with two repairs for shapes that carry several generators one after the other:
+//! The vanilla ForestGeneratorEntity with three repairs for shapes that carry several generators one after the other:
 //! 1. the obstacle query covers the whole shape (plus a margin) and not only the generator's own world bounds;
 //! 2. every generator remembers the shape's points from before an edit itself. Vanilla keeps them in one static array that the
 //!    first generator of the shape empties, so the next ones log "No previous points ... this edit does not do anything" and skip
 //!    their partial regeneration.
+//! 3. nothing is planted in river water (Avoid Water; off for reeds).
 //! Everything else (trees, clusters, seeds) is the vanilla code.
 class GZ_ForestGeneratorEntity : ForestGeneratorEntity
 {
+	[Attribute(defvalue: "1", desc: "Keep out of the water: nothing is planted where the ground lies under a river, however wide it is. (Avoid Rivers only keeps the river's Clearance from its middle line)", category: "Obstacles")]
+	protected bool m_bAvoidWater;
+
 #ifdef WORKBENCH
 
 	protected static const float GZ_OBSTACLE_MARGIN = 100.0;	//!< metres round the shape's anchor points (spline curves bulge, road clearance reaches in)
@@ -65,8 +69,20 @@ class GZ_ForestGeneratorEntity : ForestGeneratorEntity
 		mins[1] = mins[1] - GZ_OBSTACLE_HEIGHT * 0.5;
 		maxs[1] = maxs[1] + GZ_OBSTACLE_HEIGHT * 0.5;
 
+		GZ_WaterObstacleDetector detector = new GZ_WaterObstacleDetector();
+		detector.SetAvoidWater(m_bAvoidWater);
+		detector.ReadWater(GetWorld(), mins, maxs);
+		s_ObstacleDetector = detector;
 		SetAvoidOptions();
 		s_ObstacleDetector.RefreshObstaclesByAABB(mins, maxs);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The detector is shared with the game's own generators: they get theirs back
+	protected override void ClearObstacles()
+	{
+		super.ClearObstacles();
+		s_ObstacleDetector = new SCR_ObstacleDetector();
 	}
 
 	//------------------------------------------------------------------------------------------------

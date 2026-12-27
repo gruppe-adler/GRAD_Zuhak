@@ -53,6 +53,8 @@ class GZ_RiverStation
 	bool m_bRiffleHead;		// first station of a riffle or rapid
 	float m_fBarRight;		// width of flat, low ground beside the water, 0 = no gravel bar
 	float m_fBarLeft;
+	vector m_vLine;			// the river's own line, at the water surface (world)
+	float m_fStrip;			// half width of the river's strip: water can't be wider
 }
 
 //! Place this entity as a child of its own spline or polyline, drawn roughly along a stretch of a river that already exists.
@@ -64,6 +66,8 @@ class GZ_RiverStation
 //! - stones, driftwood, willows, reeds and sound by reach; plants in colonies with gaps, so the water stays visible
 //! - gravel bars where the ground beside the water is already low and flat: inside of bends, and patches on straights
 //! With Preview Only ticked it only draws the reaches: blue pool, cyan riffle, white rapid, yellow gravel bar.
+//! Category Bed, only on a click: Shape Bed changes the ground and the height of the river's line (see GZ_RiverBed), Restore
+//! Bed puts both back. Show Bed draws the planned water edges (green) and depths (dark blue) first.
 class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 {
 	[Attribute(defvalue: "30", uiwidget: UIWidgets.Slider, desc: "The river has to be this close to both ends of the line [m]", params: "2 100 1", category: "River")]
@@ -90,13 +94,13 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	[Attribute(defvalue: "0.4", uiwidget: UIWidgets.Slider, desc: "Amount of reeds, only at pools", params: "0 3 0.05", category: "Amounts")]
 	protected float m_fReedAmount;
 
-	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Amount of driftwood on gravel bars", params: "0 3 0.05", category: "Amounts")]
+	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Amount of driftwood: along the flood line of gravel bars, at the banks and caught on stones", params: "0 3 0.05", category: "Amounts")]
 	protected float m_fDriftwoodAmount;
 
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Share of the stones breaking the surface that get foam, the biggest first", params: "0 1 0.05", category: "Amounts")]
 	protected float m_fEffectAmount;
 
-	[Attribute(defvalue: "0.4", uiwidget: UIWidgets.Slider, desc: "Foam only where the current is at least this strong: 1 = middle of the river, 0 = bank. A little above this it is fainter and slower, without splash. 0 = the same foam at every stone", params: "0 1 0.05", category: "Amounts")]
+	[Attribute(defvalue: "0.4", uiwidget: UIWidgets.Slider, desc: "Foam only where the current is at least this strong: 1 = middle of the river, 0 = bank. A little above this it is fainter, without splash. 0 = the same foam at every stone", params: "0 1 0.05", category: "Amounts")]
 	protected float m_fFoamCurrent;
 
 	[Attribute(defvalue: "1", desc: "One waterfall sound in the middle of every rapid of 12 m or more", category: "Amounts")]
@@ -112,6 +116,33 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	protected int m_iMaxEffects;
 
 #ifdef WORKBENCH
+
+	[Attribute(defvalue: "0", desc: "Draw the planned bed: green = edge of the water, dark blue = depth of the pools", category: "Bed")]
+	protected bool m_bShowBed;
+
+	[Attribute(defvalue: "0", desc: "Tick to change the ground and lower the river's points where the water climbs (the box clears itself). Stones and plants are placed again afterwards, unless Preview Only is ticked", category: "Bed")]
+	protected bool m_bShapeBed; //!< used as a button, never saved to the layer
+
+	[Attribute(defvalue: "0", desc: "Tick to put ground and river back as they were before Shape Bed (the box clears itself)", category: "Bed")]
+	protected bool m_bRestoreBed; //!< used as a button, never saved to the layer
+
+	[Attribute(defvalue: "0.8", uiwidget: UIWidgets.Slider, desc: "Deepest a pool gets; narrow rivers get flatter ones [m]", params: "0.3 2 0.05", category: "Bed")]
+	protected float m_fPoolDepth;
+
+	[Attribute(defvalue: "0.18", uiwidget: UIWidgets.Slider, desc: "Depth of the riffles, rapids are a little deeper [m]", params: "0.05 0.6 0.01", category: "Bed")]
+	protected float m_fRiffleDepth;
+
+	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Width of the water compared to now. It never gets wider than the river's own Width", params: "0.5 2.5 0.05", category: "Bed")]
+	protected float m_fBedWidth;
+
+	[Attribute(defvalue: "0.25", uiwidget: UIWidgets.Slider, desc: "How much the width changes along the river and how uneven the edges are", params: "0 0.5 0.05", category: "Bed")]
+	protected float m_fBedVariation;
+
+	[Attribute(defvalue: "1", uiwidget: UIWidgets.Slider, desc: "Most the ground is lowered anywhere [m]", params: "0.1 3 0.1", category: "Bed")]
+	protected float m_fBedMaxCut;
+
+	[Attribute(defvalue: "", desc: "File with the old heights, on the computer that shaped the bed. Filled in by Shape Bed", category: "Bed")]
+	protected string m_sBedBackup;
 
 	protected static const float STEP = 2;					//!< [m] distance of the cross-sections
 	protected static const float PROBE = 0.25;				//!< [m] steps across the river
@@ -145,7 +176,7 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		"{6A4BFBBF89D1ACED}Prefabs/Particles/Water/GZ_Rapids_Stone_230.et"
 	};
 
-	//! The same sizes for weak current: fainter, slower, no splash
+	//! The same sizes for weak current: fainter, no splash
 	protected static const ref array<string> FX_STONES_CALM = {
 		"{6A4B4BDEE8C50F9E}Prefabs/Particles/Water/GZ_Rapids_Stone_018_Calm.et",
 		"{6A4B51A6B49112A0}Prefabs/Particles/Water/GZ_Rapids_Stone_025_Calm.et",
@@ -201,8 +232,33 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		"{630CDF78F2391CF8}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_03.et"
 	};
 
+	// the bleached versions, washed and dried for years
+	protected static const ref array<string> DRIFTWOOD_DRY = {
+		"{7059E4252BF5A0E1}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_01_dry.et",
+		"{C28EA6CE74579379}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_02_dry.et",
+		"{ACC3989741367DF1}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_03_dry.et",
+		"{E5D0C2F362F9C2DA}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_04_dry.et",
+		"{8B9DFCAA57982C52}Prefabs/Vegetation/Tree/Debris/T_trunk_debris_05_dry.et"
+	};
+
+	protected static const ref array<string> DRIFT_BRANCHES = {
+		"{316C84B0306B198C}Prefabs/Vegetation/Plant/c_branches_debris_large_01.et",
+		"{3D7FB651C9C11CCA}Prefabs/Vegetation/Plant/c_branches_debris_sparse_01.et"
+	};
+
+	protected static const float DRIFT_PER_HUNDRED = 14;	//!< most pieces per 100 m at Driftwood Amount 1
+
 	protected ref array<ref GZ_RiverStation> m_aStations;
 	protected ref array<ShapeEntity> m_aNearShapes;
+	// the river found by ReadRiver
+	protected ShapeEntity m_RiverShape;
+	protected ref array<vector> m_aRiverPath;
+	protected float m_fRiverFrom;		//!< along the river's line
+	protected float m_fRiverTo;
+	protected bool m_bRiverReversed;	//!< the water moves in the order of the line's points
+
+	protected static bool s_bShaping;	//!< moving the river's points makes the generators on it run
+
 	protected ref array<ref GZ_RiverFoam> m_aFoam;
 	protected int m_iEffects;
 	protected int m_iEffectsAllowed;
@@ -325,6 +381,11 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 
 		// the water moves from the last point to the first, unless ReverseFlow is set
 		BaseWorld world = api.GetWorld();
+		m_RiverShape = foundShape;
+		m_aRiverPath = path;
+		m_fRiverFrom = startAt;
+		m_fRiverTo = endAt;
+		m_bRiverReversed = reverseFlow;
 		int count = Math.Floor((endAt - startAt) / STEP) + 1;
 		for (int i = 0; i < count; i++)
 		{
@@ -344,6 +405,8 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 			station.m_vFlow = direction;
 			station.m_vRight = Vector(direction[2], 0, -direction[0]);
 			position[1] = position[1] + offsetUp;
+			station.m_vLine = position;
+			station.m_fStrip = 0.5 * width;
 			MeasureWater(world, station, position, width * 0.5);
 			m_aStations.Insert(station);
 		}
@@ -675,8 +738,15 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		for (int i = 1, count = places.Count(); i < count; i++)
 		{
 			vector from = Vector(places[i - 1][0], 0, places[i - 1][2]);
-			vector to = Vector(places[i][0], 0, places[i][2]);
-			float distance = Math3D.PointLineSegmentDistance(flat, from, to);
+			vector part = Vector(places[i][0], 0, places[i][2]) - from;
+			float lengthSq = part.LengthSq();
+			if (lengthSq < 0.000001)
+				continue;
+
+			// not Math3D.PointLineSegmentDistance: it returned an invalid number here, where the positions lie on the line itself
+			float share = Math.Clamp(vector.Dot(part, flat - from) / lengthSq, 0, 1);
+			vector miss = flat - from - part * share;
+			float distance = miss.Length();
 			if (distance < closest)
 			{
 				closest = distance;
@@ -758,8 +828,217 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected override void Run()
+	{
+		if (!s_bShaping)
+			super.Run();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected override bool OnButton(WorldEditorAPI api, IEntitySource source, string key)
+	{
+		if (key == "m_sBedBackup")
+			return true;
+
+		if (key != "m_bShapeBed" && key != "m_bRestoreBed")
+			return false;
+
+		source.ClearVariable(key);
+		BaseContainerTools.WriteToInstance(this, source);
+		if (s_bShaping)
+			return true;
+
+		s_bShaping = true;
+		bool done;
+		if (key == "m_bShapeBed")
+			done = ShapeBed(api, source);
+		else
+			done = RestoreBed(api, source);
+
+		s_bShaping = false;
+		if (done)
+			Run();
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected GZ_RiverBed PlanBed()
+	{
+		GZ_RiverBed bed = new GZ_RiverBed();
+		bed.m_iSeed = m_iSeed;
+		bed.m_fMaxCut = m_fBedMaxCut;
+		array<vector> middles = {};
+		array<float> strips = {};
+		foreach (GZ_RiverStation station : m_aStations)
+		{
+			middles.Insert(station.m_vLine);
+			strips.Insert(station.m_fStrip);
+		}
+
+		bed.Plan(m_aStations, middles, strips, STEP, m_fPoolDepth, m_fRiffleDepth, m_fBedWidth, m_fBedVariation);
+		return bed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true if the ground has its new shape and can be read back
+	protected bool ShapeBed(WorldEditorAPI api, IEntitySource source)
+	{
+		if (!m_sBedBackup.IsEmpty())
+		{
+			Print("GZ river bed: this stretch is already shaped. Tick Restore Bed first, then Shape Bed again", LogLevel.WARNING);
+			return false;
+		}
+
+		if (!Measure(api))
+			return false;
+
+		GZ_RiverBed bed = PlanBed();
+		array<int> indices = {};
+		array<float> changes = {};
+		array<string> lines = {};
+		WaterChanges(bed, indices, changes);
+		foreach (int i, int index : indices)
+		{
+			lines.Insert(string.Format("P %1 %2", index, changes[i]));
+		}
+
+		if (!bed.Write(api, lines))
+			return false;
+
+		MovePoints(api, indices, changes, 1);
+		api.SetVariableValue(source, null, "m_sBedBackup", bed.m_sBackup);
+		m_sBedBackup = bed.m_sBackup;
+		PrintFormat("GZ river bed: %1 places changed, %2 cubic metres dug out (at most %3 m deep), %4 filled in (at most %5 m)", bed.m_iCells, bed.m_fCut, bed.m_fDeepestCut, bed.m_fFill, bed.m_fHighestFill, level: LogLevel.NORMAL);
+		PrintFormat("GZ river bed: height of %1 river points changed. Old heights: %2", indices.Count(), bed.m_sBackup, level: LogLevel.NORMAL);
+
+		// is the new ground there already? Stones must not be put on the old one
+		float worst;
+		for (int s = 10; s < bed.m_aStations.Count() - 10; s += 5)
+		{
+			GZ_RiverBedStation station = bed.m_aStations[s];
+			vector deepest = station.m_vCentre + station.m_vRight * (station.m_fDeepest * 0.5 * (station.m_fRight + station.m_fLeft));
+			worst = Math.Max(worst, api.GetTerrainSurfaceY(deepest[0], deepest[2]) - station.m_vCentre[1]);
+		}
+
+		if (worst > 0)
+		{
+			PrintFormat("GZ river bed: the ground still reads up to %1 m above the water. Look at it, then tick Regenerate for the stones", worst, level: LogLevel.WARNING);
+			return false;
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool RestoreBed(WorldEditorAPI api, IEntitySource source)
+	{
+		if (m_sBedBackup.IsEmpty())
+		{
+			Print("GZ river bed: nothing to put back, Shape Bed was not used here", LogLevel.WARNING);
+			return false;
+		}
+
+		if (!ReadRiver(api))
+			return false;
+
+		array<string> lines = {};
+		GZ_RiverBed bed = new GZ_RiverBed();
+		if (!bed.Restore(api, m_sBedBackup, m_aStations[m_aStations.Count() / 2].m_vCentre, lines))
+			return false;
+
+		array<int> indices = {};
+		array<float> changes = {};
+		foreach (string line : lines)
+		{
+			array<string> parts = {};
+			line.Split(" ", parts, true);
+			if (parts.Count() != 3 || parts[0] != "P")
+				continue;
+
+			indices.Insert(parts[1].ToInt());
+			changes.Insert(parts[2].ToFloat());
+		}
+
+		MovePoints(api, indices, changes, -1);
+		source.ClearVariable("m_sBedBackup");
+		m_sBedBackup = string.Empty;
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Which points of the river's line have to move up or down for the planned water surface
+	protected void WaterChanges(notnull GZ_RiverBed bed, notnull array<int> indices, notnull array<float> changes)
+	{
+		array<vector> anchors = {};
+		m_RiverShape.GetPointsPositions(anchors);
+		int last = bed.m_aStations.Count() - 1;
+		foreach (int i, vector anchor : anchors)
+		{
+			float distance;
+			float along = Nearest(m_aRiverPath, m_RiverShape.CoordToParent(anchor), distance);
+			if (along < m_fRiverFrom || along > m_fRiverTo)
+				continue;
+
+			float at = (along - m_fRiverFrom) / STEP;
+			if (!m_bRiverReversed)
+				at = (m_fRiverTo - along) / STEP;
+
+			GZ_RiverBedStation station = bed.m_aStations[Math.ClampInt(Math.Round(at), 0, last)];
+			float change = station.m_vCentre[1] - station.m_fOldWater;
+			if (Math.AbsFloat(change) < 0.005)
+				continue;
+
+			indices.Insert(i);
+			changes.Insert(change);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void MovePoints(WorldEditorAPI api, notnull array<int> indices, notnull array<float> changes, float share)
+	{
+		IEntitySource shapeSource = api.EntityToSource(m_RiverShape);
+		BaseContainerList points = shapeSource.GetObjectArray("Points");
+		foreach (int i, int index : indices)
+		{
+			if (!points || index >= points.Count())
+				continue;
+
+			vector position;
+			points.Get(index).Get("Position", position);
+			position[1] = position[1] + share * changes[i];
+			api.SetVariableValue(shapeSource, { new ContainerIdPathEntry("Points", index) }, "Position", string.Format("%1 %2 %3", position[0], position[1], position[2]));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void DrawBed()
+	{
+		GZ_RiverBed bed = PlanBed();
+		int edge = ARGB(255, 60, 255, 60);
+		int deep = ARGB(255, 20, 40, 160);
+		vector up = vector.Up * 0.2;
+		float climbs;
+		for (int i = 1, count = bed.m_aStations.Count(); i < count; i++)
+		{
+			GZ_RiverBedStation from = bed.m_aStations[i - 1];
+			GZ_RiverBedStation to = bed.m_aStations[i];
+			m_PreviewShapes.AddLine(from.m_vCentre + from.m_vRight * from.m_fRight + up, to.m_vCentre + to.m_vRight * to.m_fRight + up, edge);
+			m_PreviewShapes.AddLine(from.m_vCentre - from.m_vRight * from.m_fLeft + up, to.m_vCentre - to.m_vRight * to.m_fLeft + up, edge);
+			vector deepest = to.m_vCentre + to.m_vRight * (to.m_fDeepest * 0.5 * (to.m_fRight + to.m_fLeft));
+			m_PreviewShapes.AddLine(deepest + up, deepest - vector.Up * to.m_fDepth, deep);
+			climbs = Math.Max(climbs, Math.AbsFloat(to.m_vCentre[1] - to.m_fOldWater));
+		}
+
+		PrintFormat("GZ river bed: planned, not done. The water line would move by up to %1 m", climbs, level: LogLevel.NORMAL);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected override void DrawPreview()
 	{
+		if (m_bShowBed)
+			DrawBed();
+
 		vector up = vector.Up * 0.15;
 		for (int i = 1, count = m_aStations.Count(); i < count; i++)
 		{
@@ -876,6 +1155,7 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 			PlacePlants(api, source, random, station, -1, station.m_fBarLeft);
 		}
 
+		int wood = PlaceDriftwood(api, source);
 		int breaking = m_aFoam.Count();
 		PlaceFoam(api, source);
 		if (m_bRapidSound)
@@ -884,6 +1164,7 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		api.EndEditSequence(source);
 		m_Obstacles = null;
 		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) for %7 stones that break the surface in moving water", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, level: LogLevel.NORMAL);
+		PrintFormat("GZ river reaches: %1 pieces of driftwood washed up besides", wood, level: LogLevel.NORMAL);
 		PrintFormat("GZ river reaches: weak foam at %1 of these stones; %2 more got none, the current there is below %3 (Foam Current)", m_iCalmStones, m_iSlackStones, m_fFoamCurrent, level: LogLevel.NORMAL);
 	}
 
@@ -1136,6 +1417,119 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 			if (Spawn(api, source, Pick(random, DRIFTWOOD), place, station.m_vFlow.ToYaw() + random.RandFloatXY(-35, 35), random.RandFloatXY(0.5, 0.9)))
 				m_iStones++;
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Wood the floods left: in heaps along the upper edge of gravel bars, now and then at a bank, and caught crosswise on the
+	//! upstream side of stones. Uses its own random numbers, so stones and plants keep their places when the amount changes
+	//! \return number of pieces
+	protected int PlaceDriftwood(WorldEditorAPI api, IEntitySource source)
+	{
+		RandomGenerator random = new RandomGenerator();
+		random.SetSeed(m_iSeed + 7717);
+		float length = m_aStations[m_aStations.Count() - 1].m_fAlong;
+		int allowed = Math.Ceil(DRIFT_PER_HUNDRED * m_fDriftwoodAmount * length * 0.01);
+		int placed = 0;
+
+		foreach (GZ_RiverFoam stone : m_aFoam)
+		{
+			if (placed * 3 >= allowed) // the rest is for the banks
+				break;
+
+			if (random.RandFloat01() >= 0.1 * m_fDriftwoodAmount)
+				continue;
+
+			vector caught = stone.m_vPosition;
+			if (SpawnWood(api, source, random, Pick(random, DRIFTWOOD_DRY), caught, stone.m_fYaw + 90 + random.RandFloatXY(-30, 30), random.RandFloatXY(0.9, 2), 0.55))
+				placed++;
+		}
+
+		for (int i = 0, count = m_aStations.Count(); i < count && placed < allowed; i++)
+		{
+			// every part of the stretch gets its share, however long it is
+			GZ_RiverStation station = m_aStations[(i * 37 + 11) % count];
+			if (count % 37 == 0)
+				station = m_aStations[i];
+
+			if (station.m_fHalfWidth <= 0)
+				continue;
+
+			for (int side = -1; side <= 1; side += 2)
+			{
+				float bar = station.m_fBarRight;
+				if (side < 0)
+					bar = station.m_fBarLeft;
+
+				float heap = Colony(station.m_fAlong, side, 5, 12);
+				float wanted = 0.02;
+				float out01 = random.RandFloatXY(0.1, 0.8);
+				if (bar > 0.5)
+				{
+					wanted = 0.06;
+					out01 = random.RandFloatXY(0.55, 0.95) * bar;
+					if (heap > 0.6)
+						wanted = 0.9;
+				}
+
+				int pieces = Chance(random, wanted * m_fDriftwoodAmount);
+				for (int n = 0; n < pieces; n++)
+				{
+					vector place = Beside(random, station, side * (station.m_fHalfWidth + out01 + random.RandFloatXY(-0.4, 0.4)));
+					place[1] = api.GetWorld().GetSurfaceY(place[0], place[2]);
+					if (place[1] - station.m_vCentre[1] > 1.5 || m_Obstacles.HasObstacle(place))
+						continue; // floods don't reach that high
+
+					float yaw = station.m_vFlow.ToYaw() + random.RandFloatXY(-35, 35);
+					bool done;
+					if (random.RandFloat01() < 0.4)
+						done = SpawnWood(api, source, random, Pick(random, DRIFT_BRANCHES), place, yaw, random.RandFloatXY(1, 1.8), 0.1);
+					else
+						done = SpawnWood(api, source, random, Pick(random, DRIFTWOOD_DRY), place, yaw, random.RandFloatXY(1, 3.2), 0.2);
+
+					if (done)
+						placed++;
+				}
+			}
+		}
+
+		return placed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A piece of wood lying on its long side
+	//! \param[in] position world, on the ground or at the water line
+	//! \param[in] yaw direction of its length [deg]
+	//! \param[in] size its length [m]
+	//! \param[in] sink share of its thickness below the position
+	protected bool SpawnWood(WorldEditorAPI api, IEntitySource source, RandomGenerator random, string prefab, vector position, float yaw, float size, float sink)
+	{
+		IEntitySource entity = Spawn(api, source, prefab, position, yaw, 1);
+		if (!entity)
+			return false;
+
+		vector boundsMin;
+		vector boundsMax;
+		IEntity instance = api.SourceToEntity(entity);
+		if (instance)
+			instance.GetBounds(boundsMin, boundsMax);
+
+		vector extent = boundsMax - boundsMin;
+		float longest = Math.Max(extent[0], extent[2]);
+		if (longest < 0.1)
+		{
+			api.DeleteEntity(entity);
+			return false;
+		}
+
+		if (extent[0] > extent[2])
+			yaw += 90;
+
+		float scale = size / longest;
+		position[1] = position[1] - (boundsMin[1] + extent[1] * sink) * scale;
+		api.SetVariableValue(entity, null, "coords", CoordToLocal(position).ToString(false));
+		api.SetVariableValue(entity, null, "scale", scale.ToString());
+		api.SetVariableValue(entity, null, "angles", string.Format("%1 %2 %3", random.RandFloatXY(-4, 4), yaw - GetYawPitchRoll()[0], random.RandFloatXY(-6, 6)));
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

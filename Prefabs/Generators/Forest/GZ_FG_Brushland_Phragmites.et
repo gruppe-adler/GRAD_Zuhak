@@ -6,6 +6,7 @@ GZ_ForestGeneratorEntity {
  m_bAvoidPowerLines 1
  m_bAvoidTracks 1
  m_bAvoidLakes 1
+ m_bAvoidWater 0
  m_bRegenerateByObstacleChanges 1
  Flags 0x100003 0
  GeneratorType GeneratorTypeVegetation "{58B894C6836C1997}" {

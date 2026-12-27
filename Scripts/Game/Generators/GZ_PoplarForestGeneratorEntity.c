@@ -30,6 +30,9 @@ class GZ_PoplarCrown
 //! With 'Line only' the shape is not an area: one tree line is planted along it.
 class GZ_PoplarForestGeneratorEntity : SCR_AreaGeneratorBaseEntity
 {
+	[Attribute(defvalue: "1", desc: "Keep out of the water: nothing is planted where the ground lies under a river, however wide it is. (Avoid Rivers only keeps the river's Clearance from its middle line)", category: "Obstacles")]
+	protected bool m_bAvoidWater;
+
 	[Attribute(defvalue: "0", desc: "Tick to lay the forest out again (the box clears itself). With 'Randomise seed on use' the layout changes", category: "Forest")]
 	protected bool m_bRegenerate; //!< used as a button, never saved to the layer
 
@@ -882,6 +885,14 @@ class GZ_PoplarForestGeneratorEntity : SCR_AreaGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The detector is shared with the game's own generators: they get theirs back
+	protected override void ClearObstacles()
+	{
+		super.ClearObstacles();
+		s_ObstacleDetector = new SCR_ObstacleDetector();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Terrain height at the spot; false where nothing may grow (too steep or an obstacle)
 	protected bool Ground(BaseWorld world, float x, float z, out vector position)
 	{
@@ -1135,6 +1146,10 @@ class GZ_PoplarForestGeneratorEntity : SCR_AreaGeneratorBaseEntity
 
 		// 1. scatter the trunks
 		// look for obstacles over the whole shape, the generator's own bounds need not cover it
+		GZ_WaterObstacleDetector detector = new GZ_WaterObstacleDetector();
+		detector.SetAvoidWater(m_bAvoidWater);
+		detector.ReadWater(api.GetWorld(), Vector(minX - 20, -1000, minZ - 20), Vector(maxX + 20, 1000, maxZ + 20));
+		s_ObstacleDetector = detector;
 		SetAvoidOptions();
 		s_ObstacleDetector.RefreshObstaclesByAABB(Vector(minX, -1000, minZ), Vector(maxX, 1000, maxZ));
 
