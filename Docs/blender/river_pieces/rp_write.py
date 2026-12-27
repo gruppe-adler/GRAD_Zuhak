@@ -31,13 +31,13 @@ def mill():
     C.xob_meta(x, m, [(m + '_Outside', C.ref(d + n + '.emat'))] + [(q, emat(q)) for q in ('ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab', 'ClayCompound_Rope')], [('UTM_%s_Clay' % m, [C.DIRT]), ('UTM_%s_Wood' % m, [WOOD])], 0, False); shutil.copyfile(os.path.join(src, m + '.fbx'), os.path.join(C.EN, BASE + n + '.fbx'))
     body = lambda w, kids: 'Building {\n ID "%s"\n components {\n  MeshObject "{%s}" {\n   Object "%s"\n  }\n  RigidBody "{%s}" {\n   LayerPreset "BuildingFireView"\n   SimState Collision\n   ModelGeometry 1\n  }\n  Hierarchy "{%s}" {\n  }\n }\n {\n%s }\n}' % (*(C.gid(w + q) if q != 'x' else C.ref(x) for q in ('id', 'mesh', 'x', 'body', 'hier')), kids)
     extra(n + '_Rotor'); f = json.load(open(os.path.join(src, 'report.json')))['chute']['foot']
-    turn = 'GZ_MillRotorComponent "{%s}" {\n    }' % C.gid(n + 'turn'); fx = lambda k, at, pitch=0: child('ParticleEffectEntity', fxref(k), n + k, *at, (pitch, 0, 0))
+    turn = 'GZ_MillRotorComponent "{%s}" {\n    }' % C.gid(n + 'turn'); fx = lambda k, at, pitch=0: child('ParticleEffectEntity', fxref(k), n + k, *at, (pitch, 0, 0), hier=False)
     kids = static(n + '_Rotor', (1.8, -0.30, 0), turn) + fx('GZ_Mill_Wheel', (1.8, f[1] + 0.12, f[2] + 0.02)) + fx('GZ_Mill_Outlet', (1.8, -0.10, -1.33)) + child('GenericEntity', '{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et', n + 'sound', 1.8, -0.4, -0.9, (0, 0, 0))
     for w, k in ((n, kids), (n + '_Dry', static(n + '_Rotor', (1.8, -0.30, 0), key='dry'))): C.put(BASE + w + '.et', body(w, k)); C.meta(BASE + w + '.et', 'EntityTemplateResourceClass')
 
 
 def extra(m):
-    """a model of rp_water.py: no collider"""
+    """a model of rp_extra.py: no collider"""
     fbx = os.path.join(ST, 'build', m + '.fbx'); slots = ['ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab']
     C.xob_meta(BASE + m + '.xob', m, [(q, emat(q)) for q in slots], [], 0, False); shutil.copyfile(fbx, os.path.join(C.EN, BASE + m + '.fbx'))
 

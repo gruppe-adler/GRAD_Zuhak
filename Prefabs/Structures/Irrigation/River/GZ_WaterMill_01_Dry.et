@@ -1,0 +1,28 @@
+Building {
+ ID "0F80297A56387D7F"
+ components {
+  MeshObject "{2E5380D0BFB8F3CD}" {
+   Object "{E2EDA05AC4360A97}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01.xob"
+  }
+  RigidBody "{6F6EC157DB02A3D1}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{5FEFCCA8E2C62459}" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "A05429025AE75575"
+   components {
+    MeshObject "{925DA639C752CDED}" {
+     Object "{DD36D168364EA95D}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01_Rotor.xob"
+    }
+    Hierarchy "{FE0F0B8B7CDC7603}" {
+    }
+   }
+   coords 1.8 0 -0.3
+  }
+ }
+}

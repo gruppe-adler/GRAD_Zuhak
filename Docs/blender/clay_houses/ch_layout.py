@@ -138,6 +138,7 @@ HOUSES['05'] = dict(
 
 # the latrine: not a house of its own but a prefab that leans on an outer wall. Ground 0, squatting floor 0.75 over a dry vault that is emptied from behind
 EXTRA = {'Latrine': dict(title='raised dry latrine, open to the sky', seed=911, tint=(1.0, 0.97, 0.92), rooms={}, openings=[], socket=(60.0, 60.0, (1, 0)), soot=[], niches=[], bodies=[(-1.34, 1.34, -0.95, 1.72, 2.75, 0.40)])}
+EXTRA['WaterMill'] = dict(title='old water mill (../river_pieces/mill_build.py)', seed=1723, tint=(1.0, 0.97, 0.92), stone=0.55, rooms={}, openings=[(-2.1, 1.93, (0, 1), 1.0, 1.95, 0.0, 'pass')], socket=(60.0, 60.0, (1, 0)), soot=[], niches=[], bodies=[(-3.6, 3.6, -2.2, 2.2, 2.35, 0.1)])
 # where it stands: x, y, angle its steps look towards (Blender degrees, 0 = +Y), always on the far side from the kitchen
 # what hangs and lies in it: hinge of the flap (its far end; the leaf hangs down, outside = -Y), middle of the pile on the vault floor
 FLAP = (0.295, -0.870, 0.405)

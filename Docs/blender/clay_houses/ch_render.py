@@ -94,6 +94,14 @@ if os.environ.get('CH_PROPS'):                                # npz with prop sh
     for p, x, y, h, yaw, s, n in json.load(open(os.path.join(HERE, *(('..', 'terrace_houses') if ZO else ()), 'kitchens.json'))).get(ID, []):
         k = re.sub(r'\W', '_', p); me = bpy.data.meshes.new('prop'); me.from_pydata(z[k + '|V'].tolist(), [], z[k + '|F'].tolist()); me.validate(); m = bpy.data.materials.new('TT_prop'); m.use_nodes = True; b_ = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); b_.inputs['Base Color'].default_value = (*next(c for r_, c in COL if re.search(r_, n)), 1); b_.inputs['Roughness'].default_value = 0.7; me.materials.append(m)
         w_ = bpy.data.objects.new('prop', me); w_.matrix_world = Matrix.Translation((x, y, h)) @ Matrix.Rotation(-math.radians(yaw), 4, 'Z') @ Matrix.Scale(s, 4); sc.collection.objects.link(w_)
+if ID == 'WaterMill':                                         # its turning part and a flume (../river_pieces)
+    for k, at in (('GZ_WaterMill_01_Rotor', (1.8, -0.30, 0)), ('GZ_MillFlume_4m', (1.8, -6.55, 2.905))):
+        f = os.path.join(os.path.expanduser('~'), 'Documents', 'Shashpul_river_pieces', 'build', k + '.fbx'); old = set(bpy.data.objects)
+        if not os.path.exists(f): continue
+        bpy.ops.import_scene.fbx(filepath=f)
+        for o in set(bpy.data.objects) - old:
+            if o.name.endswith('LOD0'): o.data.transform(o.matrix_world); o.matrix_world = Matrix.Translation(at); o.data.uv_layers[0].name = 'Float2'; DM[k] = o.data
+            else: bpy.data.objects.remove(o)
 for s in list(ob.data.materials) + [m for d in DM.values() for m in d.materials]: mat(s, s.name.split('.')[0].replace(NAME + '_', ''))
 sc.render.engine = 'CYCLES'
 try:
@@ -107,6 +115,10 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = next(n for 
 sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sc.collection.objects.link(sun); sun.data.energy = 4.2; sun.data.angle = 0.01; sun.data.color = (1, 0.93, 0.82); sun.rotation_euler = Vector((-0.55, 0.62 if ZO else -0.62, -0.62)).to_track_quat('-Z', 'Y').to_euler()
 # ground with the hole one cuts for the stairs
 gm = bpy.data.meshes.new('gr'); b = 60; gm.from_pydata([(-b, -b, -ZO), (b, -b, -ZO), (b, b, -ZO), (-b, b, -ZO)], [], [(0, 1, 2, 3)]); gr = bpy.data.objects.new('gr', gm); sc.collection.objects.link(gr); m = bpy.data.materials.new('gr'); m.use_nodes = True; next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (0.36, 0.26, 0.16, 1); gm.materials.append(m)
+if ID == 'WaterMill':                                         # it stands at a bank: the ditch arrives above and behind, the water leaves 1.3 m below the door
+    st = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(min(1.0, max(0.0, (v - a) / (b - a)))); n_ = 201; q = lambda i: -20 + 40 * i / (n_ - 1)
+    def hg(x, y): lo_ = -1.32 * st(-1.0, 0.75, x) - 0.02; BK = 4.0 if os.environ.get('CH_FLUME') else 0; bk = st(-5.2 - BK, -6.7 - BK, y); return max(lo_ + (2.72 - lo_) * bk, (0.40 + 2.3 * st(-2.2, -6.2, y + BK)) if x > 2.72 and y < -2.1 else -9) + 0.05 * math.sin(2.1 * x + y) * math.sin(1.7 * y)
+    vs = [(q(i), q(j), hg(q(i), q(j))) for i in range(n_) for j in range(n_)]; gm.clear_geometry(); gm.from_pydata(vs, [], [(i * n_ + j, (i + 1) * n_ + j, (i + 1) * n_ + j + 1, i * n_ + j + 1) for i in range(n_ - 1) for j in range(n_ - 1)]); gm.update()
 bx = [min(q[0] for q in H['bodies']), max(q[1] for q in H['bodies']), min(q[2] for q in H['bodies']), max(q[3] for q in H['bodies'])]; cx, cy = (bx[0] + bx[1]) / 2, (bx[2] + bx[3]) / 2; R = max(bx[1] - bx[0], bx[3] - bx[2])
 SH = {'over': ((cx + R * 0.62, cy + R * 0.95, R * 0.52), (cx, cy, 0.6), 48, 'd'), 'over2': ((cx - R * 0.8, cy + R * 0.75, R * 0.42), (cx, cy, 0.8), 48, 'd'), 'back': ((cx - R * 0.6, cy - R * 0.9, R * 0.35), (cx, cy, 0.8), 48, 'd'), 'top': ((cx, cy - 0.1, R * 1.35), (cx, cy, 0), 44, 'd')}
 SH.update({k: (*v, 'd') for k, v in VIEWS.get(ID, {'out': {}, 'in': {}, 'cellar': {}})['out'].items()}); SH.update({k: (*v, 'i') for k, v in VIEWS.get(ID, {'out': {}, 'in': {}, 'cellar': {}})['in'].items()}); SH.update({k: (*v, 'c') for k, v in VIEWS.get(ID, {'out': {}, 'in': {}, 'cellar': {}})['cellar'].items()})

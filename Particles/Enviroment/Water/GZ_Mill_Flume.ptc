@@ -1,0 +1,105 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef run {
+   ShapeType Box
+   ShapeSize 0.18 0 0.3
+   ConeAngle 360 0 0
+   MaxNum 38
+   BirthRate 9
+   BirthRateRND 2.7
+   Offset 0 0.012 0.1
+   Angles 90 180 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 1
+   Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
+   SizeMultiplier 0.07
+   SizeRND 0.042
+   ScaleX 0.645
+   ScaleY 1.549
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   RandomAngle 0
+   FlipU Random
+   FlipV Random
+   Velocity 1.15
+   VelocityRND 0.2
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 21.3
+   LifetimeByAnim 0
+   Lifetime 3
+   LifetimeRND 0
+   Alpha {
+    0 0 0.2 0.75 0.4 1 0.65 0.65 1 0
+   }
+   Size {
+    0 0.55 0.5 0.95 1 1.3
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.5
+   }
+  }
+  EmitterDef far {
+   ShapeType Box
+   ShapeSize 0.15 0 0.3
+   ConeAngle 360 0 0
+   MaxNum 15
+   BirthRate 3
+   BirthRateRND 0.9
+   Offset 0 0.015 0.2
+   Angles 90 180 0
+   LocalTransform 1
+   LodMin 2
+   LodMax 2
+   Material "{BD3CDEF641B331A7}Particles/_Materials/Fluid/GZ_Water_Foam_Anim.emat"
+   SizeMultiplier 0.12
+   SizeRND 0.072
+   ScaleX 0.645
+   ScaleY 1.549
+   RotMultiplier 0
+   RotRND 0
+   RandomRotDir 0
+   BillboardingType None
+   AngularFadeOutStart 0
+   AngularFadeOutEnd 0
+   VelAngle 0
+   RandomAngle 0
+   FlipU Random
+   FlipV Random
+   Velocity 1.1
+   VelocityRND 0.2
+   AirResistance 0
+   AirResistanceRND 0
+   WindInfluence 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   AnimOnce 1
+   AnimFPS 20
+   LifetimeByAnim 0
+   Lifetime 3.2
+   LifetimeRND 0
+   Alpha {
+    0 0 0.2 0.75 0.4 1 0.65 0.65 1 0
+   }
+   Size {
+    0 0.55 0.5 0.95 1 1.3
+   }
+   EmittingTime 1
+   AlphaMast {
+    0 0.5
+   }
+  }
+ }
+}

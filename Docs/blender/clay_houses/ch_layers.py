@@ -24,8 +24,8 @@ def soil(l, chroma=16.5, new=None, lift=1.5, **more):          # same brightness
 
 # HouseLayer_ClayPlaster_NMO carries the relief of a thatched wall (fur up close): its colour is used with the relief of CliffLayer_Sand
 def layers(i, slot):
-    q = _layers(i, slot)
-    if slot == 'Outside' and not ZO:                           # clay compounds: the net of cracks (Plates) becomes patches of even clay
+    q = _layers(i, slot); foot = ZO or (HOUSES.get(i) or EXTRA[i]).get('stone')      # a house on a rubble foot has the terrace houses' list
+    if slot == 'Outside' and not foot:                           # clay compounds: the net of cracks (Plates) becomes patches of even clay
         return [soil(q[0], new='ClayEven', nmo=_H + 'ClayEven'), soil(q[1]), soil(q[2], 15.5, new='ClayEven', tile=9.4), soil(q[3], lift=1)]
     if slot == 'Outside': return [soil(q[0], new='ClayEven', nmo=_H + ('ClayCracked' if i[0] in 'BEG' or i[-1] in 'BEG' else 'ClayEven')), soil(q[1], 12.5), soil(q[2]), soil(q[3], lift=1)]
     if slot == 'Inside': return [soil(q[0], new='ClayEven'), soil(q[1]), soil(q[2], 17.5, lift=0), {**q[3], 'tif': _H + 'ClayEven', 'nmo': _H + 'ClayEven', 'tile': 8.6}]
@@ -35,7 +35,7 @@ def layers(i, slot):
 def _layers(i, slot):
     t = (HOUSES.get(i) or EXTRA[i])['tint']; c = lambda *a: tuple(round(x * y, 3) for x, y in zip(a, t))
     if slot == 'Outside':
-        return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_D + 'Broken', tile=26, color=c(0.86, 0.78, 0.66)), dict(tif=_D + 'Plates', tile=20, color=c(0.92, 0.88, 0.82)), dict(tif=_D + 'Mud', tile=26, color=c(0.62, 0.53, 0.44))] if not ZO else [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_C + 'StoneTan', tile=20, color=c(0.62, 0.58, 0.53)), dict(tif=_D + 'Broken', tile=26, color=c(0.80, 0.71, 0.59)), dict(tif=_D + 'Mud', tile=26, color=c(0.60, 0.52, 0.43))]
+        return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_D + 'Broken', tile=26, color=c(0.86, 0.78, 0.66)), dict(tif=_D + 'Plates', tile=20, color=c(0.92, 0.88, 0.82)), dict(tif=_D + 'Mud', tile=26, color=c(0.62, 0.53, 0.44))] if not (ZO or (HOUSES.get(i) or EXTRA[i]).get('stone')) else [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=22, color=c(0.86, 0.80, 0.72)), dict(tif=_C + 'StoneTan', tile=20, color=c(0.62, 0.58, 0.53)), dict(tif=_D + 'Broken', tile=26, color=c(0.80, 0.71, 0.59)), dict(tif=_D + 'Mud', tile=26, color=c(0.60, 0.52, 0.43))]
     if slot == 'Inside':
         return [dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=24, color=c(0.92, 0.86, 0.78)), dict(tif=_D + 'Mud', tile=24, color=c(0.80, 0.72, 0.60)), dict(tif=_C + 'Sand', tile=34, color=(0.62, 0.60, 0.58)), dict(tif=_H + 'ClayPlaster', nmo=_C + 'Sand', tile=19, color=(0.13, 0.11, 0.10))]
     return [dict(tif=_T + 'Wall', tile=24, color=(0.8, 0.68, 0.54)), dict(tif=_C + 'StoneTan', tile=22, color=(0.42, 0.33, 0.23)), dict(tif=_C + 'Sand', tile=34, color=(0.40, 0.37, 0.35)), dict(tif=_T + 'Wall', tile=24, color=(0.17, 0.14, 0.12))]

@@ -1,0 +1,15 @@
+Building {
+ ID "5E88E89A86C26B87"
+ components {
+  MeshObject "{CF2E5A1F4FA1CFA5}" {
+   Object "{E2EDA05AC4360A97}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01.xob"
+  }
+  RigidBody "{DEE3FD4673BDA79A}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{F0DB464A95D49633}" {
+  }
+ }
+}
