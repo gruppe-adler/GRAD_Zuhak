@@ -10,7 +10,7 @@ $grp PolylineShapeEntity {
     Data {
      RiverPointData "{0000000031BA958C}" {
       WidthOverride Fixed
-      FixedWidth 1.21
+      FixedWidth 0.5
      }
     }
    }
@@ -22,7 +22,7 @@ $grp PolylineShapeEntity {
     Data {
      RiverPointData "{0000000031BA958C}" {
       WidthOverride Fixed
-      FixedWidth 1
+      FixedWidth 0.5
      }
     }
    }
@@ -39,7 +39,7 @@ $grp PolylineShapeEntity {
     Position -13.706 3.467 -0.134
    }
    ShapePoint "{6A94A16C77D38DB8}" {
-    Position -16.297 3.467 -1.557
+    Position -16.277 3.467 -2.305
    }
    ShapePoint "{6A94A16C77D47C32}" {
     Position -19.244 3.467 -5.416
@@ -96,7 +96,355 @@ $grp PolylineShapeEntity {
     Position -54.978 5 -37.116
    }
   }
+  LineColor 0 0 0 0
   {
+   GZ_ConcreteCanalGeneratorEntity : "{6E3832A6DE2780E4}Prefabs/WEGenerators/Water/GZ_ConcreteCanalGenerator.et" {
+    Flags 0x100003 0
+    coords 0 0 0
+    m_bPreviewOnly 0
+    m_fTurnAfterEnd 8.32
+    m_aOwnStretches {
+     GZ_ConcreteCanalOwnStretch "{6B380D8608063026}" {
+      m_fFrom 42
+      m_fTo 45.7
+     }
+     GZ_ConcreteCanalOwnStretch "{6B380D86080693CA}" {
+      m_fFrom -52.5
+      m_fTo -48.509
+     }
+     GZ_ConcreteCanalOwnStretch "{6B380D8608079F97}" {
+      m_fFrom -48.509
+      m_fTo -42.918
+      m_sPrefab "{98316E5AD5A8BD15}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Chute.et"
+      m_bCoversEnd 1
+     }
+    }
+    m_fFoundation 0
+    {
+     GenericEntity : "{1878B60757A25DAD}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_30.et" {
+      coords -36.016 5.003 -17.999
+      angles 0 26.4 0
+     }
+     $grp GenericEntity : "{23854CCE63066965}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_2m_A.et" {
+      {
+       coords 40.535 3.467 28.415
+       angles 0 62.389 0
+      }
+      {
+       coords -15.387 3.467 -1.553
+       angles 0 49.822 0
+      }
+      {
+       coords -24.698 5 -9.987
+       angles 0 -119.316 0
+      }
+      {
+       coords -35.34 5 -17.53
+       angles 0 55.235 0
+      }
+      {
+       coords -37.032 5 -19.945
+       angles 0 27.565 0
+      }
+      {
+       coords -53.117 5 -35.41
+       angles 0 41.037 0
+      }
+     }
+     $grp GenericEntity : "{2CA653CFF1B9C945}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_10.et" {
+      {
+       coords -24.457 5.003 -9.852
+       angles 0 -130.154 0
+      }
+      {
+       coords -28.454 5.003 -12.411
+       angles 0 43.472 0
+      }
+      {
+       coords -29.383 5 -13.395
+       angles 0 -135.705 0
+      }
+      {
+       coords -54.978 5 -37.116
+       angles 0 -132.593 0
+      }
+     }
+     $grp GenericEntity : "{374914BCCA05570C}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_2m_B.et" {
+      {
+       coords 36.815 3.467 26.356
+       angles 0 -118.971 0
+      }
+      {
+       coords 4.094 3.467 8.374
+       angles 0 64.218 0
+      }
+      {
+       coords -13.62 3.467 -0.094
+       angles 0 64.634 0
+      }
+      {
+       coords -28.358 5 -12.34
+       angles 0 53.589 0
+      }
+      {
+       coords -54.875 5 -37.024
+       angles 0 48.247 0
+      }
+     }
+     $grp GenericEntity : "{4E74B59F50ABCC3E}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_05m.et" {
+      {
+       coords 83.006 3.087 51.105
+       angles -0.896 61.02 0
+      }
+      {
+       coords -3.56 3.467 4.677
+       angles 0 64.218 0
+      }
+      {
+       coords -23.166 5 -8.73
+       angles 0 -130.992 0
+      }
+      {
+       coords -35.75 5 -17.815
+       angles 0 55.235 0
+      }
+      {
+       coords -46.394 5 -30.17
+       angles 0 42.63 0
+      }
+      {
+       coords -47.199 5 -30.766
+       angles 0 56.585 0
+      }
+     }
+     $grp GenericEntity : "{4EE3AF6CB428E7D2}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_B.et" {
+      {
+       coords 79.619 3.147 49.229
+       angles 0.896 -118.98 0
+      }
+      {
+       coords 61.498 3.467 39.379
+       angles 0 -117.612 0
+      }
+      {
+       coords 54.409 3.467 35.671
+       angles 0 62.388 0
+      }
+      {
+       coords 40.315 3.467 28.293
+       angles 0 -118.971 0
+      }
+      {
+       coords 28.066 3.467 21.512
+       angles 0 61.029 0
+      }
+      {
+       coords 24.567 3.467 19.575
+       angles 0 -118.971 0
+      }
+      {
+       coords 14.069 3.467 13.762
+       angles 0 -118.971 0
+      }
+      {
+       coords 9.694 3.467 11.341
+       angles 0 -118.971 0
+      }
+      {
+       coords 0.492 3.467 6.635
+       angles 0 64.218 0
+      }
+      {
+       coords -39.96 5 -23.18
+       angles 0 42.63 0
+      }
+      {
+       coords -39.96 5 -23.18
+       angles 0 -137.37 0
+      }
+     }
+     $grp GenericEntity : "{59FA9E786DDE06FE}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_A.et" {
+      {
+       coords 76.12 3.21 47.291
+       angles 0.896 -118.98 0
+      }
+      {
+       coords 68.881 3.339 43.343
+       angles -0.896 61.752 0
+      }
+      {
+       coords 65.358 3.401 41.451
+       angles 0.896 -118.248 0
+      }
+      {
+       coords 50.865 3.467 33.817
+       angles 0 62.388 0
+      }
+      {
+       coords 21.068 3.467 17.637
+       angles 0 -118.971 0
+      }
+      {
+       coords 0.492 3.467 6.635
+       angles 0 -115.782 0
+      }
+      {
+       coords -3.681 3.467 4.619
+       angles 0 -115.366 0
+      }
+      {
+       coords -33.697 5 -16.389
+       angles 0 55.235 0
+      }
+     }
+     $grp GenericEntity : "{729E21CD714A6339}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_1m.et" {
+      {
+       coords 49.979 3.467 33.354
+       angles 0 62.388 0
+      }
+      {
+       coords 43.156 3.467 29.785
+       angles 0 -117.611 0
+      }
+      {
+       coords 9.694 3.467 11.341
+       angles 0 61.029 0
+      }
+      {
+       coords -8.199 3.467 2.477
+       angles 0 64.634 0
+      }
+      {
+       coords -16.151 3.467 -2.199
+       angles 0 49.822 0
+      }
+      {
+       coords -23.543 5 -9.058
+       angles 0 -130.992 0
+      }
+      {
+       coords -28.575 5 -12.539
+       angles 0 -136.645 0
+      }
+      {
+       coords -30.411 5 -14.108
+       angles 0 55.235 0
+      }
+      {
+       coords -43.346 5 -26.859
+       angles 0 42.63 0
+      }
+      {
+       coords -51.372 5 -33.52
+       angles 0 56.585 0
+      }
+     }
+     $grp GenericEntity : "{72A75F706EE996C2}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_C.et" {
+      {
+       coords 83.117 3.085 51.167
+       angles 0.896 -118.98 0
+      }
+      {
+       coords 68.881 3.339 43.343
+       angles 0.896 -118.248 0
+      }
+      {
+       coords 49.979 3.467 33.354
+       angles 0 -117.612 0
+      }
+      {
+       coords 35.065 3.467 25.387
+       angles 0 -118.971 0
+      }
+      {
+       coords 24.567 3.467 19.575
+       angles 0 61.029 0
+      }
+      {
+       coords 14.069 3.467 13.762
+       angles 0 61.029 0
+      }
+      {
+       coords -8.199 3.467 2.477
+       angles 0 -115.366 0
+      }
+      {
+       coords -43.346 5 -26.859
+       angles 0 -137.37 0
+      }
+      {
+       coords -47.199 5 -30.766
+       angles 0 -123.415 0
+      }
+     }
+     $grp GenericEntity : "{8A41B604A4E8BB57}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_00.et" {
+      {
+       coords 72.586 3.276 45.334
+       angles 0.896 -118.614 0
+      }
+      {
+       coords 61.653 3.467 39.46
+       angles 0.448 -117.93 0
+      }
+      {
+       coords 83.061 3.087 51.136
+       angles 0.896 -118.98 0
+      }
+      {
+       coords 40.5 3.47 28.396
+       angles 0 61.709 0
+      }
+      {
+       coords -3.643 3.47 4.637
+       angles 0 -115.574 0
+      }
+      {
+       coords 42.289 3.468 29.331
+       angles 0 -117.611 0
+      }
+     }
+     GenericEntity : "{98316E5AD5A8BD15}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Chute.et" {
+      coords -19.244 3.467 -5.416
+      angles 0 -134.782 0
+     }
+     $grp GenericEntity : "{C95574B261689E1F}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_15.et" {
+      {
+       coords -13.706 3.467 -0.134
+       angles 0 49.728 0
+      }
+      {
+       coords -37.097 5 -20.07
+       angles 0 -152.402 0
+      }
+      {
+       coords -46.548 5.003 -30.337
+       angles 0 -137.892 0
+      }
+      {
+       coords -51.606 5 -33.674
+       angles 0 41.311 0
+      }
+     }
+     $grp GenericEntity : "{FDC969155B5FC9FA}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_05.et" {
+      {
+       coords 5.994 3.467 9.292
+       angles 0 -119.877 0
+      }
+      {
+       coords -16.277 3.47 -2.305
+       angles 0 44.228 0
+      }
+      {
+       coords -26.667 5 -11.093
+       angles 0 54.637 0
+      }
+      {
+       coords -53.292 5.003 -35.611
+       angles 0 -137.858 0
+      }
+     }
+    }
+   }
    RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
     coords 0 0 0
     Width 0.5
@@ -104,7 +452,7 @@ $grp PolylineShapeEntity {
     Material "{D41A7FABFE897E82}Terrains/Common/Water/River/bamiyan_canal.emat"
     Clearance 1
     ShoreWetness 0
-    GUID "6A94A16CBEE85188"
+    GUID "6B380D8608038596"
    }
   }
  }
@@ -989,1180 +1337,6 @@ $grp PolylineShapeEntity {
    }
   }
   LineColor 0 0 0 0
-  {
-   WallGeneratorEntity : "{59203B19BC344845}PrefabLibrary/DefaultLibrary/Generators/Pavements/Concrete/WG_ConcreteKerb_01.et" {
-    Flags 0x100003 0
-    m_iSeed 21505
-    {
-     $grp StaticModelEntity : "{84CB4C5EC2DAFE91}PrefabLibrary/DefaultLibrary/Infrastructure/Roads/ConcreteKerb_01_2m_v2.et" {
-      {
-       coords -55.091 7.045 -36.951
-       angles 0 -213.437 0
-      }
-      {
-       coords -56.777 7.045 -38.064
-       angles 0 -213.424 0
-      }
-      {
-       coords -58.463 7.045 -39.177
-       angles 0 -213.406 0
-      }
-      {
-       coords -60.149 7.045 -40.289
-       angles 0 -213.439 0
-      }
-      {
-       coords -61.835 7.045 -41.402
-       angles 0 -213.53 0
-      }
-      {
-       coords -63.519 7.045 -42.518
-       angles 0 -188.547 0
-      }
-      {
-       coords -65.517 7.045 -42.818
-       angles 0 -189.278 0
-      }
-      {
-       coords -67.511 7.045 -43.144
-       angles 0 -189.313 0
-      }
-      {
-       coords -69.504 7.045 -43.471
-       angles 0 -189.179 0
-      }
-      {
-       coords -71.498 7.045 -43.793
-       angles 0 -189.3 0
-      }
-      {
-       coords -73.492 7.045 -44.12
-       angles 0 -189.237 0
-      }
-      {
-       coords -75.486 7.045 -44.444
-       angles 0 -189.213 0
-      }
-      {
-       coords -77.48 7.045 -44.768
-       angles 0 -189.203 0
-      }
-      {
-       coords -79.474 7.045 -45.091
-       angles 0 -189.347 0
-      }
-      {
-       coords -81.468 7.045 -45.419
-       angles 0 -189.253 0
-      }
-      {
-       coords -83.462 7.045 -45.744
-       angles 0 -189.238 0
-      }
-      {
-       coords -85.456 7.045 -46.068
-       angles 0 -189.262 0
-      }
-      {
-       coords -87.449 7.045 -46.393
-       angles 0 -189.252 0
-      }
-      {
-       coords -89.443 7.045 -46.718
-       angles 0 -189.266 0
-      }
-      {
-       coords -91.437 7.045 -47.043
-       angles 0 -183.981 0
-      }
-      {
-       coords -93.452 7.045 -47.183
-       angles 0 -184.382 0
-      }
-      {
-       coords -95.467 7.045 -47.338
-       angles 0 -184.303 0
-      }
-      {
-       coords -97.481 7.045 -47.489
-       angles 0 -184.317 0
-      }
-      {
-       coords -99.496 7.045 -47.641
-       angles 0 -184.349 0
-      }
-      {
-       coords -101.51 7.045 -47.795
-       angles 0 -184.247 0
-      }
-      {
-       coords -103.525 7.045 -47.944
-       angles 0 -184.397 0
-      }
-      {
-       coords -105.539 7.045 -48.099
-       angles 0 -184.337 0
-      }
-      {
-       coords -107.553 7.045 -48.252
-       angles 0 -184.304 0
-      }
-      {
-       coords -109.568 7.045 -48.403
-       angles 0 -184.337 0
-      }
-      {
-       coords -111.582 7.045 -48.556
-       angles 0 -184.3 0
-      }
-      {
-       coords -113.596 7.045 -48.708
-       angles 0 -184.366 0
-      }
-      {
-       coords -115.611 7.045 -48.861
-       angles 0 -184.394 0
-      }
-      {
-       coords -117.625 7.045 -49.016
-       angles 0 -184.237 0
-      }
-      {
-       coords -119.64 7.045 -49.165
-       angles 0 -184.368 0
-      }
-      {
-       coords -121.654 7.045 -49.319
-       angles 0 -184.283 0
-      }
-      {
-       coords -123.669 7.045 -49.47
-       angles 0 -184.375 0
-      }
-      {
-       coords -125.683 7.045 -49.624
-       angles 0 -197.093 0
-      }
-      {
-       coords -127.614 7.045 -50.218
-       angles 0 -196.456 0
-      }
-      {
-       coords -129.551 7.045 -50.79
-       angles 0 -196.45 0
-      }
-      {
-       coords -131.489 7.045 -51.362
-       angles 0 -196.648 0
-      }
-      {
-       coords -133.424 7.045 -51.941
-       angles 0 -196.698 0
-      }
-      {
-       coords -135.359 7.045 -52.522
-       angles 0 -196.647 0
-      }
-      {
-       coords -137.295 7.045 -53.1
-       angles 0 -196.651 0
-      }
-      {
-       coords -139.23 7.045 -53.679
-       angles 0 -196.681 0
-      }
-      {
-       coords -141.165 7.045 -54.259
-       angles 0 -196.666 0
-      }
-      {
-       coords -143.101 7.045 -54.839
-       angles 0 -196.82 0
-      }
-      {
-       coords -145.034 7.045 -55.423
-       angles 0 -196.49 0
-      }
-      {
-       coords -146.971 7.045 -55.997
-       angles 0 -196.671 0
-      }
-      {
-       coords -148.907 7.045 -56.576
-       angles 0 -196.634 0
-      }
-      {
-       coords -150.842 7.045 -57.154
-       angles 0 -196.683 0
-      }
-      {
-       coords -152.777 7.045 -57.734
-       angles 0 -196.667 0
-      }
-      {
-       coords -154.713 7.045 -58.314
-       angles 0 -196.659 0
-      }
-      {
-       coords -156.648 7.045 -58.893
-       angles 0 -196.644 0
-      }
-      {
-       coords -158.584 7.045 -59.471
-       angles 0 -196.686 0
-      }
-      {
-       coords -160.519 7.045 -60.051
-       angles 0 -196.664 0
-      }
-      {
-       coords -162.454 7.045 -60.631
-       angles 0 -196.593 0
-      }
-      {
-       coords -164.39 7.045 -61.208
-       angles 0 -196.711 0
-      }
-      {
-       coords -166.325 7.045 -61.789
-       angles 0 -196.663 0
-      }
-      {
-       coords -168.26 7.045 -62.368
-       angles 0 -196.661 0
-      }
-      {
-       coords -170.196 7.045 -62.947
-       angles 0 -196.662 0
-      }
-      {
-       coords -172.131 7.045 -63.526
-       angles 0 -196.636 0
-      }
-      {
-       coords -174.067 7.045 -64.105
-       angles 0 -196.695 0
-      }
-      {
-       coords -176.002 7.045 -64.685
-       angles 0 -196.648 0
-      }
-      {
-       coords -177.937 7.045 -65.264
-       angles 0 -196.677 0
-      }
-      {
-       coords -179.872 7.045 -65.844
-       angles 0 -196.65 0
-      }
-      {
-       coords -181.808 7.045 -66.422
-       angles 0 -196.679 0
-      }
-      {
-       coords -183.743 7.045 -67.002
-       angles 0 -196.634 0
-      }
-      {
-       coords -185.679 7.045 -67.58
-       angles 0 -196.65 0
-      }
-      {
-       coords -187.614 7.045 -68.159
-       angles 0 -196.7 0
-      }
-      {
-       coords -189.549 7.045 -68.74
-       angles 0 -196.661 0
-      }
-      {
-       coords -191.484 7.045 -69.319
-       angles 0 -196.628 0
-      }
-      {
-       coords -193.42 7.045 -69.897
-       angles 0 -196.662 0
-      }
-      {
-       coords -195.356 7.045 -70.476
-       angles 0 -196.683 0
-      }
-      {
-       coords -197.291 7.045 -71.056
-       angles 0 -202.822 0
-      }
-      {
-       coords -199.153 7.045 -71.84
-       angles 0 -202.696 0
-      }
-      {
-       coords -201.016 7.045 -72.619
-       angles 0 -202.621 0
-      }
-      {
-       coords -202.881 7.045 -73.396
-       angles 0 -202.695 0
-      }
-      {
-       coords -204.745 7.045 -74.176
-       angles 0 -202.646 0
-      }
-      {
-       coords -206.609 7.045 -74.954
-       angles 0 -202.646 0
-      }
-      {
-       coords -208.474 7.045 -75.731
-       angles 0 -202.637 0
-      }
-      {
-       coords -210.338 7.045 -76.509
-       angles 0 -202.671 0
-      }
-      {
-       coords -212.202 7.045 -77.288
-       angles 0 -202.657 0
-      }
-      {
-       coords -214.067 7.045 -78.066
-       angles 0 -202.634 0
-      }
-      {
-       coords -215.931 7.045 -78.843
-       angles 0 -202.737 0
-      }
-      {
-       coords -217.794 7.045 -79.624
-       angles 0 -202.583 0
-      }
-      {
-       coords -219.66 7.045 -80.4
-       angles 0 -202.668 0
-      }
-      {
-       coords -221.524 7.045 -81.178
-       angles 0 -202.672 0
-      }
-      {
-       coords -223.388 7.045 -81.957
-       angles 0 -202.632 0
-      }
-      {
-       coords -225.253 7.045 -82.735
-       angles 0 -202.647 0
-      }
-      {
-       coords -227.117 7.045 -83.512
-       angles 0 -202.711 0
-      }
-      {
-       coords -228.981 7.045 -84.292
-       angles 0 -202.586 0
-      }
-      {
-       coords -230.846 7.045 -85.068
-       angles 0 -202.697 0
-      }
-      {
-       coords -232.709 7.045 -85.848
-       angles 0 -202.644 0
-      }
-      {
-       coords -234.574 7.045 -86.626
-       angles 0 -202.616 0
-      }
-      {
-       coords -236.439 7.045 -87.402
-       angles 0 -202.691 0
-      }
-      {
-       coords -238.303 7.045 -88.182
-       angles 0 -202.625 0
-      }
-      {
-       coords -240.167 7.045 -88.959
-       angles 0 -202.673 0
-      }
-      {
-       coords -242.031 7.045 -89.738
-       angles 0 -202.834 0
-      }
-      {
-       coords -243.893 7.045 -90.522
-       angles 0 -172.027 0
-      }
-      {
-       coords -245.894 7.045 -90.241
-       angles 0 -174.115 0
-      }
-      {
-       coords -247.903 7.045 -90.034
-       angles 0 -173.969 0
-      }
-      {
-       coords -249.912 7.045 -89.822
-       angles 0 -173.991 0
-      }
-      {
-       coords -251.921 7.045 -89.61
-       angles 0 -173.953 0
-      }
-      {
-       coords -253.93 7.045 -89.398
-       angles 0 -177.667 0
-      }
-      {
-       coords -255.949 7.045 -89.315
-       angles 0 -177.352 0
-      }
-      {
-       coords -257.967 7.045 -89.222
-       angles 0 -177.335 0
-      }
-      {
-       coords -259.985 7.045 -89.128
-       angles 0 -177.493 0
-      }
-      {
-       coords -262.003 7.045 -89.04
-       angles 0 -175.424 0
-      }
-      {
-       coords -264.017 7.045 -88.879
-       angles 0 -175.667 0
-      }
-      {
-       coords -266.031 7.045 -88.726
-       angles 0 -175.536 0
-      }
-      {
-       coords -268.045 7.045 -88.569
-       angles 0 -175.563 0
-      }
-      {
-       coords -270.059 7.045 -88.412
-       angles 0 -175.643 0
-      }
-      {
-       coords -272.074 7.045 -88.259
-       angles 0 -175.563 0
-      }
-      {
-       coords -274.088 7.045 -88.103
-       angles 0 -175.608 0
-      }
-      {
-       coords -276.102 7.045 -87.948
-       angles 0 -175.641 0
-      }
-      {
-       coords -278.116 7.045 -87.794
-       angles 0 -188.651 0
-      }
-      {
-       coords -280.114 7.045 -88.098
-       angles 0 -187.8 0
-      }
-      {
-       coords -282.115 7.045 -88.372
-       angles 0 -187.808 0
-      }
-      {
-       coords -284.117 7.045 -88.647
-       angles 0 -187.93 0
-      }
-      {
-       coords -286.117 7.045 -88.926
-       angles 0 -187.827 0
-      }
-      {
-       coords -288.119 7.045 -89.201
-       angles 0 -187.857 0
-      }
-      {
-       coords -290.12 7.045 -89.477
-       angles 0 -187.89 0
-      }
-      {
-       coords -292.121 7.045 -89.754
-       angles 0 -187.818 0
-      }
-      {
-       coords -294.122 7.045 -90.029
-       angles 0 -187.944 0
-      }
-      {
-       coords -296.123 7.045 -90.308
-       angles 0 -187.823 0
-      }
-      {
-       coords -298.125 7.045 -90.583
-       angles 0 -187.852 0
-      }
-      {
-       coords -300.126 7.045 -90.859
-       angles 0 -191.848 0
-      }
-      {
-       coords -302.103 7.045 -91.274
-       angles 0 -191.634 0
-      }
-      {
-       coords -304.082 7.045 -91.681
-       angles 0 -191.649 0
-      }
-      {
-       coords -306.06 7.045 -92.089
-       angles 0 -191.559 0
-      }
-      {
-       coords -308.039 7.045 -92.494
-       angles 0 -191.756 0
-      }
-      {
-       coords -310.017 7.045 -92.906
-       angles 0 -191.651 0
-      }
-      {
-       coords -311.996 7.045 -93.313
-       angles 0 -191.673 0
-      }
-      {
-       coords -313.974 7.045 -93.722
-       angles 0 -191.595 0
-      }
-      {
-       coords -315.953 7.045 -94.128
-       angles 0 -191.646 0
-      }
-      {
-       coords -317.932 7.045 -94.536
-       angles 0 -191.718 0
-      }
-      {
-       coords -319.91 7.045 -94.946
-       angles 0 -191.589 0
-      }
-      {
-       coords -321.889 7.045 -95.352
-       angles 0 -193.942 0
-      }
-      {
-       coords -323.849 7.045 -95.839
-       angles 0 -193.808 0
-      }
-      {
-       coords -325.811 7.045 -96.321
-       angles 0 -193.843 0
-      }
-      {
-       coords -327.773 7.045 -96.804
-       angles 0 -193.851 0
-      }
-      {
-       coords -329.734 7.045 -97.288
-       angles 0 -193.822 0
-      }
-      {
-       coords -331.696 7.045 -97.771
-       angles 0 -193.826 0
-      }
-      {
-       coords -333.657 7.045 -98.253
-       angles 0 -193.817 0
-      }
-      {
-       coords -335.619 7.045 -98.736
-       angles 0 -193.891 0
-      }
-      {
-       coords -337.58 7.045 -99.221
-       angles 0 -193.82 0
-      }
-      {
-       coords -339.542 7.045 -99.703
-       angles 0 -193.918 0
-      }
-      {
-       coords -341.503 7.045 -100.189
-       angles 0 -213.538 0
-      }
-      {
-       coords -343.187 7.045 -101.305
-       angles 0 -213.489 0
-      }
-      {
-       coords -344.872 7.045 -102.42
-       angles 0 -212.962 0
-      }
-      {
-       coords -346.567 7.045 -103.519
-       angles 0 -213.083 0
-      }
-      {
-       coords -348.259 7.045 -104.622
-       angles 0 -213.354 0
-      }
-      {
-       coords -349.947 7.045 -105.733
-       angles 0 -213.194 0
-      }
-      {
-       coords -351.637 7.045 -106.839
-       angles 0 -213.173 0
-      }
-      {
-       coords -353.328 7.045 -107.944
-       angles 0 -213.263 0
-      }
-      {
-       coords -355.017 7.045 -109.052
-       angles 0 -213.202 0
-      }
-      {
-       coords -356.708 7.045 -110.158
-       angles 0 -213.111 0
-      }
-      {
-       coords -358.4 7.045 -111.262
-       angles 0 -213.283 0
-      }
-      {
-       coords -360.089 7.045 -112.37
-       angles 0 -203.2 0
-      }
-      {
-       coords -361.945 7.045 -113.166
-       angles 0 -203.325 0
-      }
-      {
-       coords -363.8 7.045 -113.966
-       angles 0 -203.345 0
-      }
-      {
-       coords -365.655 7.045 -114.767
-       angles 0 -203.312 0
-      }
-      {
-       coords -367.511 7.045 -115.566
-       angles 0 -203.158 0
-      }
-      {
-       coords -369.368 7.045 -116.361
-       angles 0 -203.5 0
-      }
-      {
-       coords -371.221 7.045 -117.166
-       angles 0 -203.315 0
-      }
-      {
-       coords -373.076 7.045 -117.966
-       angles 0 -203.356 0
-      }
-      {
-       coords -374.93 7.045 -118.767
-       angles 0 -203.367 0
-      }
-      {
-       coords -376.785 7.045 -119.568
-       angles 0 -196.245 0
-      }
-      {
-       coords -378.724 7.045 -120.133
-       angles 0 -196.428 0
-      }
-      {
-       coords -380.662 7.045 -120.704
-       angles 0 -196.469 0
-      }
-      {
-       coords -382.599 7.045 -121.277
-       angles 0 -196.436 0
-      }
-      {
-       coords -384.537 7.045 -121.849
-       angles 0 -196.459 0
-      }
-      {
-       coords -386.474 7.045 -122.421
-       angles 0 -196.465 0
-      }
-      {
-       coords -388.412 7.045 -122.993
-       angles 0 -196.47 0
-      }
-      {
-       coords -390.349 7.045 -123.566
-       angles 0 -196.438 0
-      }
-      {
-       coords -392.287 7.045 -124.138
-       angles 0 -196.503 0
-      }
-      {
-       coords -394.224 7.045 -124.712
-       angles 0 -212.169 0
-      }
-      {
-       coords -395.934 7.045 -125.787
-       angles 0 -212.107 0
-      }
-      {
-       coords -397.645 7.045 -126.861
-       angles 0 -212.062 0
-      }
-      {
-       coords -399.357 7.045 -127.933
-       angles 0 -211.992 0
-      }
-      {
-       coords -401.07 7.045 -129.004
-       angles 0 -212.112 0
-      }
-      {
-       coords -402.781 7.045 -130.078
-       angles 0 -211.948 0
-      }
-      {
-       coords -404.496 7.045 -131.147
-       angles 0 -212.253 0
-      }
-      {
-       coords -406.204 7.045 -132.225
-       angles 0 -211.874 0
-      }
-      {
-       coords -407.92 7.045 -133.291
-       angles 0 -212.008 0
-      }
-      {
-       coords -409.633 7.045 -134.362
-       angles 0 -206.061 0
-      }
-      {
-       coords -411.447 7.045 -135.25
-       angles 0 -205.92 0
-      }
-      {
-       coords -413.264 7.045 -136.133
-       angles 0 -206.096 0
-      }
-      {
-       coords -415.079 7.045 -137.021
-       angles 0 -205.89 0
-      }
-      {
-       coords -416.896 7.045 -137.904
-       angles 0 -206.155 0
-      }
-      {
-       coords -418.709 7.045 -138.794
-       angles 0 -206.086 0
-      }
-      {
-       coords -420.524 7.045 -139.682
-       angles 0 -191.117 0
-      }
-      {
-       coords -422.506 7.045 -140.072
-       angles 0 -191.699 0
-      }
-      {
-       coords -424.484 7.045 -140.481
-       angles 0 -191.64 0
-      }
-      {
-       coords -426.463 7.045 -140.889
-       angles 0 -191.725 0
-      }
-      {
-       coords -428.441 7.045 -141.3
-       angles 0 -191.602 0
-      }
-      {
-       coords -430.42 7.045 -141.706
-       angles 0 -191.581 0
-      }
-      {
-       coords -432.399 7.045 -142.111
-       angles 0 -191.774 0
-      }
-      {
-       coords -434.376 7.045 -142.524
-       angles 0 -200.666 0
-      }
-      {
-       coords -436.267 7.045 -143.237
-       angles 0 -200.365 0
-      }
-      {
-       coords -438.161 7.045 -143.94
-       angles 0 -200.387 0
-      }
-      {
-       coords -440.054 7.045 -144.643
-       angles 0 -200.329 0
-      }
-      {
-       coords -441.949 7.045 -145.345
-       angles 0 -200.46 0
-      }
-      {
-       coords -443.841 7.045 -146.051
-       angles 0 -200.403 0
-      }
-      {
-       coords -445.735 7.045 -146.756
-       angles 0 -200.408 0
-      }
-      {
-       coords -447.628 7.045 -147.46
-       angles 0 -200.347 0
-      }
-      {
-       coords -449.522 7.045 -148.163
-       angles 0 -200.353 0
-      }
-      {
-       coords -451.416 7.045 -148.865
-       angles 0 -200.526 0
-      }
-      {
-       coords -453.308 7.045 -149.574
-       angles 0 -177.137 0
-      }
-      {
-       coords -455.326 7.045 -149.473
-       angles 0 -178.383 0
-      }
-      {
-       coords -457.345 7.045 -149.416
-       angles 0 -178.27 0
-      }
-      {
-       coords -459.364 7.045 -149.355
-       angles 0 -178.34 0
-      }
-      {
-       coords -461.384 7.045 -149.296
-       angles 0 -178.23 0
-      }
-      {
-       coords -463.403 7.045 -149.234
-       angles 0 -178.357 0
-      }
-      {
-       coords -465.422 7.045 -149.176
-       angles 0 -178.271 0
-      }
-      {
-       coords -467.442 7.045 -149.115
-       angles 0 -178.317 0
-      }
-      {
-       coords -469.461 7.045 -149.056
-       angles 0 -178.25 0
-      }
-      {
-       coords -471.48 7.045 -148.994
-       angles 0 -178.335 0
-      }
-      {
-       coords -473.499 7.045 -148.935
-       angles 0 -178.239 0
-      }
-      {
-       coords -475.519 7.045 -148.873
-       angles 0 -178.304 0
-      }
-      {
-       coords -477.538 7.045 -148.813
-       angles 0 -178.386 0
-      }
-      {
-       coords -479.557 7.045 -148.756
-       angles 0 -194.214 0
-      }
-      {
-       coords -481.516 7.045 -149.252
-       angles 0 -193.49 0
-      }
-      {
-       coords -483.48 7.045 -149.724
-       angles 0 -193.527 0
-      }
-      {
-       coords -485.444 7.045 -150.196
-       angles 0 -193.556 0
-      }
-      {
-       coords -487.408 7.045 -150.67
-       angles 0 -193.546 0
-      }
-      {
-       coords -489.372 7.045 -151.143
-       angles 0 -193.542 0
-      }
-      {
-       coords -491.336 7.045 -151.616
-       angles 0 -193.554 0
-      }
-      {
-       coords -493.3 7.045 -152.089
-       angles 0 -193.479 0
-      }
-      {
-       coords -495.265 7.045 -152.56
-       angles 0 -195.407 0
-      }
-      {
-       coords -497.212 7.045 -153.097
-       angles 0 -195.316 0
-      }
-      {
-       coords -499.161 7.045 -153.631
-       angles 0 -195.347 0
-      }
-      {
-       coords -501.109 7.045 -154.165
-       angles 0 -195.371 0
-      }
-      {
-       coords -503.057 7.045 -154.701
-       angles 0 -195.266 0
-      }
-      {
-       coords -505.006 7.045 -155.233
-       angles 0 -195.335 0
-      }
-      {
-       coords -506.954 7.045 -155.767
-       angles 0 -195.344 0
-      }
-      {
-       coords -508.902 7.045 -156.302
-       angles 0 -195.326 0
-      }
-      {
-       coords -510.85 7.045 -156.835
-       angles 0 -195.292 0
-      }
-      {
-       coords -512.799 7.045 -157.368
-       angles 0 -195.381 0
-      }
-      {
-       coords -514.747 7.045 -157.904
-       angles 0 -195.913 0
-      }
-      {
-       coords -516.689 7.045 -158.458
-       angles 0 -247.511 0
-      }
-      {
-       coords -517.462 7.045 -160.325
-       angles 0 -248.678 0
-      }
-      {
-       coords -518.197 7.045 -162.206
-       angles 0 -249.14 0
-      }
-      {
-       coords -518.916 7.045 -164.094
-       angles 0 -248.394 0
-      }
-      {
-       coords -519.66 7.045 -165.972
-       angles 0 -248.732 0
-      }
-      {
-       coords -520.393 7.045 -167.855
-       angles 0 -248.763 0
-      }
-      {
-       coords -521.125 7.045 -169.738
-       angles 0 -257.029 0
-      }
-      {
-       coords -521.578 7.045 -171.707
-       angles 0 -257.55 0
-      }
-      {
-       coords -522.013 7.045 -173.679
-       angles 0 -257.705 0
-      }
-      {
-       coords -522.444 7.045 -175.653
-       angles 0 -257.427 0
-      }
-      {
-       coords -522.883 7.045 -177.625
-       angles 0 -257.619 0
-      }
-      {
-       coords -523.317 7.045 -179.598
-       angles 0 -257.338 0
-      }
-      {
-       coords -523.759 7.045 -181.569
-       angles 0 -257.727 0
-      }
-      {
-       coords -524.189 7.006 -183.543
-       angles 0 -258.062 0
-      }
-      {
-       coords -524.607 7.013 -185.519
-       angles 0 -211.461 0
-      }
-      {
-       coords -526.33 6.985 -186.574
-       angles 0 -210.608 0
-      }
-      {
-       coords -528.068 6.975 -187.602
-       angles 0 -210.736 0
-      }
-      {
-       coords -529.803 7.039 -188.634
-       angles 0 -210.772 0
-      }
-      {
-       coords -531.539 7.04 -189.667
-       angles 0 -210.504 0
-      }
-      {
-       coords -533.279 7.055 -190.693
-       angles 0 -210.776 0
-      }
-      {
-       coords -535.015 7.043 -191.726
-       angles 0 -210.32 0
-      }
-      {
-       coords -536.759 6.999 -192.746
-       angles 0 -211.012 0
-      }
-      {
-       coords -538.49 6.982 -193.787
-       angles 0 -210.667 0
-      }
-      {
-       coords -540.227 6.955 -194.817
-       angles 0 -210.929 0
-      }
-      {
-       coords -541.96 6.972 -195.855
-       angles 0 -173.594 0
-      }
-      {
-       coords -543.968 6.958 -195.63
-       angles 0 -175.744 0
-      }
-      {
-       coords -545.982 6.973 -195.48
-       angles 0 -192.889 0
-      }
-      {
-       coords -547.95 7.02 -195.93
-       angles 0 -192.048 0
-      }
-      {
-       coords -549.924 6.966 -196.352
-       angles 0 -192.031 0
-      }
-      {
-       coords -551.899 6.994 -196.773
-       angles 0 -192.016 0
-      }
-      {
-       coords -553.875 6.982 -197.193
-       angles 0 -185.365 0
-      }
-      {
-       coords -555.886 6.976 -197.382
-       angles 0 -185.639 0
-      }
-      {
-       coords -557.896 7.001 -197.58
-       angles 0 -185.708 0
-      }
-      {
-       coords -559.906 6.989 -197.781
-       angles 0 -185.589 0
-      }
-      {
-       coords -561.917 7.002 -197.978
-       angles 0 -185.577 0
-      }
-      {
-       coords -563.926 7.016 -198.174
-       angles 0 -185.773 0
-      }
-      {
-       coords -565.936 6.996 -198.377
-       angles 0 -207.623 0
-      }
-      {
-       coords -567.725 6.953 -199.314
-       angles 0 -207.12 0
-      }
-      {
-       coords -569.523 6.985 -200.235
-       angles 0 -207.056 0
-      }
-      {
-       coords -571.322 6.972 -201.154
-       angles 0 -207.269 0
-      }
-      {
-       coords -573.118 6.979 -202.079
-       angles 0 -207.102 0
-      }
-      {
-       coords -574.913 7.067 -202.998
-       angles 0 -219.567 0
-      }
-      {
-       coords -576.47 7.058 -204.284
-       angles 0 -218.736 0
-      }
-      {
-       coords -578.045 6.979 -205.548
-       angles 0 -219.287 0
-      }
-      {
-       coords -579.608 6.97 -206.827
-       angles 0 -219.246 0
-      }
-      {
-       coords -581.173 6.962 -208.105
-       angles 0 -219.388 0
-      }
-      {
-       coords -582.734 6.948 -209.386
-       angles 0 -218.947 0
-      }
-      {
-       coords -584.304 6.948 -210.656
-       angles 0 -219.385 0
-      }
-      {
-       coords -585.864 7.073 -211.937
-       angles 0 -219.154 0
-      }
-      {
-       coords -587.43 6.972 -213.212
-       angles 0 -219.448 0
-      }
-      {
-       coords -588.99 6.995 -214.495
-       angles 0 -250.636 0
-      }
-     }
-    }
-   }
-  }
  }
  canal_north_kerb_start_s {
   coords 1199.577 -38.098 1056.955
@@ -3045,1180 +2219,6 @@ $grp PolylineShapeEntity {
    }
   }
   LineColor 0 0 0 0
-  {
-   WallGeneratorEntity : "{59203B19BC344845}PrefabLibrary/DefaultLibrary/Generators/Pavements/Concrete/WG_ConcreteKerb_01.et" {
-    Flags 0x100003 0
-    m_iSeed 24491
-    {
-     $grp StaticModelEntity : "{84CB4C5EC2DAFE91}PrefabLibrary/DefaultLibrary/Infrastructure/Roads/ConcreteKerb_01_2m_v2.et" {
-      {
-       coords -54.871 7.045 -37.285
-       angles 0 -213.436 0
-      }
-      {
-       coords -56.557 7.045 -38.398
-       angles 0 -213.408 0
-      }
-      {
-       coords -58.243 7.045 -39.51
-       angles 0 -213.431 0
-      }
-      {
-       coords -59.929 7.045 -40.623
-       angles 0 -213.415 0
-      }
-      {
-       coords -61.615 7.045 -41.736
-       angles 0 -213.312 0
-      }
-      {
-       coords -63.304 7.045 -42.845
-       angles 0 -189.768 0
-      }
-      {
-       coords -65.294 7.045 -43.188
-       angles 0 -189.308 0
-      }
-      {
-       coords -67.288 7.045 -43.515
-       angles 0 -189.24 0
-      }
-      {
-       coords -69.282 7.045 -43.839
-       angles 0 -189.253 0
-      }
-      {
-       coords -71.276 7.045 -44.164
-       angles 0 -189.225 0
-      }
-      {
-       coords -73.27 7.045 -44.488
-       angles 0 -189.268 0
-      }
-      {
-       coords -75.264 7.045 -44.813
-       angles 0 -189.209 0
-      }
-      {
-       coords -77.258 7.045 -45.137
-       angles 0 -189.3 0
-      }
-      {
-       coords -79.252 7.045 -45.463
-       angles 0 -189.244 0
-      }
-      {
-       coords -81.245 7.045 -45.788
-       angles 0 -189.248 0
-      }
-      {
-       coords -83.239 7.045 -46.112
-       angles 0 -189.242 0
-      }
-      {
-       coords -85.233 7.045 -46.437
-       angles 0 -189.293 0
-      }
-      {
-       coords -87.227 7.045 -46.763
-       angles 0 -189.185 0
-      }
-      {
-       coords -89.221 7.045 -47.085
-       angles 0 -189.289 0
-      }
-      {
-       coords -91.215 7.045 -47.412
-       angles 0 -184.472 0
-      }
-      {
-       coords -93.229 7.045 -47.569
-       angles 0 -184.325 0
-      }
-      {
-       coords -95.243 7.045 -47.721
-       angles 0 -184.302 0
-      }
-      {
-       coords -97.258 7.045 -47.873
-       angles 0 -184.368 0
-      }
-      {
-       coords -99.272 7.045 -48.027
-       angles 0 -184.28 0
-      }
-      {
-       coords -101.287 7.045 -48.178
-       angles 0 -184.355 0
-      }
-      {
-       coords -103.301 7.045 -48.331
-       angles 0 -184.329 0
-      }
-      {
-       coords -105.315 7.045 -48.483
-       angles 0 -184.338 0
-      }
-      {
-       coords -107.33 7.045 -48.636
-       angles 0 -184.324 0
-      }
-      {
-       coords -109.344 7.045 -48.789
-       angles 0 -184.301 0
-      }
-      {
-       coords -111.359 7.045 -48.94
-       angles 0 -184.315 0
-      }
-      {
-       coords -113.373 7.045 -49.092
-       angles 0 -184.35 0
-      }
-      {
-       coords -115.388 7.045 -49.245
-       angles 0 -184.312 0
-      }
-      {
-       coords -117.402 7.045 -49.397
-       angles 0 -184.296 0
-      }
-      {
-       coords -119.416 7.045 -49.549
-       angles 0 -184.362 0
-      }
-      {
-       coords -121.431 7.045 -49.702
-       angles 0 -184.344 0
-      }
-      {
-       coords -123.445 7.045 -49.855
-       angles 0 -184.273 0
-      }
-      {
-       coords -125.46 7.045 -50.006
-       angles 0 -196.247 0
-      }
-      {
-       coords -127.399 7.045 -50.571
-       angles 0 -196.486 0
-      }
-      {
-       coords -129.336 7.045 -51.144
-       angles 0 -196.451 0
-      }
-      {
-       coords -131.274 7.045 -51.716
-       angles 0 -196.669 0
-      }
-      {
-       coords -133.209 7.045 -52.296
-       angles 0 -196.684 0
-      }
-      {
-       coords -135.144 7.045 -52.876
-       angles 0 -196.624 0
-      }
-      {
-       coords -137.08 7.045 -53.454
-       angles 0 -196.665 0
-      }
-      {
-       coords -139.015 7.045 -54.033
-       angles 0 -196.632 0
-      }
-      {
-       coords -140.951 7.045 -54.611
-       angles 0 -196.705 0
-      }
-      {
-       coords -142.886 7.045 -55.192
-       angles 0 -196.641 0
-      }
-      {
-       coords -144.821 7.045 -55.771
-       angles 0 -196.658 0
-      }
-      {
-       coords -146.757 7.045 -56.35
-       angles 0 -196.698 0
-      }
-      {
-       coords -148.692 7.045 -56.93
-       angles 0 -196.648 0
-      }
-      {
-       coords -150.627 7.045 -57.509
-       angles 0 -196.618 0
-      }
-      {
-       coords -152.563 7.045 -58.087
-       angles 0 -196.674 0
-      }
-      {
-       coords -154.498 7.045 -58.666
-       angles 0 -196.688 0
-      }
-      {
-       coords -156.433 7.045 -59.246
-       angles 0 -196.677 0
-      }
-      {
-       coords -158.369 7.045 -59.826
-       angles 0 -196.622 0
-      }
-      {
-       coords -160.304 7.045 -60.404
-       angles 0 -196.681 0
-      }
-      {
-       coords -162.24 7.045 -60.984
-       angles 0 -196.609 0
-      }
-      {
-       coords -164.175 7.045 -61.561
-       angles 0 -196.722 0
-      }
-      {
-       coords -166.11 7.045 -62.143
-       angles 0 -196.604 0
-      }
-      {
-       coords -168.046 7.045 -62.72
-       angles 0 -196.697 0
-      }
-      {
-       coords -169.981 7.045 -63.3
-       angles 0 -196.621 0
-      }
-      {
-       coords -171.917 7.045 -63.878
-       angles 0 -196.698 0
-      }
-      {
-       coords -173.852 7.045 -64.459
-       angles 0 -196.65 0
-      }
-      {
-       coords -175.787 7.045 -65.037
-       angles 0 -196.684 0
-      }
-      {
-       coords -177.722 7.045 -65.617
-       angles 0 -196.662 0
-      }
-      {
-       coords -179.658 7.045 -66.197
-       angles 0 -196.678 0
-      }
-      {
-       coords -181.593 7.045 -66.776
-       angles 0 -196.62 0
-      }
-      {
-       coords -183.529 7.045 -67.354
-       angles 0 -196.653 0
-      }
-      {
-       coords -185.464 7.045 -67.933
-       angles 0 -196.69 0
-      }
-      {
-       coords -187.399 7.045 -68.513
-       angles 0 -196.7 0
-      }
-      {
-       coords -189.334 7.045 -69.094
-       angles 0 -196.615 0
-      }
-      {
-       coords -191.27 7.045 -69.671
-       angles 0 -196.681 0
-      }
-      {
-       coords -193.205 7.045 -70.251
-       angles 0 -196.643 0
-      }
-      {
-       coords -195.141 7.045 -70.83
-       angles 0 -196.633 0
-      }
-      {
-       coords -197.076 7.045 -71.408
-       angles 0 -202.653 0
-      }
-      {
-       coords -198.941 7.045 -72.186
-       angles 0 -202.624 0
-      }
-      {
-       coords -200.805 7.045 -72.963
-       angles 0 -202.697 0
-      }
-      {
-       coords -202.669 7.045 -73.743
-       angles 0 -202.65 0
-      }
-      {
-       coords -204.534 7.045 -74.521
-       angles 0 -202.612 0
-      }
-      {
-       coords -206.398 7.045 -75.298
-       angles 0 -202.691 0
-      }
-      {
-       coords -208.262 7.045 -76.077
-       angles 0 -202.632 0
-      }
-      {
-       coords -210.127 7.045 -76.854
-       angles 0 -202.655 0
-      }
-      {
-       coords -211.991 7.045 -77.632
-       angles 0 -202.687 0
-      }
-      {
-       coords -213.855 7.045 -78.412
-       angles 0 -202.603 0
-      }
-      {
-       coords -215.72 7.045 -79.188
-       angles 0 -202.758 0
-      }
-      {
-       coords -217.583 7.045 -79.969
-       angles 0 -202.57 0
-      }
-      {
-       coords -219.448 7.045 -80.745
-       angles 0 -202.65 0
-      }
-      {
-       coords -221.313 7.045 -81.523
-       angles 0 -202.688 0
-      }
-      {
-       coords -223.177 7.045 -82.302
-       angles 0 -202.663 0
-      }
-      {
-       coords -225.041 7.045 -83.08
-       angles 0 -202.638 0
-      }
-      {
-       coords -226.905 7.045 -83.858
-       angles 0 -202.612 0
-      }
-      {
-       coords -228.77 7.045 -84.635
-       angles 0 -202.705 0
-      }
-      {
-       coords -230.634 7.045 -85.414
-       angles 0 -202.685 0
-      }
-      {
-       coords -232.498 7.045 -86.194
-       angles 0 -202.613 0
-      }
-      {
-       coords -234.363 7.045 -86.97
-       angles 0 -202.619 0
-      }
-      {
-       coords -236.227 7.045 -87.747
-       angles 0 -202.699 0
-      }
-      {
-       coords -238.091 7.045 -88.527
-       angles 0 -202.627 0
-      }
-      {
-       coords -239.956 7.045 -89.304
-       angles 0 -202.668 0
-      }
-      {
-       coords -241.82 7.045 -90.083
-       angles 0 -202.485 0
-      }
-      {
-       coords -243.686 7.045 -90.855
-       angles 0 -174.704 0
-      }
-      {
-       coords -245.698 7.045 -90.669
-       angles 0 -173.984 0
-      }
-      {
-       coords -247.707 7.045 -90.457
-       angles 0 -173.977 0
-      }
-      {
-       coords -249.716 7.045 -90.245
-       angles 0 -173.909 0
-      }
-      {
-       coords -251.725 7.045 -90.031
-       angles 0 -174.026 0
-      }
-      {
-       coords -253.734 7.045 -89.82
-       angles 0 -177.272 0
-      }
-      {
-       coords -255.752 7.045 -89.724
-       angles 0 -177.404 0
-      }
-      {
-       coords -257.77 7.045 -89.633
-       angles 0 -177.367 0
-      }
-      {
-       coords -259.788 7.045 -89.54
-       angles 0 -177.405 0
-      }
-      {
-       coords -261.806 7.045 -89.449
-       angles 0 -175.729 0
-      }
-      {
-       coords -263.821 7.045 -89.298
-       angles 0 -175.564 0
-      }
-      {
-       coords -265.835 7.045 -89.142
-       angles 0 -175.559 0
-      }
-      {
-       coords -267.849 7.045 -88.985
-       angles 0 -175.658 0
-      }
-      {
-       coords -269.863 7.045 -88.832
-       angles 0 -175.549 0
-      }
-      {
-       coords -271.877 7.045 -88.676
-       angles 0 -175.563 0
-      }
-      {
-       coords -273.892 7.045 -88.519
-       angles 0 -175.64 0
-      }
-      {
-       coords -275.906 7.045 -88.366
-       angles 0 -175.535 0
-      }
-      {
-       coords -277.92 7.045 -88.209
-       angles 0 -187.554 0
-      }
-      {
-       coords -279.923 7.045 -88.474
-       angles 0 -187.766 0
-      }
-      {
-       coords -281.924 7.045 -88.747
-       angles 0 -187.921 0
-      }
-      {
-       coords -283.925 7.045 -89.025
-       angles 0 -187.901 0
-      }
-      {
-       coords -285.926 7.045 -89.303
-       angles 0 -187.887 0
-      }
-      {
-       coords -287.927 7.045 -89.58
-       angles 0 -187.802 0
-      }
-      {
-       coords -289.929 7.045 -89.855
-       angles 0 -187.885 0
-      }
-      {
-       coords -291.93 7.045 -90.132
-       angles 0 -187.833 0
-      }
-      {
-       coords -293.931 7.045 -90.407
-       angles 0 -187.899 0
-      }
-      {
-       coords -295.932 7.045 -90.685
-       angles 0 -187.843 0
-      }
-      {
-       coords -297.933 7.045 -90.96
-       angles 0 -187.845 0
-      }
-      {
-       coords -299.935 7.045 -91.236
-       angles 0 -191.584 0
-      }
-      {
-       coords -301.914 7.045 -91.642
-       angles 0 -191.691 0
-      }
-      {
-       coords -303.892 7.045 -92.051
-       angles 0 -191.708 0
-      }
-      {
-       coords -305.87 7.045 -92.461
-       angles 0 -191.578 0
-      }
-      {
-       coords -307.849 7.045 -92.866
-       angles 0 -191.655 0
-      }
-      {
-       coords -309.828 7.045 -93.275
-       angles 0 -191.65 0
-      }
-      {
-       coords -311.806 7.045 -93.683
-       angles 0 -191.689 0
-      }
-      {
-       coords -313.784 7.045 -94.092
-       angles 0 -191.599 0
-      }
-      {
-       coords -315.763 7.045 -94.498
-       angles 0 -191.643 0
-      }
-      {
-       coords -317.742 7.045 -94.906
-       angles 0 -191.626 0
-      }
-      {
-       coords -319.721 7.045 -95.313
-       angles 0 -191.666 0
-      }
-      {
-       coords -321.699 7.045 -95.721
-       angles 0 -193.825 0
-      }
-      {
-       coords -323.661 7.045 -96.204
-       angles 0 -193.826 0
-      }
-      {
-       coords -325.622 7.045 -96.687
-       angles 0 -193.839 0
-      }
-      {
-       coords -327.584 7.045 -97.17
-       angles 0 -193.823 0
-      }
-      {
-       coords -329.546 7.045 -97.653
-       angles 0 -193.874 0
-      }
-      {
-       coords -331.507 7.045 -98.137
-       angles 0 -193.794 0
-      }
-      {
-       coords -333.469 7.045 -98.619
-       angles 0 -193.877 0
-      }
-      {
-       coords -335.43 7.045 -99.103
-       angles 0 -193.809 0
-      }
-      {
-       coords -337.392 7.045 -99.585
-       angles 0 -193.838 0
-      }
-      {
-       coords -339.353 7.045 -100.069
-       angles 0 -193.743 0
-      }
-      {
-       coords -341.316 7.045 -100.549
-       angles 0 -213.501 0
-      }
-      {
-       coords -343 7.045 -101.664
-       angles 0 -212.728 0
-      }
-      {
-       coords -344.7 7.045 -102.756
-       angles 0 -213.698 0
-      }
-      {
-       coords -346.38 7.045 -103.877
-       angles 0 -213.112 0
-      }
-      {
-       coords -348.073 7.045 -104.98
-       angles 0 -213.315 0
-      }
-      {
-       coords -349.761 7.045 -106.09
-       angles 0 -213.167 0
-      }
-      {
-       coords -351.452 7.045 -107.195
-       angles 0 -213.138 0
-      }
-      {
-       coords -353.143 7.045 -108.299
-       angles 0 -213.317 0
-      }
-      {
-       coords -354.832 7.045 -109.409
-       angles 0 -213.064 0
-      }
-      {
-       coords -356.525 7.045 -110.511
-       angles 0 -213.348 0
-      }
-      {
-       coords -358.212 7.045 -111.622
-       angles 0 -213.132 0
-      }
-      {
-       coords -359.904 7.045 -112.726
-       angles 0 -203.261 0
-      }
-      {
-       coords -361.76 7.045 -113.524
-       angles 0 -203.302 0
-      }
-      {
-       coords -363.615 7.045 -114.323
-       angles 0 -203.254 0
-      }
-      {
-       coords -365.471 7.045 -115.12
-       angles 0 -203.4 0
-      }
-      {
-       coords -367.325 7.045 -115.923
-       angles 0 -203.352 0
-      }
-      {
-       coords -369.18 7.045 -116.723
-       angles 0 -203.271 0
-      }
-      {
-       coords -371.036 7.045 -117.522
-       angles 0 -203.318 0
-      }
-      {
-       coords -372.891 7.045 -118.321
-       angles 0 -203.41 0
-      }
-      {
-       coords -374.745 7.045 -119.124
-       angles 0 -203.297 0
-      }
-      {
-       coords -376.6 7.045 -119.923
-       angles 0 -196.442 0
-      }
-      {
-       coords -378.538 7.045 -120.495
-       angles 0 -196.43 0
-      }
-      {
-       coords -380.475 7.045 -121.066
-       angles 0 -196.47 0
-      }
-      {
-       coords -382.413 7.045 -121.639
-       angles 0 -196.403 0
-      }
-      {
-       coords -384.351 7.045 -122.209
-       angles 0 -196.497 0
-      }
-      {
-       coords -386.288 7.045 -122.783
-       angles 0 -196.484 0
-      }
-      {
-       coords -388.225 7.045 -123.356
-       angles 0 -196.404 0
-      }
-      {
-       coords -390.163 7.045 -123.927
-       angles 0 -196.48 0
-      }
-      {
-       coords -392.1 7.045 -124.5
-       angles 0 -196.377 0
-      }
-      {
-       coords -394.038 7.045 -125.069
-       angles 0 -212.24 0
-      }
-      {
-       coords -395.747 7.045 -126.147
-       angles 0 -212.309 0
-      }
-      {
-       coords -397.454 7.045 -127.227
-       angles 0 -211.723 0
-      }
-      {
-       coords -399.173 7.045 -128.289
-       angles 0 -212.156 0
-      }
-      {
-       coords -400.883 7.045 -129.364
-       angles 0 -211.965 0
-      }
-      {
-       coords -402.597 7.045 -130.434
-       angles 0 -212.013 0
-      }
-      {
-       coords -404.31 7.045 -131.505
-       angles 0 -212.014 0
-      }
-      {
-       coords -406.023 7.045 -132.576
-       angles 0 -211.924 0
-      }
-      {
-       coords -407.737 7.045 -133.644
-       angles 0 -212.131 0
-      }
-      {
-       coords -409.448 7.045 -134.718
-       angles 0 -205.866 0
-      }
-      {
-       coords -411.266 7.045 -135.6
-       angles 0 -206.144 0
-      }
-      {
-       coords -413.079 7.045 -136.49
-       angles 0 -205.972 0
-      }
-      {
-       coords -414.895 7.045 -137.374
-       angles 0 -206.077 0
-      }
-      {
-       coords -416.71 7.045 -138.262
-       angles 0 -205.964 0
-      }
-      {
-       coords -418.526 7.045 -139.147
-       angles 0 -206.063 0
-      }
-      {
-       coords -420.341 7.045 -140.035
-       angles 0 -191.69 0
-      }
-      {
-       coords -422.319 7.045 -140.444
-       angles 0 -191.646 0
-      }
-      {
-       coords -424.298 7.045 -140.852
-       angles 0 -191.719 0
-      }
-      {
-       coords -426.276 7.045 -141.262
-       angles 0 -191.585 0
-      }
-      {
-       coords -428.255 7.045 -141.668
-       angles 0 -191.691 0
-      }
-      {
-       coords -430.233 7.045 -142.077
-       angles 0 -191.652 0
-      }
-      {
-       coords -432.212 7.045 -142.485
-       angles 0 -191.617 0
-      }
-      {
-       coords -434.191 7.045 -142.892
-       angles 0 -200.351 0
-      }
-      {
-       coords -436.085 7.045 -143.594
-       angles 0 -200.381 0
-      }
-      {
-       coords -437.978 7.045 -144.298
-       angles 0 -200.415 0
-      }
-      {
-       coords -439.872 7.045 -145.003
-       angles 0 -200.379 0
-      }
-      {
-       coords -441.765 7.045 -145.706
-       angles 0 -200.474 0
-      }
-      {
-       coords -443.658 7.045 -146.413
-       angles 0 -200.309 0
-      }
-      {
-       coords -445.552 7.045 -147.114
-       angles 0 -200.402 0
-      }
-      {
-       coords -447.446 7.045 -147.818
-       angles 0 -200.33 0
-      }
-      {
-       coords -449.34 7.045 -148.52
-       angles 0 -200.41 0
-      }
-      {
-       coords -451.234 7.045 -149.224
-       angles 0 -200.273 0
-      }
-      {
-       coords -453.129 7.045 -149.924
-       angles 0 -178.76 0
-      }
-      {
-       coords -455.148 7.045 -149.881
-       angles 0 -178.297 0
-      }
-      {
-       coords -457.168 7.045 -149.821
-       angles 0 -178.288 0
-      }
-      {
-       coords -459.187 7.045 -149.76
-       angles 0 -178.317 0
-      }
-      {
-       coords -461.206 7.045 -149.701
-       angles 0 -178.273 0
-      }
-      {
-       coords -463.225 7.045 -149.64
-       angles 0 -178.288 0
-      }
-      {
-       coords -465.245 7.045 -149.58
-       angles 0 -178.3 0
-      }
-      {
-       coords -467.264 7.045 -149.52
-       angles 0 -178.299 0
-      }
-      {
-       coords -469.283 7.045 -149.46
-       angles 0 -178.257 0
-      }
-      {
-       coords -471.303 7.045 -149.398
-       angles 0 -178.343 0
-      }
-      {
-       coords -473.322 7.045 -149.34
-       angles 0 -178.277 0
-      }
-      {
-       coords -475.341 7.045 -149.279
-       angles 0 -178.32 0
-      }
-      {
-       coords -477.36 7.045 -149.22
-       angles 0 -178.248 0
-      }
-      {
-       coords -479.38 7.045 -149.158
-       angles 0 -193.271 0
-      }
-      {
-       coords -481.346 7.045 -149.622
-       angles 0 -193.517 0
-      }
-      {
-       coords -483.31 7.045 -150.094
-       angles 0 -193.562 0
-      }
-      {
-       coords -485.274 7.045 -150.568
-       angles 0 -193.483 0
-      }
-      {
-       coords -487.238 7.045 -151.039
-       angles 0 -193.655 0
-      }
-      {
-       coords -489.202 7.045 -151.516
-       angles 0 -193.449 0
-      }
-      {
-       coords -491.166 7.045 -151.986
-       angles 0 -193.529 0
-      }
-      {
-       coords -493.13 7.045 -152.458
-       angles 0 -193.544 0
-      }
-      {
-       coords -495.094 7.045 -152.931
-       angles 0 -195.299 0
-      }
-      {
-       coords -497.043 7.045 -153.465
-       angles 0 -195.368 0
-      }
-      {
-       coords -498.991 7.045 -154
-       angles 0 -195.334 0
-      }
-      {
-       coords -500.939 7.045 -154.534
-       angles 0 -195.334 0
-      }
-      {
-       coords -502.887 7.045 -155.068
-       angles 0 -195.284 0
-      }
-      {
-       coords -504.836 7.045 -155.601
-       angles 0 -195.43 0
-      }
-      {
-       coords -506.784 7.045 -156.138
-       angles 0 -195.237 0
-      }
-      {
-       coords -508.733 7.045 -156.669
-       angles 0 -195.349 0
-      }
-      {
-       coords -510.681 7.045 -157.204
-       angles 0 -195.329 0
-      }
-      {
-       coords -512.629 7.045 -157.738
-       angles 0 -195.33 0
-      }
-      {
-       coords -514.577 7.045 -158.272
-       angles 0 -194.722 0
-      }
-      {
-       coords -516.531 7.045 -158.786
-       angles 0 -251.413 0
-      }
-      {
-       coords -517.175 7.045 -160.7
-       angles 0 -248.55 0
-      }
-      {
-       coords -517.914 7.045 -162.581
-       angles 0 -249.165 0
-      }
-      {
-       coords -518.632 7.045 -164.469
-       angles 0 -248.322 0
-      }
-      {
-       coords -519.379 7.045 -166.346
-       angles 0 -248.778 0
-      }
-      {
-       coords -520.11 7.045 -168.229
-       angles 0 -248.729 0
-      }
-      {
-       coords -520.843 7.045 -170.112
-       angles 0 -258.055 0
-      }
-      {
-       coords -521.261 7.045 -172.088
-       angles 0 -257.776 0
-      }
-      {
-       coords -521.689 7.045 -174.063
-       angles 0 -258.034 0
-      }
-      {
-       coords -522.107 7.045 -176.039
-       angles 0 -257.11 0
-      }
-      {
-       coords -522.558 7.045 -178.008
-       angles 0 -257.714 0
-      }
-      {
-       coords -522.988 7.045 -179.982
-       angles 0 -257.432 0
-      }
-      {
-       coords -523.428 7.043 -181.954
-       angles 0 -257.584 0
-      }
-      {
-       coords -523.862 7.004 -183.926
-       angles 0 -257.065 0
-      }
-      {
-       coords -524.314 6.984 -185.895
-       angles 0 -209.422 0
-      }
-      {
-       coords -526.074 6.993 -186.887
-       angles 0 -210.711 0
-      }
-      {
-       coords -527.811 6.989 -187.919
-       angles 0 -210.594 0
-      }
-      {
-       coords -529.549 7.058 -188.947
-       angles 0 -210.665 0
-      }
-      {
-       coords -531.286 7.051 -189.977
-       angles 0 -210.65 0
-      }
-      {
-       coords -533.024 7.068 -191.007
-       angles 0 -210.746 0
-      }
-      {
-       coords -534.76 7.056 -192.04
-       angles 0 -210.681 0
-      }
-      {
-       coords -536.497 7.007 -193.07
-       angles 0 -210.647 0
-      }
-      {
-       coords -538.235 6.983 -194.1
-       angles 0 -210.645 0
-      }
-      {
-       coords -539.973 6.954 -195.13
-       angles 0 -210.438 0
-      }
-      {
-       coords -541.715 6.969 -196.153
-       angles 0 -177.097 0
-      }
-      {
-       coords -543.732 6.968 -196.051
-       angles 0 -175.604 0
-      }
-      {
-       coords -545.747 6.982 -195.896
-       angles 0 -191.264 0
-      }
-      {
-       coords -547.727 7.024 -196.29
-       angles 0 -191.894 0
-      }
-      {
-       coords -549.704 6.973 -196.707
-       angles 0 -192.178 0
-      }
-      {
-       coords -551.678 6.986 -197.133
-       angles 0 -192.07 0
-      }
-      {
-       coords -553.654 6.973 -197.555
-       angles 0 -185.866 0
-      }
-      {
-       coords -555.664 6.967 -197.762
-       angles 0 -185.671 0
-      }
-      {
-       coords -557.674 7.001 -197.961
-       angles 0 -185.609 0
-      }
-      {
-       coords -559.684 6.987 -198.159
-       angles 0 -185.679 0
-      }
-      {
-       coords -561.694 6.997 -198.359
-       angles 0 -185.553 0
-      }
-      {
-       coords -563.705 7.005 -198.554
-       angles 0 -185.585 0
-      }
-      {
-       coords -565.715 7.003 -198.751
-       angles 0 -206.593 0
-      }
-      {
-       coords -567.521 6.952 -199.655
-       angles 0 -207.17 0
-      }
-      {
-       coords -569.318 6.979 -200.577
-       angles 0 -207.096 0
-      }
-      {
-       coords -571.117 6.964 -201.497
-       angles 0 -207.239 0
-      }
-      {
-       coords -572.913 6.964 -202.422
-       angles 0 -207.079 0
-      }
-      {
-       coords -574.71 7.059 -203.34
-       angles 0 -219.363 0
-      }
-      {
-       coords -576.272 7.046 -204.622
-       angles 0 -219.344 0
-      }
-      {
-       coords -577.833 6.985 -205.902
-       angles 0 -219.073 0
-      }
-      {
-       coords -579.402 6.983 -207.175
-       angles 0 -219.126 0
-      }
-      {
-       coords -580.969 6.962 -208.45
-       angles 0 -219.18 0
-      }
-      {
-       coords -582.535 6.948 -209.726
-       angles 0 -219.365 0
-      }
-      {
-       coords -584.096 6.948 -211.007
-       angles 0 -218.211 0
-      }
-      {
-       coords -585.683 7.041 -212.257
-       angles 0 -220.24 0
-      }
-      {
-       coords -587.225 6.953 -213.561
-       angles 0 -218.969 0
-      }
-      {
-       coords -588.795 7.002 -214.832
-       angles 0 -253.791 0
-      }
-     }
-    }
-   }
-  }
  }
  canal_north_middle {
   coords 1199.577 -36.005 1056.955
@@ -5104,24 +3104,921 @@ $grp PolylineShapeEntity {
     Data {
      RiverPointData "{0000000031BA958C}" {
       WidthOverride Fixed
-      FixedWidth 1
+      FixedWidth 0.9
      }
     }
    }
    ShapePoint "{6A9B13C06A843683}" {
     Position -589.026 4.913 -215.408
+    Data {
+     RiverPointData "{0000000031BA958C}" {
+      WidthOverride Fixed
+      FixedWidth 1.15
+     }
+    }
    }
    ShapePoint "{6A94A16C77AFB154}" {
     Position -588.612 4.935 -217.156
     Data {
      RiverPointData "{0000000031BA958C}" {
       WidthOverride Fixed
-      FixedWidth 1.35
+      FixedWidth 1.5
      }
     }
    }
   }
+  LineColor 0 0 0 0
   {
+   GZ_ConcreteCanalGeneratorEntity : "{6E3832A6DE2780E4}Prefabs/WEGenerators/Water/GZ_ConcreteCanalGenerator.et" {
+    Flags 0x100003 0
+    m_bPreviewOnly 0
+    m_fTurnAfterEnd 0
+    m_aOwnStretches {
+     GZ_ConcreteCanalOwnStretch "{6B380D86080EED70}" {
+      m_fFrom -4.473
+      m_fTo 0
+      m_sPrefab "{5A6092DEDDA554A7}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_WeirAdapter.et"
+      m_bCoversStart 1
+     }
+    }
+    m_fFoundation 3
+    {
+     GenericEntity : "{1878B60757A25DAD}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_30.et" {
+      coords -243.756 5.003 -90.674
+      angles 0 -113.312 0
+     }
+     $grp GenericEntity : "{23854CCE63066965}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_2m_A.et" {
+      {
+       coords -191.295 5 -69.472
+       angles 0 -106.645 0
+      }
+      {
+       coords -376.735 5 -119.754
+       angles 0 -106.451 0
+      }
+      {
+       coords -400.976 5 -129.182
+       angles 0 -122.03 0
+      }
+      {
+       coords -524.012 5 -183.671
+       angles 0 12.43 0
+      }
+     }
+     $grp GenericEntity : "{2CA653CFF1B9C945}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_10.et" {
+      {
+       coords -125.539 5.003 -49.812
+       angles 0 74.515 0
+      }
+      {
+       coords -277.984 5 -88.004
+       angles 0 83.272 0
+      }
+      {
+       coords -359.97 5 -112.531
+       angles 0 -123.271 0
+      }
+      {
+       coords -434.256 5.003 -142.702
+       angles 0 69 0
+      }
+      {
+       coords -520.979 5.003 -169.913
+       angles 0 11.838 0
+      }
+      {
+       coords -574.815 5.003 -203.171
+       angles 0 51.825 0
+      }
+     }
+     $grp GenericEntity : "{374914BCCA05570C}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_2m_B.et" {
+      {
+       coords -56.647 5 -38.218
+       angles 0 56.574 0
+      }
+      {
+       coords -125.361 5 -49.799
+       angles 0 85.676 0
+      }
+      {
+       coords -202.879 5 -73.613
+       angles 0 67.345 0
+      }
+      {
+       coords -257.096 5 -89.463
+       angles 0 92.61 0
+      }
+      {
+       coords -295.933 5 -90.482
+       angles 0 82.14 0
+      }
+      {
+       coords -305.991 5 -92.279
+       angles 0 78.351 0
+      }
+      {
+       coords -348.178 5 -104.813
+       angles 0 -123.207 0
+      }
+      {
+       coords -371.08 5 -117.324
+       angles 0 -113.336 0
+      }
+      {
+       coords -420.112 5 -139.702
+       angles 0 63.961 0
+      }
+      {
+       coords -434.478 5 -142.784
+       angles 0 -110.347 0
+      }
+      {
+       coords -453.149 5 -149.66
+       angles 0 -90.522 0
+      }
+      {
+       coords -545.628 5 -195.706
+       angles 0 94.443 0
+      }
+      {
+       coords -553.497 5 -197.317
+       angles 0 77.957 0
+      }
+      {
+       coords -560.017 5 -197.991
+       angles 0 84.366 0
+      }
+     }
+     $grp GenericEntity : "{4E74B59F50ABCC3E}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_05m.et" {
+      {
+       coords -187.462 5 -68.326
+       angles 0 73.354 0
+      }
+      {
+       coords -253.546 5 -89.64
+       angles 0 96.03 0
+      }
+      {
+       coords -257.595 5 -89.44
+       angles 0 92.61 0
+      }
+      {
+       coords -417.866 5 -138.604
+       angles 0 -116.039 0
+      }
+      {
+       coords -424.647 5 -140.72
+       angles 0 -101.652 0
+      }
+      {
+       coords -440.103 5 -144.87
+       angles 0 -110.347 0
+      }
+      {
+       coords -515.182 5 -158.25
+       angles 0 72.783 0
+      }
+      {
+       coords -516.534 5 -158.955
+       angles 0 -153.037 0
+      }
+      {
+       coords -518.874 5 -164.499
+       angles 0 -158.754 0
+      }
+      {
+       coords -524.163 5 -184.313
+       angles 0 13.362 0
+      }
+      {
+       coords -525.594 5 -186.32
+       angles 0 -124.084 0
+      }
+      {
+       coords -538.053 5 -193.759
+       angles 0 59.328 0
+      }
+      {
+       coords -542.637 5 -195.938
+       angles 0 94.443 0
+      }
+      {
+       coords -546.651 5 -195.857
+       angles 0 77.957 0
+      }
+      {
+       coords -563.998 5 -198.384
+       angles 0 -95.634 0
+      }
+      {
+       coords -566.554 5 -198.937
+       angles 0 62.864 0
+      }
+     }
+     $grp GenericEntity : "{4EE3AF6CB428E7D2}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_B.et" {
+      {
+       coords -56.624 5 -38.202
+       angles 0 -123.426 0
+      }
+      {
+       coords -63.57 5 -42.706
+       angles 0 -99.252 0
+      }
+      {
+       coords -71.466 5 -43.993
+       angles 0 -99.252 0
+      }
+      {
+       coords -79.362 5 -45.279
+       angles 0 -99.252 0
+      }
+      {
+       coords -87.258 5 -46.565
+       angles 0 80.748 0
+      }
+      {
+       coords -111.401 5 -48.743
+       angles 0 -94.324 0
+      }
+      {
+       coords -125.665 5 -49.85
+       angles 0 -106.645 0
+      }
+      {
+       coords -137.162 5 -53.287
+       angles 0 -106.645 0
+      }
+      {
+       coords -144.827 5 -55.579
+       angles 0 73.354 0
+      }
+      {
+       coords -152.492 5 -57.87
+       angles 0 -106.645 0
+      }
+      {
+       coords -175.486 5 -64.745
+       angles 0 73.354 0
+      }
+      {
+       coords -232.41 5 -85.938
+       angles 0 67.345 0
+      }
+      {
+       coords -236.101 5 -87.479
+       angles 0 67.345 0
+      }
+      {
+       coords -236.101 5 -87.479
+       angles 0 -112.655 0
+      }
+      {
+       coords -243.484 5 -90.561
+       angles 0 67.345 0
+      }
+      {
+       coords -257.595 5 -89.44
+       angles 0 -87.39 0
+      }
+      {
+       coords -269.911 5 -88.626
+       angles 0 94.404 0
+      }
+      {
+       coords -273.899 5 -88.319
+       angles 0 94.404 0
+      }
+      {
+       coords -299.896 5 -91.029
+       angles 0 82.14 0
+      }
+      {
+       coords -305.991 5 -92.279
+       angles 0 -101.649 0
+      }
+      {
+       coords -321.825 5 -95.546
+       angles 0 -103.835 0
+      }
+      {
+       coords -359.892 5 -112.48
+       angles 0 56.793 0
+      }
+      {
+       coords -394.194 5 -124.94
+       angles 0 -122.03 0
+      }
+      {
+       coords -402.672 5 -130.243
+       angles 0 -122.03 0
+      }
+      {
+       coords -414.272 5 -136.849
+       angles 0 -116.039 0
+      }
+      {
+       coords -440.572 5 -145.044
+       angles 0 -110.347 0
+      }
+      {
+       coords -455.307 5 -149.676
+       angles 0 -88.296 0
+      }
+      {
+       coords -471.299 5 -149.2
+       angles 0 91.704 0
+      }
+      {
+       coords -495.102 5 -152.727
+       angles 0 76.466 0
+      }
+      {
+       coords -499.11 5 -153.824
+       angles 0 74.667 0
+      }
+      {
+       coords -506.825 5 -155.94
+       angles 0 74.667 0
+      }
+      {
+       coords -522.72 5 -177.812
+       angles 0 12.43 0
+      }
+      {
+       coords -522.72 5 -177.812
+       angles 0 -167.57 0
+      }
+      {
+       coords -584.314 5 -210.922
+       angles 0 -129.214 0
+      }
+     }
+     $grp GenericEntity : "{59FA9E786DDE06FE}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_A.et" {
+      {
+       coords -59.962 5 -40.406
+       angles 0 -123.426 0
+      }
+      {
+       coords -79.362 5 -45.279
+       angles 0 80.748 0
+      }
+      {
+       coords -91.205 5 -47.208
+       angles 0 80.748 0
+      }
+      {
+       coords -95.446 5 -47.537
+       angles 0 -94.324 0
+      }
+      {
+       coords -99.435 5 -47.838
+       angles 0 -94.324 0
+      }
+      {
+       coords -107.412 5 -48.441
+       angles 0 85.676 0
+      }
+      {
+       coords -111.401 5 -48.743
+       angles 0 85.676 0
+      }
+      {
+       coords -129.498 5 -50.996
+       angles 0 -106.645 0
+      }
+      {
+       coords -144.827 5 -55.579
+       angles 0 -106.645 0
+      }
+      {
+       coords -163.989 5 -61.308
+       angles 0 73.354 0
+      }
+      {
+       coords -167.822 5 -62.454
+       angles 0 -106.645 0
+      }
+      {
+       coords -179.319 5 -65.891
+       angles 0 73.354 0
+      }
+      {
+       coords -193.211 5 -70.044
+       angles 0 -106.645 0
+      }
+      {
+       coords -201.033 5 -72.843
+       angles 0 67.345 0
+      }
+      {
+       coords -202.879 5 -73.613
+       angles 0 -112.655 0
+      }
+      {
+       coords -217.645 5 -79.776
+       angles 0 67.345 0
+      }
+      {
+       coords -221.336 5 -81.316
+       angles 0 67.345 0
+      }
+      {
+       coords -228.719 5 -84.398
+       angles 0 67.345 0
+      }
+      {
+       coords -249.071 5 -90.112
+       angles 0 96.03 0
+      }
+      {
+       coords -265.922 5 -88.933
+       angles 0 94.404 0
+      }
+      {
+       coords -277.887 5 -88.011
+       angles 0 94.404 0
+      }
+      {
+       coords -286.027 5 -89.114
+       angles 0 82.14 0
+      }
+      {
+       coords -289.99 5 -89.661
+       angles 0 -97.86 0
+      }
+      {
+       coords -309.908 5 -93.086
+       angles 0 -101.649 0
+      }
+      {
+       coords -313.826 5 -93.894
+       angles 0 -101.649 0
+      }
+      {
+       coords -329.593 5 -97.459
+       angles 0 76.165 0
+      }
+      {
+       coords -333.477 5 -98.415
+       angles 0 -103.835 0
+      }
+      {
+       coords -341.245 5 -100.328
+       angles 0 76.165 0
+      }
+      {
+       coords -341.485 5 -100.431
+       angles 0 -123.207 0
+      }
+      {
+       coords -348.178 5 -104.813
+       angles 0 56.793 0
+      }
+      {
+       coords -353.198 5 -108.099
+       angles 0 56.793 0
+      }
+      {
+       coords -360.061 5 -112.57
+       angles 0 -113.336 0
+      }
+      {
+       coords -367.407 5 -115.739
+       angles 0 -113.336 0
+      }
+      {
+       coords -376.589 5 -119.701
+       angles 0 66.664 0
+      }
+      {
+       coords -382.489 5 -121.453
+       angles 0 73.549 0
+      }
+      {
+       coords -386.325 5 -122.586
+       angles 0 -106.451 0
+      }
+      {
+       coords -406.063 5 -132.365
+       angles 0 -122.03 0
+      }
+      {
+       coords -425.136 5 -140.821
+       angles 0 -101.652 0
+      }
+      {
+       coords -429.054 5 -141.629
+       angles 0 -101.652 0
+      }
+      {
+       coords -440.103 5 -144.87
+       angles 0 69.653 0
+      }
+      {
+       coords -448.073 5 -147.826
+       angles 0 69.653 0
+      }
+      {
+       coords -451.823 5 -149.217
+       angles 0 69.653 0
+      }
+      {
+       coords -463.303 5 -149.438
+       angles 0 91.704 0
+      }
+      {
+       coords -467.301 5 -149.319
+       angles 0 91.704 0
+      }
+      {
+       coords -471.299 5 -149.2
+       angles 0 -88.296 0
+      }
+      {
+       coords -479.547 5 -148.983
+       angles 0 -103.534 0
+      }
+      {
+       coords -487.325 5 -150.855
+       angles 0 76.466 0
+      }
+      {
+       coords -487.325 5 -150.855
+       angles 0 -103.534 0
+      }
+      {
+       coords -499.11 5 -153.824
+       angles 0 -105.333 0
+      }
+      {
+       coords -530.742 5 -189.423
+       angles 0 -120.672 0
+      }
+      {
+       coords -537.623 5 -193.504
+       angles 0 59.328 0
+      }
+      {
+       coords -547.629 5 -196.065
+       angles 0 -102.043 0
+      }
+      {
+       coords -560.017 5 -197.991
+       angles 0 -95.634 0
+      }
+      {
+       coords -575.017 5 -203.335
+       angles 0 -129.214 0
+      }
+      {
+       coords -578.116 5 -205.864
+       angles 0 -129.214 0
+      }
+     }
+     GenericEntity : "{5A6092DEDDA554A7}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_WeirAdapter.et" {
+      coords -587.332 5 -213.385
+      angles 0 -129.113 0
+     }
+     GenericEntity : "{5C5B098A83B89EF7}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_25.et" {
+      coords -63.408 5.003 -42.68
+      angles 0 -123.839 0
+     }
+     $grp GenericEntity : "{5D538DCE07ABD330}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_20.et" {
+      {
+       coords -341.377 5.003 -100.361
+       angles 0 56.479 0
+      }
+      {
+       coords -453.016 5 -149.659
+       angles 0 -110.435 0
+      }
+      {
+       coords -565.826 5 -198.564
+       angles 0 63.615 0
+      }
+     }
+     $grp GenericEntity : "{729E21CD714A6339}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_1m.et" {
+      {
+       coords -245.093 5 -90.533
+       angles 0 96.03 0
+      }
+      {
+       coords -255.098 5 -89.554
+       angles 0 92.61 0
+      }
+      {
+       coords -413.373 5 -136.41
+       angles 0 -116.039 0
+      }
+      {
+       coords -432.972 5 -142.437
+       angles 0 -101.652 0
+      }
+      {
+       coords -451.823 5 -149.217
+       angles 0 -110.347 0
+      }
+      {
+       coords -515.182 5 -158.25
+       angles 0 -107.217 0
+      }
+      {
+       coords -517.214 5 -160.292
+       angles 0 26.963 0
+      }
+      {
+       coords -520.867 5 -169.625
+       angles 0 21.246 0
+      }
+      {
+       coords -524.394 5 -185.286
+       angles 0 13.362 0
+      }
+      {
+       coords -525.594 5 -186.32
+       angles 0 55.916 0
+      }
+      {
+       coords -527.302 5 -187.382
+       angles 0 59.328 0
+      }
+      {
+       coords -543.634 5 -195.861
+       angles 0 94.443 0
+      }
+      {
+       coords -546.651 5 -195.857
+       angles 0 -102.043 0
+      }
+      {
+       coords -565.491 5 -198.531
+       angles 0 84.366 0
+      }
+      {
+       coords -566.554 5 -198.937
+       angles 0 -117.136 0
+      }
+     }
+     $grp GenericEntity : "{72A75F706EE996C2}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_4m_C.et" {
+      {
+       coords -71.466 5 -43.993
+       angles 0 80.748 0
+      }
+      {
+       coords -91.458 5 -47.235
+       angles 0 -94.324 0
+      }
+      {
+       coords -115.389 5 -49.045
+       angles 0 -94.324 0
+      }
+      {
+       coords -119.378 5 -49.346
+       angles 0 -94.324 0
+      }
+      {
+       coords -137.162 5 -53.287
+       angles 0 73.354 0
+      }
+      {
+       coords -152.492 5 -57.87
+       angles 0 73.354 0
+      }
+      {
+       coords -156.324 5 -59.016
+       angles 0 -106.645 0
+      }
+      {
+       coords -163.989 5 -61.308
+       angles 0 -106.645 0
+      }
+      {
+       coords -183.151 5 -67.037
+       angles 0 73.354 0
+      }
+      {
+       coords -183.151 5 -67.037
+       angles 0 -106.645 0
+      }
+      {
+       coords -191.295 5 -69.472
+       angles 0 73.354 0
+      }
+      {
+       coords -206.57 5 -75.154
+       angles 0 -112.655 0
+      }
+      {
+       coords -213.953 5 -78.235
+       angles 0 67.345 0
+      }
+      {
+       coords -225.027 5 -82.857
+       angles 0 67.345 0
+      }
+      {
+       coords -249.071 5 -90.112
+       angles 0 -83.97 0
+      }
+      {
+       coords -278.103 5 -88.02
+       angles 0 -97.86 0
+      }
+      {
+       coords -289.99 5 -89.661
+       angles 0 82.14 0
+      }
+      {
+       coords -304.032 5 -91.875
+       angles 0 78.351 0
+      }
+      {
+       coords -321.661 5 -95.509
+       angles 0 78.351 0
+      }
+      {
+       coords -329.593 5 -97.459
+       angles 0 -103.835 0
+      }
+      {
+       coords -356.545 5 -110.289
+       angles 0 56.793 0
+      }
+      {
+       coords -367.407 5 -115.739
+       angles 0 66.664 0
+      }
+      {
+       coords -382.489 5 -121.453
+       angles 0 -106.451 0
+      }
+      {
+       coords -393.998 5 -124.851
+       angles 0 73.549 0
+      }
+      {
+       coords -397.585 5 -127.061
+       angles 0 -122.03 0
+      }
+      {
+       coords -413.373 5 -136.41
+       angles 0 63.961 0
+      }
+      {
+       coords -420.729 5 -139.912
+       angles 0 -101.652 0
+      }
+      {
+       coords -479.296 5 -148.962
+       angles 0 91.704 0
+      }
+      {
+       coords -510.683 5 -156.998
+       angles 0 74.667 0
+      }
+      {
+       coords -510.683 5 -156.998
+       angles 0 -105.333 0
+      }
+      {
+       coords -518.874 5 -164.499
+       angles 0 21.246 0
+      }
+      {
+       coords -520.505 5 -168.693
+       angles 0 21.246 0
+      }
+      {
+       coords -520.998 5 -169.999
+       angles 0 -167.57 0
+      }
+      {
+       coords -527.302 5 -187.382
+       angles 0 -120.672 0
+      }
+      {
+       coords -538.053 5 -193.759
+       angles 0 -120.672 0
+      }
+      {
+       coords -558.027 5 -197.795
+       angles 0 84.366 0
+      }
+      {
+       coords -571.004 5 -201.218
+       angles 0 62.864 0
+      }
+      {
+       coords -574.563 5 -203.042
+       angles 0 62.864 0
+      }
+      {
+       coords -584.314 5 -210.922
+       angles 0 50.786 0
+      }
+     }
+     $grp GenericEntity : "{8A41B604A4E8BB57}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_00.et" {
+      {
+       coords -261.872 5.003 -89.245
+       angles 0 -86.493 0
+      }
+      {
+       coords -321.761 5 -95.53
+       angles 0 77.258 0
+      }
+      {
+       coords -455.212 5.003 -149.679
+       angles 0 -89.409 0
+      }
+      {
+       coords -495.155 5.003 -152.74
+       angles 0 75.566 0
+      }
+      {
+       coords -514.638 5 -158.082
+       angles 0 73.725 0
+      }
+      {
+       coords -524.023 5 -183.723
+       angles 0 -167.104 0
+      }
+      {
+       coords -56.635 5.001 -38.21
+       angles 0 -123.426 0
+      }
+     }
+     $grp GenericEntity : "{C95574B261689E1F}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_15.et" {
+      {
+       coords -394.102 5 -124.882
+       angles 0 58.26 0
+      }
+      {
+       coords -420.407 5 -139.846
+       angles 0 -116.346 0
+      }
+      {
+       coords -479.443 5 -148.958
+       angles 0 76.585 0
+      }
+      {
+       coords -545.861 5 -195.688
+       angles 0 78.7 0
+      }
+     }
+     GenericEntity : "{DB76ECAB8B4BA358}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_35.et" {
+      coords -541.833 5.003 -196.001
+      angles 0 -120.615 0
+     }
+     $grp GenericEntity : "{F5593DC3FAF9A3A8}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_45.et" {
+      {
+       coords -516.361 5.003 -158.616
+       angles 0 27.373 0
+      }
+      {
+       coords -524.457 5.003 -185.55
+       angles 0 -167.861 0
+      }
+     }
+     $grp GenericEntity : "{FDC969155B5FC9FA}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_05.et" {
+      {
+       coords -91.297 5 -47.223
+       angles 0 -99.288 0
+      }
+      {
+       coords -197.153 5 -71.223
+       angles 0 67.85 0
+      }
+      {
+       coords -253.8 5 -89.613
+       angles 0 91.82 0
+      }
+      {
+       coords -299.997 5.003 -91.043
+       angles 0 77.745 0
+      }
+      {
+       coords -376.664 5.003 -119.733
+       angles 0 -112.393 0
+      }
+      {
+       coords -409.516 5.003 -134.525
+       angles 0 -121.534 0
+      }
+      {
+       coords -517.319 5 -160.499
+       angles 0 21.604 0
+      }
+      {
+       coords -526.195 5 -186.726
+       angles 0 -124.878 0
+      }
+      {
+       coords -553.764 5.003 -197.374
+       angles 0 -101.339 0
+      }
+     }
+    }
+   }
    RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
     coords 0 0 0
     Width 0.5
@@ -5129,7 +4026,7 @@ $grp PolylineShapeEntity {
     Material "{D41A7FABFE897E82}Terrains/Common/Water/River/bamiyan_canal.emat"
     Clearance 1
     ShoreWetness 0
-    GUID "6AA8E768DDC88DD3"
+    GUID "6B380D860809A6C8"
    }
   }
  }
@@ -5202,11 +4099,6 @@ SCR_DestructibleBuildingEntity : "{6DF062B77D4F27B5}Prefabs/Structures/Infrastru
  coords 1177.559 -0.541 1059.145
  angles -2.228 57.148 2.328
 }
-StaticModelEntity : "{84CB4C5EC2DAFE91}PrefabLibrary/DefaultLibrary/Infrastructure/Roads/ConcreteKerb_01_2m_v2.et" {
- coords 613.291 -0.007 844.189
- angles 0 138.45 0
- placement none
-}
 GenericEntity : "{967DBE542809555A}Prefabs/Rocks/Debris/Rock_DesertMonolith_B_Sandstone.et" {
  coords 1.136 -28.786 463.095
 }
@@ -5261,7 +4153,7 @@ GenericEntity : "{DB17133F11B2B8C5}Prefabs/Props/Construction/ConcretePipe/Concr
  angles 0 -28.144 0
 }
 StaticModelEntity : "{F4CB9E56ABDE010A}Prefabs/Structures/Infrastructure/Waterworks/FloodGate_01/FloodGate_01_concrete_open.et" {
- coords 610.817 0.774 840.366
+ coords 610.817 0.223 840.366
  angles 0 164.519 0
 }
 $grp SCR_DestructibleBuildingEntity : "{F885365EEA3AD315}Prefabs/Structures/Walls/Concrete/ConcreteRetainingWall_01/ConcreteRetainingWall_01_End.et" {
