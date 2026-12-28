@@ -1,7 +1,7 @@
 """Engine files of the river pieces (rp_build.py, rp_layout.py): .xob.meta, prefabs, FBX. No new layer textures: wood, end grain and rope are the clay compounds'. The water mill
 (mill_build.py + ../clay_houses/ch_bake.py) is the only one with a mask and a relief map of its own.
   python rp_write.py                                 stage only, into ~/Documents/Shashpul_river_pieces/engine
-  python rp_write.py install textures|materials|models|prefabs     one step into the addon, in this order; materials once the .edds files are there, prefabs once the .xob files are there"""
+  python rp_write.py install sounds|textures|materials|models|prefabs     one step into the addon, in this order; materials once the .edds files are there, prefabs once the .xob files are there"""
 import json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path[:0] = [HERE, os.path.join(HERE, '..', 'clay_houses')]
 import ch_write as C
@@ -30,15 +30,25 @@ def mill():
     C.put(d + n + '.emat', C.multi('WaterMill', 'Outside', d, n)); C.meta(d + n + '.emat', 'EMATResourceClass')
     C.xob_meta(x, m, [(m + '_Outside', C.ref(d + n + '.emat'))] + [(q, emat(q)) for q in ('ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab', 'ClayCompound_Rope')], [('UTM_%s_Clay' % m, [C.DIRT]), ('UTM_%s_Wood' % m, [WOOD])], 0, False); shutil.copyfile(os.path.join(src, m + '.fbx'), os.path.join(C.EN, BASE + n + '.fbx'))
     body = lambda w, kids: 'Building {\n ID "%s"\n components {\n  MeshObject "{%s}" {\n   Object "%s"\n  }\n  RigidBody "{%s}" {\n   LayerPreset "BuildingFireView"\n   SimState Collision\n   ModelGeometry 1\n  }\n  Hierarchy "{%s}" {\n  }\n }\n {\n%s }\n}' % (*(C.gid(w + q) if q != 'x' else C.ref(x) for q in ('id', 'mesh', 'x', 'body', 'hier')), kids)
-    extra(n + '_Rotor'); f = json.load(open(os.path.join(src, 'report.json')))['chute']['foot']
-    turn = 'GZ_MillRotorComponent "{%s}" {\n    }' % C.gid(n + 'turn'); fx = lambda k, at, pitch=0: child('ParticleEffectEntity', fxref(k), n + k, *at, (pitch, 0, 0), hier=False)
-    kids = static(n + '_Rotor', (1.8, -0.30, 0), turn) + fx('GZ_Mill_Wheel', (1.8, f[1] + 0.12, f[2] + 0.02)) + fx('GZ_Mill_Outlet', (1.8, -0.10, -1.33)) + child('GenericEntity', '{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et', n + 'sound', 1.8, -0.4, -0.9, (0, 0, 0))
-    for w, k in ((n, kids), (n + '_Dry', static(n + '_Rotor', (1.8, -0.30, 0), key='dry'))): C.put(BASE + w + '.et', body(w, k)); C.meta(BASE + w + '.et', 'EntityTemplateResourceClass')
+    rep = json.load(open(os.path.join(src, 'report.json'))); f, at = rep['chute']['foot'], rep['shoe_at']; extra(n + '_Rotor', rep['rotor']['slots']); extra(n + '_Shoe', rep['shoe']['slots']); snd = sound()
+    turn = 'GZ_MillRotorComponent "{%s}" {\n%s    }' % (C.gid(n + 'turn'), '     m_sSoundProject "%s"\n' % snd if snd else ''); fx = lambda k, at, pitch=0: child('ParticleEffectEntity', fxref(k), n + k, *at, (pitch, 0, 0), hier=False)
+    shake = 'GZ_MillShakerComponent "{%s}" {\n%s    }' % (C.gid(n + 'shake'), '     m_sSoundProject "%s"\n' % snd if snd else ''); kids = static(n + '_Shoe', at, shake) + static(n + '_Rotor', (1.8, -0.30, 0), turn) + fx('GZ_Mill_Wheel', (1.8, f[1] + 0.12, f[2] + 0.02)) + fx('GZ_Mill_Outlet', (1.8, -0.10, -1.33)) + child('GenericEntity', '{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et', n + 'sound', 1.8, -0.4, -0.9, (0, 0, 0))
+    for w, k in ((n, kids), (n + '_Dry', static(n + '_Rotor', (1.8, -0.30, 0), key='dry') + static(n + '_Shoe', at, key='dry'))): C.put(BASE + w + '.et', body(w, k)); C.meta(BASE + w + '.et', 'EntityTemplateResourceClass')
 
 
-def extra(m):
+def sound():
+    """the clacking of the clapper (rp_sound.py)"""
+    d = 'Sounds/Structures/WaterMill/'; src = os.path.join(ST, 'sound_src')
+    if not os.path.exists(os.path.join(src, 'GZ_MillClapper.acp')): print('no sound yet'); return ''
+    a = open(os.path.join(src, 'GZ_MillClapper.acp'), encoding='utf-8').read(); like = open(os.path.join(C.ADDON, 'Sounds/Structures/LatrineFlap/Samples/GZ_LatrineFlap_Open.wav.meta'), encoding='utf-8').read()
+    for f in sorted(os.listdir(src)):
+        if f.endswith('.wav'): w = d + 'Samples/' + f; C.put(w + '.meta', re.sub(r'Name "[^"]+"', 'Name "%s"' % C.ref(w), like, count=1)); shutil.copyfile(os.path.join(src, f), os.path.join(C.EN, w)); a = a.replace('@%s@' % f, C.ref(w))
+    assert '@' not in a; C.put(d + 'GZ_MillClapper.acp', a); C.meta(d + 'GZ_MillClapper.acp', 'AudioProjectResourceClass'); return C.ref(d + 'GZ_MillClapper.acp')
+
+
+def extra(m, slots=('ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab')):
     """a model of rp_extra.py: no collider"""
-    fbx = os.path.join(ST, 'build', m + '.fbx'); slots = ['ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab']
+    fbx = os.path.join(ST, 'build', m + '.fbx')
     C.xob_meta(BASE + m + '.xob', m, [(q, emat(q)) for q in slots], [], 0, False); shutil.copyfile(fbx, os.path.join(C.EN, BASE + m + '.fbx'))
 
 
@@ -64,6 +74,6 @@ def stage():
 
 files = lambda: [os.path.relpath(os.path.join(a, f), C.EN).replace('\\', '/') for a, _, c in os.walk(C.EN) for f in c]
 if sys.argv[1:2] == ['install']:
-    pick = {'textures': lambda f: '.edds.meta' in f or f.endswith('.tif'), 'materials': lambda f: f.endswith(('.xob.meta', '.emat', '.emat.meta')), 'models': lambda f: f.endswith('.fbx'), 'prefabs': lambda f: f.endswith(('.et', '.et.meta'))}[sys.argv[2]]
+    pick = {'sounds': lambda f: f.startswith('Sounds/'), 'textures': lambda f: '.edds.meta' in f or f.endswith('.tif'), 'materials': lambda f: f.endswith(('.xob.meta', '.emat', '.emat.meta')), 'models': lambda f: f.endswith('.fbx'), 'prefabs': lambda f: f.endswith(('.et', '.et.meta'))}[sys.argv[2]]
     for f in sorted(filter(pick, files()), key=lambda f: (not f.endswith('.meta'), f)): t = os.path.join(C.ADDON, f); os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copyfile(os.path.join(C.EN, f), t); print(f)
 else: stage()

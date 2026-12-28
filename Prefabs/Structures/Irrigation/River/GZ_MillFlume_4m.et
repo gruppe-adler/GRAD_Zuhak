@@ -12,26 +12,4 @@ GenericEntity {
   Hierarchy "{50536FF94CD12EE7}" {
   }
  }
- {
-  GenericEntity {
-   ID "14E5B9DB5E3AD9E6"
-   components {
-    MeshObject "{9B4FB168B71BF1DD}" {
-     Object "{3B3F06B48BF187DB}Prefabs/Structures/Irrigation/River/GZ_MillFlume_4m_Water.xob"
-    }
-    Hierarchy "{6D12B4CE65838FED}" {
-    }
-   }
-   coords 0 0 0
-  }
-  ParticleEffectEntity : "{6A4B34CEBC77A3C2}Prefabs/Particles/Water/GZ_Mill_Flume.et" {
-   ID "3B6555B768EE3293"
-   components {
-    Hierarchy "{15630AB9A3EDC75B}" {
-    }
-   }
-   coords 0 0.045 -4.05
-   angles 0 0 0
-  }
- }
 }

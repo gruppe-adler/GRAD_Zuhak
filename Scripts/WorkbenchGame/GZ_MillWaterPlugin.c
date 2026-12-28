@@ -23,8 +23,8 @@ class GZ_MillWaterPlugin : WorldEditorPlugin
 	// Water surface in the pieces' own space: x, y (up), z, and the width there. Printed by Docs/blender/river_pieces/mill_build.py
 	// and rp_build.py: change them together with the models
 	protected static const ref array<vector> TRUNK = {
-		"1.8 2.835 -6.259", "1.813 2.525 -5.836", "1.824 2.234 -5.398", "1.833 1.927 -4.972",
-		"1.843 1.279 -4.147", "1.836 0.487 -3.102", "1.814 -0.286 -2.041", "1.794 -1.046 -0.971"
+		"1.8 1.22 -6.211", "1.813 1.039 -5.79", "1.824 0.879 -5.359", "1.833 0.7 -4.937",
+		"1.843 0.305 -4.111", "1.836 -0.168 -3.068", "1.814 -0.619 -2.015", "1.794 -1.055 -0.955"
 	};
 	protected static const ref array<float> TRUNK_WIDTH = { 0.467, 0.432, 0.376, 0.338, 0.308, 0.272, 0.235, 0.198 };
 	protected static const ref array<vector> TROUGH = { "0 0.04 -4.16", "0.009 0.037 -3.827", "0.016 0.034 -3.494", "0.013 0.02 -2.08", "-0.021 0 0" };

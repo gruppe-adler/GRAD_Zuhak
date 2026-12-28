@@ -16,6 +16,18 @@ class GZ_MillRotorComponent : ScriptComponent
 	[Attribute("70", UIWidgets.Slider, "Beyond this distance from the camera (m) it stands still", "10 200 5")]
 	protected float m_fMaxDistance;
 
+	[Attribute("", UIWidgets.ResourceNamePicker, "Sound project of the grinding stones, a loop. Empty = no sound", "acp")]
+	protected ResourceName m_sSoundProject;
+
+	[Attribute("SOUND_STONES", UIWidgets.EditBox, "Sound event in it")]
+	protected string m_sSoundEvent;
+
+	[Attribute("30", UIWidgets.Slider, "Beyond this distance from the camera (m) the stones are silent", "5 100 5")]
+	protected float m_fSoundDistance;
+
+	protected static const float SOUND_FADE = 500;		//!< [ms]
+
+	protected AudioHandle m_Sound = AudioHandle.Invalid;
 	protected vector m_vRest[4];
 	protected float m_fAngle;
 
@@ -44,7 +56,9 @@ class GZ_MillRotorComponent : ScriptComponent
 
 		vector camera[4];
 		world.GetCurrentCamera(camera);
-		if (vector.DistanceSq(camera[3], owner.GetOrigin()) > m_fMaxDistance * m_fMaxDistance)
+		float distanceSq = vector.DistanceSq(camera[3], owner.GetOrigin());
+		UpdateSound(owner, distanceSq < m_fSoundDistance * m_fSoundDistance);
+		if (distanceSq > m_fMaxDistance * m_fMaxDistance)
 			return;
 
 		// a mill never runs quite evenly
@@ -64,5 +78,49 @@ class GZ_MillRotorComponent : ScriptComponent
 		turned[3] = m_vRest[3];
 		owner.SetLocalTransform(turned);
 		owner.Update();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void UpdateSound(IEntity owner, bool near)
+	{
+		if (m_sSoundProject.IsEmpty() || m_sSoundEvent.IsEmpty())
+			return;
+
+		bool on = m_Sound != AudioHandle.Invalid;
+		if (near == on)
+			return;
+
+		if (!near)
+		{
+			StopSound();
+			return;
+		}
+
+		vector transform[4];
+		owner.GetWorldTransform(transform);
+		m_Sound = AudioSystem.PlayEvent(m_sSoundProject, m_sSoundEvent, transform);
+		if (m_Sound != AudioHandle.Invalid)
+			return;
+
+		// do not try again on every frame
+		Print("GZ_MillRotorComponent: could not play " + m_sSoundEvent + " of " + m_sSoundProject, LogLevel.WARNING);
+		m_sSoundEvent = string.Empty;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void StopSound()
+	{
+		if (m_Sound == AudioHandle.Invalid)
+			return;
+
+		AudioSystem.TerminateSoundFadeOut(m_Sound, true, SOUND_FADE);
+		m_Sound = AudioHandle.Invalid;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		StopSound();
+		super.OnDelete(owner);
 	}
 }

@@ -12,4 +12,53 @@ Building {
   Hierarchy "{F0DB464A95D49633}" {
   }
  }
+ {
+  GenericEntity {
+   ID "044C4E8EFBF1A2A1"
+   components {
+    MeshObject "{B0C19D5161910B34}" {
+     Object "{E04EA1D75DB932AC}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01_Shoe.xob"
+    }
+    Hierarchy "{333CDF110C77F310}" {
+    }
+    GZ_MillShakerComponent "{759D2FB60DC52BCB}" {
+     m_sSoundProject "{405BC9F8FC7A49A2}Sounds/Structures/WaterMill/GZ_MillClapper.acp"
+    }
+   }
+   coords 1.8 0.8031 -1.221
+  }
+  GenericEntity {
+   ID "4C9B832BFD5C418C"
+   components {
+    MeshObject "{AB4D1ABA35DC0443}" {
+     Object "{DD36D168364EA95D}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01_Rotor.xob"
+    }
+    Hierarchy "{8EB625BA771A35AC}" {
+    }
+    GZ_MillRotorComponent "{8F7821879138164F}" {
+     m_sSoundProject "{405BC9F8FC7A49A2}Sounds/Structures/WaterMill/GZ_MillClapper.acp"
+    }
+   }
+   coords 1.8 0 -0.3
+  }
+  ParticleEffectEntity : "{6A4B3E3EAF013B5F}Prefabs/Particles/Water/GZ_Mill_Wheel.et" {
+   ID "EAAF7115EC74ADFC"
+   coords 1.8 -1.035 -0.835
+   angles 0 0 0
+  }
+  ParticleEffectEntity : "{6A4B62E59A36BE5D}Prefabs/Particles/Water/GZ_Mill_Outlet.et" {
+   ID "96815145BE825CA2"
+   coords 1.8 -1.33 -0.1
+   angles 0 0 0
+  }
+  GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
+   ID "6B00C3EB5A544FAF"
+   components {
+    Hierarchy "{3693F51B73AB4E72}" {
+    }
+   }
+   coords 1.8 -0.9 -0.4
+   angles 0 0 0
+  }
+ }
 }

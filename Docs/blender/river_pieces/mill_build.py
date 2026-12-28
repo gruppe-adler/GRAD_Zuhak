@@ -1,6 +1,6 @@
 """ClayCompound_WaterMill: an old Afghan mill (asiab) with a lying wheel, after photos of a mill in Bamiyan and of 1879 and the description of the
 Hazarajat mills (hazarainternational.com ?p=6795): a low long house at a bank, rubble foot and rough clay, earth roof on brushwood. Behind it (-Y) the
-naw, one hollowed willow trunk at about 40 degrees, brings the water to the paddle wheel in the low chamber under the floor; it leaves through the foot
+naw, one hollowed willow trunk at 25 degrees (the old ones: about 40; lowered to what the river falls at the west weir, user 2026-12-28), brings the water to the paddle wheel in the low chamber under the floor; it leaves through the foot
 of the front wall (+Y = downstream = +Z in the engine). Inside: stones on a clay bench, flour pit, wide hopper on heavy beams with its shaking shoe.
 Origin = threshold of the door. The ground falls towards +X: about 1.3 m lower at the outlet. Half of the roof has come down: no interior lighting.
 Same way of building as ../clay_houses/ch_latrine.py, helpers from ch_build.py.
@@ -22,10 +22,10 @@ lo, hi = np.array([-4.3, -7.2, -2.15]), np.array([4.3, 2.95, 3.75]); ilo = np.fl
 cs = [int(math.ceil(n / ST)) + 2 for n in sh]; CP = np.stack(np.meshgrid(*[((np.arange(cs[k]) * ST + ilo[k]) * VOX).astype(np.float32) for k in range(3)], indexing='ij'), -1).reshape(-1, 3)
 W_ = [up3((0.085 * gn(CP, 0.6, SEED + 1 + 2 * k) * (1, 1, .4)[k] + 0.045 * gn(CP, 1.5, SEED + 2 + 2 * k) * (1, 1, .5)[k]).reshape(cs), sh) for k in range(3)]
 X = ax[0][:, None, None] + W_[0]; Y = ax[1][None, :, None] + W_[1]; Z_ = ax[2][None, None, :] + W_[2]; Xr, Yr, Zr = np.broadcast_arrays(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]); g = np.full(tuple(sh), -CLIP, np.float32)
-FL0 = 0.0; ZB = -1.95; MX, MY = 1.8, -0.30                       # mill floor; foundation; axis of wheel and stones
+FL0 = 0.0; ZB = -1.95; MX, MY = 1.8, -0.30; LOW = 1.585                       # mill floor; foundation; axis of wheel and stones
 add((-3.6, 3.6, -2.2, 2.2, -2.2, 2.42), taper=0.06, rd=0.34)
-add((2.42, 2.86, -6.4, -2.0, -2.2, 0.55), taper=0.03, rd=0.12, k=0.10)                                # wing wall that holds the bank beside the chute
-add((1.18, 2.60, -6.9, -5.75, -2.2, 3.05), taper=0.05, rd=0.18, k=0.10)                               # head of the chute, where the ditch arrives
+add((2.42, 2.86, -6.4, -2.0, -2.2, 0.15), taper=0.03, rd=0.12, k=0.10)                                # wing wall that holds the bank beside the chute
+add((1.18, 2.60, -6.9, -5.75, -2.2, 3.05 - LOW), taper=0.05, rd=0.18, k=0.10)                               # head of the chute, where the ditch arrives
 g2 = np.stack(np.meshgrid(ax[0], ax[1], indexing='ij') + [np.zeros((sh[0], sh[1]), np.float32)], -1).reshape(-1, 3).astype(np.float32); inhouse = (g2[:, 1] > -2.7).astype(np.float32)
 topz = (3.4 - inhouse * (1.02 - 0.10 * gn(g2, 0.9, SEED + 21) - 0.05 * gn(g2, 2.4, SEED + 22) + 0.75 * ss(0.1, 1.7, -g2[:, 0] - 2.0 + 0.5 * gn(g2, 0.8, SEED + 23)))).reshape(sh[0], sh[1]); g = np.minimum(g, np.clip((topz[:, :, None] - Zr) * 0.8, -CLIP, CLIP))      # walls washed down where the roof is gone
 cut((-3.02, 3.02, -1.62, 1.62, FL0, 4.4), k=0.05, rd=0.22)                                          # the room
@@ -37,10 +37,10 @@ cut((-2.62, -1.58, 1.2, 2.9, FL0, 1.97), k=0.03)                                
 for x in (0.35, 1.05): cut((x, x + 0.24, -2.8, -1.4, 1.36, 1.64), k=0.02, rd=0.03)                   # two small holes for light
 def vault(s): u = np.minimum(np.abs(X[s] - MX) / 0.74, 1.3); top_ = np.where(Yr[s] > 1.0, -0.42, -0.24); return np.maximum(boxsd((MX - 0.74, MX + 0.74, -1.55, 3.2, -1.42, -0.2), s, rd=0.04), (Z_[s] - top_ + 0.20 * u ** 2.6) * 0.8)
 cut((MX - 0.95, MX + 0.95, -1.7, 2.95, -1.5, -0.1), sd=vault, k=0.04)                               # wheel chamber, out through the foot of the wall
-A0_, A1_ = np.array([MX, -6.15, 3.02]), np.array([MX, -0.92, -0.98]); AD = (A1_ - A0_) / np.linalg.norm(A1_ - A0_)      # line of the chute
+A0_, A1_ = np.array([MX, -6.15, 3.02 - LOW]), np.array([MX, -0.92, -0.98]); AD = (A1_ - A0_) / np.linalg.norm(A1_ - A0_)      # line of the chute
 def slot(s): x, y, z = X[s] - A0_[0], Y[s] - A0_[1], Z_[s] - A0_[2]; t = y * AD[1] + z * AD[2]; return np.maximum(np.maximum(np.sqrt(np.maximum(x * x + (y - t * AD[1]) ** 2 + (z - t * AD[2]) ** 2, 1e-9)) - 0.40, Zr[s] + 0.15 - 3 * np.maximum(-1.84 - Yr[s], 0)), -0.5 - t)
 cut((MX - 0.6, MX + 0.6, -6.7, -0.9, -1.5, 3.4), sd=slot, k=0.03)                                   # where it goes through the wall and lies on its head
-cut((MX - 0.26, MX + 0.26, -7.2, -5.9, 2.72, 3.6), k=0.04, rd=0.10)                                 # end of the ditch
+cut((MX - 0.26, MX + 0.26, -7.2, -5.9, 2.72 - LOW, 3.6 - LOW), k=0.04, rd=0.10)                                 # end of the ditch
 add((0.98, 2.62, -1.12, 0.52, -0.1, 0.20), k=0.05, rd=0.16)                                         # clay bench under the stones
 for b, h in (((0.98, 1.14, 0.45, 1.38), 0.26), ((2.46, 2.62, 0.45, 1.38), 0.26), ((0.98, 2.62, 1.26, 1.42), 0.22)): add((*b, -0.1, h), k=0.04, rd=0.06)      # rim of the flour pit
 add((0.42, 0.78, -1.75, -0.75, -0.1, 0.98), k=0.04, rd=0.10); add((0.40, 0.95, -0.70, -0.28, -0.1, 0.36), k=0.04, rd=0.08)      # pier for the hopper's beams, a step up to it
@@ -158,11 +158,17 @@ for i in range(4): j = (i + 1) % 4; poly([A_[i], A_[j], B_[j], B_[i], C_[i], C_[
 for i in range(4): j = (i + 1) % 4; a, b = B_[i], B_[j]; d = (b - a) / np.linalg.norm(b - a); board((a + b) / 2 + [0, 0, -0.03], d, (0, 0, 1), np.cross(d, (0, 0, 1)), np.linalg.norm(b - a) + 0.10, 0.075, 0.035)      # rim
 S0, S1 = np.array([MX, -1.42, 0.832]), np.array([MX + 0.01, -0.34, 0.675]); d = (S1 - S0) / np.linalg.norm(S1 - S0); up_ = np.cross((1, 0, 0), d); LS = np.linalg.norm(S1 - S0); SHOE = [len(W.f)]; board((S0 + S1) / 2, d, (1, 0, 0), up_, LS, 0.17, 0.022)
 [board((S0 + S1) / 2 + np.array([sx_ * 0.085, 0, 0]) + up_ * 0.035, d, up_, (1, 0, 0), LS, 0.09, 0.020) for sx_ in (-1, 1)]; SHOE.append(len(W.f)); RG = rp_rope.Rigging(W)
-W.pole([MX + 0.113, -0.46, 0.80], [MX + 0.135, -0.15, 0.585], 0.014, 0.011, sides=6, segs=2, bend=0.01, tag='stick', open_=(True, True))      # the clapper that shakes it
-for (b0, b1), y_ in zip(BEAMS, (-1.221, -0.596)): z_ = S0[2] + (y_ - S0[1]) * d[2] / d[1]; log('sling', RG.sling((MX, y_, (z_ + 1.05) / 2), (b0, b1), SHOE, (1, 0, 0), d, (0, 1 if y_ > -0.9 else -1, 0)))
-WF = ch_wood.arrays(W); turning = np.zeros(len(WF[1]), bool); turning[ROT[0]:ROT[1]] = turning[ROT[2]:ROT[3]] = True      # runner, shaft and hub; paddles and bar. The bearing plank stays
+W.pole([MX + 0.106, -0.46, 0.80], [MX + 0.128, -0.15, 0.585], 0.014, 0.011, sides=6, segs=2, bend=0.01, tag='stick', open_=(True, True)); SHOE.append(len(W.f))      # the clapper: the turning stone knocks it, and it shakes the shoe
+for (b0, b1), y_ in zip(BEAMS, (-1.221, -0.596)): z_ = S0[2] + (y_ - S0[1]) * d[2] / d[1]; log('sling', RG.sling((MX, y_, (z_ + 1.05) / 2), (b0, b1), SHOE[:2], (1, 0, 0), d, (0, 1 if y_ > -0.9 else -1, 0)))
+LASH = [len(W.f)]; tie = lambda y, x, u_: np.array([MX + x, y, S0[2] + (y - S0[1]) * d[2] / d[1]]) + up_ * u_      # the clapper is tied to the side board: the cord goes over its edge and back through a hole above the floor board
+for k, y_ in enumerate((-0.402, -0.393, -0.384)):
+    x_ = 0.106 + 0.022 * (y_ + 0.46) / 0.31; e_ = 0.0042; W.cord([tie(y_ + dy, x, u_) for x, u_, dy in ((0.071, 0.050, 0), (0.071, 0.079, 0), (0.077, 0.0845, 0), (0.090, 0.0850, 0.001), (x_, 0.0850, 0.002), (x_ + 0.012, 0.079, 0.002), (x_ + 0.0175, 0.066, 0.002), (x_ + 0.014, 0.046, 0.001), (x_ + 0.002, 0.030, 0), (0.094, 0.022, 0), (0.078, 0.022, 0), (0.071, 0.030, 0))], e_ * (1 + 0.04 * (k - 1)), closed=True)
+kn = tie(-0.393, 0.135, 0.079); W.cord([kn + np.array([0.003 * math.sin(2 * f), 0.0095 * math.cos(f), 0.0080 * math.sin(f)]) for f in np.linspace(0, 6.28318, 9)[:-1]], 0.0043, closed=True)
+for sd, l_ in ((-1, 0.055), (1, 0.085)): W.cord([kn + np.array([0.004 + 0.012 * f * (2 - f), sd * (0.006 + 0.020 * f), -l_ * f ** 1.3]) for f in np.linspace(0, 1, 7)], 0.0039)
+LASH.append(len(W.f)); OS = np.array([MX, -1.221, S0[2] + (-1.221 - S0[1]) * d[2] / d[1]])
+WF = ch_wood.arrays(W); shaking = np.zeros(len(WF[1]), bool); shaking[SHOE[0]:SHOE[2]] = shaking[LASH[0]:LASH[1]] = True; turning = np.zeros(len(WF[1]), bool); turning[ROT[0]:ROT[1]] = turning[ROT[2]:ROT[3]] = True      # runner, shaft and hub; paddles and bar. The bearing plank stays
 def part(k): u, q = np.unique(WF[1][k], return_inverse=True); return (WF[0][u], q.reshape(-1, 3), WF[2][k], WF[3][k], WF[4][k], WF[5][k])
-WL = [rp_rope.joined(a, RG.mesh(i)) for i, a in enumerate(ch_wood.levels(part(~turning)))]; H['open_ends'] = W.ends; WA = ch_wood.arrays(W); MATS = [NAME + '_Outside', 'ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab', 'ClayCompound_Rope']; MI = {4: 1, 6: 2, 7: 3, 8: 4}; CORNER = 0.996
+WL = [rp_rope.joined(a, RG.mesh(i)) for i, a in enumerate(ch_wood.levels(part(~(turning | shaking))))]; H['open_ends'] = W.ends; WA = ch_wood.arrays(W); MATS = [NAME + '_Outside', 'ClayCompound_Wood', 'ClayCompound_WoodEnd', 'ClayCompound_Slab', 'ClayCompound_Rope']; MI = {4: 1, 6: 2, 7: 3, 8: 4}; CORNER = 0.996
 
 
 def make(name, L, wood):
@@ -176,6 +182,7 @@ def make(name, L, wood):
 
 
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+sho = part(shaking); REP['shoe'] = rp_extra.model('GZ_WaterMill_01_Shoe', ch_wood.levels((sho[0] - OS,) + sho[1:])); REP['shoe_at'] = OS.round(4).tolist()      # hangs on its rear sling: origin there
 rot = part(turning); rot = (rot[0] - C0,) + rot[1:]; REP['rotor'] = rp_extra.model('GZ_WaterMill_01_Rotor', ch_wood.levels(rot)); q = np.hypot(rot[0][:, 0], rot[0][:, 1]); REP['rotor_reach'] = [round(float(q.max()), 3), round(float(rot[0][:, 2].min()), 2), round(float(rot[0][:, 2].max()), 2)]
 ctr = lambda f: P0 + D * LC * f + SX * 0.035 * math.sin(4 * f) - SN * 0.07 * math.sin(3.1 * f); wet = lambda f: ri(f) - (0.085 - 0.040 * f)      # shallower the faster it runs
 # the water is a real river, laid by GZ_MillWaterPlugin.c: these are its points in the mill's own axes (engine: x, y up, z) and its widths
@@ -184,7 +191,7 @@ a, b = ctr(0) - up1 * wet(0), ctr(1.0) - up1 * wet(1.0); REP['chute'] = dict(top
 obs = [make('%s_LOD%d' % (NAME, i), L, WL[i]) for i, L in enumerate(LODS)]; make('UTM_%s_Clay' % NAME, LODS[1], None); keep = np.isin(WA[5], ['beam', 'post', 'rail', 'lintel', 'board']) & (WA[3] != 8); u_, r_ = np.unique(WA[1][keep], return_inverse=True); q = ch_wood.lighter((WA[0][u_], r_.reshape(-1, 3), WA[2][keep], WA[3][keep], WA[4][keep]), min(1.0, 2600 / keep.sum())); ch_wood.collider((*q[:5], np.array(['beam'] * len(q[1]))), 'UTM_%s_Wood' % NAME); REP['lods'] = [len(o.data.polygons) for o in obs]; REP['box_volumes'] = 0
 for o in bpy.context.scene.objects: o.select_set(True)
 bpy.context.view_layer.objects.active = obs[0]; bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, NAME + '.fbx'), use_selection=True, object_types={'MESH'}, use_mesh_modifiers=True, mesh_smooth_type='EDGE', add_leaf_bones=False, bake_anim=False, path_mode='AUTO')
-np.savez(os.path.join(OUT, 'state.npz'), P=P, F=F, D_N=D_N, ZN=ZN, stm=step.astype(float), shade=np.where(under, 0.30 + 0.6 * ss(0.8, 2.3, P[:, 1]), np.where(inn, 1 - 0.55 * ss(-1.6, 0.6, P[:, 0]), 1.0)), wet=np.where(under, 0.9 * (1 - ss(-1.15, -0.75, P[:, 2])), np.where((np.abs(P[:, 0] - MX) < 0.36) & (P[:, 1] < -5.7) & (P[:, 2] > 2.5), 0.6, 0.0)))
+np.savez(os.path.join(OUT, 'state.npz'), P=P, F=F, D_N=D_N, ZN=ZN, stm=step.astype(float), shade=np.where(under, 0.30 + 0.6 * ss(0.8, 2.3, P[:, 1]), np.where(inn, 1 - 0.55 * ss(-1.6, 0.6, P[:, 0]), 1.0)), wet=np.where(under, 0.9 * (1 - ss(-1.15, -0.75, P[:, 2])), np.where((np.abs(P[:, 0] - MX) < 0.36) & (P[:, 1] < -5.7) & (P[:, 2] > 2.5 - LOW), 0.6, 0.0)))
 json.dump(REP, open(os.path.join(OUT, 'report.json'), 'w'), indent=1); log('DONE', REP)
 # a man must get in: a standing man's cylinder up the steps and beside the stones, measured on the collider's shape (LOD1)
 CB = BVHTree.FromPolygons(M.tolist(), [tuple(f) for f in LODS[1][0]]); WLK = {}; ray = lambda o, d: CB.ray_cast(Vector(o), Vector(d))[0]; WLK['doorway width'] = {}

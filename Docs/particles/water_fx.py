@@ -266,11 +266,10 @@ FX = {
     } for n, m, w, k in (('2K', RIFFLE2, 2.6, 1.0), ('4K', RIFFLE4, 1.6, 0.8))},
     # water mill (GZ_WaterMill_01), its water is a river
     # where the jet meets the paddles; the outlet: foam that runs out through the arch
+    # thrown sideways by the paddles and gone at once: jets that stood up and mist that rose looked slow and odd (user, 2026-12-28)
     'GZ_Mill_Wheel': {
-        'jet': strands((0, 0, 0), (0.24, 0.02, 0.10), 0.15, 16, 1.1, 25, 30, 0.5, 0.55, lod=(0, 1)),
-        'spray': splash((0, 0, 0.1), (0.5, 0.04, 0.4), 0.18, 8, 0.8, 20, 35, 0.7, 0.3, lod=(0, 1)),
-        'drops': drops((0, 0.05, 0), (0.4, 0, 0.3), 26, 1.5, 20, 50),
-        'mist': mist((0, 0.05, 0.3), (0.5, 0, 0.5), 0.22, 2.5, 0.16),
+        'spray': splash((0, 0, 0.1), (0.35, 0.04, 0.25), 0.11, 26, 2.6, 62, 35, 0.3, 0.32, grav=1, lod=(0, 1)),
+        'drops': drops((0, 0.05, 0.05), (0.35, 0, 0.25), 70, 3.0, 58, 40, size=0.009),
     },
     'GZ_Mill_Outlet': {
         'pool': foam((0, 0.012, 0.1), (0.7, 0, 0.5), 0.16, 7, 0.45, 0.6, (0, 1), life=2.2),
