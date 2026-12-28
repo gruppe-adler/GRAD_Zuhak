@@ -4,14 +4,12 @@ MatRiver {
  ZWrite 0
  Cull none
  SurfaceProperties "{B4E63D2CA999C331}Common/Materials/Game/water.gamemat"
- NormalMap "{CFF2E0B6F0CA8C00}Terrains/Common/Water/algae_diffuse.edds"
- NormalMapping 10
+ NormalMap "{00043BD4DA5F1244}Terrains/Common/Water/dayzwater1_no.edds"
  SunPower 1024
- SunInfluence 0.025
  BumpNormalEnabled 1
  WaterVisibility 1
  HalfLightDistance 30
- GeometryBlend 0
+ GeometryBlend 0.59
  RefractOffset 0
  RefractScale 1
  ChromAberation 0.085
@@ -21,13 +19,14 @@ MatRiver {
  WetFloor 0.3
  ReflectionColor 1 1 1 0
  Fresnel 0.02
- UserMapping 0.487
- UserPower 2.045
+ UserMapping 0.677
+ UserPower 1.74
  ShoreWetnessBelowCoef 0.03
- ReflNormalMul 0.75
+ ReflNormalMul 1.294
  FlowMapping 6
  FlowSpeed 0.015
- OuterFlow 0.706
+ CentralFlowAccent 0.197
+ OuterFlow 0.436
  LFNoiseStrength 0.22 0.3
  LFNoiseScale 2 1
  HFNoiseStrength 0.3 0.15

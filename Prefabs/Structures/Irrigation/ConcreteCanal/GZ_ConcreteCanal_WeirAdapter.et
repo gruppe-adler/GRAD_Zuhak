@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "B2A8B0EF3DFB42F5"
+ components {
+  MeshObject "{D65CEBA3079C0972}" {
+   Object "{45DDBF0FD9838242}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_WeirAdapter.xob"
+  }
+  RigidBody "{81ACF21999B8D555}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{5EBFA3E23B822300}" {
+  }
+ }
+}

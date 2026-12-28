@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{CA53AD7B08BE7539}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_35.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{A1647F0EFDF4486C}" {
+     SourceMaterial "GZ_ConcreteCanal"
+     AssignedMaterial "{07157F98DE0075A9}Prefabs/Structures/Irrigation/ConcreteCanal/Data/GZ_ConcreteCanal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam GZ_ConcreteCanal_Corner_35 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_GZ_ConcreteCanal_Corner_35_Concrete {
+     LayerPreset "BuildingFireView"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{DA6079DA3100B7C7}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{FD72C403C61162A9}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{E06A7124B12B30E5}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{DA86C1F5640A263B}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{99441531BD36FFE5}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{83B1F25C60082D4D}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{FCA1FA2483A2A93F}" {
+   }
+  }
+ }
+}

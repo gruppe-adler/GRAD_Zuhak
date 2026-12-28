@@ -1,0 +1,52 @@
+MatPBRMulti {
+ SurfaceProperties "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ MaskMap "{00C8A785172DCD23}Prefabs/Structures/Irrigation/ConcreteCanal/Data/GZ_ConcreteCanal_MASK.edds"
+ GlobalNMOMap "{86300C5E8D034955}Prefabs/Structures/Irrigation/ConcreteCanal/Data/GZ_ConcreteCanal_NMO.edds"
+ GlobalLayerGlobalAO 0.7
+ DirtOpacity 0
+ Color_1 0.88 0.9 0.92 1
+ BCR_1 "{3825A42E8BE1881B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_BCR.edds"
+ NMO_1 "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
+ UVTransform_1 MatUVTransform "{DDE5C3D9704BDD40}" {
+  TilingU 0.5882
+  TilingV 0.5882
+ }
+ DetNormal_1 0.6
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.6 0.61 0.5 1
+ BCR_2 "{08DED99D071F3426}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_ConcreteDark_BCR.edds"
+ NMO_2 "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
+ UVTransform_2 MatUVTransform "{6E3B5BA756D992AA}" {
+  TilingU 0.5882
+  TilingV 0.5882
+ }
+ DetNormal_2 0.6
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 1 0.97 0.9 1
+ BCR_3 "{3825A42E8BE1881B}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_BCR.edds"
+ NMO_3 "{F61B19E7E3253008}Prefabs/Structures/Mosque_01/_Layers/MosqueV5Layer_Concrete_NMO.edds"
+ UVTransform_3 MatUVTransform "{B76D8F9A38904481}" {
+  TilingU 1.2500
+  TilingV 1.2500
+ }
+ DetNormal_3 1
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.7 0.62 0.52 1
+ BCR_4 "{C3D92DD62386816E}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_SandCream_BCR.edds"
+ NMO_4 "{78D1B204841004D6}Prefabs/Rocks/Cliffs/_Layers/CliffLayer_Sand_NMO.edds"
+ UVTransform_4 MatUVTransform "{EDADA55977AB0CFF}" {
+  TilingU 0.5263
+  TilingV 0.5263
+ }
+ DetNormal_4 1
+ Roughness_4 1
+ Metalness_4 0
+}

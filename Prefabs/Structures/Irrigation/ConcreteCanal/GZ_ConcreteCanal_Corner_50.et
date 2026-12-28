@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "BB0D7D5B468286DB"
+ components {
+  MeshObject "{F8A9AFB89D93CA5B}" {
+   Object "{2F4FA32B7D7AFF2D}Prefabs/Structures/Irrigation/ConcreteCanal/GZ_ConcreteCanal_Corner_50.xob"
+  }
+  RigidBody "{4680D234213D551C}" {
+   LayerPreset "BuildingFireView"
+   SimState Collision
+   ModelGeometry 1
+  }
+  Hierarchy "{0C251D73BA819FB9}" {
+  }
+ }
+}
