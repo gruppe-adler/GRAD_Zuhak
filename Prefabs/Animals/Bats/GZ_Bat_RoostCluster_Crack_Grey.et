@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "6B3166E44075B5CB"
+ components {
+  Hierarchy "{6B3149AA2C2CBAEA}" {
+  }
+  MeshObject "{6B31888792A1A9ED}" {
+   Object "{6B31CE4351AABBC0}Assets/Animals/Bats/GZ_Bats_Myotis_Crack.xob"
+   Materials {
+    MaterialAssignClass "{6B316DADB93BD1FC}" {
+     SourceMaterial "GZ_Bat"
+     AssignedMaterial "{6B31611CA428E159}Assets/Animals/Bats/GZ_Bat_Myotis_Grey.emat"
+    }
+   }
+  }
+ }
+}

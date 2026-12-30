@@ -1,0 +1,22 @@
+GZ_BatRoostEntity {
+ ID "6B31C5B3C1D40A17"
+ components {
+  SoundComponent "{6B31F52B5B9B2E9F}" {
+   Filenames {
+    "{6B3186DE7B630CAB}Sounds/Animals/Bats/GZ_Bats_Roost.acp" "{6B31BA75480EF9B2}Sounds/Animals/Bats/GZ_Bats_Chirp.acp" "{6B31536DA1DCCF2B}Sounds/Animals/Bats/GZ_Bats_Flight.acp"
+   }
+  }
+ }
+ m_eArchetype COLONY
+ m_aGroups {
+  "{6B31658256213D5E}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Patch_Brown.et" "{6B317831F3266D9B}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Loose_Brown.et" "{6B31658256213D5E}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Patch_Brown.et" "{6B310A7765681D0B}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Crack_Brown.et"
+ }
+ m_iGroups 7
+ m_fRadius 3
+ m_fApart 0.3
+ m_fHalfWidth 0.12
+ m_sLoop "SOUND_BATS_ROOST"
+ m_sFlight "SOUND_BATS_FLIGHT"
+ m_sChirp "SOUND_BATS_CHIRP"
+ m_fChirpPause 9
+}

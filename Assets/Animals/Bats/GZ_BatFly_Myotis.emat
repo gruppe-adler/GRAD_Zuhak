@@ -1,0 +1,13 @@
+MatPBRBasic {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 1 0.95 0.87 1
+ Cull none
+ RoughnessScale 1
+ MetalnessScale 1
+ BCRMap "{6B31954E055065D3}Assets/Animals/Bats/GZ_BatFly_Myotis_BCR.edds"
+ NormalPower 1
+ NMOMap "{6B31B71D051DD8F0}Assets/Animals/Bats/GZ_BatFly_Myotis_NMO.edds"
+}

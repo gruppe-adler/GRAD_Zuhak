@@ -1,0 +1,13 @@
+MatPBRBasic {
+ DiffuseIBL 0 0 0 1
+ SpecularIBL 0 0 0 1
+ Ambient 0 0 0 1
+ DisableFog 1
+ Color 1 0.95 0.87 1
+ Cull none
+ RoughnessScale 1
+ MetalnessScale 1
+ BCRMap "{6B3105E8CB2E1F4A}Assets/Animals/Bats/GZ_Bat_Horseshoe_BCR.edds"
+ NormalPower 1
+ NMOMap "{6B316E24668A9BED}Assets/Animals/Bats/GZ_Bat_Horseshoe_NMO.edds"
+}

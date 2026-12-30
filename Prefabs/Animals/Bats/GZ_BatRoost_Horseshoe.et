@@ -1,0 +1,21 @@
+GZ_BatRoostEntity {
+ ID "6B31B6C65CC2ACDB"
+ components {
+  SoundComponent "{6B3176159F7D55D4}" {
+   Filenames {
+    "{6B31BA75480EF9B2}Sounds/Animals/Bats/GZ_Bats_Chirp.acp" "{6B31536DA1DCCF2B}Sounds/Animals/Bats/GZ_Bats_Flight.acp"
+   }
+  }
+ }
+ m_eArchetype FLUTTERER
+ m_aGroups {
+  "{6B31C2929CA6C6D7}Prefabs/Animals/Bats/GZ_Bat_FreeHanger_Horseshoe_A_Brown.et" "{6B312BF0A305B8DB}Prefabs/Animals/Bats/GZ_Bat_FreeHanger_Horseshoe_B_Brown.et" "{6B319D353307ED54}Prefabs/Animals/Bats/GZ_Bat_FreeHanger_Horseshoe_A_Grey.et" "{6B312BF0A305B8DB}Prefabs/Animals/Bats/GZ_Bat_FreeHanger_Horseshoe_B_Brown.et"
+ }
+ m_iGroups 9
+ m_fRadius 2.5
+ m_fApart 0.16
+ m_fHalfWidth 0.02
+ m_sFlight "SOUND_BATS_FLIGHT"
+ m_sChirp "SOUND_BATS_CHIRP"
+ m_fChirpPause 25
+}

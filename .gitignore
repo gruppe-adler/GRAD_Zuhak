@@ -52,3 +52,6 @@ Prefabs/Structures/Irrigation/River/Data/*.tif
 
 # Concrete canal: texture sources stay local (written by Docs/blender/concrete_canal/cc_masks.py); the built .edds, .xob and .fbx are committed
 Prefabs/Structures/Irrigation/ConcreteCanal/Data/*.tif
+
+# Bats: texture sources stay local (217 MB, written by the generators outside the repo); the built .edds, .xob and .fbx are committed
+Assets/Animals/Bats/**/*.tif

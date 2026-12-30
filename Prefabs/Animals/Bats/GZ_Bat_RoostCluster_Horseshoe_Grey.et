@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "6B3113F9595693E6"
+ components {
+  Hierarchy "{6B31EE6005FB657F}" {
+  }
+  MeshObject "{6B3190E2029F4523}" {
+   Object "{6B3170898E4F3CCF}Assets/Animals/Bats/GZ_Bats_Horseshoe_Loose.xob"
+   Materials {
+    MaterialAssignClass "{6B31FE0691684383}" {
+     SourceMaterial "GZ_Bat"
+     AssignedMaterial "{6B31BAE048885B6C}Assets/Animals/Bats/GZ_Bat_Horseshoe_Grey.emat"
+    }
+   }
+  }
+ }
+}

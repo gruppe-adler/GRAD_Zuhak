@@ -1,0 +1,21 @@
+GZ_BatRoostEntity {
+ ID "6B31938186D798DC"
+ components {
+  SoundComponent "{6B3107C24994BA65}" {
+   Filenames {
+    "{6B31BA75480EF9B2}Sounds/Animals/Bats/GZ_Bats_Chirp.acp" "{6B31536DA1DCCF2B}Sounds/Animals/Bats/GZ_Bats_Flight.acp"
+   }
+  }
+ }
+ m_eArchetype FAST_AIR
+ m_aGroups {
+  "{6B318A1B82334D3C}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Freetailed_Brown.et" "{6B312644FB980DDB}Prefabs/Animals/Bats/GZ_Bat_FreeHanger_Freetailed_Brown.et" "{6B31240706C9AF7B}Prefabs/Animals/Bats/GZ_Bat_RoostCluster_Freetailed_Grey.et"
+ }
+ m_iGroups 3
+ m_fRadius 2
+ m_fApart 0.35
+ m_fHalfWidth 0.12
+ m_sFlight "SOUND_BATS_FLIGHT"
+ m_sChirp "SOUND_BATS_CHIRP"
+ m_fChirpPause 16
+}
