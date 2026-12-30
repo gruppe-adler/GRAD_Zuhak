@@ -9,5 +9,12 @@ GenericEntity : "{5A3760BF3CFE35A7}Prefabs/Tunnels/Caves/Deco/Deco_Base.et" {
    SimState Collision
    ModelGeometry 1
   }
+  GZ_DripComponent "{6B34AE099CCDAEA8}" {
+   m_sTips "-1.124 -3.539 -0.035;1.26 -3.477 0.629;-1.19 -3.4 1.123;0.977 -3.052 -0.699;-0.07 -3.021 1.058;1.506 -2.849 -0.032"
+   m_fWet 0.5
+   m_rDrop "{7E8F4D1906873519}Particles/prefabs/Water_Drop.et"
+   m_rRing "{6B34CF1C378AC48B}Particles/Enviroment/Water/GZ_Cave_Drip_Ring.ptc"
+   m_rSound "{6B34F5364E8326EA}Sounds/Tunnels/Drip/GZ_Cave_Drip.acp"
+  }
  }
 }
