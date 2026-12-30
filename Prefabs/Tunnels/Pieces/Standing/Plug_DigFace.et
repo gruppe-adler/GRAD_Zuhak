@@ -138,5 +138,15 @@ Building {
    angles -6.7 45.3 -3.1
    scale 0.66
   }
+  Building {
+   ID "6B34D97F6D014946"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B336EEBDA4E5FC7}Assets/Tunnels/Sound/SND_Plug_DigFace.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

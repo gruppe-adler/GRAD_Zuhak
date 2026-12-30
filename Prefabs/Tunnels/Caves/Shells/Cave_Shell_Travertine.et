@@ -34,5 +34,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B34DE5B33CC8097"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33D0D776D30556}Assets/Tunnels/Sound/SND_CS_Travertine.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

@@ -126,5 +126,15 @@ Building {
    coords -6.125 5.544 0.375
    angleY -170.0
   }
+  Building {
+   ID "6B3413D03EE22040"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33E04967C10821}Assets/Tunnels/Sound/SND_CS_Hall_Lake.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{6B33EA5AF7B658E1}Assets/Tunnels/Sound/SND_Straight_4.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{D812296A55E69A79}" {
+     SourceMaterial "TT_Ground"
+     AssignedMaterial "{21C9EDC5B7985B58}Assets/Tunnels/TT/Data/TT_Ground.emat"
+    }
+    MaterialAssignClass "{6DE39F86782F3FBD}" {
+     SourceMaterial "dummyvolume_D3975B51F51E6BD5"
+     AssignedMaterial "{D3975B51F51E6BD5}Common/Materials/dummyvolume.emat"
+    }
+    MaterialAssignClass "{EC97ED3899C52873}" {
+     SourceMaterial "PRT_ClayCompound_Door"
+     AssignedMaterial "{123E84DEFAB5D0C8}Prefabs/Structures/ClayCompounds/Data/PRT_ClayCompound_Door.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SND_Straight_4 {
+    }
+   }
+   Common TXOCommonClass "{CBE642738B2A2ED2}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.14 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{F84650F8F606919E}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{E528FAF64B88249F}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{D2A1822BF60FF076}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{925360F420F2569F}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{BA731D282764EAAA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+    GenerateBSP 1
+   }
+  }
+  FBXResourceClass Xbox : PC {
+   Common TXOCommonClass "{FDDF31E40E51E151}" {
+    GenerateBSP 1
+   }
+  }
+ }
+}

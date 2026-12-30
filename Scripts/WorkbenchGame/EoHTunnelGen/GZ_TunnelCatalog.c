@@ -488,9 +488,14 @@ class GZ_TunnelCatalog
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Made from a cliff prefab (Prefabs/Rocks/Cliffs/), at any depth of inheritance
+	//! Made from a cliff prefab (Prefabs/Rocks/Cliffs/), at any depth of inheritance, or the invisible sound room of a piece
+	//! (Assets/Tunnels/Sound), which reaches far down into the rock
 	protected static bool IsScenery(IEntity entity)
 	{
+		VObject model = entity.GetVObject();
+		if (model && model.GetResourceName().Contains("Assets/Tunnels/Sound/"))
+			return true;
+
 		EntityPrefabData data = entity.GetPrefabData();
 		if (!data)
 			return false;

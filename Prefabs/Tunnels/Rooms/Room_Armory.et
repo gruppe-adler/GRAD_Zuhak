@@ -50,5 +50,15 @@ Building {
    ID "258C6756F7BEBABB"
    coords -0.497 2.109 2.194
   }
+  Building {
+   ID "6B34B24E5441FBB5"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33E0FDA5ABD4AE}Assets/Tunnels/Sound/SND_R_Armory.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

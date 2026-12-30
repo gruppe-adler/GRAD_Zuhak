@@ -4,5 +4,12 @@ GenericEntity : "{5A3760BF3CFE35A7}Prefabs/Tunnels/Caves/Deco/Deco_Base.et" {
   MeshObject "{31873C07A6BA4441}" {
    Object "{EA9C4120CE0772D9}Assets/Tunnels/Cave/Deco/TT_Deco_Straws_L.xob"
   }
+  GZ_DripComponent "{6B34AD71F1FCE8E5}" {
+   m_sTips "0.248 -1.159 -0.238;0.336 -1.083 -0.133;-0.155 -1.081 -0.47;0.005 -1.076 0.275;0.455 -1 -0.154;0.412 -0.974 0.313"
+   m_fWet 0.35
+   m_rDrop "{7E8F4D1906873519}Particles/prefabs/Water_Drop.et"
+   m_rRing "{6B34CF1C378AC48B}Particles/Enviroment/Water/GZ_Cave_Drip_Ring.ptc"
+   m_rSound "{6B34F5364E8326EA}Sounds/Tunnels/Drip/GZ_Cave_Drip.acp"
+  }
  }
 }

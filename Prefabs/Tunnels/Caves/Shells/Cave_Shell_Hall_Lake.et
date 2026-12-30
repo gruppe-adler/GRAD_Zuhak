@@ -63,5 +63,15 @@ Building {
    ID "CCA0AE036AF2F690"
    coords -11.083 4.271 6.832
   }
+  Building {
+   ID "6B34FA78EF872292"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33E04967C10821}Assets/Tunnels/Sound/SND_CS_Hall_Lake.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

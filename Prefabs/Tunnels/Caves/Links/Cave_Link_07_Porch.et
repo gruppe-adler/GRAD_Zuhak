@@ -34,5 +34,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B34B4BC746B847D"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33CF0CCD345A19}Assets/Tunnels/Sound/SND_CL_07_Porch.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

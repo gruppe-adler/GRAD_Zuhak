@@ -37,5 +37,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B3497C21B77E5E9"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B3364DD3F75D927}Assets/Tunnels/Sound/SND_Dogleg_L_C.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

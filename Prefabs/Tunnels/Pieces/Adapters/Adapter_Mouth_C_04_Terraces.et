@@ -34,5 +34,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B348FF2A132BF26"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33F2DB27C93A41}Assets/Tunnels/Sound/SND_CMouthpiece_C_04_Terraces.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

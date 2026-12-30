@@ -46,5 +46,15 @@ Building {
    ID "E5202439931E8452"
    coords 1.966 2.536 -1.347
   }
+  Building {
+   ID "6B3495151A942BDE"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B3352822230B407}Assets/Tunnels/Sound/SND_R_Sleeping.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

@@ -40,5 +40,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B34A7C1A63EC1AF"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33033AE6E66C0C}Assets/Tunnels/Sound/SND_K_Side_C_L.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

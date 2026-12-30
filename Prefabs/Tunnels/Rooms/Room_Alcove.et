@@ -61,5 +61,15 @@ Building {
    coords 3.000 -0.011 0.100
    angles 0 7.40 0
   }
+  Building {
+   ID "6B34A33B4D0C9D2E"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B332A242F6D6885}Assets/Tunnels/Sound/SND_R_Alcove.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

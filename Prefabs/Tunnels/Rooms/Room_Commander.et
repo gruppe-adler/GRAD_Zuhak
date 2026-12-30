@@ -55,5 +55,15 @@ Building {
    coords 0.834 0.244 -2.982
    angleY 4
   }
+  Building {
+   ID "6B34FD7FF97E1A82"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B338A1FF0EE7A2A}Assets/Tunnels/Sound/SND_R_Commander.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

@@ -71,6 +71,7 @@ class GZ_Play
 
 		s_WatchGame = game;
 		game.GetCallqueue().CallLater(Check, 250, true);
+		GZ_CaveEar.Start(game);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -92,6 +93,8 @@ class GZ_Play
 		GZ_ClotheslineRegistry.ForgetWorld();
 		GZ_WallVariantComponent.ForgetWorld();
 		GZ_FallenDoorFall.ForgetWorld();
+		GZ_DripComponent.ForgetWorld();
+		GZ_CaveEar.ForgetWorld();
 		GZ_NuttyPuttyTrapComponent.ForgetWorld(true);
 		GZ_SceneCost.ForgetWorld(true);
 		GZ_MinaretRenderBenchmark.Cleanup(true);

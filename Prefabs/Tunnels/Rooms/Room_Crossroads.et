@@ -50,5 +50,15 @@ Building {
    ID "5D206D5906066DDB"
    coords -1.872 2.139 -2.856
   }
+  Building {
+   ID "6B34863D0C3AE762"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B334A1AEDBD8D3D}Assets/Tunnels/Sound/SND_R_Crossroads.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

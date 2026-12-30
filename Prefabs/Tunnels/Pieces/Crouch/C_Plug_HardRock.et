@@ -108,5 +108,15 @@ Building {
    angles -5.5 68.5 2.4
    scale 0.86
   }
+  Building {
+   ID "6B34BA997637ED84"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33D016D59451D0}Assets/Tunnels/Sound/SND_C_Plug_HardRock.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

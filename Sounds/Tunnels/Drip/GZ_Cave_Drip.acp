@@ -1,0 +1,344 @@
+AudioClass {
+ signals {
+  SignalClass "8205" {
+   id 8205
+   name "Signal Reverb"
+   tl 256 -32
+   res "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+   conns {
+    IOPConnectionClass iopConnection {
+     port 35
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "16396:2" {
+         id 16396
+         port 2
+        }
+       }
+      }
+     }
+    }
+    IOPConnectionClass iopConnection {
+     port 112
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass "16396:1" {
+         id 16396
+         port 1
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 35 112
+   }
+   outputsport {
+    39 105 107 106 110
+   }
+   inputvalues {
+    40 0 0
+   }
+   inputvaluesmin {
+    0 0 0
+   }
+   inputvaluesmax {
+    100 1 16000
+   }
+   path "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+  }
+ }
+ sounds {
+  SoundClass "3081" {
+   id 3081
+   name "SOUND_CAVE_DRIP"
+   version 5
+   tl 0 -256
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "4114:65" {
+       id 4114
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   outState 2059
+   outStatePort 79879
+   transformation Offset
+   "static" 1
+   time 12000
+  }
+ }
+ mixers {
+  MixerClass "2059" {
+   id 2059
+   name "OutputState"
+   version 4
+   tl 512 -256
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "3081:65" {
+       id 3081
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:301063" {
+     id 301063
+     links {
+      ConnectionClass "1053:65" {
+       id 1053
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:302087" {
+     id 302087
+     links {
+      ConnectionClass "11293:65" {
+       id 11293
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    201334784 0
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb_Small" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin" "VON_Reverb_Medium" "VON_Reverb_Large"
+   }
+  }
+ }
+ constants {
+  ConstantClass "16396" {
+   id 16396
+   name "Constant Reverb Setup"
+   version 5
+   tl 256 -144
+   "Constant values" {
+    IOPConstantsValueClass Interior {
+     Key "Interior"
+     Value 1
+     Port 2
+    }
+    IOPConstantsValueClass RoomSize {
+     Key "RoomSize"
+     Value 12000
+     Port 1
+    }
+   }
+  }
+ }
+ shaders {
+  ShaderClass "4114" {
+   id 4114
+   name "Shader 3"
+   version 5
+   tl -256 -256
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "5148:65" {
+       id 5148
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "10259:65" {
+       id 10259
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "6165:65" {
+       id 6165
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "9220:65" {
+       id 9220
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "10259" {
+   id 10259
+   name "Amplitude Drip"
+   version 5
+   tl -256 -416
+   curve "1/r"
+   innerRange 1.5
+   outerRange 38
+   slopeFactor 5
+  }
+ }
+ frequency {
+  FrequencyClass "6165" : "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf" {
+   id 6165
+   version 5
+   tl -256 -336
+   parent "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf"
+  }
+ }
+ banks_local {
+  BankLocalClass "9220" {
+   id 9220
+   name "WaterDrop"
+   version 7
+   tl -512 -256
+   Volume -18
+   "Volume variance" 6
+   "Pitch variance" 2
+   Samples {
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_1.wav" {
+     Filename "{A583ADD4BC640EDB}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_1.wav"
+     Probability 100
+     Index 0
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_2.wav" {
+     Filename "{3C9D144DA1833F4B}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_2.wav"
+     Probability 100
+     Index 1
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_3.wav" {
+     Filename "{4B977CC55521D03B}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_3.wav"
+     Probability 100
+     Index 2
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_4.wav" {
+     Filename "{4C50869433A76AF8}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_4.wav"
+     Probability 100
+     Index 3
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_5.wav" {
+     Filename "{3B5AEE1CC7058588}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_5.wav"
+     Probability 100
+     Index 4
+     SampleMetadata ""
+    }
+    AudioBankSampleClass "Structures_CoalMineShaft_01_WaterDrop_6.wav" {
+     Filename "{A2445785DAE2B418}Sounds/Structures/Industrial/CoalMineShaft_01/Samples/Structures_CoalMineShaft_01_WaterDrop_6.wav"
+     Probability 100
+     Index 5
+     SampleMetadata ""
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "5148" {
+   id 5148
+   name "Spatiality"
+   version 5
+   tl -256 -492.25
+   spatialFactor 1
+  }
+ }
+ auxOuts {
+  AuxOutClass "1053" {
+   id 1053
+   name "AuxOut Reverb INT Medium"
+   version 5
+   tl 257.521 142.479
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "3081:5" {
+       id 3081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "8205:106" {
+       id 8205
+       port 106
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    2 0
+   }
+   OSPort 301063
+  }
+  AuxOutClass "11293" {
+   id 11293
+   name "AuxOut Revverb INT Large"
+   version 5
+   tl 256 240
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "3081:5" {
+       id 3081
+       port 5
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "8205:110" {
+       id 8205
+       port 110
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   pu {
+    2 0
+   }
+   OSPort 302087
+  }
+ }
+ version 1
+}

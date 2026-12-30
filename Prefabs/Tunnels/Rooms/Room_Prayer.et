@@ -46,5 +46,15 @@ Building {
    ID "DF6D8E6212328326"
    coords 0.621 2.313 -2.021
   }
+  Building {
+   ID "6B3447ECEE879937"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33C5D488721324}Assets/Tunnels/Sound/SND_R_Prayer.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

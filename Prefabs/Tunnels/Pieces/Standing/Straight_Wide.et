@@ -20,5 +20,15 @@ Building {
    ID "9C32BFB0868BF90B"
    coords 0 1.317 2.5
   }
+  Building {
+   ID "6B344A56193DA799"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B33627324580A51}Assets/Tunnels/Sound/SND_Straight_Wide.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

@@ -34,5 +34,15 @@ Building {
     }
    }
   }
+  Building {
+   ID "6B345CF7CA15067B"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B332FFA6D566483}Assets/Tunnels/Sound/SND_CMouthpiece_P_05_Blister.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }

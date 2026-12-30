@@ -50,5 +50,15 @@ Building {
    ID "8298A0C8ACF802EA"
    coords -1.595 2.11 1.381
   }
+  Building {
+   ID "6B343A3A89A73B36"
+   components {
+    MeshObject "{0F582BBB6A98577F}" {
+     Object "{6B331CEE0D488333}Assets/Tunnels/Sound/SND_R_Cache.xob"
+    }
+    WorldSubsceneComponent "{615AB127D70A45EE}" {
+    }
+   }
+  }
  }
 }
