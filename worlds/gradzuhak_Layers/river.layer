@@ -24011,6 +24011,43 @@ $grp ParticleEffectEntity : "{0C06C2D6AB2537DD}Prefabs/Particles/Water/Water_ste
   EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
  }
 }
+$grp GenericEntity : "{0CE36712657BAD44}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteC_S.et" {
+ "GZD_20435_-219_14124_12" {
+  coords 2037.464 -21.273 1413.227
+  angles -1.366 129.39 -0.157
+  scale 0.979
+ }
+ "GZD_20435_-219_14124_20" {
+  coords 2037.558 -22.06 1416.026
+  angles 2.469 210.186 -2.977
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_58" {
+  coords 2035.62 -20.439 1383.467
+  angles -2.793 46.133 -0.903
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_64" {
+  coords 2037.441 -20.012 1376.911
+  angles 5.536 209.296 4.438
+  scale 0.206
+ }
+ "GZD_20369_-200_13883_75" {
+  coords 2037.37 -20.156 1390.632
+  angles 8.882 242.058 -1.888
+  scale 0.354
+ }
+ "GZD_20369_-200_13883_77" {
+  coords 2039.289 -20.707 1390.368
+  angles 7.296 167.92 1.103
+  scale 0.256
+ }
+ "GZD_20369_-200_13883_80" {
+  coords 2037.033 -20.098 1393.354
+  angles -1.133 130.313 -2.38
+  scale 0.394
+ }
+}
 $grp DecalEntity : "{104C79BFAFEE06A9}Prefabs/Decals/Asphalt/Decal_Asphalt_Crossroad_02.et" {
  {
   coords 1545.212 0.05 1351.352
@@ -24031,6 +24068,294 @@ $grp DecalEntity : "{104C79BFAFEE06A9}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
 SCR_DestructibleBuildingEntity : "{12981279D4DB92D3}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_Base.et" {
  coords 1534.056 -38.642 1336.599
  angles 0 -50.409 0
+}
+$grp GenericEntity : "{17FBD75961D7E429}Prefabs/Tunnels/Caves/Deco/Deco_Candles_S.et" {
+ "GZD_20435_-219_14124_5" {
+  coords 2041.441 -19.965 1409.052
+  angles 4.388 213.833 5.767
+  scale 0.65
+ }
+ "GZD_20435_-219_14124_16" {
+  coords 2037.724 -21.546 1413.949
+  angles 5.087 148.32 -4.023
+  scale 1.357
+ }
+ "GZD_20435_-219_14124_28" {
+  coords 2044.817 -20.173 1407.436
+  angles -1.049 299.442 1.661
+  scale 1.433
+ }
+ "GZD_20369_-200_13883_4" {
+  coords 2036.546 -20.082 1391.27
+  angles 1.299 328.556 -2.949
+  scale 0.379
+ }
+ "GZD_20369_-200_13883_7" {
+  coords 2037.637 -20.067 1395.654
+  angles -3.165 280.61 -2.595
+  scale 0.845
+ }
+ "GZD_20369_-200_13883_17" {
+  coords 2034.458 -19.58 1377.076
+  angles -2.105 17.645 4.2
+  scale 0.354
+ }
+ "GZD_20369_-200_13883_28" {
+  coords 2036.137 -20.446 1382.303
+  angles -4.335 168.008 -8.247
+  scale 0.609
+ }
+ "GZD_20369_-200_13883_41" {
+  coords 2038.683 -20.005 1398.924
+  angles 5.446 100.473 0.917
+  scale 0.646
+ }
+ "GZD_20369_-200_13883_43" {
+  coords 2039.256 -19.957 1397.144
+  angles -3.269 96.782 3.334
+  scale 0.631
+ }
+ "GZD_20369_-200_13883_44" {
+  coords 2037.019 -20.059 1398.755
+  angles 4.267 354.891 -3.044
+  scale 0.624
+ }
+ "GZD_20369_-200_13883_48" {
+  coords 2038.518 -20.569 1389.89
+  angles -9.229 184.477 7.552
+  scale 0.362
+ }
+ "GZD_20369_-200_13883_50" {
+  coords 2037.926 -20.5 1389.278
+  angles 4.996 144.431 -1.998
+  scale 0.564
+ }
+ "GZD_20369_-200_13883_87" {
+  coords 2039.539 -20.63 1391.241
+  angles 1.779 244.464 -1.47
+  scale 0.642
+ }
+ "GZD_20369_-200_13883_92" {
+  coords 2034.544 -20.056 1388.439
+  angles -8.892 328.919 2.215
+  scale 0.384
+ }
+ "GZD_20369_-200_13883_105" {
+  coords 2035.279 -20.411 1381.34
+  angles 8.259 5.351 -9.092
+  scale 0.477
+ }
+ "GZD_20369_-200_13883_112" {
+  coords 2037.241 -20.07 1393.968
+  angles -4.01 166.283 2.89
+  scale 0.233
+ }
+ "GZD_20369_-200_13883_116" {
+  coords 2035.498 -20.44 1381.655
+  angles -9.704 193.948 -2.669
+  scale 0.504
+ }
+ "GZD_20369_-200_13883_123" {
+  coords 2034.428 -19.631 1377.02
+  angles -2.531 257.989 5.562
+  scale 0.696
+ }
+ "GZD_20369_-200_13883_130" {
+  coords 2038.142 -20.926 1385.296
+  angles -5.336 311.307 3.899
+  scale 0.261
+ }
+}
+$grp GenericEntity : "{1D2631430F9153FE}Prefabs/Tunnels/Caves/Deco/Deco_Boulders_S.et" {
+ "GZD_20369_-200_13883_23" {
+  coords 2037.943 -20.693 1387.227
+  angles 4.178 268.701 -4.319
+  scale 0.416
+ }
+ "GZD_20369_-200_13883_29" {
+  coords 2036.792 -20.398 1382.777
+  angles 4.781 344.608 -6.475
+  scale 0.252
+ }
+ "GZD_20369_-200_13883_32" {
+  coords 2035.17 -20.411 1382.95
+  angles -6.022 299.705 -9.911
+  scale 0.242
+ }
+ "GZD_20369_-200_13883_42" {
+  coords 2037.702 -20.067 1396.811
+  angles -8.452 99.957 7.449
+  scale 0.246
+ }
+ "GZD_20369_-200_13883_62" {
+  coords 2037.072 -20.071 1377.948
+  angles 6.683 338.071 2.388
+  scale 0.605
+ }
+ "GZD_20369_-200_13883_65" {
+  coords 2036.918 -19.914 1376.701
+  angles -6.453 11.151 4.58
+  scale 0.444
+ }
+ "GZD_20369_-200_13883_81" {
+  coords 2038.089 -20.045 1393.174
+  angles -7.66 292.026 -7.436
+  scale 0.362
+ }
+ "GZD_20369_-200_13883_103" {
+  coords 2035.683 -20.188 1380.058
+  angles -5.262 224.172 -8.788
+  scale 0.305
+ }
+ "GZD_20369_-200_13883_106" {
+  coords 2035.695 -20.442 1381.86
+  angles 0.808 98.847 3.312
+  scale 0.639
+ }
+ "GZD_20369_-200_13883_111" {
+  coords 2036.376 -20.124 1393.293
+  angles -1.294 270.008 6.217
+  scale 0.48
+ }
+ "GZD_20369_-200_13883_131" {
+  coords 2036.533 -20.656 1386.04
+  angles -8.876 111.086 -8.115
+  scale 0.298
+ }
+}
+GenericEntity "GZD_20369_-200_13883_83" : "{22FD746702D48007}Prefabs/Tunnels/Caves/Deco/Deco_Stalagmite_M.et" {
+ coords 2036.733 -20.15 1378.073
+ angles -1.68 335.291 -2.916
+ scale 0.646
+}
+$grp GenericEntity : "{2A8F0B872CA4151A}Prefabs/Tunnels/Caves/Deco/Deco_Flowstone_M.et" {
+ "GZD_20369_-200_13883_88" {
+  coords 2033.983 -20.018 1388.575
+  angles 0 107.583 0
+  scale 0.93
+ }
+ "GZD_20369_-200_13883_120" {
+  coords 2040.18 -19.855 1399.008
+  angles 0 -97.366 0
+  scale 1.088
+ }
+}
+GenericEntity "GZD_20435_-219_14124_14" : "{394E39D02C794E18}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteD_L.et" {
+ coords 2044.955 -15.577 1413.184
+ angles 0 77.291 0
+ scale 0.764
+}
+$grp GenericEntity : "{397A1A3739CE777F}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteC_M.et" {
+ "GZD_20369_-200_13883_45" {
+  coords 2037.386 -16.889 1389.278
+  angles 0 142.585 0
+  scale 0.803
+ }
+ "GZD_20369_-200_13883_52" {
+  coords 2040.979 -15.526 1388.634
+  angles 0 56.504 0
+  scale 1.141
+ }
+ "GZD_20369_-200_13883_68" {
+  coords 2035.865 -14.89 1392.583
+  angles 0 100.143 0
+  scale 0.882
+ }
+ "GZD_20369_-200_13883_72" {
+  coords 2038.314 -16.893 1390.518
+  angles 0 98.408 0
+  scale 0.723
+ }
+}
+$grp GenericEntity : "{40187316F532B59D}Prefabs/Tunnels/Caves/Deco/Deco_ColumnB_M.et" {
+ "GZD_20369_-200_13883_0" {
+  coords 2040.768 -20.845 1386.927
+  angles 0 335.588 0
+  scale 1.472
+ }
+ "GZD_20369_-200_13883_24" {
+  coords 2037.178 -20.222 1379.239
+  angles 0 231.181 0
+  scale 1.478
+ }
+}
+$grp GenericEntity : "{43EA9BEE2D9ABAA3}Prefabs/Tunnels/Caves/Deco/Deco_Stalagmite_S.et" {
+ "GZD_20435_-219_14124_1" {
+  coords 2042.339 -20.184 1408.941
+  angles -1.067 276.853 -0.895
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_51" {
+  coords 2036.722 -20.099 1390.729
+  angles -2.651 301.122 -2.82
+  scale 0.476
+ }
+ "GZD_20369_-200_13883_59" {
+  coords 2036.06 -20.456 1382.846
+  angles 7.467 25.544 1.819
+  scale 0.474
+ }
+ "GZD_20369_-200_13883_74" {
+  coords 2037.494 -20.156 1390.912
+  angles -3.395 32.455 7.121
+  scale 0.201
+ }
+ "GZD_20369_-200_13883_79" {
+  coords 2037.174 -20.134 1393.049
+  angles 1.485 193.431 -2.508
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_93" {
+  coords 2036.529 -20.665 1387.504
+  angles -9.394 184.093 9.276
+  scale 0.429
+ }
+ "GZD_20369_-200_13883_102" {
+  coords 2035.077 -20.343 1380.587
+  angles 2.661 241.542 -1.075
+  scale 0.858
+ }
+ "GZD_20369_-200_13883_117" {
+  coords 2036.679 -20.156 1379.813
+  angles 7.909 326.436 6.744
+  scale 0.382
+ }
+ "GZD_20369_-200_13883_118" {
+  coords 2035.911 -20.445 1382.124
+  angles -5.069 316.394 3.457
+  scale 0.311
+ }
+ "GZD_20369_-200_13883_127" {
+  coords 2038.522 -20.668 1389.8
+  angles -2.153 82.73 0.098
+  scale 0.9
+ }
+}
+$grp GenericEntity : "{484673A54DC0BA3A}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteD_S.et" {
+ "GZD_20435_-219_14124_23" {
+  coords 2036.656 -21.749 1415.542
+  angles 5.661 32.169 8.155
+  scale 0.466
+ }
+ "GZD_20369_-200_13883_9" {
+  coords 2035.823 -19.907 1377.334
+  angles 1.499 243.497 0.019
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_27" {
+  coords 2035.617 -20.492 1382.193
+  angles -1.374 110.537 -1.485
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_91" {
+  coords 2035.104 -20.089 1387.573
+  angles -1.328 50.132 -0.369
+  scale 0.693
+ }
+}
+Building : "{4ABADF6FAD514544}Prefabs/Tunnels/Caves/Shells/Cave_Shell_Travertine.et" {
+ coords 2036.921 -19.984 1388.316
+ angles 0 -180 0
 }
 $grp GenericEntity : "{4AC21E284E5E68A3}Prefabs/Structures/Irrigation/River/GZ_SteppingStones_01.et" {
  {
@@ -24056,9 +24381,50 @@ $grp GenericEntity : "{511933CCD870C7F0}Prefabs/Structures/Irrigation/River/GZ_P
   angles 0 -13.559 0
  }
 }
+Building : "{52175B11470170D3}Prefabs/Tunnels/Caves/Links/Cave_Link_02_Teardrop.et" {
+ coords 2041.218 -19.984 1405.35
+ angles 0 -144.329 0
+}
 StaticModelEntity : "{528AB2322A646026}Prefabs/Terrain/Erosion/ErodedEmbankment_01/ErodedEmbankment_01_forest_wave.et" {
  coords 701.48 -39.153 872.818
  angles 0 -7.348 0
+}
+$grp GenericEntity : "{5A4A9850B7B1FE54}Prefabs/Tunnels/Caves/Deco/Deco_CandlesB_S.et" {
+ "GZD_20435_-219_14124_22" {
+  coords 2037.945 -22.054 1416.161
+  angles -4.047 105.725 -4.823
+  scale 0.257
+ }
+ "GZD_20369_-200_13883_18" {
+  coords 2033.425 -19.304 1377.292
+  angles 2.278 194.376 2.421
+  scale 0.385
+ }
+ "GZD_20369_-200_13883_30" {
+  coords 2036.401 -20.397 1383.152
+  angles -5.677 25.643 3.018
+  scale 0.638
+ }
+ "GZD_20369_-200_13883_35" {
+  coords 2034.581 -20.331 1384.974
+  angles -4.678 175.127 2.339
+  scale 1.349
+ }
+ "GZD_20369_-200_13883_63" {
+  coords 2035.881 -19.804 1377.624
+  angles -3.771 37.41 -0.418
+  scale 0.562
+ }
+ "GZD_20369_-200_13883_108" {
+  coords 2034.895 -20.189 1389.842
+  angles 4.186 29.631 0.829
+  scale 1.412
+ }
+ "GZD_20369_-200_13883_113" {
+  coords 2036.647 -20.082 1394.099
+  angles -0.447 223.535 3.901
+  scale 0.517
+ }
 }
 SCR_DestructibleBuildingEntity : "{5B22476A7FA55A62}Prefabs/Structures/Bulding/HouseC/House_C_5_EP1.et" {
  coords 1741.418 -45.47 1194.706
@@ -24077,9 +24443,17 @@ $grp StaticModelEntity : "{5E7DCD0C74688ADE}PrefabLibrary/DefaultLibrary/Terrain
 GenericEntity : "{5EDCF8FFFBD3AC7E}Prefabs/Structures/Irrigation/River/GZ_BrushDam_01.et" {
  coords 1730.747 -47.17 1189.395
 }
+Building : "{625589A954E9E814}Prefabs/Tunnels/Caves/Plugs/Cave_Plug_Talus.et" {
+ coords 2031.593 -20 1392.504
+ angles 0 -84.36 0
+}
 GenericEntity : "{64E50CAD66237A04}Prefabs/Rocks/Debris/Rock_DesertMonolith_A_SandstoneGrey.et" {
  coords 1752.723 -44.546 1161.337
  scale 1.93
+}
+Building : "{6AAC4A2A0D69CD77}Prefabs/Tunnels/Rooms/Room_Shura.et" {
+ coords 2026.479 -21.768 1417.675
+ angles 0 -165.001 0
 }
 $grp SCR_IndestructibleEnvironmentalEntity : "{6B81A4C3E93F2311}Prefabs/Rocks/Granite/GZ_GraniteRock_01.et" {
  {
@@ -24227,9 +24601,95 @@ $grp GenericEntity : "{6C2D0A1B5E7F0101}Prefabs/Structures/Irrigation/River/GZ_P
   angles 0 -12.7 0
  }
 }
+GenericEntity "GZD_20369_-200_13883_36" : "{6C61B2E9C3A648F3}Prefabs/Tunnels/Caves/Deco/Deco_ColumnB_S.et" {
+ coords 2034.818 -19.911 1398.868
+ angles 0 220.909 0
+ scale 1.443
+}
+GenericEntity "GZD_20369_-200_13883_121" : "{6E9446192407EFFC}Prefabs/Tunnels/Caves/Deco/Deco_Curtain_S.et" {
+ coords 2037.258 -17.309 1387.623
+ angles -1.68 146.254 1.756
+ scale 0.983
+}
+GenericEntity "GZD_20369_-200_13883_37" : "{75B85A2E7F1EDDE1}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteB_S.et" {
+ coords 2036.875 -16.229 1399.51
+ angles 0 147.155 0
+ scale 0.891
+}
 GenericEntity : "{75F1550A245FBB10}Prefabs/Rocks/Debris/Rock_DesertMonolith_G_Sandstone.et" {
  coords 1746.929 -46.355 1172.001
  scale 1.83
+}
+$grp GenericEntity : "{762F95E3D5AB0970}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteE_S.et" {
+ "GZD_20435_-219_14124_2" {
+  coords 2041.136 -19.872 1408.445
+  angles 3.522 64.722 0.291
+  scale 0.314
+ }
+ "GZD_20435_-219_14124_4" {
+  coords 2042.72 -20.159 1408.067
+  angles 3.536 356.462 -8.011
+  scale 0.623
+ }
+ "GZD_20435_-219_14124_27" {
+  coords 2041.122 -20.004 1408.436
+  angles -0.798 108.647 1.976
+  scale 1.026
+ }
+ "GZD_20369_-200_13883_3" {
+  coords 2036.04 -20.175 1390.935
+  angles 0.506 65.766 2.012
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_16" {
+  coords 2034.074 -19.647 1377.497
+  angles -0.438 142.915 -0.206
+  scale 0.855
+ }
+ "GZD_20369_-200_13883_21" {
+  coords 2038.734 -20.706 1386.62
+  angles -1.064 124.995 4.448
+  scale 0.561
+ }
+ "GZD_20369_-200_13883_67" {
+  coords 2039.797 -20.825 1388.712
+  angles -0.521 241.838 -0.338
+  scale 0.414
+ }
+ "GZD_20369_-200_13883_70" {
+  coords 2034.934 -20.008 1393.287
+  angles -3.706 2.626 0.053
+  scale 0.496
+ }
+ "GZD_20369_-200_13883_71" {
+  coords 2034.939 -20.069 1391.922
+  angles -9.714 262.933 -5.223
+  scale 0.47
+ }
+ "GZD_20369_-200_13883_73" {
+  coords 2038.314 -20.5 1390.518
+  angles -1.182 11.459 1.369
+  scale 0.576
+ }
+ "GZD_20369_-200_13883_86" {
+  coords 2035.868 -20.099 1378.894
+  angles 2.291 76.643 7.752
+  scale 0.411
+ }
+ "GZD_20369_-200_13883_110" {
+  coords 2035.875 -20.186 1394.353
+  angles -1.619 48.561 -0.715
+  scale 1.424
+ }
+ "GZD_20369_-200_13883_129" {
+  coords 2037.746 -20.724 1386.163
+  angles -1.374 271.524 0.778
+  scale 0.9
+ }
+}
+Building : "{778F594A58E429D3}Prefabs/Tunnels/Caves/Plugs/Cave_Plug_Hood.et" {
+ coords 2044.076 -20.676 1387.985
+ angles 0 90.19 0
 }
 StaticModelEntity : "{783A0981DA761AA9}Prefabs/Structures/Airport/AirfieldPipeline_01/AirfieldPipeline_01_end.et" {
  coords 1283.524 -32.998 1108.62
@@ -24252,9 +24712,136 @@ $grp DecalEntity : "{7C184D5F132A8987}Prefabs/Decals/Asphalt/Decal_Asphalt_Cross
   scale 3.5
  }
 }
+Building : "{7F1B687C9723217B}Prefabs/Tunnels/Caves/Plugs/Cave_Plug_Slump.et" {
+ coords 2048.118 -20.66 1414.652
+ angles 0 39.071 0
+}
+GenericEntity "GZD_20435_-219_14124_8" : "{821AA2012EEB9CC6}Prefabs/Tunnels/Caves/Deco/Deco_Flowstone_L.et" {
+ coords 2049.432 -20.712 1408.658
+ angles 0 -86.446 0
+ scale 1.011
+}
+GenericEntity "GZD_20369_-200_13883_89" : "{88E385D14ADA7C10}Prefabs/Tunnels/Caves/Deco/Deco_CandlesB_M.et" {
+ coords 2034.284 -20.239 1385.66
+ angles -5.779 133.103 4.022
+ scale 0.711
+}
+$grp GenericEntity : "{8A21C5D641502687}Prefabs/Tunnels/Caves/Deco/Deco_BouldersB_S.et" {
+ "GZD_20435_-219_14124_3" {
+  coords 2043.071 -20.154 1407.893
+  angles -3.719 27.456 4.942
+  scale 0.361
+ }
+ "GZD_20435_-219_14124_21" {
+  coords 2037.937 -22.056 1416.252
+  angles 4.773 22.951 1.691
+  scale 0.439
+ }
+ "GZD_20435_-219_14124_24" {
+  coords 2036.546 -21.859 1416.272
+  angles 6.163 231.676 -7.646
+  scale 0.626
+ }
+ "GZD_20369_-200_13883_5" {
+  coords 2036.92 -20.052 1391.402
+  angles 5.212 214.218 -4.495
+  scale 0.227
+ }
+ "GZD_20369_-200_13883_6" {
+  coords 2035.907 -20.091 1391.803
+  angles 6.6 248.299 -2.589
+  scale 0.639
+ }
+ "GZD_20369_-200_13883_12" {
+  coords 2035.939 -20.234 1379.783
+  angles -2.631 101.121 2.731
+  scale 0.865
+ }
+ "GZD_20369_-200_13883_22" {
+  coords 2038.811 -20.705 1388.102
+  angles -4.131 303.452 -0.359
+  scale 0.399
+ }
+ "GZD_20369_-200_13883_34" {
+  coords 2035.561 -19.988 1398.671
+  angles 0.496 198.397 1.051
+  scale 0.649
+ }
+ "GZD_20369_-200_13883_85" {
+  coords 2036.515 -19.86 1376.904
+  angles -0.275 113.119 -9.852
+  scale 0.399
+ }
+ "GZD_20369_-200_13883_94" {
+  coords 2034.414 -20.101 1386.272
+  angles -4.176 55.593 -3.643
+  scale 0.528
+ }
+ "GZD_20369_-200_13883_104" {
+  coords 2035.186 -20.336 1380.92
+  angles 5.661 73.226 -9.397
+  scale 0.512
+ }
+}
+$grp GenericEntity : "{8A77CEC0BC0FE18B}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteD_M.et" {
+ "GZD_20435_-219_14124_0" {
+  coords 2042.339 -15.06 1408.941
+  angles 0 228.874 0
+  scale 1.8
+ }
+ "GZD_20369_-200_13883_39" {
+  coords 2038.297 -15.14 1398.305
+  angles 0 181.126 0
+  scale 0.963
+ }
+ "GZD_20369_-200_13883_55" {
+  coords 2040.033 -15.895 1390.443
+  angles 0 205.165 0
+  scale 1.283
+ }
+ "GZD_20369_-200_13883_78" {
+  coords 2037.174 -16.301 1393.049
+  angles 0 327.139 0
+  scale 1.172
+ }
+}
+$grp GenericEntity : "{8C41076F6E5E4F84}Prefabs/Tunnels/Caves/Deco/Deco_Straws_S.et" {
+ "GZD_20435_-219_14124_9" {
+  coords 2044.372 -16.327 1406.572
+  angles -3.968 68.326 0.904
+  scale 0.584
+ }
+ "GZD_20369_-200_13883_95" {
+  coords 2039.105 -17.127 1388.761
+  angles 0.859 105.878 2.501
+  scale 0.703
+ }
+ "GZD_20369_-200_13883_107" {
+  coords 2038.198 -17.12 1389.272
+  angles 1.424 147.078 -1.146
+  scale 0.86
+ }
+}
+$grp GenericEntity : "{915AD85F50026E56}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteC_S.et" {
+ "GZD_20435_-219_14124_11" {
+  coords 2037.464 -18.343 1413.227
+  angles 0 254.594 0
+  scale 0.859
+ }
+ "GZD_20369_-200_13883_60" {
+  coords 2036.627 -16.353 1376.875
+  angles 0 289.18 0
+  scale 0.8
+ }
+}
 Building : "{91B4FB445DEACBB1}Prefabs/Structures/Irrigation/River/GZ_WaterMill_01.et" {
  coords 613.622 -32.831 816.202
  angles 0 135.781 0
+}
+GenericEntity "GZD_20369_-200_13883_1" : "{9317E6291D853582}Prefabs/Tunnels/Caves/Deco/Deco_Column_L.et" {
+ coords 2039.92 -20.929 1385.6
+ angles 0 20.798 0
+ scale 1.023
 }
 StaticModelEntity : "{9AF0242036F3D3D3}PrefabLibrary/DefaultLibrary/Terrain/Erosion/ErodedEmbankment_01_dirt_straight.et" {
  coords 1532.186 -43.367 1039.808
@@ -24264,12 +24851,111 @@ StaticModelEntity : "{9C7477A3F066F74F}Prefabs/Terrain/Erosion/ErodedEmbankment_
  coords 689.217 -37.894 868.696
  angles 0 -29.271 0
 }
+GenericEntity "GZD_20435_-219_14124_6" : "{9D846EC99831FF12}Prefabs/Tunnels/Caves/Deco/Deco_Stalactite_L.et" {
+ coords 2036.761 -17.059 1414.92
+ angles 0 308.264 0
+ scale 0.9
+}
+$grp GenericEntity : "{9F921916618157F7}Prefabs/Tunnels/Caves/Deco/Deco_Straws_M.et" {
+ "GZD_20435_-219_14124_17" {
+  coords 2045.685 -16.142 1407.409
+  angles -3.43 305.649 1.453
+  scale 0.868
+ }
+ "GZD_20369_-200_13883_25" {
+  coords 2038.09 -15.312 1379.111
+  angles 1.01 196.936 -2.188
+  scale 0.956
+ }
+ "GZD_20369_-200_13883_98" {
+  coords 2035.044 -15.778 1381.244
+  angles 3.805 17.194 -3.083
+  scale 0.67
+ }
+ "GZD_20369_-200_13883_100" {
+  coords 2034.022 -16.124 1392.901
+  angles -2.057 54.252 1.628
+  scale 0.628
+ }
+}
+GenericEntity "GZD_20435_-219_14124_13" : "{A42FAD6B115D70AD}Prefabs/Tunnels/Caves/Deco/Deco_Gour_M.et" {
+ coords 2046.52 -20.977 1411.399
+ angles 0 54.758 0
+ scale 1.267
+}
+GenericEntity "GZD_20369_-200_13883_124" : "{A435AC212BA73BA9}Prefabs/Tunnels/Caves/Deco/Deco_Column_M.et" {
+ coords 2038.446 -20.107 1392.228
+ angles 0 248.892 0
+ scale 1.065
+}
 SCR_DestructibleBuildingEntity : "{A548C1C5370D0734}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01.et" {
  coords 1515.07 -1.074 1319.66
 }
 GenericEntity : "{A65DB21EBF6D877B}Prefabs/Rocks/Debris/Rock_RuststoneMonolith_Sandstone.et" {
  coords 1755.988 -44.251 1164.425
  scale 2.288
+}
+GenericEntity "GZD_20369_-200_13883_14" : "{AB4FDA5F2101D6FE}Prefabs/Tunnels/Caves/Deco/Deco_ColumnC_M.et" {
+ coords 2037.191 -20.483 1382.711
+ angles 0 240.531 0
+ scale 1.017
+}
+$grp GenericEntity : "{AE2FFCB6ED55992B}Prefabs/Tunnels/Caves/Deco/Deco_Flowstone_S.et" {
+ "GZD_20435_-219_14124_10" {
+  coords 2042.355 -21.809 1415.259
+  angles 0 -134.281 0
+  scale 0.806
+ }
+ "GZD_20369_-200_13883_11" {
+  coords 2040.285 -19.877 1378.15
+  angles 0 -72.161 0
+  scale 1.133
+ }
+ "GZD_20369_-200_13883_13" {
+  coords 2039.898 -20.142 1391.991
+  angles 0 -118.88 0
+  scale 1.113
+ }
+ "GZD_20369_-200_13883_33" {
+  coords 2032.869 -21.569 1388.269
+  angles 0 108.781 0
+  scale 0.892
+ }
+ "GZD_20369_-200_13883_96" {
+  coords 2040.666 -20.651 1391.209
+  angles 0 -142.191 0
+  scale 0.837
+ }
+ "GZD_20369_-200_13883_99" {
+  coords 2039.63 -19.868 1396.131
+  angles 0 -1.955 0
+  scale 1.159
+ }
+ "GZD_20369_-200_13883_119" {
+  coords 2034.844 -19.591 1376.182
+  angles 0 18.646 0
+  scale 1.104
+ }
+ "GZD_20369_-200_13883_122" {
+  coords 2035.308 -20.052 1397.482
+  angles 0 71.34 0
+  scale 0.94
+ }
+ "GZD_20369_-200_13883_125" {
+  coords 2038.726 -20.05 1393.419
+  angles 0 -122.431 0
+  scale 1.029
+ }
+ "GZD_20369_-200_13883_132" {
+  coords 2039.227 -19.98 1380.479
+  angles 0 161.643 0
+  scale 0.927
+ }
+ "GZD_20369_-200_13883_133" {
+  coords 2034.577 -20.196 1379.803
+  angles 0 21.257 0
+  scale 0.997
+ }
 }
 $grp StaticModelEntity : "{AFC5471AE0EB8294}PrefabLibrary/DefaultLibrary/Terrain/Erosion/ErodedEmbankment_01_forest_straight.et" {
  {
@@ -24293,17 +24979,156 @@ GenericEntity : "{B119773F9B0502F4}Prefabs/Structures/Irrigation/River/GZ_Steppi
  coords 1966.93 -48.297 1787.505
  angles 0 -37.993 0
 }
+$grp GenericEntity : "{B22F9093116F37F7}Prefabs/Tunnels/Caves/Deco/Deco_Stalactite_S.et" {
+ "GZD_20369_-200_13883_8" {
+  coords 2035.823 -15.851 1377.334
+  angles 0 6.9 0
+  scale 1.06
+ }
+ "GZD_20369_-200_13883_90" {
+  coords 2035.104 -16.7 1387.573
+  angles 0 106.065 0
+  scale 0.994
+ }
+ "GZD_20369_-200_13883_101" {
+  coords 2035.077 -15.893 1380.587
+  angles 0 320.789 0
+  scale 0.843
+ }
+ "GZD_20369_-200_13883_126" {
+  coords 2038.522 -17.046 1389.8
+  angles 0 329.149 0
+  scale 1
+ }
+}
+$grp GenericEntity : "{B34D7EEBDD0413AC}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteD_M.et" {
+ "GZD_20369_-200_13883_46" {
+  coords 2037.386 -20.618 1389.278
+  angles -1.535 291.223 -2.733
+  scale 0.535
+ }
+ "GZD_20369_-200_13883_53" {
+  coords 2040.979 -20.881 1388.634
+  angles -1.926 44.298 -2.974
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_56" {
+  coords 2040.033 -20.892 1390.443
+  angles -0.382 279.742 0.251
+  scale 0.886
+ }
+ "GZD_20369_-200_13883_69" {
+  coords 2035.865 -20.212 1392.583
+  angles -1.865 66.799 -2.511
+  scale 0.816
+ }
+ "GZD_20369_-200_13883_115" {
+  coords 2036.076 -20.403 1380.65
+  angles 2.121 164.317 0.502
+  scale 0.642
+ }
+}
 GenericEntity : "{B84361CE05171B1B}Prefabs/Rocks/Debris/Rock_RuststoneRelic_Sandstone.et" {
  coords 1751.377 -44.294 1158.952
  scale 2.36
 }
+GenericEntity "GZD_20435_-219_14124_7" : "{B8AE6ED1E55DA6DA}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteB_L.et" {
+ coords 2036.761 -21.936 1414.92
+ angles 1.332 334.841 0.033
+ scale 0.624
+}
 GenericEntity : "{BA30E4700D0BD50D}Prefabs/Structures/Irrigation/River/GZ_LogSill_01.et" {
  coords 1727.143 -47.684 1226.538
+}
+$grp GenericEntity : "{BA4F934B756D415C}Prefabs/Tunnels/Caves/Deco/Deco_Gour_S.et" {
+ "GZD_20369_-200_13883_10" {
+  coords 2039.105 -20.049 1397.77
+  angles 0 269.393 0
+  scale 1.065
+ }
+ "GZD_20369_-200_13883_97" {
+  coords 2034.474 -20.394 1384.084
+  angles 0 252.045 0
+  scale 0.822
+ }
+}
+GenericEntity "GZD_20435_-219_14124_15" : "{BEFFC36D82A2B386}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteC_L.et" {
+ coords 2044.955 -20.85 1413.184
+ angles -1.15 149.759 1.811
+ scale 0.645
+}
+$grp GenericEntity : "{C770FD9238867907}Prefabs/Tunnels/Caves/Deco/Deco_StalagmiteB_S.et" {
+ "GZD_20435_-219_14124_25" {
+  coords 2036.812 -21.913 1416.686
+  angles 5.326 274.974 -4.826
+  scale 0.375
+ }
+ "GZD_20369_-200_13883_20" {
+  coords 2038.484 -20.765 1387.758
+  angles -2.968 79.906 1.718
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_31" {
+  coords 2036.807 -20.389 1383.067
+  angles 2.143 268.877 4.249
+  scale 0.591
+ }
+ "GZD_20369_-200_13883_38" {
+  coords 2036.875 -20.058 1399.51
+  angles -0.582 278.215 2.282
+  scale 0.665
+ }
+ "GZD_20369_-200_13883_40" {
+  coords 2038.297 -20.16 1398.305
+  angles 1.09 26.489 2.744
+  scale 0.9
+ }
+ "GZD_20369_-200_13883_47" {
+  coords 2037.766 -20.427 1389.453
+  angles -8.649 9.284 7.519
+  scale 0.527
+ }
+ "GZD_20369_-200_13883_49" {
+  coords 2036.128 -20.15 1390.073
+  angles 4.33 258.428 -4.137
+  scale 0.228
+ }
+ "GZD_20369_-200_13883_61" {
+  coords 2036.627 -19.993 1376.875
+  angles -1.97 99.605 -2.519
+  scale 0.673
+ }
+ "GZD_20369_-200_13883_76" {
+  coords 2037.492 -20.138 1391.188
+  angles 3.32 359.308 -5.188
+  scale 0.535
+ }
+ "GZD_20369_-200_13883_84" {
+  coords 2037.328 -20.065 1377.984
+  angles -0.533 9.778 -8.9
+  scale 0.529
+ }
 }
 SCR_DestructibleBuildingEntity : "{C7B5580451331562}PrefabLibrary/DefaultLibrary/Infrastructure/Bridges/ConcreteBridge_01_Narrow_PillarSmall.et" {
  coords 1834.638 -40.953 1074.157
  angles 0 -40.653 0
  scale 0.73
+}
+$grp GenericEntity : "{C8E6079B06A8AB92}Prefabs/Tunnels/Caves/Deco/Deco_Curtain_M.et" {
+ "GZD_20435_-219_14124_18" {
+  coords 2044.306 -15.423 1407.697
+  angles -0.094 240.992 1.446
+  scale 0.622
+ }
+ "GZD_20369_-200_13883_54" {
+  coords 2036.017 -15.746 1398.19
+  angles -3.306 311.626 -0.998
+  scale 0.676
+ }
+}
+Building : "{D1A0A8A0F80DB65A}Prefabs/Tunnels/Caves/Shells/Cave_Shell_Cleft.et" {
+ coords 2043.489 -21.887 1412.399
+ angles 0 129.281 0
 }
 SCR_DestructibleBuildingEntity : "{D97095FEEDBD5613}Prefabs/Structures/Infrastructure/Bridges/ConcreteBridge_01/ConcreteBridge_01_Narrow_Long_PillarSmall.et" {
  coords 1726.14 -43.825 1272.853
@@ -24334,10 +25159,84 @@ SCR_DestructibleBuildingEntity : "{D97095FEEDBD5613}Prefabs/Structures/Infrastru
   }
  }
 }
+$grp GenericEntity : "{DB223969FFFA8987}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteD_S.et" {
+ "GZD_20435_-219_14124_19" {
+  coords 2037.558 -16.573 1416.026
+  angles 0 128.467 0
+  scale 1.215
+ }
+ "GZD_20435_-219_14124_26" {
+  coords 2041.122 -15.7 1408.436
+  angles 0 239.476 0
+  scale 1.043
+ }
+ "GZD_20369_-200_13883_15" {
+  coords 2034.074 -16.595 1377.497
+  angles 0 146.024 0
+  scale 0.93
+ }
+ "GZD_20369_-200_13883_19" {
+  coords 2038.484 -17.285 1387.758
+  angles 0 110.174 0
+  scale 1.205
+ }
+ "GZD_20369_-200_13883_109" {
+  coords 2035.875 -16.033 1394.353
+  angles 0 354.847 0
+  scale 1.247
+ }
+}
+$grp GenericEntity : "{DCF64402E1C3FE74}Prefabs/Tunnels/Caves/Deco/Deco_Stalactite_M.et" {
+ "GZD_20369_-200_13883_57" {
+  coords 2035.62 -15.636 1383.467
+  angles 0 89.058 0
+  scale 1.042
+ }
+ "GZD_20369_-200_13883_66" {
+  coords 2039.797 -15.525 1388.712
+  angles 0 97.166 0
+  scale 0.624
+ }
+ "GZD_20369_-200_13883_82" {
+  coords 2036.733 -15.459 1378.073
+  angles 0 177.028 0
+  scale 0.728
+ }
+}
+Building : "{DFE4E3CF16F27E95}Prefabs/Tunnels/Caves/Plugs/Cave_Plug_Twin.et" {
+ coords 2031.896 -20.271 1381.625
+ angles 0 -105.26 0
+}
 DecalEntity : "{E17AA67AA04985C0}PrefabLibrary/DefaultLibrary/Decals/Dirt/Decal_Dirt_Crossroad_02.et" {
  coords 1548.24 0.165 1353.988
  angles -89.972 0 69.524
  scale 4.2
+}
+$grp GenericEntity : "{F567B9F87C82B0CB}Prefabs/Tunnels/Caves/Deco/Deco_StalactiteB_M.et" {
+ "GZD_20369_-200_13883_2" {
+  coords 2036.04 -14.118 1390.935
+  angles 0 343.048 0
+  scale 1.8
+ }
+ "GZD_20369_-200_13883_26" {
+  coords 2035.617 -15.332 1382.193
+  angles 0 348.09 0
+  scale 0.98
+ }
+ "GZD_20369_-200_13883_114" {
+  coords 2036.076 -15.39 1380.65
+  angles 0 241.948 0
+  scale 0.763
+ }
+ "GZD_20369_-200_13883_128" {
+  coords 2037.746 -17.228 1386.163
+  angles 0 80.664 0
+  scale 1.304
+ }
+}
+Building : "{F64DFCD72A469E4A}Prefabs/Tunnels/Caves/Plugs/Cave_Plug_Wedge.et" {
+ coords 2038.69 -19.984 1374.93
+ angles 0 158.15 0
 }
 GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
  coords 1746.14 -46.049 1171.178
@@ -24345,4 +25244,8 @@ GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_
 SCR_DestructibleEntity : "{FD30015A06179120}Prefabs/Structures/Infrastructure/Piping/DieselPipe_01_connector_low_high.et" {
  coords 1278.942 -33.411 1106.079
  angles 88.197 -119.715 -1.236
+}
+Building : "{A286090942175EF5}Prefabs/Tunnels/Pieces/Adapters/Adapter_Mouth_S_06_Keyhole.et" {
+ coords 2034.428 -21.887 1417.202
+ angles 0 -75.001 0
 }

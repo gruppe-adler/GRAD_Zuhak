@@ -16,6 +16,11 @@ SCR_MapEntity MapEntity : "{731564B66F91B107}Prefabs/World/Game/MapEntity.et" {
  }
 }
 SCR_AIWorld SCR_AIWorld : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ components {
+  AIBirdManagerComponent "{5CC2D99CC5111D80}" {
+   MaxActiveAnimals 0
+  }
+ }
  coords 897.018 -37.237 883.437
  {
   CommentEntity {

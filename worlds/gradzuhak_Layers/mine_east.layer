@@ -2023,12 +2023,6 @@ GenericEntity : "{DBE17605F9F16B23}Prefabs/Structures/Wreck/Skodovka_old.et" {
 }
 $grp GenericEntity : "{DEB57429CD49782D}Prefabs/Props/Construction/GravelPile_01/SandPile_01.et" {
  {
-  coords 2009.235 -50.087 2031.063
- }
- {
-  coords 2010.486 -45.445 2031.292
- }
- {
   coords 1981.133 -48.951 1890.47
   scale 1.37
  }
@@ -2332,4 +2326,8 @@ $grp DecalEntity : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_
   angles -90 -180 -180
   scale 1.5
  }
+}
+Building : "{45B24D07348D6F70}Prefabs/Tunnels/Pieces/Adapters/Adapter_Mine_Ramp.et" {
+ coords 2009.611 -48.748 2031.212
+ angles 0 -106.7 0
 }
