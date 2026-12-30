@@ -8771,7 +8771,6 @@ $grp SplineShapeEntity {
       {
        coords -167.124 -3.765 35.788
        angles -2.564 285.994 -3.84
-       scale 1
       }
       {
        coords -169.769 -3.709 32.191
@@ -12558,7 +12557,6 @@ $grp SplineShapeEntity {
       {
        coords -172.224 -3.709 29.954
        angles 2.18 263.306 -0.469
-       scale 1
       }
       {
        coords -172.658 -3.693 29.329
@@ -14745,7 +14743,6 @@ $grp SplineShapeEntity {
       {
        coords -187.696 -3.763 48.434
        angles 0.595 220.744 1.874
-       scale 1
       }
       {
        coords -190.203 -3.66 44.869
@@ -14820,7 +14817,6 @@ $grp SplineShapeEntity {
       {
        coords -191.194 -3.588 42.111
        angles -5.708 68.535 5.339
-       scale 1
       }
       {
        coords -192.115 -3.497 40.794
@@ -16305,7 +16301,6 @@ $grp SplineShapeEntity {
       {
        coords -157.56 -4.634 56.941
        angles -3.369 133.554 4.486
-       scale 1
       }
       {
        coords -157.807 -4.551 56.632
@@ -16535,7 +16530,6 @@ $grp SplineShapeEntity {
       {
        coords -173.364 -3.803 32.234
        angles 3.286 97.111 -2.501
-       scale 1
       }
       {
        coords -176.423 -4 28.068
@@ -17574,7 +17568,6 @@ $grp SplineShapeEntity {
       {
        coords -167.057 -3.986 24.332
        angles 0.855 163.185 -2.485
-       scale 1
       }
       {
        coords -143.424 -4.35 56.101
@@ -29187,7 +29180,6 @@ $grp SplineShapeEntity {
       {
        coords -187.614 -5.289 56.262
        angles -5.249 227.424 -3.927
-       scale 1
       }
       {
        coords -188.508 -5.187 54.965
@@ -32127,7 +32119,6 @@ $grp SplineShapeEntity {
       {
        coords -153.884 -3.801 37.526
        angles -5.123 95.243 -3.757
-       scale 1
       }
       {
        coords -159.052 -3.745 30.417
@@ -33722,6 +33713,7 @@ $grp SplineShapeEntity {
   {
    RoadGeneratorEntity : "{E4FE524AD8080397}Prefabs/WEGenerators/Roads/Dirt/RG_TrailDirt_01.et" {
     coords 0 0 0
+    RoadClearance 2
     {
      RoadEntity {
       ID "526283EEB3C31502"
