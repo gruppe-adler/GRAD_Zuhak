@@ -47,10 +47,11 @@ class GZ_TunnelSize
 	static const int P = 2;		// prone
 	static const int D = 3;		// room doorframe
 	static const int K = 4;		// karez gallery (Docs/KarezKit.md): the crouch ring with a water channel in the floor; joins only karez pieces, Trans_K_C leads to crouch
+	static const int M = 5;		// the side branch of a coal mine junction (AddMine): takes only an Adapter_Mine_*. Never in the generator's catalog
 
 	static string Name(int size)
 	{
-		array<string> names = {"S", "C", "P", "D", "K"};
+		array<string> names = {"S", "C", "P", "D", "K", "M"};
 		if (size < 0 || size >= names.Count())
 			return "?";
 
@@ -108,6 +109,7 @@ class GZ_TunnelCatalog
 
 	ref array<ref GZ_TunnelPieceDef> m_aPieces = {};
 	string m_sHash;
+	bool m_bMine;		// also know the coal mine and its adapters (the placement tools set it before Get / Load; the generator never does)
 
 	//------------------------------------------------------------------------------------------------
 	void GZ_TunnelCatalog(int kit = KIT_TT)
@@ -296,6 +298,9 @@ class GZ_TunnelCatalog
 			FixMouthSockets(loaded);
 		}
 
+		if (m_bMine)
+			AddMine();
+
 		m_sHash = hash.ToString();
 		Print(string.Format("GZ_TunnelCatalog: loaded %1 pieces, hash %2", m_aPieces.Count(), m_sHash));
 		return !m_aPieces.IsEmpty();
@@ -349,6 +354,8 @@ class GZ_TunnelCatalog
 		string name = ShortName(prefab);
 		size = GZ_TunnelSize.S;
 		kind = -1;
+		if (name.IndexOf("Adapter_Mine") == 0)
+			return false;		// known from AddMine, not measured
 		// Crouch and prone families (Docs/TunnelKit_CrouchProne.md): TT_C_* are crouch, TT_P_* prone, in every opening;
 		// TT_Trans_<A>_<B> changes size from opening "1" (size A) to opening "2" (size B)
 		if (name.IndexOf("C_") == 0)
@@ -804,6 +811,52 @@ class GZ_TunnelCatalog
 			else
 				piece.m_aSockets.RemoveOrdered(i);
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The game's coal mine (CoalMineShaft_USSR_01, placed by hand) as something a tunnel can start from. Its models have no memory points: the numbers
+	//! are measured in the game (2026-12-29). Only the junction's side branch is an opening: 2.04 m wide, 2.32 m high, floor 0.204 m above the pivot. The main
+	//! gallery is far too wide for a tunnel. Adapter_Mine leads to the kit's standing ring, Adapter_Mine_Ramp to a ring 0.5 m above the mine's floor
+	protected void AddMine()
+	{
+		// 1.5 cm above the mine's floor, or the two floors would lie in one plane and flicker
+		GZ_TunnelPieceDef junction = AddMinePiece("CoalMineShaft_USSR_01_junction", "{CF2A87ED11C1209B}Prefabs/Structures/Industrial/CoalMineShaft_01/CoalMineShaft_USSR_01_junction.et", "-5.1 -0.6 -6.2", "2.9 3.3 6");
+		AddMineSocket(junction, "side", "-5.08 1.219 0", "-1 0 0", GZ_TunnelSize.M);
+
+		// like the cave mouthpieces: opening "1" is the tunnel's ring, "2" the end that goes into the mine
+		GZ_TunnelPieceDef level = AddMinePiece("Adapter_Mine", "{696659707F5506AB}Prefabs/Tunnels/Pieces/Adapters/Adapter_Mine.et", "-1.7 -0.9 -0.1", "1.7 3.4 3.3");
+		AddMineSocket(level, "1", "0 1 3", "0 0 1", GZ_TunnelSize.S);
+		AddMineSocket(level, "2", "0 1 0", "0 0 -1", GZ_TunnelSize.M);
+
+		GZ_TunnelPieceDef ramp = AddMinePiece("Adapter_Mine_Ramp", "{45B24D07348D6F70}Prefabs/Tunnels/Pieces/Adapters/Adapter_Mine_Ramp.et", "-1.7 -0.9 -0.1", "1.7 3.6 3.3");
+		AddMineSocket(ramp, "1", "0 1.5 3", "0 0 1", GZ_TunnelSize.S);
+		AddMineSocket(ramp, "2", "0 1 0", "0 0 -1", GZ_TunnelSize.M);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected GZ_TunnelPieceDef AddMinePiece(string name, ResourceName prefab, vector low, vector high)
+	{
+		GZ_TunnelPieceDef piece = new GZ_TunnelPieceDef();
+		piece.m_sName = name;
+		piece.m_sPrefab = prefab;
+		piece.m_iKind = GZ_TunnelKind.TRANSITION;
+		piece.m_iSize = GZ_TunnelSize.M;
+		piece.m_vMin = low;
+		piece.m_vMax = high;
+		m_aPieces.Insert(piece);
+		return piece;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void AddMineSocket(GZ_TunnelPieceDef piece, string bone, vector pos, vector dir, int size)
+	{
+		GZ_TunnelSocketDef socket = new GZ_TunnelSocketDef();
+		socket.m_sBone = bone;
+		socket.m_vPos = pos;
+		socket.m_vDir = dir;
+		socket.m_iSize = size;
+		socket.m_iRole = GZ_TunnelRole.PATH;
+		piece.m_aSockets.Insert(socket);
 	}
 
 	//------------------------------------------------------------------------------------------------

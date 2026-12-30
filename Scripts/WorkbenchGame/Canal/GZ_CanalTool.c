@@ -1587,7 +1587,7 @@ class GZ_CanalTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A choice (blue when chosen) or, with a key, a keycap and what it does
+	//! A choice (black when chosen) or, with a key, a keycap and what it does
 	protected void AddChip(string key, string text, bool chosen)
 	{
 		string keyText = "";
@@ -1607,7 +1607,7 @@ class GZ_CanalTool : GZ_KitBase
 
 		int background = 0xE62A303B;
 		if (chosen)
-			background = 0xFF2F6FDE;
+			background = 0xFF000000;
 
 		m_fChipX += AddText(m_fChipX, m_fChipY, padded, 0xFFFFFFFF, background) + STRIP_GAP;
 	}

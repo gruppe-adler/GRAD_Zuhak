@@ -203,7 +203,10 @@ class GZ_SceneCost
 	protected static void Tick()
 	{
 		if (!Ready())
+		{
+			ForgetWorld(GZ_Play.Gone());
 			return;
+		}
 
 		int now = System.GetTickCount();
 		int dt = now - s_iLast;
@@ -331,14 +334,14 @@ class GZ_SceneCost
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Before Play stops: puts the camera back and lets go of every entity
-	static void End()
+	//! Before Play stops (worldGone = false) or after Workbench drops the play world (worldGone = true)
+	static void ForgetWorld(bool worldGone = false)
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (game)
+		if (game && game.GetCallqueue())
 			game.GetCallqueue().Remove(Tick);
 
-		if (Ready() && s_Cam)
+		if (!worldGone && Ready() && s_Cam)
 		{
 			if (s_Prev)
 				game.GetCameraManager().SetCamera(s_Prev);
@@ -349,10 +352,18 @@ class GZ_SceneCost
 		s_fSpin = 0;
 		s_Cam = null;
 		s_Prev = null;
+		s_Game = null;
 		s_aEntities = null;
 		s_aGroup = null;
 		s_aSun = null;
 		s_mKnown = null;
 		s_aFrames.Clear();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Before Play stops: puts the camera back and lets go of every entity
+	static void End()
+	{
+		ForgetWorld(false);
 	}
 }

@@ -136,10 +136,10 @@ class GZ_MinaretRenderBenchmark
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static void Cleanup()
+	static void Cleanup(bool worldGone = false)
 	{
 		ArmaReforgerScripted game = GetGame();
-		if (game)
+		if (game && game.GetCallqueue())
 		{
 			game.GetCallqueue().Remove(PollDiag);
 			if (s_Instance)
@@ -150,7 +150,10 @@ class GZ_MinaretRenderBenchmark
 
 		if (s_Instance)
 		{
-			s_Instance.Finish(false);
+			if (!worldGone)
+				s_Instance.Finish(false);
+			else
+				s_Instance.m_iState = STATE_IDLE;
 			s_Instance = null;
 		}
 

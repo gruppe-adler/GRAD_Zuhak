@@ -94,6 +94,9 @@ Rebuild: run either builder headless with `CL_OUT_DIR=<staging>`, then copy the 
   `GZ_TunnelCatalog.c` takes an angled heading from the memory point's local Y axis (outward on all TT XOBs).
 - **TT_Adapter_Mine** (`Docs/blender/tunnelkit_build_mine_adapter.py`): funnel 1.5 x 2.5 to the tunnel ring, 3 m long,
   placed by hand on the side branch of `CoalMineShaft_USSR_01_junction` (floor about 0.16 m above the junction pivot).
+  Taken out on 2026-12-20, back since 2026-12-29 together with **TT_Adapter_Mine_Ramp** (`MINE_RISE=0.50`: the tunnel lies half a metre above the mine).
+  Both have a square collar that reaches 0.45 m back over the outside of the branch: the tunnel at the east mine meets it 3.7 degrees askew, and a slit of
+  sky showed at one edge. Checked in our own game with the ramp in that gap: no ray gets out, nothing of the collar shows inside the mine.
 - Cells: doorways 2.15 m, cells 2.25 m (were too low to walk through). Armory bays 2.2 m.
 - Room and adapter prefabs carry their own dark probe: box over the model bounds, 1.8 m past every opening.
   Reason: suspected cause of the blue fog patch between two rooms (body outside both boxes). Unverified.

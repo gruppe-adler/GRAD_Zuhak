@@ -58,6 +58,11 @@ class GZ_NuttyPuttyTrapComponent : ScriptComponent
 	//! Extra distance a trapped player must be moved (teleport etc.) before the trap lets go
 	protected static const float RELEASE_MARGIN = 1.5;
 
+	protected static ref array<GZ_NuttyPuttyTrapComponent> s_aActive = {};
+	protected static ref array<Widget> s_aOverlays = {};
+	protected static bool s_bServerTimer;
+	protected static bool s_bLocalTimer;
+
 	protected ref map<int, float> m_mEnteredAt = new map<int, float>();
 
 	// Client-side panic/fade/overlay state
@@ -73,26 +78,124 @@ class GZ_NuttyPuttyTrapComponent : ScriptComponent
 	protected TextWidget m_wCaption;
 
 	//------------------------------------------------------------------------------------------------
+	static void ForgetWorld(bool worldGone = false)
+	{
+		ArmaReforgerScripted game = GetGame();
+		if (game && game.GetCallqueue())
+		{
+			game.GetCallqueue().Remove(TickServerAll);
+			game.GetCallqueue().Remove(TickLocalAll);
+		}
+		s_bServerTimer = false;
+		s_bLocalTimer = false;
+
+		// Workspace widgets survive play-world teardown; always remove them cleanly
+		if (s_aOverlays)
+		{
+			foreach (Widget w : s_aOverlays)
+			{
+				if (w)
+					w.RemoveFromHierarchy();
+			}
+			s_aOverlays.Clear();
+		}
+
+		if (s_aActive)
+		{
+			if (!worldGone)
+			{
+				foreach (GZ_NuttyPuttyTrapComponent trap : s_aActive)
+				{
+					if (!trap)
+						continue;
+					trap.UnlockMovement();
+					trap.m_wOverlayRoot = null;
+					trap.m_wBlackFade = null;
+					trap.m_wDiagram = null;
+					trap.m_wCaption = null;
+					trap.m_fLocalEnteredMs = -1.0;
+					trap.m_mEnteredAt.Clear();
+				}
+			}
+			s_aActive.Clear();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void TickServerAll()
+	{
+		if (GZ_Play.Gone())
+		{
+			ForgetWorld(true);
+			return;
+		}
+
+		for (int i = s_aActive.Count() - 1; i >= 0; i--)
+		{
+			GZ_NuttyPuttyTrapComponent trap = s_aActive[i];
+			if (!trap)
+			{
+				s_aActive.Remove(i);
+				continue;
+			}
+			trap.CheckTrapServer();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void TickLocalAll()
+	{
+		if (GZ_Play.Gone())
+		{
+			ForgetWorld(true);
+			return;
+		}
+
+		for (int i = s_aActive.Count() - 1; i >= 0; i--)
+		{
+			GZ_NuttyPuttyTrapComponent trap = s_aActive[i];
+			if (!trap)
+			{
+				s_aActive.Remove(i);
+				continue;
+			}
+			trap.UpdateLocalEffects();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
 		if (!GZ_Play.In(owner) || !GetGame().GetCallqueue())
 			return;
 
-		if (!Replication.IsClient())
-			GetGame().GetCallqueue().CallLater(CheckTrapServer, m_iCheckIntervalMs, true);
+		if (!s_aActive.Contains(this))
+			s_aActive.Insert(this);
 
-		if (!System.IsConsoleApp())
-			GetGame().GetCallqueue().CallLater(UpdateLocalEffects, 50, true);
+		if (!Replication.IsClient() && !s_bServerTimer)
+		{
+			s_bServerTimer = true;
+			GetGame().GetCallqueue().CallLater(TickServerAll, Math.Max(50, m_iCheckIntervalMs), true);
+		}
+
+		if (!System.IsConsoleApp() && !s_bLocalTimer)
+		{
+			s_bLocalTimer = true;
+			GetGame().GetCallqueue().CallLater(TickLocalAll, 50, true);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
-		if (GetGame() && GetGame().GetCallqueue())
+		s_aActive.RemoveItem(this);
+		if (s_aActive.IsEmpty() && GetGame() && GetGame().GetCallqueue())
 		{
-			GetGame().GetCallqueue().Remove(CheckTrapServer);
-			GetGame().GetCallqueue().Remove(UpdateLocalEffects);
+			GetGame().GetCallqueue().Remove(TickServerAll);
+			GetGame().GetCallqueue().Remove(TickLocalAll);
+			s_bServerTimer = false;
+			s_bLocalTimer = false;
 		}
 		UnlockMovement();
 		DestroyOverlay();
@@ -311,6 +414,9 @@ class GZ_NuttyPuttyTrapComponent : ScriptComponent
 		if (!m_wOverlayRoot)
 			return;
 
+		if (!s_aOverlays.Contains(m_wOverlayRoot))
+			s_aOverlays.Insert(m_wOverlayRoot);
+
 		FrameSlot.SetAnchorMin(m_wOverlayRoot, 0.0, 0.0);
 		FrameSlot.SetAnchorMax(m_wOverlayRoot, 1.0, 1.0);
 		FrameSlot.SetPos(m_wOverlayRoot, 0.0, 0.0);
@@ -393,6 +499,7 @@ class GZ_NuttyPuttyTrapComponent : ScriptComponent
 	{
 		if (m_wOverlayRoot)
 		{
+			s_aOverlays.RemoveItem(m_wOverlayRoot);
 			m_wOverlayRoot.RemoveFromHierarchy();
 			m_wOverlayRoot = null;
 			m_wBlackFade = null;

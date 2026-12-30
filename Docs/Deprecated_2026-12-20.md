@@ -13,3 +13,5 @@ Not touched: the vanilla-derived coal mine files that stay in `Assets/Structures
 Not touched either: the Sup_Demo family (`Sup_Demo`, `Sup_Detail_*`, `Sup_Wire_*`, `Sup_State_*`), the `*_Rock`, `Narrow/Wide` variants and the non-C/P `Entry_Cliff*` (the user chose only coal mine, tests and Adapter_Cave).
 Moved aside as well: the stale tunnel catalog cache `profile\GZ_TunnelCatalog_TT.txt` (it listed the moved pieces); the tool rebuilds it on the next start.
 Scripts: nothing in `Scripts/` named a coal mine piece. `GZ_TunnelSnapTool` no longer looks for `Adapter_Cave` but for `Adapter_Mouth_S_*` (see `Docs/CaveMouthpieces_2026-12-20.md`).
+
+**2026-12-29:** `Adapter_Mine` and its model `TT_Adapter_Mine` are back in the addon (same GUIDs, model rebuilt with a collar), see `TunnelKit_Plan.md`.

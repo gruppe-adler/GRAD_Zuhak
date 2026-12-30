@@ -48,7 +48,7 @@ Written 2026-11-24 from the verified vanilla tool APIs. **Never compiled or run.
 - Covered: every TT prefab with bones (straights, curves, turns, doglegs, slope, junction, rooms, `TT_Room_Drip_A-E`, cave rooms/passes, entries, end) and all 53 EoH pieces, all via the catalogs.
 
 ### Growing a maze by keyboard (no list; our TT kit only, the EoH pack is not supported in this tool)
-Everything is on the key strip at the top left, one row per decision. Bright chip = the key does something now, grey = it can't here, blue = the current choice.
+Everything is on the key strip at the top left, one row per decision. Bright chip = the key does something now, grey = it can't here, black = the current choice.
 ```
 TYPE     Normal tunnel (8)   [Up/Down] other types        <- only the chosen type; while you press Up/Down the others appear:
 TYPE     Normal tunnel (8)  Dripstone cave (3)  Rooms (2)  Entries (1)  Cave breakthroughs (0)  Ends and caps (1)
@@ -120,3 +120,14 @@ pieces holding the camera, their neighbours, then connected pieces by distance a
 ### Entrance adapter and the menu look (2026-11-25)
 - **Type "Adapters"** (the 7th type, `GroupOf` in the tool): `TT_Adapter_Cave`, a 3 m entrance piece between the NEW dug tunnel opening (1.6 x 2.2 m, opening "1") and the OLD cave opening (1.4 x 2.1 m, opening "2"). Both sockets are standing size, so it fits any open end; the list offers first the end that fits the opening you are at: the cave end onto a cave opening, else the dug-tunnel end (Tab switches). Labels say which end joins. Measured on the FBX: tunnel end 1.60 x 2.20, cave end 1.40-1.48 x 2.10, smooth morph. Built by `Docs/blender/tunnelkit_build_adapter.py`, installed by `Docs/blender/CL_install_adapter.py` (FBX, xob meta, prefab with one dark probe). After the import: Rebuild TT catalog.
 - **Menu look:** smaller text (12 px), a bold look (each text drawn twice, 0.7 px apart: the engine's debug text has no bold), keycap style (key on a lighter cap, label next to it), one dark palette, amber row names (TYPE / STEER or PIECE / OPTIONS / KEYS), blue for the current choice, dim for what is not available. No more square brackets.
+
+## Tunnels, caves and the mine (2026-12-29, compiled, not yet tried in the editor)
+- **Mouthpiece between tunnel and cave, by itself.** Building a cave piece onto a tunnel opening, or a tunnel piece onto a cave opening, puts an
+  `Adapter_Mouth_*` of the tunnel's size between them (3.4 m long), both in one undo step. Dragging a cave directly onto a tunnel is refused: the cave
+  opening is wider than the tunnel ring and the sky shows round it.
+- **The cave kit knows tunnel pieces.** An opening with a tunnel on it counts as joined and is no longer offered for a plug. The strip and the log warn
+  about a plug that closes such a joint and about a cave that sits on a tunnel without a mouthpiece. Click the opening to select the plug, Backspace removes it.
+- **From cave to tunnel.** After the cave kit has placed a mouthpiece (Chain on), the tool changes to the tunnel kit at the mouthpiece's ring.
+- **Coal mine.** The side branch of `CoalMineShaft_USSR_01_junction` is an opening of its own size (M). Two adapters fit it: `Adapter_Mine` (level) and
+  `Adapter_Mine_Ramp` (the tunnel lies 0.50 m higher). A dragged path from or to the mine uses the level one. The other mine pieces have no openings in the tool.
+  The three pieces are written into `GZ_TunnelCatalog.AddMine`; no catalog rebuild is needed, and the tunnel generator does not use them.

@@ -4,7 +4,8 @@
 //! or by the plugin buttons (Plugins > GZ Cave Decorate) for the selection or for all cave pieces in the world.
 //! How: rays against the piece find floor and ceiling; openings from the cave catalog stay free; solid pieces on the floor only near walls,
 //! so the middle stays walkable; the same piece at the same place gets the same decoration (seeded by its position).
-//! Entities are named GZD_<piece>_<n>; re-decorating a piece deletes its old ones first. Mouthpieces and plugs are never decorated.
+//! Entities are named GZD_<piece>_<n>; re-decorating a piece deletes its old ones first, deleting a piece
+//! takes them along (GZ_CaveDecoOwner). Mouthpieces and plugs are never decorated.
 
 class GZ_CaveDecoHit
 {
@@ -16,7 +17,7 @@ class GZ_CaveDecoHit
 [WorkbenchPluginAttribute(name: "GZ Cave Decorate", description: "Scatters stalactites, stalagmites, columns and more over cave pieces (selection, all, or automatically when a piece is placed)", wbModules: {"WorldEditor"}, awesomeFontCode: 0xF6E3)]
 class GZ_CaveDecoPlugin : WorldEditorPlugin
 {
-	static const string PREFIX = "GZD_";
+	static const string PREFIX = "GZD_";		// the same in GZ_CaveDecoOwner
 
 	[Attribute("1", UIWidgets.CheckBox, "Decorate pieces when they are placed", category: "Decoration")]
 	protected bool m_bDecorateOnPlace;
@@ -56,24 +57,37 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 	protected static const ref array<string> SIZES = { "S", "M", "L", "XL", "XXL" };
 	protected int m_iMade;
 
+	protected static GZ_CaveDecoPlugin s_Instance;
+
 	//------------------------------------------------------------------------------------------------
 	void GZ_CaveDecoPlugin()
 	{
+		s_Instance = this;
 		if (s_bAttached)
 			return;
 
-		GZ_CaveHook.s_OnPieceBuilt.Insert(OnPieceBuilt);
+		GZ_CaveHook.s_OnPieceBuilt.Insert(OnPieceBuiltStatic);
 		s_bAttached = true;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	void ~GZ_CaveDecoPlugin()
 	{
+		if (s_Instance == this)
+			s_Instance = null;
+
 		if (s_bAttached && GZ_CaveHook.s_OnPieceBuilt)
 		{
-			GZ_CaveHook.s_OnPieceBuilt.Remove(OnPieceBuilt);
+			GZ_CaveHook.s_OnPieceBuilt.Remove(OnPieceBuiltStatic);
 			s_bAttached = false;
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void OnPieceBuiltStatic(IEntitySource src, string pieceName, int kind)
+	{
+		if (s_Instance)
+			s_Instance.OnPieceBuilt(src, pieceName, kind);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -177,6 +191,55 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Decorations whose cave piece no longer stands where it was decorated: deleted before 2026-12-29, or moved since
+	[ButtonAttribute("Remove leftover decorations")]
+	protected void RemoveLeftovers()
+	{
+		if (!Init())
+			return;
+
+		array<IEntity> pieces = {};
+		array<IEntitySource> decorations = {};
+		int count = m_Api.GetEditorEntityCount();
+		for (int i = 0; i < count; i++)
+		{
+			IEntitySource src = m_Api.GetEditorEntity(i);
+			if (!src)
+				continue;
+
+			if (src.GetName().IndexOf(PREFIX) == 0)
+			{
+				decorations.Insert(src);
+				continue;
+			}
+
+			IEntity e = m_Api.SourceToEntity(src);
+			if (e)
+				Collect(e, pieces, true);
+		}
+
+		set<string> owners = new set<string>();
+		foreach (IEntity piece : pieces)
+			owners.Insert(GZ_CaveDecoOwner.Of(piece));
+
+		array<IEntitySource> kill = {};
+		foreach (IEntitySource d : decorations)
+		{
+			string name = d.GetName();
+			string owner = name.Substring(PREFIX.Length(), name.LastIndexOf("_") - PREFIX.Length());
+			if (!owners.Contains(owner))
+				kill.Insert(d);
+		}
+
+		m_Api.BeginEntityAction("GZ cave decoration: remove leftovers");
+		foreach (IEntitySource k : kill)
+			m_Api.DeleteEntity(k);
+
+		m_Api.EndEntityAction();
+		PrintFormat("GZ_CaveDeco: %1 of %2 decorations had no cave piece any more and are removed (%3 cave pieces stand)", kill.Count(), decorations.Count(), pieces.Count());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void DecorateAll(notnull array<IEntity> pieces)
 	{
 		int total;
@@ -192,10 +255,10 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void Collect(IEntity e, notnull array<IEntity> pieces)
+	protected void Collect(IEntity e, notnull array<IEntity> pieces, bool links = false)
 	{
 		string name = GZ_CaveWire.ModelName(e);
-		if (name.Contains("Cave_Shell_") || (m_bDecorateLinks && name.Contains("Cave_Link_")))
+		if (name.Contains("Cave_Shell_") || ((links || m_bDecorateLinks) && name.Contains("Cave_Link_")))
 		{
 			// an entity is reached on its own and again as a child of its parent prefab
 			if (pieces.Find(e) == -1)
@@ -205,7 +268,7 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 		IEntity child = e.GetChildren();
 		while (child)
 		{
-			Collect(child, pieces);
+			Collect(child, pieces, links);
 			child = child.GetSibling();
 		}
 	}
@@ -816,7 +879,7 @@ class GZ_CaveDecoPlugin : WorldEditorPlugin
 		int ix = Math.Round(origin[0] * 10);
 		int iy = Math.Round(origin[1] * 10);
 		int iz = Math.Round(origin[2] * 10);
-		m_sOwner = ix.ToString() + "_" + iy.ToString() + "_" + iz.ToString();
+		m_sOwner = GZ_CaveDecoOwner.Of(piece);
 		Delete(PREFIX + m_sOwner + "_");
 
 		m_Rand.SetSeed(ix * 73856093 + iz * 19349663 + iy + m_iSeed * 83492791);

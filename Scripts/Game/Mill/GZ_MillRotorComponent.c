@@ -36,7 +36,7 @@ class GZ_MillRotorComponent : ScriptComponent
 	{
 		super.OnPostInit(owner);
 
-		if (System.IsConsoleApp() || !GetGame() || !GetGame().InPlayMode())
+		if (System.IsConsoleApp() || !GZ_Play.In(owner))
 			return;
 
 		owner.GetLocalTransform(m_vRest);

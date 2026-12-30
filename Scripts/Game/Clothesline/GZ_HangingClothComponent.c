@@ -70,6 +70,7 @@ class GZ_HangingClothComponent : ScriptComponent
 	protected TNodeId m_BoneTorso3 = -1;
 	protected TNodeId m_BoneSleeveL = -1;
 	protected TNodeId m_BoneSleeveR = -1;
+	protected ref TraceParam m_Trace = new TraceParam();
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -81,7 +82,7 @@ class GZ_HangingClothComponent : ScriptComponent
 		m_vBaseUp = Vector(0, 1, 0);
 		m_vBaseFwd = Vector(0, 0, 1);
 
-		if (m_bStandaloneWind && !System.IsConsoleApp() && GetGame() && GetGame().InPlayMode())
+		if (m_bStandaloneWind && !System.IsConsoleApp() && GZ_Play.In(owner))
 		{
 			owner.SetFlags(EntityFlags.ACTIVE, false);
 			SetEventMask(owner, EntityEvent.FRAME);
@@ -469,18 +470,17 @@ class GZ_HangingClothComponent : ScriptComponent
 		vector nextPos = m_vFallPos + m_vFallVel * dt;
 
 		// Raycast from bottom hem (~0.92m below top pin) so collapse begins the instant the hem touches the ground!
-		TraceParam trace = new TraceParam();
-		trace.Start = m_vFallPos + Vector(0, -0.25, 0);
-		trace.End = nextPos + Vector(0, -0.92, 0);
-		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
-		trace.Exclude = owner;
+		m_Trace.Start = m_vFallPos + Vector(0, -0.25, 0);
+		m_Trace.End = nextPos + Vector(0, -0.92, 0);
+		m_Trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		m_Trace.Exclude = owner;
 
-		float frac = world.TraceMove(trace, null);
+		float frac = world.TraceMove(m_Trace, null);
 		if (frac < 1.0 || m_fFallTime > 4.0)
 		{
 			vector hitPos = nextPos + Vector(0, -0.92, 0);
 			if (frac < 1.0)
-				hitPos = trace.Start + (trace.End - trace.Start) * frac;
+				hitPos = m_Trace.Start + (m_Trace.End - m_Trace.Start) * frac;
 			BeginGroundCollapse(owner, hitPos);
 			return;
 		}

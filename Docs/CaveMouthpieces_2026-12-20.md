@@ -27,3 +27,7 @@ NOT verified: placing one with the snap tool, the seam to a real kit piece, ligh
 - `GZ_TunnelCatalog.c`: `Adapter_Mouth_*` = TRANSITION; piece size = class letter; socket "1" = class, socket "2" = S (the cave outlet).
 - `GZ_TunnelSnapTool.c`: the adapter put in front of a cave opening is a random `Adapter_Mouth_S_*` (no more `Adapter_Cave`).
 - Compile in the Script Editor, then rebuild the tunnel catalog (the cache was moved aside, so it rebuilds by itself).
+
+## Rock lip against the pale sleeve face (2026-12-29)
+
+Every tunnel piece reaches 0.3 m past its joint; the end face of that sleeve is not darkened underground and shows as a pale arc when the mouthpiece is wider there. `Docs/blender/caves/cave_mouth_lip.py` adds a lip of rock in the neck that covers it, for all levels of detail and the collision mesh. Done for `S_06_Keyhole`. `S_01_Fissure` has the same fault; the C and P pieces are not checked.

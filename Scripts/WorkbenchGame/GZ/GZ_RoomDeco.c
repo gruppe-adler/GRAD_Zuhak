@@ -63,24 +63,37 @@ class GZ_RoomDecoPlugin : WorldEditorPlugin
 	protected float m_fFloor;	//!< floor height at the spot being tried
 	protected int m_iBadAngles;
 
+	protected static GZ_RoomDecoPlugin s_Instance;
+
 	//------------------------------------------------------------------------------------------------
 	void GZ_RoomDecoPlugin()
 	{
+		s_Instance = this;
 		if (s_bAttached)
 			return;
 
-		GZ_CaveHook.s_OnPieceBuilt.Insert(OnPieceBuilt);
+		GZ_CaveHook.s_OnPieceBuilt.Insert(OnPieceBuiltStatic);
 		s_bAttached = true;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	void ~GZ_RoomDecoPlugin()
 	{
+		if (s_Instance == this)
+			s_Instance = null;
+
 		if (s_bAttached && GZ_CaveHook.s_OnPieceBuilt)
 		{
-			GZ_CaveHook.s_OnPieceBuilt.Remove(OnPieceBuilt);
+			GZ_CaveHook.s_OnPieceBuilt.Remove(OnPieceBuiltStatic);
 			s_bAttached = false;
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void OnPieceBuiltStatic(IEntitySource src, string pieceName, int kind)
+	{
+		if (s_Instance)
+			s_Instance.OnPieceBuilt(src, pieceName, kind);
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -32,7 +32,7 @@ class GZ_TrapdoorComponent : ScriptComponent
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
-		if (!GetGame() || !GetGame().InPlayMode())
+		if (!GZ_Play.In(owner))
 			return;
 
 		vector mat[4];

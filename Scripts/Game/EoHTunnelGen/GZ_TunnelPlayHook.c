@@ -27,6 +27,10 @@ modded class ArmaReforgerScripted
 		GZ_UndergroundFogComponent.ForgetWorld();
 		GZ_PowerGrid.ForgetWorld();
 		GZ_ClotheslineRegistry.ForgetWorld();
+		GZ_WallVariantComponent.ForgetWorld();
+		GZ_FallenDoorFall.ForgetWorld();
+		GZ_NuttyPuttyTrapComponent.ForgetWorld(false);
+		GZ_SceneCost.ForgetWorld(false);
 		super.OnBeforeWorldCleanup();
 	}
 
@@ -36,6 +40,10 @@ modded class ArmaReforgerScripted
 		GZ_UndergroundFogComponent.ForgetWorld();
 		GZ_PowerGrid.ForgetWorld();
 		GZ_ClotheslineRegistry.ForgetWorld();
+		GZ_WallVariantComponent.ForgetWorld();
+		GZ_FallenDoorFall.ForgetWorld();
+		GZ_NuttyPuttyTrapComponent.ForgetWorld(false);
+		GZ_SceneCost.ForgetWorld(false);
 		super.OnGameEnd();
 	}
 }

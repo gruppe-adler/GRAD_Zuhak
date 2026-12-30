@@ -91,7 +91,7 @@ class GZ_ClotheslineComponent : ScriptComponent
 		ComputeChordBasis(owner);
 		BuildRopeMeshOnEntity(owner);
 
-		if (!GetGame() || !GetGame().InPlayMode())
+		if (!GZ_Play.In(owner))
 		{
 			if (m_bSnapChildrenToRope)
 				SnapChildrenToRope(owner, false);

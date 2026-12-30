@@ -1495,7 +1495,8 @@ class GZ_TunnelExposureComponent : ScriptComponent
 
 #ifdef WORKBENCH
 	//------------------------------------------------------------------------------------------------
-	//! A K_Shaft deleted in the editor takes its shaft and head along (GZ_KarezShaft); every other piece: nothing. Part of the
+	//! A K_Shaft deleted in the editor takes its shaft and head along (GZ_KarezShaft), a cave piece its decorations
+	//! (GZ_CaveDecoOwner); every other piece: nothing. Part of the
 	//! editor's delete action. Not while a world is unloaded or an undo runs: that brings back or takes away the parts itself
 	override void _WB_OnDelete(IEntity owner, IEntitySource src)
 	{
@@ -1509,6 +1510,7 @@ class GZ_TunnelExposureComponent : ScriptComponent
 			return;
 
 		GZ_KarezShaft.Deleted(api, owner);
+		GZ_CaveDecoOwner.Deleted(api, owner);
 	}
 #endif
 

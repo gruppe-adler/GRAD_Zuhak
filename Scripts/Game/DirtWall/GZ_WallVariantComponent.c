@@ -21,11 +21,21 @@ class GZ_WallVariantComponent : ScriptComponent
 	protected int m_iFixedVersion;
 
 	protected static const float CELL = 16; // metres; the search looks at the cells around, so m_fApart must stay below this
-	protected static ref map<int, ref array<GZ_WallVariantComponent>> s_mCells = new map<int, ref array<GZ_WallVariantComponent>>();
+	protected static ref map<int, ref array<GZ_WallVariantComponent>> s_mEditCells = new map<int, ref array<GZ_WallVariantComponent>>();
+	protected static ref map<int, ref array<GZ_WallVariantComponent>> s_mPlayCells = new map<int, ref array<GZ_WallVariantComponent>>();
 
 	protected int m_iVersion = -1;
 	protected int m_iCell;
 	protected bool m_bListed;
+	protected bool m_bPlayListed;
+
+	//------------------------------------------------------------------------------------------------
+	//! Empties the play-world grid without touching Edit-mode entries or freed components
+	static void ForgetWorld()
+	{
+		if (s_mPlayCells)
+			s_mPlayCells.Clear();
+	}
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -58,15 +68,29 @@ class GZ_WallVariantComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected static map<int, ref array<GZ_WallVariantComponent>> CellsFor(bool inPlay)
+	{
+		if (inPlay)
+			return s_mPlayCells;
+
+		return s_mEditCells;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void Unlist()
 	{
 		if (!m_bListed)
 			return;
 
 		m_bListed = false;
-		array<GZ_WallVariantComponent> cell = s_mCells.Get(m_iCell);
+		map<int, ref array<GZ_WallVariantComponent>> grid = CellsFor(m_bPlayListed);
+		array<GZ_WallVariantComponent> cell = grid.Get(m_iCell);
 		if (cell)
+		{
 			cell.RemoveItem(this);
+			if (cell.IsEmpty())
+				grid.Remove(m_iCell);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -76,6 +100,7 @@ class GZ_WallVariantComponent : ScriptComponent
 		if (!data || !data.m_aVersions || data.m_aVersions.IsEmpty())
 			return;
 
+		bool inPlay = GZ_Play.In(owner);
 		vector position = owner.GetOrigin();
 		int cellX = Math.Floor(position[0] / CELL);
 		int cellZ = Math.Floor(position[2] / CELL);
@@ -83,15 +108,17 @@ class GZ_WallVariantComponent : ScriptComponent
 
 		int version = m_iFixedVersion;
 		if (version < 0 || version >= count)
-			version = Choose(data, owner, position, cellX, cellZ, count);
+			version = Choose(data, owner, position, cellX, cellZ, count, inPlay);
 
 		Unlist();
 		m_iCell = CellKey(cellX, cellZ);
-		array<GZ_WallVariantComponent> cell = s_mCells.Get(m_iCell);
+		m_bPlayListed = inPlay;
+		map<int, ref array<GZ_WallVariantComponent>> grid = CellsFor(inPlay);
+		array<GZ_WallVariantComponent> cell = grid.Get(m_iCell);
 		if (!cell)
 		{
 			cell = {};
-			s_mCells.Set(m_iCell, cell);
+			grid.Set(m_iCell, cell);
 		}
 
 		cell.Insert(this);
@@ -108,7 +135,7 @@ class GZ_WallVariantComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected int Choose(notnull GZ_WallVariantComponentClass data, IEntity owner, vector position, int cellX, int cellZ, int count)
+	protected int Choose(notnull GZ_WallVariantComponentClass data, IEntity owner, vector position, int cellX, int cellZ, int count, bool inPlay)
 	{
 		// distance to the nearest copy of this piece, for each version
 		array<float> nearest = {};
@@ -117,21 +144,36 @@ class GZ_WallVariantComponent : ScriptComponent
 			nearest.Insert(data.m_fApart);
 		}
 
+		map<int, ref array<GZ_WallVariantComponent>> grid = CellsFor(inPlay);
 		for (int dx = -1; dx <= 1; dx++)
 		{
 			for (int dz = -1; dz <= 1; dz++)
 			{
-				array<GZ_WallVariantComponent> cell = s_mCells.Get(CellKey(cellX + dx, cellZ + dz));
+				int key = CellKey(cellX + dx, cellZ + dz);
+				array<GZ_WallVariantComponent> cell = grid.Get(key);
 				if (!cell)
 					continue;
 
-				foreach (GZ_WallVariantComponent other : cell)
+				for (int j = cell.Count() - 1; j >= 0; j--)
 				{
-					if (!other || other == this || other.m_iVersion < 0 || other.m_iVersion >= count)
+					GZ_WallVariantComponent other = cell[j];
+					if (!other)
+					{
+						cell.Remove(j);
+						continue;
+					}
+
+					if (other == this || other.m_iVersion < 0 || other.m_iVersion >= count)
 						continue;
 
 					IEntity wall = other.GetOwner();
-					if (!wall || wall.GetWorld() != owner.GetWorld())
+					if (!wall)
+					{
+						cell.Remove(j);
+						continue;
+					}
+
+					if (wall.GetWorld() != owner.GetWorld())
 						continue;
 
 					GZ_WallVariantComponentClass otherData = GZ_WallVariantComponentClass.Cast(other.GetComponentData(wall));
@@ -142,6 +184,9 @@ class GZ_WallVariantComponent : ScriptComponent
 					if (distance < nearest[other.m_iVersion])
 						nearest[other.m_iVersion] = distance;
 				}
+
+				if (cell.IsEmpty())
+					grid.Remove(key);
 			}
 		}
 

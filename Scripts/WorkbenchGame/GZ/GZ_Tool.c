@@ -292,6 +292,10 @@ class GZ_Tool : WorldEditorTool
 			if (path.Contains("prefabs/tunnels/"))
 				return KIT_TUNNEL;
 
+			// the coal mine's junction: its side branch is an opening of the tunnel kit
+			if (path.Contains("/coalmineshaft_ussr_01_junction"))
+				return KIT_TUNNEL;
+
 			ancestor = ancestor.GetAncestor();
 		}
 
@@ -414,6 +418,22 @@ class GZ_Tool : WorldEditorTool
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! The cave kit has just placed a mouthpiece: its far end is a tunnel opening, so the tunnel kit goes on from there
+	protected void HandOver()
+	{
+		if (m_iKit != KIT_CAVE)
+			return;
+
+		IEntitySource mouth = m_Cave.TakeMouth();
+		if (!mouth)
+			return;
+
+		m_LastSelected = mouth;
+		SwitchKit(KIT_TUNNEL);
+		m_Tunnel.OpenAt(mouth);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A click on a piece of another kit selects it and hands over to that kit
 	protected bool PickOtherKit(float x, float y)
 	{
@@ -455,6 +475,7 @@ class GZ_Tool : WorldEditorTool
 		}
 
 		Kit(m_iKit).OnKeyPressEvent(key, isAutoRepeat);
+		HandOver();
 	}
 }
 #endif

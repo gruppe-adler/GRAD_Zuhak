@@ -41,6 +41,16 @@ class GZ_CaveNode
 	vector m_vHeading;	// unit, horizontal: the way out of the room = into the link
 	int m_iState;		// 0 free, 1 plugged, 2 joined
 	int m_iPlug;		// world index of the plug on it (state 1)
+	string m_sTunnel;	// the tunnel piece whose opening sits right on it ("": none)
+}
+
+//! A piece of the tunnel kit that stands in the world: the cave kit does not place those, but it must not plug or build over them
+class GZ_CaveTunnel
+{
+	IEntitySource m_Src;
+	string m_sName;
+	GZ_TunnelPieceDef m_Def;
+	ref array<vector> m_aEnds = {};		// its openings, 1 m above the floor
 }
 
 //! One way to put a piece on the chosen node
@@ -86,6 +96,8 @@ class GZ_CaveBuildTool : GZ_KitBase
 	protected static const int TYPE_MOUTH = 3;
 	protected static const float JOIN_WITHIN = 0.6;			// two joints this close are one joint
 	protected static const float OVERLAP_M2 = 2.0;
+	protected static const float TUNNEL_INSIDE = 1.0;		// a tunnel this far inside a piece's footprint is in its way
+	protected static const float TUNNEL_REACH = 60;
 	protected static const float MARKER_LIFT = 1.0;
 	protected static const int HOVER_INTERVAL_MS = 30;
 	protected static const int REFRESH_INTERVAL_MS = 1500;
@@ -106,6 +118,11 @@ class GZ_CaveBuildTool : GZ_KitBase
 	protected ref map<string, int> m_Cache = new map<string, int>();
 	protected ref array<ref GZ_CaveWorld> m_aWorld = {};
 	protected ref array<ref GZ_CaveNode> m_aNodes = {};
+	protected ref GZ_TunnelCatalog m_Tunnels;					// the tunnel kit's catalog, only read; null: there is none, tunnels are not seen
+	protected ref map<string, int> m_TunnelCache = new map<string, int>();
+	protected ref array<ref GZ_CaveTunnel> m_aTunnels = {};
+	protected string m_sTunnelNote;
+	protected IEntitySource m_PlacedMouth;
 	protected int m_iEntityCount = -1;
 	protected int m_iLastRefresh;
 	protected int m_iLastHover;
@@ -288,7 +305,47 @@ class GZ_CaveBuildTool : GZ_KitBase
 		}
 
 		m_Catalog = catalog;
+		m_TunnelCache.Clear();
+		m_Tunnels = new GZ_TunnelCatalog(GZ_TunnelCatalog.KIT_TT);
+		if (!m_Tunnels.Load())
+		{
+			m_Tunnels = null;
+			Print("GZ_CaveBuildTool: no tunnel catalog, tunnel pieces are not seen (the tunnel kit measures it on its first use)", LogLevel.WARNING);
+		}
+
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Which piece of the tunnel kit a placed entity is, -1 if none. The cave's own pieces, which that catalog knows as well, do not count
+	protected int TunnelOfSource(IEntitySource src)
+	{
+		BaseContainer ancestor = src.GetAncestor();
+		if (!ancestor || !m_Tunnels)
+			return -1;
+
+		ResourceName keyName = ancestor.GetResourceName();
+		string key = keyName;
+		if (key.IsEmpty())
+			return -1;
+
+		int cached;
+		if (m_TunnelCache.Find(key, cached))
+			return cached;
+
+		int found = -1;
+		if (key.Contains("Prefabs/Tunnels/"))
+			found = m_Tunnels.IndexOfPrefab(keyName);
+
+		if (found >= 0)
+		{
+			string name = m_Tunnels.m_aPieces[found].m_sName;
+			if (name.IndexOf("Cave_") == 0 || name.IndexOf("Adapter_Mouth_") == 0)
+				found = -1;
+		}
+
+		m_TunnelCache.Insert(key, found);
+		return found;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -343,6 +400,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 	{
 		int started = System.GetTickCount();
 		m_aWorld.Clear();
+		m_aTunnels.Clear();
 		int count = m_API.GetEditorEntityCount();
 		m_iEntityCount = count;
 		m_iLastRefresh = started;
@@ -354,7 +412,19 @@ class GZ_CaveBuildTool : GZ_KitBase
 
 			int code = PieceOfSource(src);
 			if (code < 0)
+			{
+				int tunnelCode = TunnelOfSource(src);
+				if (tunnelCode >= 0)
+				{
+					GZ_CaveTunnel tunnel = new GZ_CaveTunnel();
+					tunnel.m_Src = src;
+					tunnel.m_Def = m_Tunnels.m_aPieces[tunnelCode];
+					tunnel.m_sName = tunnel.m_Def.m_sName;
+					m_aTunnels.Insert(tunnel);
+				}
+
 				continue;
+			}
 
 			GZ_CaveWorld piece = new GZ_CaveWorld();
 			piece.m_Src = src;
@@ -367,7 +437,77 @@ class GZ_CaveBuildTool : GZ_KitBase
 		}
 
 		GatherNodes();
-		Print(string.Format("GZ_CaveBuildTool: %1 entities scanned, %2 cave pieces, %3 nodes, %4 ms", count, m_aWorld.Count(), m_aNodes.Count(), System.GetTickCount() - started));
+		Print(string.Format("GZ_CaveBuildTool: %1 entities scanned, %2 cave pieces, %3 nodes, %4 ms, %5 tunnel pieces", count, m_aWorld.Count(), m_aNodes.Count(), System.GetTickCount() - started, m_aTunnels.Count()));
+		CheckTunnels();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Where cave and tunnel meet and something is wrong: said once per scan in the log, and on the strip while nothing else is
+	protected void CheckTunnels()
+	{
+		m_sTunnelNote = "";
+		foreach (GZ_CaveNode node : m_aNodes)
+		{
+			if (node.m_sTunnel == "")
+				continue;
+
+			string where = m_aWorld[node.m_iWorld].m_sName;
+			string note;
+			if (node.m_iState == 1 && node.m_iPlug >= 0)
+				note = string.Format("%1 closes the way from %2 to %3", m_aWorld[node.m_iPlug].m_sName, where, node.m_sTunnel);
+			else
+				note = string.Format("%1 and %2 are joined without a mouthpiece: there is an open gap round the tunnel's end", where, node.m_sTunnel);
+
+			Print("GZ_CaveBuildTool: " + note + " at " + node.m_vPos.ToString(), LogLevel.WARNING);
+			if (m_sTunnelNote == "")
+				m_sTunnelNote = "  [" + note + "]";
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The openings of the tunnel pieces as they stand now
+	protected void GatherTunnels()
+	{
+		foreach (GZ_CaveTunnel tunnel : m_aTunnels)
+		{
+			tunnel.m_aEnds.Clear();
+			IEntity entity = m_API.SourceToEntity(tunnel.m_Src);
+			if (!entity)
+				continue;
+
+			vector mat[4];
+			entity.GetWorldTransform(mat);
+			foreach (GZ_TunnelSocketDef socket : tunnel.m_Def.m_aSockets)
+			{
+				tunnel.m_aEnds.Insert(socket.m_vPos.Multiply4(mat));
+			}
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The tunnel piece that has an opening on this floor point, "" if none (a prone ring's point lies 0.4 m above its floor, a standing one's 1 m)
+	protected string TunnelAt(vector floorPoint)
+	{
+		foreach (GZ_CaveTunnel tunnel : m_aTunnels)
+		{
+			foreach (vector end : tunnel.m_aEnds)
+			{
+				float above = end[1] - floorPoint[1];
+				if (above > -0.5 && above < 1.8 && vector.DistanceXZ(end, floorPoint) < JOIN_WITHIN)
+					return tunnel.m_sName;
+			}
+		}
+
+		return "";
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The mouthpiece placed last, once (the GZ tool hands over to the tunnel kit there)
+	IEntitySource TakeMouth()
+	{
+		IEntitySource mouth = m_PlacedMouth;
+		m_PlacedMouth = null;
+		return mouth;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -375,6 +515,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 	protected void GatherNodes()
 	{
 		m_aNodes.Clear();
+		GatherTunnels();
 		foreach (GZ_CaveWorld piece : m_aWorld)
 		{
 			IEntity entity = m_API.SourceToEntity(piece.m_Src);
@@ -433,7 +574,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 			}
 
 			// a mouthpiece has no node of its own (its far end is a kit ring): the room outlet its end A sits on is joined, not free
-			if (node.m_iKind == 0 && node.m_iState == 0)
+			if (node.m_iState == 0)
 			{
 				foreach (int mw, GZ_CaveWorld mouth : m_aWorld)
 				{
@@ -447,7 +588,15 @@ class GZ_CaveBuildTool : GZ_KitBase
 				}
 			}
 
-			if (node.m_iKind != 0 || node.m_iState != 0)
+			if (node.m_iState != 0)
+				continue;
+
+			// a tunnel piece right on it: taken as well, whether or not a plug stands in the way
+			node.m_sTunnel = TunnelAt(node.m_vPos);
+			if (node.m_sTunnel != "")
+				node.m_iState = 2;
+
+			if (node.m_iKind != 0)
 				continue;
 
 			foreach (int pw, GZ_CaveWorld plug : m_aWorld)
@@ -606,6 +755,19 @@ class GZ_CaveBuildTool : GZ_KitBase
 
 		CloseMenu();
 		GZ_CaveNode node = m_aNodes[nodeIndex];
+		if (node.m_sTunnel != "" && node.m_iPlug >= 0 && node.m_iPlug < m_aWorld.Count())
+		{
+			// nothing can be put here: the tunnel is there already, only the plug has to go
+			m_iHover = -1;
+			m_sHoverKey = "";
+			m_vLastEnd = node.m_vPos;
+			m_API.ClearEntitySelection();
+			m_API.SetEntitySelection(m_aWorld[node.m_iPlug].m_Src);
+			Redraw();
+			SetHud(string.Format("%1 closes the way to %2: it is selected, Backspace removes it", m_aWorld[node.m_iPlug].m_sName, node.m_sTunnel));
+			return;
+		}
+
 		m_iMenuWorld = node.m_iWorld;
 		m_iMenuKind = node.m_iKind;
 		m_iMenuIndex = node.m_iIndex;
@@ -707,6 +869,42 @@ class GZ_CaveBuildTool : GZ_KitBase
 			float area = GZ_CavePlace.OverlapArea(mine, theirs, 0.6);
 			if (area > OVERLAP_M2)
 				return string.Format("%1 (%2 m2)", placed.m_sName, Math.Round(area));
+		}
+
+		return TunnelInside(def, pos, yaw);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "" or the name of a tunnel piece that runs through where the piece would stand. Tested on the lines between the tunnel's openings: the boxes
+	//! of the pieces with lamps are 20 m wide and would always overlap
+	protected string TunnelInside(GZ_CavePiece def, vector pos, float yaw)
+	{
+		float z0 = def.m_fZ0;
+		float z1 = def.m_fZ1;
+		if (def.m_iKind != GZ_CavePiece.KIND_ROOM)
+		{
+			z0 = Math.Min(def.m_aSocks[0].m_vPos[2], def.m_aSocks[1].m_vPos[2]);
+			z1 = Math.Max(def.m_aSocks[0].m_vPos[2], def.m_aSocks[1].m_vPos[2]);
+		}
+
+		foreach (GZ_CaveTunnel tunnel : m_aTunnels)
+		{
+			if (tunnel.m_aEnds.IsEmpty() || vector.DistanceXZ(tunnel.m_aEnds[0], pos) > TUNNEL_REACH)
+				continue;
+
+			vector from = tunnel.m_aEnds[0];
+			foreach (vector to : tunnel.m_aEnds)
+			{
+				for (int step = 0; step <= 4; step++)
+				{
+					vector at = GZ_CavePlace.Rot(from + (to - from) * (step * 0.25) - pos, -yaw);
+					if (at[1] < -2 || at[1] > 6)
+						continue;
+
+					if (at[0] > def.m_fX0 + TUNNEL_INSIDE && at[0] < def.m_fX1 - TUNNEL_INSIDE && at[2] > z0 + TUNNEL_INSIDE && at[2] < z1 - TUNNEL_INSIDE)
+						return tunnel.m_sName + " (tunnel)";
+				}
+			}
 		}
 
 		return "";
@@ -1214,6 +1412,8 @@ class GZ_CaveBuildTool : GZ_KitBase
 		m_iHover = -1;
 		m_sHoverKey = "";
 		m_bCycling = false;
+		if (type == TYPE_MOUTH && m_bChain)
+			m_PlacedMouth = src;
 
 		// a link: go on to its far end, never back to the socket just used
 		if (type == TYPE_LINK && m_bChain)
@@ -1485,7 +1685,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! state: 0 plain, 1 not available (dim), 2 the current choice (blue)
+	//! state: 0 plain, 1 not available (dim), 2 the current choice (black)
 	protected void AddPill(BaseWorld world, string text, int state)
 	{
 		string padded = " " + text + " ";
@@ -1503,7 +1703,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 		else if (state == 2)
 		{
 			colour = 0xFFFFFFFF;
-			background = 0xFF2F6FDE;
+			background = 0xFF000000;
 		}
 
 		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, colour, background) + STRIP_GAP;
@@ -1701,7 +1901,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 			}
 			else if (def.m_iKind == GZ_CavePiece.KIND_MOUTH)
 			{
-				text = text + " (ring " + def.m_sVariant + "), " + chosen.m_sLabel + ", no chaining: the far end is a tunnel-kit ring";
+				text = text + " (ring " + def.m_sVariant + "), " + chosen.m_sLabel + ", its far end is a tunnel opening: the tunnel kit goes on there";
 			}
 			else
 			{
@@ -1734,7 +1934,9 @@ class GZ_CaveBuildTool : GZ_KitBase
 		{
 			GZ_CaveNode over = m_aNodes[m_iHover];
 			string where = m_aWorld[over.m_iWorld].m_sName;
-			if (over.m_iKind == 0)
+			if (over.m_sTunnel != "" && over.m_iPlug >= 0 && over.m_iPlug < m_aWorld.Count())
+				SetHud(string.Format("Cave kit: %1 closes the way to %2, click to select it", m_aWorld[over.m_iPlug].m_sName, over.m_sTunnel));
+			else if (over.m_iKind == 0)
 				SetHud(string.Format("Cave kit: click to put a link, a mouth or a plug on outlet %1 of %2", m_Catalog.m_aPieces[m_aWorld[over.m_iWorld].m_iPiece].m_aOutlets[over.m_iIndex].m_iIndex, where));
 			else
 				SetHud("Cave kit: click to put a room on the free end of " + where);
@@ -1742,7 +1944,7 @@ class GZ_CaveBuildTool : GZ_KitBase
 			return;
 		}
 
-		SetHud(string.Format("Cave kit: %1 cave pieces in the world, click a node (the balls) or press N", m_aWorld.Count()));
+		SetHud(string.Format("Cave kit: %1 cave pieces in the world, click a node (the balls) or press N", m_aWorld.Count()) + m_sTunnelNote);
 	}
 }
 #endif

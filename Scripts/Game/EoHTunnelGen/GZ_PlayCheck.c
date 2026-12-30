@@ -81,13 +81,19 @@ class GZ_Play
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Empties every list of the tunnel scripts. The old world's entities may already be freed: nothing here touches them
+	//! Empties every play-world static list across our scripts. The old world's entities may already be freed: nothing here touches them
 	static void Forget(string why)
 	{
-		Print("GZ_Play: " + why + ": tunnel lists emptied");
+		Print("GZ_Play: " + why + ": play-world lists emptied");
 		s_World = null;
 		GZ_TunnelExposureComponent.ForgetWorld(true);
 		GZ_UndergroundFogComponent.ForgetWorld();
 		GZ_PowerGrid.ForgetWorld();
+		GZ_ClotheslineRegistry.ForgetWorld();
+		GZ_WallVariantComponent.ForgetWorld();
+		GZ_FallenDoorFall.ForgetWorld();
+		GZ_NuttyPuttyTrapComponent.ForgetWorld(true);
+		GZ_SceneCost.ForgetWorld(true);
+		GZ_MinaretRenderBenchmark.Cleanup(true);
 	}
 }

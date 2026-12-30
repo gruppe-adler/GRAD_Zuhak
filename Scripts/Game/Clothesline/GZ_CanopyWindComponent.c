@@ -50,7 +50,7 @@ class GZ_CanopyWindComponent : ScriptComponent
 	{
 		super.OnPostInit(owner);
 
-		if (System.IsConsoleApp() || !GetGame() || !GetGame().InPlayMode())
+		if (System.IsConsoleApp() || !GZ_Play.In(owner))
 			return;
 
 		vector pos = owner.GetOrigin();

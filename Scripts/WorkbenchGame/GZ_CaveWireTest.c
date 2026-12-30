@@ -19,6 +19,7 @@ class GZ_CaveWireTestPlugin : WorldEditorPlugin
 	protected bool m_bKeepWires;
 
 	protected static ref array<IEntitySource> s_aKept = {};
+	protected static BaseWorld s_KeptWorld;
 	protected ref array<IEntity> m_aParts = {};
 	protected BaseWorld m_World;
 	protected ref FileHandle m_File;
@@ -91,6 +92,9 @@ class GZ_CaveWireTestPlugin : WorldEditorPlugin
 		}
 
 		m_World = api.GetWorld();
+		if (s_KeptWorld && s_KeptWorld != m_World)
+			s_aKept.Clear();
+		s_KeptWorld = m_World;
 		m_File = FileIO.OpenFile(OUT_FILE, FileMode.WRITE);
 		Line("start");
 		ClearKept(api);		// a kept piece from an earlier run would overlap this one at PLACE_AT
@@ -163,6 +167,14 @@ class GZ_CaveWireTestPlugin : WorldEditorPlugin
 	//------------------------------------------------------------------------------------------------
 	protected void ClearKept(WorldEditorAPI api)
 	{
+		BaseWorld curWorld = api.GetWorld();
+		if (s_KeptWorld && curWorld && s_KeptWorld != curWorld)
+		{
+			s_aKept.Clear();
+			s_KeptWorld = curWorld;
+			return;
+		}
+
 		int n = 0;
 		for (int i = s_aKept.Count() - 1; i >= 0; i--)
 		{

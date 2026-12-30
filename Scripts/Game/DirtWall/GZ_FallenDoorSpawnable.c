@@ -25,6 +25,9 @@ class GZ_FallenDoorSpawnable : SCR_PrefabSpawnable
 	[Attribute("0", UIWidgets.CheckBox, "The leaf (a static body) is tipped over by script instead of by the physics: the wide gate's leaves jammed against the frame when simulated.")]
 	protected bool m_bScriptedFall;
 
+	[Attribute("0", UIWidgets.CheckBox, "Log 25 debug position/velocity snapshots over 12 s after a leaf spawns")]
+	protected bool m_bDebugReport;
+
 	protected static const float KICK_MIN = 2.0;		//!< m/s of the leaf's mass, as an impulse near its top
 	protected static const float KICK_MAX = 3.0;
 	protected static const float KICK_HEIGHT = 1.7;		//!< m above the lower edge where the kick lands
@@ -144,9 +147,12 @@ class GZ_FallenDoorSpawnable : SCR_PrefabSpawnable
 			}
 
 			Print(string.Format("GZ door: spawned at %1, %2", leaf.GetOrigin(), state));
-			for (int k = 1; k <= 24; k++)
-				GetGame().GetCallqueue().CallLater(Report, k * 250, false, leaf, string.Format("%1 ms", k * 250));
-			GetGame().GetCallqueue().CallLater(Report, 12000, false, leaf, "12000 ms");
+			if (m_bDebugReport)
+			{
+				for (int k = 1; k <= 24; k++)
+					GetGame().GetCallqueue().CallLater(Report, k * 250, false, leaf, string.Format("%1 ms", k * 250));
+				GetGame().GetCallqueue().CallLater(Report, 12000, false, leaf, "12000 ms");
+			}
 			if (m_fLifetime > 0)
 				GetGame().GetCallqueue().CallLater(RemoveLeaf, m_fLifetime * 1000, false, leaf);
 		}
@@ -223,7 +229,7 @@ class GZ_FallenDoorSpawnable : SCR_PrefabSpawnable
 	//! A thin piece that has come to rest on its edge is tipped over: a push at its top, across its thin side.
 	static void Settle(IEntity piece, int attempt)
 	{
-		if (!piece || piece.IsDeleted())
+		if (GZ_Play.Gone() || !piece || piece.IsDeleted() || !piece.GetWorld())
 			return;
 
 		Physics body = piece.GetPhysics();
@@ -260,7 +266,7 @@ class GZ_FallenDoorSpawnable : SCR_PrefabSpawnable
 	//------------------------------------------------------------------------------------------------
 	static void RemoveLeaf(IEntity leaf)
 	{
-		if (!leaf || leaf.IsDeleted())
+		if (GZ_Play.Gone() || !leaf || leaf.IsDeleted() || !leaf.GetWorld())
 			return;
 
 		Print("GZ door: the fallen leaf is removed");
@@ -270,7 +276,7 @@ class GZ_FallenDoorSpawnable : SCR_PrefabSpawnable
 	//------------------------------------------------------------------------------------------------
 	static void Report(IEntity leaf, string when)
 	{
-		if (!leaf)
+		if (GZ_Play.Gone() || !leaf || leaf.IsDeleted() || !leaf.GetWorld())
 		{
 			Print("GZ door: after " + when + " the fallen leaf no longer exists");
 			return;
@@ -319,6 +325,25 @@ class GZ_FallenDoorFall
 	protected float m_Delay;				//!< s the leaf hangs before it lets go
 	protected float m_Duration;				//!< s from letting go to the impact
 	protected int m_Start;
+
+	//------------------------------------------------------------------------------------------------
+	static void ForgetWorld()
+	{
+		if (!s_Active)
+			return;
+
+		ArmaReforgerScripted game = GetGame();
+		if (game && game.GetCallqueue())
+		{
+			foreach (GZ_FallenDoorFall fall : s_Active)
+			{
+				if (fall)
+					game.GetCallqueue().Remove(fall.Step);
+			}
+		}
+
+		s_Active.Clear();
+	}
 
 	//------------------------------------------------------------------------------------------------
 	protected static vector Cross(vector a, vector b)
@@ -381,7 +406,7 @@ class GZ_FallenDoorFall
 	//------------------------------------------------------------------------------------------------
 	void Step()
 	{
-		if (!m_Leaf || m_Leaf.IsDeleted())
+		if (GZ_Play.Gone() || !m_Leaf || m_Leaf.IsDeleted() || !m_Leaf.GetWorld())
 		{
 			s_Active.RemoveItem(this);
 			return;

@@ -50,6 +50,9 @@ class GZ_MenuEntry
 	float m_fTurn;		// degrees, right positive, from the heading it is joined at
 	float m_fAhead;		// metres ahead of the joint to its far opening
 	float m_fRise;		// metres its far opening lies above the joint, negative below
+	int m_iMouth = -1;	// the cave mouthpiece that goes in between (catalog index), -1: none needed
+	vector m_vMouthPos;
+	float m_fMouthYaw;
 }
 
 //! One piece of the catalog that fits the open end, with ALL its sides (the openings it can be joined by, each a pose)
@@ -612,6 +615,12 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (m_aWorld[moverSocket.m_iWorld].m_Cat != m_aWorld[targetSocket.m_iWorld].m_Cat)
 			return "different kit";
 
+		// a cave opening is wider than a tunnel's ring: straight on each other they leave an open gap all round
+		string moverName = m_aWorld[moverSocket.m_iWorld].m_Cat.m_aPieces[m_aWorld[moverSocket.m_iWorld].m_iPiece].m_sName;
+		string targetName = m_aWorld[targetSocket.m_iWorld].m_Cat.m_aPieces[m_aWorld[targetSocket.m_iWorld].m_iPiece].m_sName;
+		if (mover.m_iSize == target.m_iSize && IsCaveOpening(moverName, moverSocket.m_iSocket) != IsCaveOpening(targetName, targetSocket.m_iSocket))
+			return "a cave opening and a tunnel opening need a mouthpiece (Adapter_Mouth_*) between them";
+
 		return WhyNotDefs(mover, target);
 	}
 
@@ -957,6 +966,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	//! every cave piece's, the cave side of the breakthroughs, the adapter's second
 	protected bool IsCaveOpening(string name, int socket)
 	{
+		if (name.IndexOf("Adapter_Mine") == 0)
+			return false;
+
 		if (name.Contains("Adapter"))
 			return socket == 1;
 
@@ -971,6 +983,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 	//------------------------------------------------------------------------------------------------
 	//! An adapter with its cave end (second opening) on the opening at pos / dir; pos and dir move on to its dug end
+	//! (or of a mine adapter with its mine end on the mine's opening)
 	protected GZ_PathStep PlanAdapter(GZ_TunnelPieceDef def, int piece, inout vector pos, inout vector dir)
 	{
 		GZ_PathStep step = new GZ_PathStep();
@@ -980,6 +993,24 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		pos = step.m_vPos + GZ_TunnelGrower.Rot(def.m_aSockets[0].m_vPos, step.m_fYaw);
 		dir = GZ_TunnelGrower.Rot(def.m_aSockets[0].m_vDir, step.m_fYaw);
 		return step;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A cave mouthpiece whose ring has this size (catalog index), -1 if there is none. The seed picks one of them: not every mouth looks the same
+	protected int MouthFor(GZ_TunnelCatalog catalog, int size, int seed)
+	{
+		string family = "Adapter_Mouth_" + GZ_TunnelSize.Name(size) + "_";
+		array<int> mouths = {};
+		foreach (int p, GZ_TunnelPieceDef def : catalog.m_aPieces)
+		{
+			if (def.m_sName.IndexOf(family) == 0 && def.m_aSockets.Count() == 2)
+				mouths.Insert(p);
+		}
+
+		if (mouths.IsEmpty())
+			return -1;
+
+		return mouths[seed % mouths.Count()];
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1102,6 +1133,28 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		if (adapter >= 0 && toDef.m_iSize == GZ_TunnelSize.S && IsCaveOpening(toName, to.m_iSocket))
 			goalAdapter = PlanAdapter(catalog.m_aPieces[adapter], adapter, goal, goalDir);
 
+		// the mine's side branch: its own adapter, and the path runs from that one's tunnel ring
+		int fromSize = from.m_Def.m_iSize;
+		int toSize = toDef.m_iSize;
+		int mineAdapter = -1;
+		foreach (int m, GZ_TunnelPieceDef mineDef : catalog.m_aPieces)
+		{
+			if (mineDef.m_sName == "Adapter_Mine")
+				mineAdapter = m;
+		}
+
+		if (mineAdapter >= 0 && fromSize == GZ_TunnelSize.M)
+		{
+			startAdapter = PlanAdapter(catalog.m_aPieces[mineAdapter], mineAdapter, startPos, startDir);
+			fromSize = GZ_TunnelSize.S;
+		}
+
+		if (mineAdapter >= 0 && toSize == GZ_TunnelSize.M)
+		{
+			goalAdapter = PlanAdapter(catalog.m_aPieces[mineAdapter], mineAdapter, goal, goalDir);
+			toSize = GZ_TunnelSize.S;
+		}
+
 		float span = vector.Distance(startPos, goal);
 		if (span > PATH_MAX_SPAN)
 		{
@@ -1119,13 +1172,13 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		SetHud("Path: searching...");
 		int started = System.GetTickCount();
 		GZ_TunnelPathFinder finder = new GZ_TunnelPathFinder(catalog, depthApi, started);
-		finder.BuildMoves(from.m_Def.m_iSize != toDef.m_iSize);
+		finder.BuildMoves(fromSize != toSize);
 		AddObstacles(finder, m_aPathMade);
 
 		bool found = false;
 		for (int attempt = 0; attempt < 3 && !found; attempt++)
 		{
-			found = finder.Find(startPos, GZ_TunnelGrower.YawOf(startDir), from.m_Def.m_iSize, goal, GZ_TunnelGrower.YawOf(-goalDir), toDef.m_iSize, maxGap, maxGap * 0.5, PATH_MAX_WEDGE, m_iPathNodes);
+			found = finder.Find(startPos, GZ_TunnelGrower.YawOf(startDir), fromSize, goal, GZ_TunnelGrower.YawOf(-goalDir), toSize, maxGap, maxGap * 0.5, PATH_MAX_WEDGE, m_iPathNodes);
 		}
 
 		int took = System.GetTickCount() - started;
@@ -1690,6 +1743,16 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 		int layer = m_API.GetCurrentEntityLayerId();
 		m_API.BeginEntityAction("Entrance snap: add piece");
+		IEntitySource mouthSrc;
+		string mouthName;
+		if (entry.m_iMouth >= 0)
+		{
+			mouthName = entry.m_Cat.m_aPieces[entry.m_iMouth].m_sName;
+			mouthSrc = m_API.CreateEntity(entry.m_Cat.m_aPieces[entry.m_iMouth].m_sPrefab, "", layer, null, entry.m_vMouthPos, Vector(0, entry.m_fMouthYaw * m_fYawSign, 0));
+			if (!mouthSrc)
+				Print("GZ_TunnelSnapTool: CreateEntity failed for " + mouthName + ", the joint stays open", LogLevel.WARNING);
+		}
+
 		IEntitySource src = m_API.CreateEntity(def.m_sPrefab, "", layer, null, entry.m_vPos, Vector(0, entry.m_fYaw * m_fYawSign, 0));
 		if (src)
 			WarnKarezCover(def.m_sName, entry.m_vPos, entry.m_fYaw);
@@ -1704,8 +1767,22 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			return;
 		}
 
+		float signBefore = m_fYawSign;
 		CheckYawSign(src, entry.m_vPos, entry.m_fYaw);
+		if (mouthSrc && signBefore != m_fYawSign)
+		{
+			m_API.BeginEntityAction("Entrance snap (rotation fix)");
+			ApplyPose(mouthSrc, entry.m_vMouthPos, entry.m_fMouthYaw);
+			m_API.EndEntityAction();
+		}
+
 		m_API.SetEntitySelection(src);
+		if (mouthSrc)
+		{
+			Print(string.Format("GZ_TunnelSnapTool: %1 put between %2 and %3", mouthName, targetName, def.m_sName));
+			CaveWireHook(mouthSrc, mouthName);
+		}
+
 		CaveWireHook(src, def.m_sName);
 		m_sLastAsset = def.m_sName;
 		m_fLastTurn = entry.m_fTurn;
@@ -1949,7 +2026,19 @@ class GZ_TunnelSnapTool : GZ_KitBase
 			GZ_Asset asset;
 			foreach (int s, GZ_TunnelSocketDef socket : def.m_aSockets)
 			{
-				if (!Fits(socket, m_MenuDef))
+				// a tunnel piece on a cave opening or a cave piece on a tunnel opening goes through a mouthpiece, which is placed along with it.
+				// Its ring has the size of the tunnel's side, so the cave can also join a crouch or prone tunnel
+				int mouth = -1;
+				if (def.m_sName.IndexOf("Adapter_") != 0 && IsCaveOpening(def.m_sName, s) != caveOutlet && socket.m_iRole == GZ_TunnelRole.PATH && m_MenuDef.m_iRole == GZ_TunnelRole.PATH)
+				{
+					int ring = m_MenuDef.m_iSize;
+					if (caveOutlet)
+						ring = socket.m_iSize;
+
+					mouth = MouthFor(m_MenuCat, ring, m_aWorld.Count() + p);
+				}
+
+				if (mouth < 0 && !Fits(socket, m_MenuDef))
 					continue;
 
 				// cave mouthpieces: the room end (bone "2") goes on a cave room's outlet and nowhere else, the ring end (bone "1") never on a cave opening
@@ -1974,7 +2063,24 @@ class GZ_TunnelSnapTool : GZ_KitBase
 
 				vector pos;
 				float yaw;
-				GZ_TunnelGrower.Attach(m_vMenuPos, m_vMenuDir, socket, pos, yaw);
+				vector joinPos = m_vMenuPos;
+				vector joinDir = m_vMenuDir;
+				vector mouthPos;
+				float mouthYaw;
+				if (mouth >= 0)
+				{
+					// opening 0 is the ring, 1 the cave end
+					GZ_TunnelPieceDef mouthDef = m_MenuCat.m_aPieces[mouth];
+					int nearEnd = 0;
+					if (caveOutlet)
+						nearEnd = 1;
+
+					GZ_TunnelGrower.Attach(joinPos, joinDir, mouthDef.m_aSockets[nearEnd], mouthPos, mouthYaw);
+					joinPos = mouthPos + GZ_TunnelGrower.Rot(mouthDef.m_aSockets[1 - nearEnd].m_vPos, mouthYaw);
+					joinDir = GZ_TunnelGrower.Rot(mouthDef.m_aSockets[1 - nearEnd].m_vDir, mouthYaw);
+				}
+
+				GZ_TunnelGrower.Attach(joinPos, joinDir, socket, pos, yaw);
 				bool duplicate = false;
 				if (asset)
 				{
@@ -1997,6 +2103,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 				entry.m_iSocket = s;
 				entry.m_vPos = pos;
 				entry.m_fYaw = yaw;
+				entry.m_iMouth = mouth;
+				entry.m_vMouthPos = mouthPos;
+				entry.m_fMouthYaw = mouthYaw;
 				int placedCount;
 				counts.Find(def.m_sName, placedCount);
 				entry.m_iPlaced = placedCount;
@@ -2007,7 +2116,14 @@ class GZ_TunnelSnapTool : GZ_KitBase
 				else if (def.m_aSockets.Count() == 2)
 				{
 					entry.m_sLabel = named + "   " + Describe(entry, def.m_aSockets[1 - s], pos, yaw);
-					if (def.m_sName.Contains("Adapter"))
+					if (def.m_sName.IndexOf("Adapter_Mine") == 0)
+					{
+						if (s == 0)
+							entry.m_sLabel = named + "   tunnel end joins here, the other end goes into a mine junction's side branch";
+						else
+							entry.m_sLabel = named + "   sits in the mine's side branch, tunnel end stays free";
+					}
+					else if (def.m_sName.Contains("Adapter"))
 					{
 						if (s == 0)
 							entry.m_sLabel = named + "   dug-tunnel end joins here, cave end stays free";
@@ -2015,6 +2131,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 							entry.m_sLabel = named + "   cave end joins here, dug-tunnel end stays free";
 					}
 				}
+
+				if (mouth >= 0)
+					entry.m_sLabel = entry.m_sLabel + "   + " + m_MenuCat.m_aPieces[mouth].m_sName + " in between";
 
 				// what the passage is after this piece (a two-opening piece: its other opening; otherwise the piece's size)
 				entry.m_iGroup = GroupOf(def);
@@ -2173,6 +2292,26 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		Redraw();
 		ShowGhost();
 		ShowHint();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Go on building at the first free opening of this piece (the cave kit hands over here after it placed a mouthpiece). False: it has none
+	bool OpenAt(IEntitySource src)
+	{
+		if (!src || !EnsureHud() || !LoadCatalog())
+			return false;
+
+		RefreshWorld();
+		foreach (GZ_HoverSocket socket : m_aAll)
+		{
+			if (m_aWorld[socket.m_iWorld].m_Src != src || !IsFree(socket))
+				continue;
+
+			OpenMenu(socket);
+			return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2746,6 +2885,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		m_aUnknown.Clear();
 		m_Cache.Clear();
 		GZ_TunnelCatalog catalog = new GZ_TunnelCatalog(GZ_TunnelCatalog.KIT_TT);
+		catalog.m_bMine = true;
 		if (catalog.Get(m_API, false) && !catalog.m_aPieces.IsEmpty())
 		{
 			m_aCatalogs.Insert(catalog);
@@ -3248,7 +3388,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A choice on the strip. state: 0 plain, 1 not available here (dim), 2 the current choice (blue)
+	//! A choice on the strip. state: 0 plain, 1 not available here (dim), 2 the current choice (black)
 	protected void AddPill(BaseWorld world, string text, int state)
 	{
 		string padded = " " + text + " ";
@@ -3266,14 +3406,14 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		else if (state == 2)
 		{
 			colour = 0xFFFFFFFF;
-			background = 0xFF2F6FDE;
+			background = 0xFF000000;
 		}
 
 		m_fChipX += AddBold(world, m_fChipX, m_fChipY, padded, colour, background) + STRIP_GAP;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! A key and what it does, like a keycap with a label. state: 0 works now, 1 can't here (dim), 2 the current choice (blue)
+	//! A key and what it does, like a keycap with a label. state: 0 works now, 1 can't here (dim), 2 the current choice (black)
 	protected void AddKeyCap(BaseWorld world, string key, string label, int state)
 	{
 		string keyText = " " + key + " ";
@@ -3299,9 +3439,9 @@ class GZ_TunnelSnapTool : GZ_KitBase
 		}
 		else if (state == 2)
 		{
-			keyBackground = 0xFF2F6FDE;
+			keyBackground = 0xFF000000;
 			labelColour = 0xFFFFFFFF;
-			labelBackground = 0xFF1F4FA3;
+			labelBackground = 0xFF000000;
 		}
 
 		m_fChipX += AddBold(world, m_fChipX, m_fChipY, keyText, keyColour, keyBackground);
@@ -3326,7 +3466,7 @@ class GZ_TunnelSnapTool : GZ_KitBase
 	//!   STEER    (normal tunnel) the turn levels, left to right, Left / Right moves along them
 	//!   PIECE    (every other type) the pieces of the type, Left / Right moves along them
 	//!   OPTIONS  stance (1 2 3), side (V), up / down (+ -), piece within the type (PgUp / PgDn)       KEYS  the rest
-	//! Keycaps are bright when the key does something now, dim when it can't here, blue for the current choice.
+	//! Keycaps are bright when the key does something now, dim when it can't here, black for the current choice.
 	protected void DrawMenu()
 	{
 		m_aRows.Clear();
