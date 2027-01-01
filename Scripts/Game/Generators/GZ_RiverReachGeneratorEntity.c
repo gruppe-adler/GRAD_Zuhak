@@ -62,8 +62,9 @@ class GZ_RiverStation
 //! changes neither the river nor the ground.
 //! - rapids where the water falls steeply, broken by small pools; pools in bends; riffles and pools in turns elsewhere,
 //!   in uneven lengths (see Pool Spacing)
-//! - foam only at stones that break the surface, in a size that fits the stone
+//! - foam only at stones that break the surface, in a size that fits the stone, and only where the water falls in a straight line: bumps would make the card leave the surface
 //! - stones, driftwood, willows, reeds and sound by reach; plants in colonies with gaps, so the water stays visible
+//! - stones keep clear of bridges and other things that were not placed by this generator
 //! - gravel bars where the ground beside the water is already low and flat: inside of bends, and patches on straights
 //! With Preview Only ticked it only draws the reaches: blue pool, cyan riffle, white rapid, yellow gravel bar.
 //! Category Bed, only on a click: Shape Bed changes the ground and the height of the river's line (see GZ_RiverBed), Restore
@@ -157,7 +158,9 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	protected static const float BAR_PATCHES = 0.68;		//!< higher = fewer bars on straights
 	protected static const float FOAM_MIN = 0.15;			//!< [m] stones narrower than this at the water line get no foam
 	protected static const float FOAM_CALM = 0.3;			//!< current this much above Foam Current gets the weak foam
+	protected static const float FOAM_FLAT = 0.05;			//!< [m] most the water may leave a straight line under a wake card
 	protected static const float DEFAULT_OFFSET_UP = 0.139;	//!< [m] water above the river's line in the game's river prefab
+	protected static const float STONE_CLEAR = 2;				//!< [m] stones keep this much room from things they did not place, like bridges
 
 	protected static const string SOUND = "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et";
 	protected static const float FOAM_TURN = 6;				//!< [degrees] the wakes point this much to either side, so that no two look the same
@@ -264,6 +267,9 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	protected int m_iEffectsAllowed;
 	protected int m_iCalmStones;		//!< stones with weak foam
 	protected int m_iSlackStones;		//!< stones without foam because the water hardly moves there
+	protected int m_iBumpyStones;		//!< stones without foam because the water surface is bumpy there
+	protected ref SCR_ObstacleDetector m_StoneObstacles;	//!< with STONE_CLEAR of room, unlike the tight plant checks
+	protected int m_iCrowdedStones;		//!< stones left out because something stands there already, like a bridge
 
 	//------------------------------------------------------------------------------------------------
 	protected override string Label()
@@ -1106,6 +1112,8 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		m_iEffects = 0;
 		m_iCalmStones = 0;
 		m_iSlackStones = 0;
+		m_iBumpyStones = 0;
+		m_iCrowdedStones = 0;
 		m_aFoam = {};
 		float hundreds = m_aStations[m_aStations.Count() - 1].m_fAlong * 0.01;
 		m_iStonesAllowed = Math.Ceil(m_iMaxStones * hundreds);
@@ -1126,6 +1134,13 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		api.BeginEditSequence(source);
 		DeleteAllChildren();
 		SetupObstacles(from, to, false);
+
+		// stones keep more room around things that were not placed by this generator, like bridges standing in the river
+		m_StoneObstacles = new SCR_ObstacleDetector();
+		m_StoneObstacles.SetAvoidObjects(true);
+		m_StoneObstacles.SetAvoidObjectsDetectionRadius(STONE_CLEAR);
+		m_StoneObstacles.SetAvoidObjectsDetectionHeight(4);
+		m_StoneObstacles.RefreshObstaclesByAABB(from - Vector(30, 30, 30), to + Vector(30, 30, 30));
 
 		// in a random order, so a limit thins out the whole stretch and does not leave its end bare
 		array<int> order = {};
@@ -1163,9 +1178,10 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 
 		api.EndEditSequence(source);
 		m_Obstacles = null;
-		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) for %7 stones that break the surface in moving water", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, level: LogLevel.NORMAL);
+		m_StoneObstacles = null;
+		PrintFormat("GZ river reaches: placed %1 stones and driftwood (limit %2), %3 plants (limit %4), %5 foam effects (limit %6) for %7 stones that break the surface in moving water; %8 more left out at bridges and other obstacles", m_iStones, m_iStonesAllowed, m_iPlants, m_iPlantsAllowed, m_iEffects, m_iEffectsAllowed, breaking, m_iCrowdedStones, level: LogLevel.NORMAL);
 		PrintFormat("GZ river reaches: %1 pieces of driftwood washed up besides", wood, level: LogLevel.NORMAL);
-		PrintFormat("GZ river reaches: weak foam at %1 of these stones; %2 more got none, the current there is below %3 (Foam Current)", m_iCalmStones, m_iSlackStones, m_fFoamCurrent, level: LogLevel.NORMAL);
+		PrintFormat("GZ river reaches: weak foam at %1 of these stones; %2 more got none, the current there is below %3 (Foam Current); %4 more on bumpy water", m_iCalmStones, m_iSlackStones, m_fFoamCurrent, m_iBumpyStones, level: LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1176,9 +1192,38 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Collects an entity and all its children, so that nothing this generator placed counts as an obstacle
+	protected void OwnFamily(notnull IEntity entity, notnull array<IEntity> own)
+	{
+		own.Insert(entity);
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			OwnFamily(child, own);
+			child = child.GetSibling();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return everything this generator has placed so far, and the generator itself
+	protected array<IEntity> OwnPlaced()
+	{
+		array<IEntity> own = {};
+		OwnFamily(this, own);
+		return own;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! A stone in the water; if it breaks the surface it is noted for foam
 	protected bool SpawnWaterStone(WorldEditorAPI api, IEntitySource source, RandomGenerator random, string prefab, vector position, float size, float sink, notnull GZ_RiverStation station, float rise = 0)
 	{
+		// no stones where things stand that this generator did not place, like bridges: their posts reach into the water
+		if (m_StoneObstacles.HasObstacle(position, OwnPlaced()))
+		{
+			m_iCrowdedStones++;
+			return false;
+		}
+
 		float depth = Math.Max(station.m_vCentre[1] - api.GetWorld().GetSurfaceY(position[0], position[2]), 0);
 		if (!SpawnStone(api, source, random, prefab, position, size, sink, depth, rise))
 			return false;
@@ -1218,6 +1263,12 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		if (width < FOAM_MIN || station.m_iKind == GZ_RiverReachKind.POOL)
 			return; // calm water leaves no foam
 
+		if (!SmoothWater(station, m_vStonePosition, width))
+		{
+			m_iBumpyStones++;
+			return; // bumpy water there: the card would float above it or cut into it
+		}
+
 		GZ_RiverFoam foam = new GZ_RiverFoam();
 		int best = 0;
 		foreach (int i, float effectWidth : FX_STONE_WIDTHS)
@@ -1251,13 +1302,39 @@ class GZ_RiverReachGeneratorEntity : GZ_StreamGeneratorBaseEntity
 		place[1] = WaterHeight(place, station);
 		foam.m_vPosition = place;
 		float reach = 4 * builtFor;
-		foam.m_fPitch = Math.Atan2(place[1] - WaterHeight(place + station.m_vFlow * reach, station), reach) * Math.RAD2DEG; // the wake lies on the sloping water
+		// the wake lies on the sloping water: downstream is lower, so the pitch is negative on the way down
+		foam.m_fPitch = Math.Atan2(WaterHeight(place + station.m_vFlow * reach, station) - place[1], reach) * Math.RAD2DEG;
 		foam.m_fYaw = flowYaw + FOAM_TURN * (2 * Hash(m_aFoam.Count(), 91) - 1); // not from the random generator: the stones keep their places
 		foam.m_fRank = width * (0.5 + 0.5 * current);
 		if (station.m_iKind == GZ_RiverReachKind.RAPID)
 			foam.m_fRank = 1.5 * foam.m_fRank;
 
 		m_aFoam.Insert(foam);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The wake is a flat card, so the water has to fall in a straight line under its whole length (the stone lies
+	//! 1.7 widths upstream of the card's middle, see wake()). Bumps in the river's line make the card float above
+	//! the water or cut into it, so stones on bumpy water get no foam at all.
+	//! \return true if the water surface stays close to one straight line under the card
+	protected bool SmoothWater(notnull GZ_RiverStation station, vector position, float width)
+	{
+		vector flow = station.m_vFlow;
+		float back = WaterHeight(position - flow * (0.7 * width), station);		// the card's upstream end
+		float front = WaterHeight(position + flow * (4.1 * width), station);		// and its downstream end
+		if (front > back + 0.01)
+			return false; // the water climbs towards the card's end: a bump
+
+		float slope = (back - front) / (4.8 * width);
+		for (int at = 1; at <= 3; at++)
+		{
+			float height = WaterHeight(position + flow * (at * width), station);
+			float straight = back - slope * (at * width + 0.7 * width);
+			if (Math.AbsFloat(height - straight) > FOAM_FLAT)
+				return false; // the water leaves the straight line between the card's ends
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

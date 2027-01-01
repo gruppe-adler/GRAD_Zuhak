@@ -1,0 +1,40 @@
+SplineShapeEntity river_west_weir {
+ coords 17.816 -31.003 583.094
+ angles 0 5.763 0
+ Points {
+  ShapePoint "{6A9ACE6A476F502A}" {
+   Position 583.673 -0.19 321.398
+  }
+  ShapePoint "{6A9ACE6A8E8D9D60}" {
+   Position 585.384 -0.582 322.268
+   Data {
+    SplinePointData SplinePointData {
+     InTangent -0.095 -1.328 -0.044
+     OutTangent -0.095 -1.328 -0.044
+    }
+   }
+  }
+  ShapePoint "{6A9ACE6A44307624}" {
+   Position 585.924 -3.263 322.507
+  }
+ }
+ LineColor 0 0 0 0
+ {
+  RiverEntity : "{DBFC6B2C12D5ED5A}PrefabLibrary/DefaultLibrary/Generators/Water/River/R_RiverMedium_01.et" {
+   coords 0 0 0
+   Width 4
+   ReverseFlow 1
+   Material "{07EB465BC4A300DC}Terrains/Common/Water/River/bamiyan_river_weir.emat"
+   Clearance 2.5
+   GUID "6A9ACE6A7DF025BD"
+  }
+ }
+}
+ParticleEffectEntity : "{A9B17C22B4099625}Prefabs/Particles/Water/Waterfall_mist.et" {
+ coords 633.637 -34.101 845.491
+ angles 0 -20.434 0
+ EffectPath "{07F1757FBC22EB2B}Particles/Enviroment/Water/Water_weir.ptc"
+}
+GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
+ coords 634.056 -32.157 845.993
+}

@@ -38250,7 +38250,6 @@ $grp SplineShapeEntity {
       {
        coords -150.529 123.046 531.949
        angles -7.775 9.043 45.388
-       scale 1
       }
       {
        coords -313.014 186.51 473.369
@@ -45310,7 +45309,6 @@ $grp SplineShapeEntity {
       {
        coords -16.806 27.273 65.755
        angles 5.229 72 20.378
-       scale 1
       }
       {
        coords -19.829 27.904 67.699
@@ -47205,7 +47203,6 @@ $grp SplineShapeEntity {
       {
        coords -198.979 74.67 164.233
        angles -32.799 124.007 6.456
-       scale 1
       }
       {
        coords -201.188 74.044 161.87
@@ -60352,7 +60349,6 @@ $grp SplineShapeEntity {
       {
        coords 92.91 6.726 93.015
        angles -9.586 95.637 18.186
-       scale 1
       }
       {
        coords 92.404 6.985 93.556
@@ -67487,7 +67483,6 @@ $grp SplineShapeEntity {
       {
        coords 6.618 3.589 20.071
        angles 5.154 -96.088 -21.7
-       scale 1
       }
       {
        coords 6.508 2.904 17.37
@@ -68107,7 +68102,6 @@ $grp SplineShapeEntity {
       {
        coords -353.39 192.876 466.674
        angles 19.105 -33.187 12.739
-       scale 1
       }
       {
        coords 78.141 6.985 72.754
@@ -71267,7 +71261,6 @@ $grp SplineShapeEntity {
       {
        coords -35.514 86.673 522.037
        angles 35.34 90.592 29.188
-       scale 1
       }
       {
        coords -35.561 87.741 523.791
@@ -76272,7 +76265,6 @@ $grp SplineShapeEntity {
       {
        coords -200.101 74.66 163.447
        angles 12.241 -91.93 -25.494
-       scale 1
       }
       {
        coords -199.873 73.948 162.005
@@ -77724,7 +77716,6 @@ $grp SplineShapeEntity {
       {
        coords -237.034 146.364 373.934
        angles -30.955 -145.49 1.256
-       scale 1
       }
       {
        coords -164.994 57.724 111.213
@@ -87884,7 +87875,6 @@ $grp SplineShapeEntity {
       {
        coords -82.603 93.466 491.974
        angles -23.299 143.277 -10.319
-       scale 1
       }
       {
        coords -85.034 94.29 491.24
@@ -88004,7 +87994,6 @@ $grp SplineShapeEntity {
       {
        coords -190.337 176.704 680.563
        angles 0.481 38.449 34.3
-       scale 1
       }
       {
        coords -41.262 134.507 569.666
@@ -132735,7 +132724,6 @@ $grp SplineShapeEntity {
       {
        coords -235.927 82.282 197.563
        angles 18.609 104.829 25.586
-       scale 1
       }
       {
        coords -233.451 82.997 197.722
@@ -143140,7 +143128,6 @@ $grp SplineShapeEntity {
       {
        coords -10.506 39.382 201.055
        angles 3.471 -7.651 18.883
-       scale 1
       }
       {
        coords -13.655 40.399 200.062
@@ -151515,7 +151502,6 @@ $grp SplineShapeEntity {
       {
        coords -212.996 186.073 693.038
        angles -35.051 -141.061 11.709
-       scale 1
       }
       {
        coords -215.809 184.524 694.737
@@ -178264,7 +178250,6 @@ $grp SplineShapeEntity {
       {
        coords -389.203 150.787 341.204
        angles 14.618 176.531 -44.454
-       scale 1
       }
       {
        coords -390.223 152.73 339.511
@@ -188808,7 +188793,6 @@ $grp SplineShapeEntity {
       {
        coords -187.033 160.337 484.445
        angles -26.116 48.694 -5.128
-       scale 1
       }
       {
        coords -18.9 72.357 479.727
@@ -248206,7 +248190,6 @@ $grp SplineShapeEntity {
       {
        coords -125.556 67.794 233.217
        angles 32.711 146.005 -26.452
-       scale 1
       }
       {
        coords -126.133 67.245 234.142
@@ -249546,7 +249529,6 @@ $grp SplineShapeEntity {
       {
        coords -195.558 86.155 187.163
        angles -19.897 143.758 15.4
-       scale 1
       }
       {
        coords -187.85 131.02 319.165
@@ -251766,7 +251748,6 @@ $grp SplineShapeEntity {
       {
        coords -234.475 187.203 513.851
        angles 30.003 -58.036 -4.155
-       scale 1
       }
       {
        coords -99.151 59.166 250.853
@@ -265566,7 +265547,6 @@ $grp SplineShapeEntity {
       {
        coords -10.453 69.166 436.684
        angles 9.944 -160.969 -12.104
-       scale 1
       }
       {
        coords -11.863 69.674 435.23
@@ -272708,7 +272688,6 @@ $grp SplineShapeEntity {
       {
        coords -184.047 162.333 656.624
        angles -14.677 88.611 32.113
-       scale 1
       }
       {
        coords -181.133 161.826 656.197
@@ -273923,7 +273902,6 @@ $grp SplineShapeEntity {
       {
        coords -89.614 51.151 119.052
        angles 32.265 21.215 11.081
-       scale 1
       }
       {
        coords -139.195 82.194 171.342
@@ -1345967,11 +1345945,6 @@ SCR_DestructibleEntity : "{8CBA9D089278A4D7}Prefabs/Structures/Industrial/CoalMi
  coords 30.985 -9.99 715.426
  angles 0 -28.215 0
 }
-ParticleEffectEntity : "{A9B17C22B4099625}Prefabs/Particles/Water/Waterfall_mist.et" {
- coords 632.271 -34.101 844.982
- angles 0 -20.434 0
- EffectPath "{07F1757FBC22EB2B}Particles/Enviroment/Water/Water_weir.ptc"
-}
 $grp SCR_DestructibleBuildingEntity : "{DB114F623141F302}Prefabs/Structures/Walls/Stone/StoneRetainingWall_01/StoneRetainingWall_01_8m_V2.et" {
  {
   coords 1188.168 -36.444 1056.806
@@ -1346097,7 +1346070,4 @@ $grp SCR_DestructibleBuildingEntity : "{DB114F623141F302}Prefabs/Structures/Wall
 SCR_DestructibleBuildingEntity : "{EAF94EE6779EB1DE}Prefabs/Structures/Industrial/CoalMineShaft_01/Complete/CoalMineShaft_01_complete_base.et" {
  coords 31.076 -9.987 715.246
  angles 0 151.81 0
-}
-GenericEntity : "{F70A3289977E44EA}Prefabs/Sounds/Sources/SoundSource_WaterFall_Medium.et" {
- coords 632.297 -34.52 845.082
 }
