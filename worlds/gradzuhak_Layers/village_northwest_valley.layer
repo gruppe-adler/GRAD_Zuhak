@@ -11,41 +11,6 @@ $grp GenericEntity {
   coords 333.664 -29.578 428.759
  }
 }
-$grp ParticleEffectEntity {
- {
-  coords 632.48 -34.923 845.23
-  EffectPath "{C4F51BB9618A535D}Particles/Enviroment/Water/GZ_CurrentSplashSmall.ptc"
- }
- {
-  coords 632.769 -34.547 845.61
-  EffectPath "{BBD2FD5A4061DBED}Particles/Enviroment/Water/GZ_CurrentSplash.ptc"
- }
- {
-  coords 632.485 -31.186 844.793
-  angles 0 68.026 0
-  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
- }
- {
-  coords 632.292 -31.186 845.927
-  angles 0 68.026 0
-  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
- }
- {
-  coords 632.867 -31.186 844.501
-  angles 0 68.026 0
-  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
- }
- {
-  coords 632.429 -31.186 845.904
-  angles 0 68.026 0
-  EffectPath "{6A4BB567BDCA471E}Particles/Enviroment/Water/GZ_Weir_2m_Fall.ptc"
- }
- {
-  coords 633.332 -34.043 845.161
-  angles 0 -100.69 0
-  EffectPath "{C4F51BB9618A535D}Particles/Enviroment/Water/GZ_CurrentSplashSmall.ptc"
- }
-}
 $grp PolylineShapeEntity {
  {
   coords 432.621 -31.384 528.854
@@ -1736,7 +1701,6 @@ $grp SplineShapeEntity {
       {
        coords 12.125 0.556 23.105
        angles 3.586 326.117 -2.299
-       scale 1
       }
       {
        coords 11.018 0.515 22.645
@@ -7360,7 +7324,6 @@ $grp SplineShapeEntity {
       {
        coords 1.653 0.237 14.274
        angles 0.854 294.366 5.737
-       scale 1
       }
       {
        coords 35.482 1.042 28.611
@@ -9497,7 +9460,6 @@ $grp SplineShapeEntity {
       {
        coords 21.885 0.877 26.652
        angles 0.231 257.934 3.249
-       scale 1
       }
       {
        coords 20.825 0.846 26.213
@@ -10002,7 +9964,6 @@ $grp SplineShapeEntity {
       {
        coords 20.426 0.756 20.195
        angles -5.708 68.535 5.339
-       scale 1
       }
       {
        coords 18.96 0.68 19.536
@@ -11317,7 +11278,6 @@ $grp SplineShapeEntity {
       {
        coords 12.876 0.265 3.688
        angles 3.759 226.051 1.187
-       scale 1
       }
       {
        coords 6.354 0.188 0.811
@@ -13934,7 +13894,6 @@ $grp SplineShapeEntity {
       {
        coords 9.362 0.218 2.941
        angles -5.863 229.841 3.004
-       scale 1
       }
       {
        coords 7.522 0.2 2.093

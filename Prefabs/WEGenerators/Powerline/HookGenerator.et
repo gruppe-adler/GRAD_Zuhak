@@ -3,11 +3,12 @@ SCR_PowerlineGeneratorEntity : "{20E4877A07D28502}Prefabs/WEGenerators/Powerline
  Flags 0x100003 0
  m_iSeed 9834
  m_bSnapOffsetShapeToTheGround 0
- m_fDistance 500
+ m_fDistance 35
  m_DefaultPole "{BBC3C070E6C03A5E}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLineHook/PowerlineHook.et"
  m_StartPole "{BBC3C070E6C03A5E}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLineHook/PowerlineHook.et"
  m_EndPole "{BBC3C070E6C03A5E}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLineHook/PowerlineHook.et"
  m_DefaultJunctionPole "{BBC3C070E6C03A5E}Prefabs/Structures/Infrastructure/Power/Powerlines/PowerLineHook/PowerlineHook.et"
+ m_PowerlineMaterial "{DEA1487EB64DB0C9}Assets/Structures/Infrastructure/Power/Powerlines/data/WoodenSmall_01_powerline.emat"
  Clearance 0
  m_fRandomPitchAngle 0
  m_fRandomRollAngle 0
